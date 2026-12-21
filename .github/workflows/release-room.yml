@@ -1,0 +1,110 @@
+# Crea un BORRADOR de release del pack v2 de una room en este mismo repo, con etiqueta <pack>-v<versión>
+# (por ejemplo dailycintia-v0.1.7). A mano. No publica nada: publica una persona desde GitHub.
+# El borrador sale además marcado como PRE-RELEASE: publicado así, ningún lanzador lo instala; la marca se quita
+# a mano cuando el pack está probado.
+#   1. pruebas de la room (ci.yml: banco dorado por muestra y tests);
+#   2. compila desde cero con el compilador de engine/base.lock;
+#   3. scripts/package.sh -> <pack>-content.zip, SHA256SUMS y las novedades de content/NOVEDADES.md;
+#   4. scripts/verify-pack.sh: esquema v2 y comprobaciones de publish-pack del lanzador (rama web).
+name: Release de una room (borrador)
+
+on:
+  workflow_dispatch:
+    inputs:
+      room:
+        description: 'Room'
+        type: choice
+        options: [cintia, steven]
+        required: true
+      version:
+        description: 'Versión del pack (x.y.z, sin «v»)'
+        type: string
+        required: true
+  workflow_call:
+    inputs:
+      room:
+        type: string
+        required: true
+      version:
+        type: string
+        required: true
+      ref:
+        description: 'Commit a publicar (vacío: el de la ejecución)'
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-room-${{ inputs.room }}
+
+jobs:
+  comprobar:
+    name: versión libre
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # solo con escritura se ven los borradores ya creados
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - name: La versión es x.y.z y la etiqueta no existe
+        env:
+          ROOM: ${{ inputs.room }}
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$ROOM" =~ ^[a-z0-9_-]+$ ]] || { echo "::error::Room no válida"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::La versión debe ser x.y.z"; exit 1; }
+          TAG="$(jq -r .pack.id "rooms/$ROOM/room.json")-v$VERSION"
+          TAGS="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
+          if grep -qx "$TAG" <<<"$TAGS" || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::error::Ya hay una release o etiqueta $TAG"; exit 1
+          fi
+
+  pruebas:
+    needs: comprobar
+    uses: ./.github/workflows/ci.yml
+    with:
+      room: ${{ inputs.room }}
+      ref: ${{ inputs.ref }}
+
+  borrador:
+    name: borrador de ${{ inputs.room }} ${{ inputs.version }}
+    needs: pruebas
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    env:
+      ROOM: ${{ inputs.room }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: ./.github/actions/toolchain
+      - name: Compilar la ROM desde cero
+        run: scripts/build.sh --room "$ROOM" --clean
+      - name: Lanzador (rama web)
+        run: echo "LAUNCHER_DIR=$(scripts/get-launcher.sh)" >> "$GITHUB_ENV"
+      - name: Empaquetar
+        run: scripts/package.sh --room "$ROOM" --version "$VERSION"
+      - name: Verificar
+        run: scripts/verify-pack.sh "dist/$(jq -r .pack.id "rooms/$ROOM/room.json")" "$VERSION"
+      - name: Crear el borrador (pre-release)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          ID="$(jq -r .pack.id "rooms/$ROOM/room.json")"
+          NAME="$(jq -r .pack.name "rooms/$ROOM/room.json")"
+          gh release create "$ID-v$VERSION" --draft --prerelease --latest=false \
+            --target "$(git rev-parse HEAD)" --title "$NAME $VERSION" --notes-file "dist/$ID/NOTAS.md" \
+            "dist/$ID/$ID-content.zip" "dist/$ID/SHA256SUMS"

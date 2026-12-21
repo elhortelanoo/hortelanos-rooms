@@ -95,5 +95,91 @@
       "DAILYMAX_DEBUG_SEED_LOSE",
       "DAILYMAX_DEBUG_SEED_SPECIAL_LOSE"
     ]
+  },
+  "pack": {
+    "id": "dailycintia",
+    "name": "Daily Cintia",
+    "modes": [
+      "daily",
+      "lloron"
+    ],
+    "bossLabel": "CINTIA",
+    "seedPrefix": "dailycintia:",
+    "minLauncherVersion": "3.2.0",
+    "speciesMax": 1572,
+    "turnCountOffset": 21,
+    "opponentParties": [
+      1,
+      3
+    ],
+    "accent": "#8fb8d8",
+    "rivalVariants": [
+      {
+        "id": "dp",
+        "label": "Equipo de Diamante y Perla",
+        "stamp": {
+          "species": 423
+        },
+        "species": [
+          442,
+          407,
+          423,
+          448,
+          350,
+          445
+        ]
+      },
+      {
+        "id": "pt",
+        "label": "Equipo de Platino",
+        "stamp": {
+          "species": 468
+        },
+        "species": [
+          442,
+          407,
+          448,
+          468,
+          350,
+          445
+        ]
+      },
+      {
+        "id": "new",
+        "label": "Equipo nuevo",
+        "stamp": {
+          "species": 474
+        },
+        "species": [
+          442,
+          474,
+          471,
+          468,
+          448,
+          445
+        ]
+      },
+      {
+        "id": "ev",
+        "label": "Combate secreto",
+        "stamp": {
+          "species": 493
+        },
+        "hideOnCard": true,
+        "achievement": {
+          "id": "ev",
+          "title": "EL DÍA QUE NADIE ESPERABA",
+          "desc": "Has ganado el combate secreto de Daily Cintia."
+        },
+        "species": [
+          442,
+          1069,
+          1070,
+          468,
+          445,
+          1071
+        ]
+      }
+    ]
   }
 }

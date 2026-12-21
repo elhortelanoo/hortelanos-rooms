@@ -5,10 +5,10 @@ engine/        motor común: base.lock, daily_seed.h, daily_core.{h,c}, daily_te
 rooms/<id>/    una carpeta por room; hoy cintia y steven, con su motor propio en _legacy/, sus ganchos en hooks.py y sus reglas en room.json
 shared/seed/   especificación, implementaciones de referencia y vectores de la semilla
 tests/         banco dorado y pruebas comunes (llegan al extraer el motor)
-scripts/       build.sh, build-wsl.ps1 (más adelante: package, verify-pack, gen-room-config…)
+scripts/       build.sh, build-wsl.ps1, gen-room-config.py (reglas y manifiesto v2), package.sh y verify-pack.sh (docs/PUBLICAR.md)
 templates/     plantilla de room nueva
-docs/          este documento y PROTOCOL.md (copia del lanzador)
-.github/       ci.yml (matriz de rooms) y golden-full.yml (a mano)
+docs/          este documento, PUBLICAR.md, PROTOCOL.md y pack-v2.schema.json (copias del lanzador)
+.github/       ci.yml (matriz de rooms), golden-full.yml y release-room.yml (a mano)
 ```
 
 ## Estado: traslado literal («paso A»)
