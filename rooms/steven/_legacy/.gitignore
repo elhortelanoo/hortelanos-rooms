@@ -78,3 +78,7 @@ scripts/__pycache__/
 # scripts/stage-engine.sh copia aquí engine/hooks/ y rooms/<id>/hooks.py (la fuente está fuera de _legacy)
 /scripts/hooks/
 /scripts/patch-dailymaximo-hooks.py
+# validadores de engine/validators/ (los copia scripts/stage-engine.sh)
+/scripts/locale_guard.py
+/scripts/check-gen3.py
+/scripts/check-tmhm.py
