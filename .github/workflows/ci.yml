@@ -3,7 +3,7 @@
 #   2. imprime el SHA-256 frente al de la release de origen (rooms/<id>/baseline.json); desde la capa B.3 es solo informativo;
 #   3. pasa las pruebas de la room (hoy, solo Cintia trae mecánicas Gen4 y reglas de equipos; Steven, solo el banco) y el banco dorado de equipos, por MUESTRA
 #      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
-# No publica nada: las releases son otro workflow, a mano (release-room.yml, más adelante).
+# No publica nada: las releases son otro workflow, a mano (release-room.yml).
 name: CI
 
 on:
@@ -19,6 +19,14 @@ on:
       full:
         type: boolean
         default: false
+      room:
+        description: 'Solo esta room (vacío: todas)'
+        type: string
+        default: ''
+      ref:
+        description: 'Commit a probar (vacío: el de la ejecución)'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -30,10 +38,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - run: python3 tests/test_seed.py
+      - name: Manifiesto v2 de cada room frente al lanzador (rama web)
+        run: LAUNCHER_DIR="$(scripts/get-launcher.sh)" node tests/test_pack_manifest.mjs
 
   room:
     name: room ${{ matrix.room }}
@@ -42,38 +54,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        room: [cintia, steven]
+        room: ${{ fromJSON(inputs.room && format('["{0}"]', inputs.room) || '["cintia","steven"]') }}
     env:
       LEGACY: rooms/${{ matrix.room }}/_legacy
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
-      - name: Base común (engine/base.lock)
-        run: grep -v '^#' engine/base.lock | grep . >> "$GITHUB_ENV"
-
-      - name: Dependencias (compilación, mGBA sin ventana, Xvfb)
-        run: |
-          set -euo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends build-essential git python3 python3-pip libpng-dev libelf1 zip xz-utils curl mgba-sdl xvfb
-          echo "/usr/games" >> "$GITHUB_PATH"
-          mgba --version || /usr/games/mgba --version
-
-      - name: Compilador ARM exacto (GCC 14.2.1)
-        run: |
-          set -euo pipefail
-          URL="https://developer.arm.com/-/media/Files/downloads/gnu/${ARM_GCC_VERSION}/binrel/arm-gnu-toolchain-${ARM_GCC_VERSION}-x86_64-arm-none-eabi.tar.xz"
-          curl -fsSL "$URL" -o /tmp/arm.tar.xz
-          sudo mkdir -p /opt/arm && sudo tar -xJf /tmp/arm.tar.xz -C /opt/arm --strip-components=1
-          echo "/opt/arm/bin" >> "$GITHUB_PATH"
-          /opt/arm/bin/arm-none-eabi-gcc --version | head -1 | tee /tmp/gcc.txt
-          grep -q "14.2.1" /tmp/gcc.txt || { echo "El compilador no es GCC 14.2.1" >&2; exit 1; }
-
-      - name: El parche de Hall of Legends es el de base.lock
-        run: |
-          set -euo pipefail
-          echo "${HOL_PATCH_SHA256}  engine/patches/hall-of-legends.patch" | sha256sum -c -
+      - name: Compilador y dependencias
+        uses: ./.github/actions/toolchain
 
       - name: Compilar la ROM desde cero
         run: scripts/build.sh --room "${{ matrix.room }}" --clean

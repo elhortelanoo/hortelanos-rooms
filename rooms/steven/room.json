@@ -73,5 +73,61 @@
     "debugLoseSeeds": [
       "DAILYMAX_DEBUG_SEED_LOSE"
     ]
+  },
+  "pack": {
+    "id": "dailysteven",
+    "name": "Daily Steven",
+    "modes": [
+      "daily",
+      "lloron"
+    ],
+    "bossLabel": "STEVEN",
+    "seedPrefix": "dailysteven:",
+    "minLauncherVersion": "3.2.0",
+    "speciesMax": 1572,
+    "turnCountOffset": 21,
+    "opponentParties": [
+      1,
+      3
+    ],
+    "accent": "#8fb8d8",
+    "rivalVariants": [
+      {
+        "id": "aura",
+        "label": "Con AURA",
+        "stamp": {
+          "trainers": [
+            "steven",
+            "aura"
+          ]
+        },
+        "species": [
+          227,
+          346,
+          376,
+          257,
+          277,
+          373
+        ]
+      },
+      {
+        "id": "blasco",
+        "label": "Con BLASCO",
+        "stamp": {
+          "trainers": [
+            "steven",
+            "blasco"
+          ]
+        },
+        "species": [
+          227,
+          376,
+          306,
+          334,
+          282,
+          356
+        ]
+      }
+    ]
   }
 }

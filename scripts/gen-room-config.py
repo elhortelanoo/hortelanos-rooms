@@ -2,6 +2,10 @@
 """Genera overlay/src/daily_rules.c de una room a partir de rooms/<id>/room.json.
 
     scripts/gen-room-config.py <id> [salida.c]
+    scripts/gen-room-config.py <id> --manifest salida.json --version X.Y.Z [--rooms-commit SHA]
+
+La segunda forma genera el game.manifest.json del pack v2 (docs/pack-v2.schema.json) desde el bloque "pack" de
+room.json, las reglas de "team", la generación de room.env y la base de engine/base.lock.
 
 La salida por defecto es rooms/<id>/_legacy/overlay/src/daily_rules.c (lo llama scripts/stage-engine.sh; está en el
 .gitignore de la room). Define `gDailyRules` (struct DailyRules de engine/overlay/include/daily_team.h) con las listas
@@ -17,6 +21,10 @@ room.json (bloque "team"):
   legendaries, battleItems          listas de SPECIES_* e ITEM_*
   typeBoostItems                    {TYPE_*: ITEM_*}, un potenciador por tipo
   debugLoseSeeds                    DAILYMAX_DEBUG_SEED_*: semillas del equipo de derrota rápida (solo ROM -Debug)
+
+room.json (bloque "pack"): id, name, modes, bossLabel, seedPrefix, minLauncherVersion, speciesMax, turnCountOffset,
+opponentParties, accent y rivalVariants (tal cual van a rival.variants; una variante reservada lleva hideOnCard y
+textos neutros).
 """
 from __future__ import annotations
 
@@ -135,10 +143,80 @@ def render(room: str, team: dict) -> str:
     return "\n".join(lines)
 
 
+def key_values(path: Path) -> dict[str, str]:
+    """KEY=VALUE de engine/base.lock y rooms/<id>/room.env."""
+    pairs = (line.split("=", 1) for line in path.read_text(encoding="utf-8", errors="replace").splitlines()
+             if "=" in line and not line.lstrip().startswith("#"))
+    return {k.strip(): v.strip().strip('"') for k, v in pairs}
+
+
+def manifest(room: str, data: dict, version: str, rooms_commit: str | None) -> dict:
+    """game.manifest.json v2. Los nombres de magics, rutas y protocolo son los de todas las rooms de hol-expansion."""
+    pack, team = data["pack"], data["team"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        fail(f"--version: «{version}» no es x.y.z")
+    base = key_values(ROOT / "engine/base.lock")["EXPANSION_COMMIT"]
+    gen = int(key_values(ROOT / "rooms" / room / "room.env").get("GEN", "3"))
+    pid = pack["id"]
+    protocol = "dailymax-conf-v1+status-v1"
+    engine = {"family": "hol-expansion", "gen": gen, "base": base[:8]}
+    if rooms_commit:
+        engine["rooms"] = rooms_commit
+    return {
+        "manifestVersion": 2,
+        "id": pid,
+        "name": pack["name"],
+        "contentVersion": version,
+        "modes": pack["modes"],
+        "protocolId": protocol,
+        "rom": {
+            "path": "rom/dailymaximo.gba.gz",
+            "configMagic": "DAILYMAX-CONF-V1",
+            "statusMagic": "DAILYMAX-STATUS1",
+            "configLayout": "seed_u32,wins_u16,battles_u16,daily_u8",
+            "statusLayout": "magic16,seed_u32,phase_u8,result_u8",
+        },
+        "client": {
+            "statsKey": f"hortelano:{pid}:stats",
+            "seedPrefix": pack["seedPrefix"],
+            "bossLabel": pack["bossLabel"],
+            "titleAsset": "assets/maximo.png",
+            "mutedKey": f"hortelano:{pid}:muted",
+        },
+        "archive": {
+            "format": "steven-expansion-v1",
+            "symbols": "archive/symbols.json",
+            "names": "archive/names-es.json",
+            "spriteSet": f"expansion-{base[:7]}",
+            "speciesMax": pack["speciesMax"],
+        },
+        "engine": engine,
+        "battle": {"turnCountOffset": pack["turnCountOffset"], "opponentParties": pack["opponentParties"]},
+        "rival": {"variants": pack["rivalVariants"]},
+        # Sin bossImage ni hofRoom: el lanzador usa los suyos para estos juegos.
+        "ui": {"accent": pack["accent"]},
+        "rules": {
+            "minBst": {"daily": team["minBaseStatTotal"], "lloron": team["minBaseStatTotalLloron"]},
+            "gen": gen,
+            "legendaryOdds": team["legendaryOdds"],
+        },
+        "compat": {"minLauncherVersion": pack["minLauncherVersion"], "runnerAdapters": [protocol]},
+    }
+
+
 def main() -> None:
-    if len(sys.argv) not in (2, 3):
-        fail("uso: gen-room-config.py <id> [salida.c]")
-    room = sys.argv[1]
+    args = sys.argv[1:]
+    options: dict[str, str] = {}
+    for flag in ("--manifest", "--version", "--rooms-commit"):
+        if flag in args:
+            i = args.index(flag)
+            if i + 1 >= len(args):
+                fail(f"{flag} necesita un valor")
+            options[flag] = args[i + 1]
+            del args[i:i + 2]
+    if len(args) not in (1, 2):
+        fail("uso: gen-room-config.py <id> [salida.c] | <id> --manifest salida.json --version X.Y.Z")
+    room = args[0]
     if not re.fullmatch(r"[a-z0-9_-]+", room):
         fail(f"room no válida: {room}")
     config = ROOT / "rooms" / room / "room.json"
@@ -147,7 +225,16 @@ def main() -> None:
     data = json.loads(config.read_text(encoding="utf-8"))
     if data.get("id") != room:
         fail(f"{config}: «id» es «{data.get('id')}» y debe ser «{room}»")
-    out = Path(sys.argv[2]) if len(sys.argv) == 3 else ROOT / "rooms" / room / "_legacy/overlay/src/daily_rules.c"
+    if "--manifest" in options:
+        if "--version" not in options:
+            fail("--manifest necesita --version")
+        target = Path(options["--manifest"])
+        target.parent.mkdir(parents=True, exist_ok=True)
+        built = manifest(room, data, options["--version"], options.get("--rooms-commit"))
+        target.write_text(json.dumps(built, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
+        print(f"gen-room-config: manifiesto v2 de {built['id']} {built['contentVersion']} -> {target}")
+        return
+    out = Path(args[1]) if len(args) == 2 else ROOT / "rooms" / room / "_legacy/overlay/src/daily_rules.c"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(room, data["team"]), encoding="utf-8", newline="\n")
     print(f"gen-room-config: {config.relative_to(ROOT)} -> {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}")
