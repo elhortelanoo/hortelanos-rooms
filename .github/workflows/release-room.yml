@@ -3,7 +3,7 @@
 # El borrador sale además marcado como PRE-RELEASE: publicado así, ningún lanzador lo instala; la marca se quita
 # a mano cuando el pack está probado.
 #   1. pruebas de la room (ci.yml: banco dorado por muestra y tests);
-#   2. compila desde cero con el compilador de engine/base.lock;
+#   2. compila desde cero con el compilador de engine/base.lock y exige la misma ROM que la de las pruebas;
 #   3. scripts/package.sh -> <pack>-content.zip, SHA256SUMS y las novedades de content/NOVEDADES.md;
 #   4. scripts/verify-pack.sh: esquema v2 y comprobaciones de publish-pack del lanzador (rama web).
 name: Release de una room (borrador)
@@ -20,18 +20,6 @@ on:
         description: 'Versión del pack (x.y.z, sin «v»)'
         type: string
         required: true
-  workflow_call:
-    inputs:
-      room:
-        type: string
-        required: true
-      version:
-        type: string
-        required: true
-      ref:
-        description: 'Commit a publicar (vacío: el de la ejecución)'
-        type: string
-        default: ''
 
 permissions:
   contents: read
@@ -41,16 +29,12 @@ concurrency:
 
 jobs:
   comprobar:
-    name: versión libre
+    name: versión y novedades
     runs-on: ubuntu-24.04
     timeout-minutes: 10
-    permissions:
-      contents: write # solo con escritura se ven los borradores ya creados
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
-      - name: La versión es x.y.z y la etiqueta no existe
+      - name: La versión es x.y.z, no está etiquetada ni publicada y hay novedades
         env:
           ROOM: ${{ inputs.room }}
           VERSION: ${{ inputs.version }}
@@ -60,17 +44,18 @@ jobs:
           [[ "$ROOM" =~ ^[a-z0-9_-]+$ ]] || { echo "::error::Room no válida"; exit 1; }
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::La versión debe ser x.y.z"; exit 1; }
           TAG="$(jq -r .pack.id "rooms/$ROOM/room.json")-v$VERSION"
+          # Con permiso de solo lectura no se ven los borradores: el job «borrador» lo vuelve a comprobar.
           TAGS="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
-          if grep -qx "$TAG" <<<"$TAGS" || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+          if grep -qx "$TAG" <<<"$TAGS" || [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
             echo "::error::Ya hay una release o etiqueta $TAG"; exit 1
           fi
+          bash "rooms/$ROOM/_legacy/scripts/build-release-notes.sh" /tmp/notas.md "$TAG" "$VERSION" - -
 
   pruebas:
     needs: comprobar
     uses: ./.github/workflows/ci.yml
     with:
       room: ${{ inputs.room }}
-      ref: ${{ inputs.ref }}
 
   borrador:
     name: borrador de ${{ inputs.room }} ${{ inputs.version }}
@@ -84,14 +69,39 @@ jobs:
       VERSION: ${{ inputs.version }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
+      - name: No hay ya una release (ni un borrador) ni una etiqueta con esta versión
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="$(jq -r .pack.id "rooms/$ROOM/room.json")-v$VERSION"
+          TAGS="$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')"
+          if grep -qx "$TAG" <<<"$TAGS" || [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
+            echo "::error::Ya hay una release, borrador o etiqueta $TAG"; exit 1
+          fi
       - uses: actions/setup-node@v4
         with:
           node-version: 22
       - uses: ./.github/actions/toolchain
       - name: Compilar la ROM desde cero
         run: scripts/build.sh --room "$ROOM" --clean
+      - name: ROM que pasó las pruebas (artefacto del job de pruebas)
+        uses: actions/download-artifact@v4
+        with:
+          name: rom-${{ inputs.room }}
+          path: ${{ runner.temp }}/rom-probada
+      - name: La ROM compilada es la misma que la probada
+        env:
+          TESTED: ${{ runner.temp }}/rom-probada/rom.gba
+        run: |
+          set -euo pipefail
+          BUILT="$(sha256sum "build/$ROOM/rom.gba" | cut -d' ' -f1)"
+          PROVEN="$(sha256sum "$TESTED" | cut -d' ' -f1)"
+          echo "compilada ahora: $BUILT"
+          echo "probada:         $PROVEN"
+          if [ "$BUILT" != "$PROVEN" ]; then
+            echo "::error::La ROM compilada no es la que pasó las pruebas"; exit 1
+          fi
       - name: Lanzador (rama web)
         run: echo "LAUNCHER_DIR=$(scripts/get-launcher.sh)" >> "$GITHUB_ENV"
       - name: Empaquetar

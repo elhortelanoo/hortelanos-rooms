@@ -24,7 +24,7 @@ room.json (bloque "team"):
 
 room.json (bloque "pack"): id, name, modes, bossLabel, seedPrefix, minLauncherVersion, speciesMax, turnCountOffset,
 opponentParties, accent y rivalVariants (tal cual van a rival.variants; una variante reservada lleva hideOnCard y
-textos neutros).
+achievement, siempre los dos a la vez).
 """
 from __future__ import annotations
 

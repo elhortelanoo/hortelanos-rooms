@@ -62,6 +62,12 @@ try {
   };
   keep(current, manifest, '');
 
+  // Una variante reservada lleva las dos cosas: oculta en la tarjeta y con su logro.
+  for (const v of manifest.rival?.variants ?? []) {
+    if ((v.hideOnCard === true) !== Boolean(v.achievement)) {
+      errors.push(`La variante ${v.id} debe llevar hideOnCard y achievement a la vez, o ninguno.`);
+    }
+  }
   if (!files.has('licenses.txt')) errors.push('Falta licenses.txt.');
   if (!files.has(manifest.client?.titleAsset)) errors.push(`Falta client.titleAsset (${manifest.client?.titleAsset}).`);
   const rom = gunzipSync(readFileSync(join(work, 'pack', manifest.rom.path)));
