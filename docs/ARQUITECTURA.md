@@ -1,9 +1,9 @@
 # Arquitectura de hortelanos-rooms
 
 ```
-engine/        motor común (hoy solo base.lock; el resto llega por capas)
+engine/        motor común (base.lock y daily_seed.h; el resto llega por capas)
 rooms/<id>/    una carpeta por room; hoy cintia y steven, con su motor propio en _legacy/
-shared/seed/   especificación y vectores de la semilla (llega en la capa B.1)
+shared/seed/   especificación, implementaciones de referencia y vectores de la semilla
 tests/         banco dorado y pruebas comunes (llegan al extraer el motor)
 scripts/       build.sh, build-wsl.ps1 (más adelante: package, verify-pack, gen-room-config…)
 templates/     plantilla de room nueva

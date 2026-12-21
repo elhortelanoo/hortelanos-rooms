@@ -4,16 +4,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-// MurmurHash3's 32-bit finalizer: mixes all the bits of a seed.
-static inline uint32_t DailyMax_MixSeed(uint32_t seed)
-{
-    seed ^= seed >> 16;
-    seed *= UINT32_C(0x85ebca6b);
-    seed ^= seed >> 13;
-    seed *= UINT32_C(0xc2b2ae35);
-    seed ^= seed >> 16;
-    return seed;
-}
+// DailyMax_MixSeed (MurmurHash3's 32-bit finalizer) lives in the common engine: engine/overlay/include/daily_seed.h.
+#include "daily_seed.h"
 
 static inline bool DailyMax_SeedSelectsBlasco(uint32_t seed)
 {

@@ -18,6 +18,10 @@ if [ ! -d "$GAME" ]; then
 fi
 
 cp -f "$ROOT/overlay/include/dailymaximo.h" "$GAME/include/dailymaximo.h"
+# Motor común (rooms/<id>/_legacy/ -> ../../../engine): hoy solo daily_seed.h.
+ENGINE="${HORTELANO_ENGINE:-$ROOT/../../../engine}"
+[ -f "$ENGINE/overlay/include/daily_seed.h" ] || { echo "Falta $ENGINE/overlay/include/daily_seed.h (motor común). Compila con scripts/build.sh --room <id> desde hortelanos-rooms." >&2; exit 1; }
+cp -f "$ENGINE/overlay/include/daily_seed.h" "$GAME/include/daily_seed.h"
 cp -f "$ROOT/overlay/include/dailymaximo_partner.h" "$GAME/include/dailymaximo_partner.h"
 cp -f "$ROOT/overlay/include/dailymax_texts.h" "$GAME/include/dailymax_texts.h"
 cp -f "$ROOT/overlay/include/dailymax_emerald.h" "$GAME/include/dailymax_emerald.h"

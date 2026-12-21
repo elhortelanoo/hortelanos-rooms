@@ -24,6 +24,17 @@ permissions:
   contents: read
 
 jobs:
+  seed:
+    name: semilla común
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: python3 tests/test_seed.py
+
   room:
     name: room ${{ matrix.room }}
     runs-on: ubuntu-24.04
