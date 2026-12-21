@@ -12,7 +12,4 @@ Si no lo entendería alguien que solo quiere jugar, no lo pongas.
 - GOLD ya no usa el mismo equipo dos días seguidos.
 -->
 
-- Nuevo «Modo llorón»: un equipo más fuerte, con ataques que le sacan partido, para que el combate sea más llevadero.
-- Lo eliges desde el lanzador, junto al modo de siempre. Tienes una partida al día en cada modo.
-- El modo llorón guarda su propio historial y no cuenta para el ranking, las rachas ni las estadísticas.
-- El modo de siempre no cambia: mismo equipo y mismo combate que hasta ahora.
+- Mejoras internas. Los equipos, el combate y tu historial siguen igual.

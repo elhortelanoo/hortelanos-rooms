@@ -158,6 +158,27 @@
           448,
           445
         ]
+      },
+      {
+        "id": "ev",
+        "label": "Combate secreto",
+        "stamp": {
+          "species": 493
+        },
+        "hideOnCard": true,
+        "achievement": {
+          "id": "ev",
+          "title": "EL DÍA QUE NADIE ESPERABA",
+          "desc": "Has ganado el combate secreto de Daily Cintia."
+        },
+        "species": [
+          442,
+          1069,
+          1070,
+          468,
+          445,
+          1071
+        ]
       }
     ]
   }

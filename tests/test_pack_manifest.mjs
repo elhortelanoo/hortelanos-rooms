@@ -1,5 +1,5 @@
 // Sin compilar nada: el manifiesto v2 que sale de cada room.json cumple el esquema del lanzador (rama web), no
-// quita ningún campo del pack publicado y solo declara variantes públicas del rival.
+// quita ningún campo del pack publicado y sus variantes reservadas llevan hideOnCard y achievement a la vez.
 //
 //   LAUNCHER_DIR=<copia del lanzador> node tests/test_pack_manifest.mjs
 import assert from 'node:assert/strict';
@@ -29,7 +29,7 @@ try {
     for (const key of ['id', 'name', 'protocolId', 'rom', 'client', 'modes']) {
       assert.deepEqual(manifest[key], before[key], `${room}: cambia ${key}`);
     }
-    for (const v of manifest.rival.variants) assert.ok(!v.hideOnCard && !v.achievement, `${room}: la variante ${v.id} no es pública`);
+    for (const v of manifest.rival.variants) assert.equal(v.hideOnCard === true, Boolean(v.achievement), `${room}: variante ${v.id}: hideOnCard y achievement van juntos`);
     console.log(`OK manifiesto v2 de ${manifest.id}`);
   }
 } finally {
