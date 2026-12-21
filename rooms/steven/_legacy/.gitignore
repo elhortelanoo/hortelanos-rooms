@@ -82,3 +82,5 @@ scripts/__pycache__/
 /scripts/locale_guard.py
 /scripts/check-gen3.py
 /scripts/check-tmhm.py
+# generado por scripts/gen-room-config.py desde rooms/<id>/room.json
+/overlay/src/daily_rules.c

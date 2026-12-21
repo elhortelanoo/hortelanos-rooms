@@ -90,3 +90,5 @@ __pycache__/
 /scripts/check-abilities.py
 /scripts/check-kings-rock.py
 /scripts/check-tmhm.py
+# generado por scripts/gen-room-config.py desde rooms/<id>/room.json
+/overlay/src/daily_rules.c

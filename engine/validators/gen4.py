@@ -22,7 +22,7 @@ Comprueba:
      de CINTIA. Excepción de 8.ª gen: Dialga y Palkia Origen y sus dos objetos, SOLO ahí y solo para ese entrenador
      (los tres equipos de CINTIA y el generador del jugador siguen en la 4.ª). La legalidad en Platino de los movimientos
      de las tres formas Origen se avisa (no falla): los sets los decide Javier.
-  4. Generador del jugador (overlay/src/dailymaximo_team.c): especies 1-493 y movimientos 1-467; los legendarios
+  4. Generador del jugador (overlay/src/daily_rules.c, generado desde room.json; dailymaximo_team.c y el común daily_team.c): especies 1-493 y movimientos 1-467; los legendarios
      son exactamente los 34 de la lista de abajo; la lista fija tiene exactamente los 24 objetos; Cinta Fuerte y
      Gafas Especiales solo entran condicionadas; y no nombra ningún otro objeto (Griseosfera queda fuera).
 """
@@ -502,7 +502,8 @@ def check_selection() -> None:
 
 
 def check_generator() -> None:
-    src = rd(ROOT / "overlay/src/dailymaximo_team.c")
+    # Reglas de la room (generadas de room.json), sus datos de aprendizaje y el generador común, que nombra los objetos condicionales.
+    src = "\n".join(rd(p) for p in (ROOT / "overlay/src/daily_rules.c", ROOT / "overlay/src/dailymaximo_team.c", GAME / "src/daily_team.c"))
     src_nc = re.sub(r"//[^\n]*|/\*.*?\*/", "", src, flags=re.S)
     c_spec = locale_guard.enum_consts(GAME / "include/constants/species.h", "SPECIES_")
     c_move = locale_guard.enum_consts(GAME / "include/constants/moves.h", "MOVE_")
@@ -548,7 +549,7 @@ def check_generator() -> None:
         if c_item[i] == 0:
             fail(f"GENERADOR: {i} no existe en el motor")
     for cond, flag in zip(CONDITIONAL_ITEMS, ("hasPhysical", "hasSpecial")):
-        if not re.search(rf"if \({flag}\)\s*items\[count\+\+\] = ITEM_{cond};", src_nc) \
+        if not re.search(rf"if \([^;{{}}]*\b{flag}\)\s*items\[count\+\+\] = ITEM_{cond};", src_nc) \
                 or len(re.findall(rf"\bITEM_{cond}\b", src_nc)) != 1:
             fail(f"GENERADOR: ITEM_{cond} solo puede entrar en el sorteo si {flag}")
 

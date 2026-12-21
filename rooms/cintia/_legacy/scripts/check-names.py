@@ -212,8 +212,8 @@ def main() -> int:
         {**ref_table(LOCALE / "src/data/text/species_names.h", "SPECIES_"),
          **gen4_refs(texts, "species", c_spec, LAST_ES["species"] + 1)}, 12, gen4_range("species"))
 
-    # objetos: los que puede llevar un Pokémon del generador (overlay/src/dailymaximo_team.c)
-    team_src = rd(ROOT / "overlay/src/dailymaximo_team.c")
+    # objetos: los que puede llevar un Pokémon del generador (overlay/src/daily_rules.c, generado de room.json; dailymaximo_team.c y el común daily_team.c)
+    team_src = "\n".join(rd(p) for p in (ROOT / "overlay/src/daily_rules.c", ROOT / "overlay/src/dailymaximo_team.c", GAME / "src/daily_team.c"))
     pool = set(re.findall(r"\bITEM_[A-Z0-9_]+\b", team_src)) - {"ITEM_NONE"}
     ref_items = {x["itemId"]: x["english"].replace("\ufffd", "é")
                  for x in json.loads(rd(LOCALE / "src/data/items.json"))["items"]}

@@ -10,7 +10,7 @@ Comprueba:
      naturaleza) tienen que estar apagadas.
   2. Equipos de los rivales (overlay/data/dailymax_rivals.party Y lo que quedó en el árbol): STEVEN 6
      (Aura 0-2 + Blasco 3-5), AURA/BLASCO 3; especie 1-386; movimientos 1-354; habilidad 1-77; objetos Gen3.
-  3. Generador del jugador (overlay/src/dailymaximo_team.c): toda especie, movimiento u objeto que nombra es
+  3. Generador del jugador (overlay/src/daily_rules.c y dailymaximo_team.c, los de la room): toda especie, movimiento u objeto que nombra es
      de 3.ª gen, y la lista de MT/MO tiene 50 + 8 movimientos distintos.
 """
 from __future__ import annotations
@@ -204,7 +204,7 @@ def check_party(label: str, text: str) -> None:
 
 
 def check_generator() -> None:
-    src = rd(ROOT / "overlay/src/dailymaximo_team.c")
+    src = rd(ROOT / "overlay/src/daily_rules.c") + "\n" + rd(ROOT / "overlay/src/dailymaximo_team.c")
     src_nc = re.sub(r"//[^\n]*|/\*.*?\*/", "", src, flags=re.S)
     c_spec = locale_guard.consts(GAME / "include/constants/species.h", "SPECIES_")
     c_move = locale_guard.consts(GAME / "include/constants/moves.h", "MOVE_")
@@ -212,6 +212,10 @@ def check_generator() -> None:
     items_json = json.loads(rd(ROOT / "locale/es/src/data/items.json"))["items"]
     gen3_items = {c_item[i["itemId"]] for i in items_json if i["itemId"] in c_item}
     allowed = {"SPECIES_NONE", "SPECIES_GEN3_END", "MOVE_NONE", "ITEM_NONE", "MOVES_COUNT_GEN3"}
+    # El generador común sabe de 4.ª gen: aquí tiene que ir con las reglas de 3.ª (tipo del movimiento, sin Cinta Fuerte ni Gafas Especiales).
+    for rule in (r"\.attacks\s*=\s*DAILY_ATTACKS_BY_TYPE\b", r"\.bandAndGlassesItems\s*=\s*FALSE\b", r"\.movesCount\s*=\s*MOVES_COUNT_GEN3\b"):
+        if not re.search(rule, src_nc):
+            fail(f"GENERADOR: room.json debe dar las reglas de 3.ª gen (falta {rule})")
     for s in sorted(set(re.findall(r"\bSPECIES_[A-Z0-9_]+\b", src_nc)) - allowed):
         if s not in c_spec or not 1 <= c_spec[s] <= 386:
             fail(f"GENERADOR: {s} no es de 1.ª-3.ª gen")
