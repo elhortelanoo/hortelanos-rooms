@@ -41,6 +41,7 @@ tree_hash() {
              patches/hall-of-legends.patch; do
       tr -d '\r' < "$f"
     done
+    find scripts/hooks -type f -name '*.py' 2>/dev/null | LC_ALL=C sort | while read -r f; do tr -d '\r' < "$f"; done
     find locale/es overlay/graphics -type f 2>/dev/null | LC_ALL=C sort | while read -r f; do tr -d '\r' < "$f"; done
     grep -h '#define DAILYMAX_NAME_' overlay/include/dailymax_texts.h | tr -d '\r'
   } | sha256sum | cut -c1-16

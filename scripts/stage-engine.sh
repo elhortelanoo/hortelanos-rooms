@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copia lo común de engine/ al árbol de una room trasladada (rooms/<id>/_legacy/), para que sus scripts
+# Copia lo común de engine/ (y los ganchos de la room) al árbol de una room trasladada (rooms/<id>/_legacy/), para que sus scripts
 # (que buscan patches/, locale/es/ y overlay/graphics/ junto a ellos) funcionen sin cambios.
 #
 #   scripts/stage-engine.sh <id>        lo llama scripts/build.sh --room <id>
@@ -19,9 +19,16 @@ GEN=3
 # shellcheck disable=SC1090
 [ -f "$ROOT/rooms/$ROOM/room.env" ] && source "$ROOT/rooms/$ROOM/room.env"
 
-mkdir -p "$LEGACY/patches" "$LEGACY/locale/es" "$LEGACY/overlay/graphics"
+mkdir -p "$LEGACY/patches" "$LEGACY/locale/es" "$LEGACY/overlay/graphics" "$LEGACY/scripts/hooks"
 cp -a "$ROOT/engine/patches/." "$LEGACY/patches/"
 cp -a "$ROOT/engine/locale/es/." "$LEGACY/locale/es/"
 cp -a "$ROOT/engine/overlay/graphics/." "$LEGACY/overlay/graphics/"
+# Ganchos: engine/hooks/ (común, gen3/gen4 y mods/) y los de la room (rooms/<id>/hooks.py) con el nombre que
+# espera apply-dailymaximo.sh. Se borra antes lo copiado para que un módulo quitado de engine/ no se quede.
+rm -rf "$LEGACY/scripts/hooks"
+mkdir -p "$LEGACY/scripts/hooks"
+cp -a "$ROOT/engine/hooks/." "$LEGACY/scripts/hooks/"
+[ -f "$ROOT/rooms/$ROOM/hooks.py" ] || { echo "Falta rooms/$ROOM/hooks.py" >&2; exit 1; }
+cp -f "$ROOT/rooms/$ROOM/hooks.py" "$LEGACY/scripts/patch-dailymaximo-hooks.py"
 if [ "$GEN" != 4 ]; then rm -rf "$LEGACY/locale/es/gen4"; fi
 echo "engine/ -> rooms/$ROOM/_legacy (GEN=$GEN)"

@@ -80,3 +80,7 @@ __pycache__/
 /overlay/graphics/types/steel.png
 /overlay/graphics/types/water.png
 /patches/hall-of-legends.patch
+
+# scripts/stage-engine.sh copia aquí engine/hooks/ y rooms/<id>/hooks.py (la fuente está fuera de _legacy)
+/scripts/hooks/
+/scripts/patch-dailymaximo-hooks.py
