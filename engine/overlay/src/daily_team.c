@@ -255,18 +255,18 @@ static u8 ClassifyAttack(u16 move)
 
 static bool32 UsesAttackingStat(u16 move)
 {
-    return ClassifyAttack(move) & ATTACK_USES_STAT;
+    return (ClassifyAttack(move) & ATTACK_USES_STAT) != 0;
 }
 
 // Solo se pregunta por movimientos que UsesAttackingStat.
 static bool32 IsPhysicalAttack(u16 move)
 {
-    return ClassifyAttack(move) & ATTACK_PHYSICAL;
+    return (ClassifyAttack(move) & ATTACK_PHYSICAL) != 0;
 }
 
 static bool32 CanUseTypeBoost(u16 move)
 {
-    return ClassifyAttack(move) & ATTACK_TYPE_BOOST;
+    return (ClassifyAttack(move) & ATTACK_TYPE_BOOST) != 0;
 }
 
 #if DAILYMAX_DEBUG
@@ -383,7 +383,7 @@ static bool32 IsStabMove(u16 species, u16 move)
 // Ataque que cuenta para la garantía (ver ClassifyAttack).
 static bool32 IsGuaranteeAttack(u16 move)
 {
-    return ClassifyAttack(move) & ATTACK_GUARANTEE;
+    return (ClassifyAttack(move) & ATTACK_GUARANTEE) != 0;
 }
 
 // ¿Es un ataque de la categoría buena? La categoría la da el TIPO en 3.ª gen y el MOVIMIENTO desde la 4.ª. Con
