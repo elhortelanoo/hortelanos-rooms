@@ -28,7 +28,7 @@ engine/hooks/common.py        lo que Cintia y Steven aplicaban igual (arranque, 
 engine/hooks/gen3.py, gen4.py reglas, valores de config y ficha por generación (GEN_LATEST, Feint, cuatro líneas...)
 engine/hooks/mods/            módulos opcionales: ai_spikes, ai_burn_score, ai_predicted_switchin, gen4_abilities,
                               gen4_kings_rock, summary_screen_gen4, resist_berry_popup (cada room elige los suyos)
-rooms/<id>/hooks.py           solo lo propio de la room (Cintia: equipos de la rival por semilla y evento especial;
+rooms/<id>/hooks.py           solo lo propio de la room (Cintia: equipos de la rival por semilla y lo demás propio de su room;
                               Steven: rivales, compañeros y textos de dobles) y la lista ordenada de lo que aplica
 ```
 

@@ -23,8 +23,8 @@ room.json (bloque "team"):
   debugLoseSeeds                    DAILYMAX_DEBUG_SEED_*: semillas del equipo de derrota rápida (solo ROM -Debug)
 
 room.json (bloque "pack"): id, name, modes, bossLabel, seedPrefix, minLauncherVersion, speciesMax, turnCountOffset,
-opponentParties, accent y rivalVariants (tal cual van a rival.variants; una variante reservada lleva hideOnCard y
-textos neutros).
+opponentParties, accent y rivalVariants (tal cual van a rival.variants; solo las públicas: el manifiesto es un texto
+público).
 """
 from __future__ import annotations
 

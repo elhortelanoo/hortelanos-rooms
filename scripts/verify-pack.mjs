@@ -62,6 +62,10 @@ try {
   };
   keep(current, manifest, '');
 
+  // El manifiesto es un texto público: ninguna variante reservada.
+  for (const v of manifest.rival?.variants ?? []) {
+    if (v.hideOnCard || v.achievement) errors.push(`La variante ${v.id} es reservada y no puede ir en el manifiesto.`);
+  }
   if (!files.has('licenses.txt')) errors.push('Falta licenses.txt.');
   if (!files.has(manifest.client?.titleAsset)) errors.push(`Falta client.titleAsset (${manifest.client?.titleAsset}).`);
   const rom = gunzipSync(readFileSync(join(work, 'pack', manifest.rom.path)));

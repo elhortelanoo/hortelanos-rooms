@@ -23,10 +23,6 @@ on:
         description: 'Solo esta room (vacío: todas)'
         type: string
         default: ''
-      ref:
-        description: 'Commit a probar (vacío: el de la ejecución)'
-        type: string
-        default: ''
 
 permissions:
   contents: read
@@ -38,8 +34,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -60,8 +54,6 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.ref }}
 
       - name: Compilador y dependencias
         uses: ./.github/actions/toolchain
