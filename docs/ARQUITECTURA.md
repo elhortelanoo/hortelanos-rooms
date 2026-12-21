@@ -1,8 +1,8 @@
 # Arquitectura de hortelanos-rooms
 
 ```
-engine/        motor común: base.lock, daily_seed.h, daily_core.{h,c}, hooks/ (ganchos), patches/ (Hall of Legends), locale/es/ y overlay/graphics/ comunes; el resto llega por capas
-rooms/<id>/    una carpeta por room; hoy cintia y steven, con su motor propio en _legacy/ y sus ganchos propios en hooks.py
+engine/        motor común: base.lock, daily_seed.h, daily_core.{h,c}, daily_team.{h,c} (generador de equipos), hooks/ (ganchos), validators/, patches/ (Hall of Legends), locale/es/ y overlay/graphics/ comunes; el resto llega por capas
+rooms/<id>/    una carpeta por room; hoy cintia y steven, con su motor propio en _legacy/, sus ganchos en hooks.py y sus reglas en room.json
 shared/seed/   especificación, implementaciones de referencia y vectores de la semilla
 tests/         banco dorado y pruebas comunes (llegan al extraer el motor)
 scripts/       build.sh, build-wsl.ps1 (más adelante: package, verify-pack, gen-room-config…)
@@ -39,6 +39,24 @@ cambia. Cada función de `common.py` recibe un `Ctx` (árbol del juego, raíz de
 La capa no cambia ningún byte del árbol del juego: el árbol parcheado con los ganchos viejos y con los nuevos sale
 idéntico (`diff -r`) en las dos rooms, y volver a aplicar los ganchos no cambia nada. Por eso la ROM es la misma que la
 de la capa B.3.
+
+## Generador de equipos (capa B.6)
+
+`engine/overlay/src/daily_team.c` es el generador del equipo del jugador de todas las rooms (era `dailymaximo_team.c`,
+casi idéntico en Cintia y Steven). Lo que cambia de una room a otra entra por tres sitios:
+
+```
+rooms/<id>/room.json              reglas (bloque "team"): especies, movimientos, legendarios, objetos, potenciadores...
+scripts/gen-room-config.py        room.json -> _legacy/overlay/src/daily_rules.c (gDailyRules); lo llama stage-engine.sh
+rooms/<id>/_legacy/overlay/src/dailymaximo_team.c   datos de aprendizaje de la room (Platino / Esmeralda):
+                                  DailyRoom_GetLearnableMoves
+```
+
+`ClassifyAttack` decide por generación (`"attacks": "type"` en 3.ª gen, `"category"` desde la 4.ª) qué movimiento usa el
+Ataque o el At. Esp., cuál admite potenciador de tipo y cuál cuenta para la garantía del modo llorón.
+
+**El orden de `legendaries` y `battleItems` en `room.json` es el de siempre y no se toca**: decide qué sale con cada
+número aleatorio, así que cambiarlo cambia los equipos de todos los días y el banco dorado.
 
 ## Reglas
 - Ningún push a `main` publica nada. Las releases se crean a mano, con etiqueta `<id>-v<versión>`.
