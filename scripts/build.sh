@@ -29,12 +29,15 @@ LEGACY="$ROOT/rooms/$ROOM/_legacy"
 
 # shellcheck disable=SC1091
 source "$ROOT/engine/base.lock"
+echo "$HOL_PATCH_SHA256  $ROOT/engine/patches/hall-of-legends.patch" | sha256sum -c - >/dev/null \
+  || { echo "engine/patches/hall-of-legends.patch no es el de engine/base.lock" >&2; exit 1; }
 grep -q "$EXPANSION_COMMIT" "$LEGACY/scripts/get-expansion.sh" \
   || { echo "get-expansion.sh de $ROOM no fija el commit $EXPANSION_COMMIT de engine/base.lock" >&2; exit 1; }
 command -v arm-none-eabi-gcc >/dev/null || { echo "Falta arm-none-eabi-gcc ($ARM_GCC_VERSION) en el PATH." >&2; exit 1; }
 GCC_LINE="$(arm-none-eabi-gcc --version | head -1)"
 case "$GCC_LINE" in *14.2.1*) ;; *) echo "El compilador no es GCC 14.2.1: $GCC_LINE" >&2; exit 1 ;; esac
 
+"$ROOT/scripts/stage-engine.sh" "$ROOM"
 cd "$LEGACY"
 chmod +x scripts/*.sh
 GAME="$LEGACY/pokeemerald-expansion"

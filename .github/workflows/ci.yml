@@ -73,7 +73,7 @@ jobs:
       - name: El parche de Hall of Legends es el de base.lock
         run: |
           set -euo pipefail
-          echo "${HOL_PATCH_SHA256}  ${LEGACY}/patches/hall-of-legends.patch" | sha256sum -c -
+          echo "${HOL_PATCH_SHA256}  engine/patches/hall-of-legends.patch" | sha256sum -c -
 
       - name: Compilar la ROM desde cero
         run: scripts/build.sh --room "${{ matrix.room }}" --clean

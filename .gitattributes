@@ -10,3 +10,7 @@
 
 # Se guardan byte a byte (el traslado de Cintia es literal).
 *.pal  -text
+*.patch -text
+*.png  binary
+*.gz   binary
+engine/locale/** -text
