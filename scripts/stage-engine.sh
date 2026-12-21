@@ -32,6 +32,8 @@ mkdir -p "$LEGACY/scripts/hooks"
 cp -a "$ROOT/engine/hooks/." "$LEGACY/scripts/hooks/"
 [ -f "$ROOT/rooms/$ROOM/hooks.py" ] || { echo "Falta rooms/$ROOM/hooks.py" >&2; exit 1; }
 cp -f "$ROOT/rooms/$ROOM/hooks.py" "$LEGACY/scripts/patch-dailymaximo-hooks.py"
+# Reglas del generador de equipos de la room (gDailyRules): overlay/src/daily_rules.c desde rooms/<id>/room.json.
+python3 "$ROOT/scripts/gen-room-config.py" "$ROOM"
 # Validadores: locale_guard.py (común) y los de VALIDATORS de room.env, con los nombres que espera su build.sh.
 cp -f "$ROOT/engine/validators/locale_guard.py" "$LEGACY/scripts/locale_guard.py"
 declare -A VALIDATOR_FILE=(
