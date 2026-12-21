@@ -35,6 +35,7 @@ def main():
     days = (date(2100, 1, 1) - first_day).days
     seeds = [daily_seed(first_day + timedelta(days=i)) for i in range(days)]
     include = Path(__file__).resolve().parents[1] / "overlay" / "include"
+    engine_include = Path(__file__).resolve().parents[4] / "engine" / "overlay" / "include"
     extremes = [0, 1, 2, 3, 4, 0x7FFFFFFF, 0x80000000, 0xFFFFFFFF]
 
     with tempfile.TemporaryDirectory() as directory:
@@ -62,7 +63,7 @@ def main():
         )
         subprocess.run(
             [os.environ.get("CC", "cc"), "-std=c99", "-Wall", "-Wextra",
-             "-Werror", "-I", str(include), str(source), "-o", str(binary)],
+             "-Werror", "-I", str(include), "-I", str(engine_include), str(source), "-o", str(binary)],
             check=True,
         )
         small_seeds = list(range(1, 2000))

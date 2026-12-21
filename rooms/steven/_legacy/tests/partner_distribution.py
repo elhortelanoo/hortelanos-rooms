@@ -21,6 +21,7 @@ def main():
     days = (date(2100, 1, 1) - first_day).days
     seeds = [daily_seed(first_day + timedelta(days=i)) for i in range(days)]
     include = Path(__file__).resolve().parents[1] / "overlay" / "include"
+    engine_include = Path(__file__).resolve().parents[4] / "engine" / "overlay" / "include"
 
     with tempfile.TemporaryDirectory() as directory:
         source = Path(directory) / "partner.c"
@@ -40,7 +41,7 @@ def main():
         )
         subprocess.run(
             [os.environ.get("CC", "cc"), "-std=c99", "-Wall", "-Wextra",
-             "-Werror", "-I", str(include), str(source), "-o", str(binary)],
+             "-Werror", "-I", str(include), "-I", str(engine_include), str(source), "-o", str(binary)],
             check=True,
         )
         inputs = [*seeds, *reversed(seeds), 900002, 900003]

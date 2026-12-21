@@ -6,16 +6,8 @@
 
 #include <stdint.h>
 
-// Finalizador de 32 bits de MurmurHash3: mezcla la semilla (un hash de la fecha) antes de elegir.
-static inline uint32_t DailyMax_MixSeed(uint32_t seed)
-{
-    seed ^= seed >> 16;
-    seed *= UINT32_C(0x85ebca6b);
-    seed ^= seed >> 13;
-    seed *= UINT32_C(0xc2b2ae35);
-    seed ^= seed >> 16;
-    return seed;
-}
+// DailyMax_MixSeed (el finalizador de MurmurHash3) vive en el motor común: engine/overlay/include/daily_seed.h.
+#include "daily_seed.h"
 
 // Cada decisión tiene su número propio, que se combina con la semilla antes de mezclar: así una decisión nueva no
 // depende de las demás ni cambia lo que ya salía. Para añadir otra: un número nuevo aquí (nunca reutilizar uno).
