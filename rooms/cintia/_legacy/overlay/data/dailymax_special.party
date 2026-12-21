@@ -1,0 +1,97 @@
+/*
+ * ===========================================================================
+ *  DAILY CINTIA: EQUIPO DEL EVENTO ESPECIAL
+ * ===========================================================================
+ *  Un día de cada DAILYMAX_SPECIAL_ODDS (include/dailymax_seed.h), elegido solo por la semilla, este entrenador
+ *  sustituye a CINTIA (escena en data/maps/SpecialRoom y data/scripts/dailymax_agatha.inc).
+ *
+ *  Nivel 100, IV 31. ORDEN FIJO de salida: Spiritomb, Dialga Origen, Palkia Origen, Togekiss, Garchomp, Giratina
+ *  Origen. La IA lleva Sequence Switching: saca a los Pokémon exactamente en el orden de esta lista y no cambia
+ *  nunca por su cuenta. Spiritomb, Togekiss y Garchomp son los del equipo 3 de CINTIA.
+ *
+ *  Cada forma Origen exige su objeto (el motor lo pide para esa forma y no se puede quitar):
+ *    Dialga-Origin = Adamant Crystal (Gran Diamansfera), Palkia-Origin = Lustrous Globe (Gran Lustresfera),
+ *    Giratina-Origin = Griseous Orb (Griseosfera).
+ *  Excepción de 8.ª gen (solo estas tres formas y solo este entrenador): Dialga y Palkia Origen y sus objetos son de
+ *  Leyendas Pokémon: Arceus; scripts/check-gen4.py los permite aquí y en ningún otro sitio.
+ *
+ *  Nombres en INGLÉS (formato del motor); en pantalla salen en castellano. El nombre lo pone el enganche desde
+ *  include/dailymax_texts.h. La clase que se ve (más larga que el campo de 12 letras) sale de DailyMax_GetClassName.
+ * ===========================================================================
+ */
+
+=== TRAINER_DAILYMAX_SPECIAL ===
+Name: VOLUS
+Class: Champion Frlg
+Pic: Dailymax Special
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Omniscient / PP Stall Prevention / Prediction / Sequence Switching
+Mugshot: Purple
+
+Spiritomb (F) @ Leftovers
+Ability: Pressure
+Calm Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 0 Atk / 140 Def / 0 SpA / 116 SpD / 0 Spe
+- Dark Pulse
+- Will-O-Wisp
+- Rest
+- Sleep Talk
+
+Dialga-Origin @ Adamant Crystal
+Ability: Pressure
+Mild Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 144 HP / 0 Atk / 0 Def / 252 SpA / 0 SpD / 112 Spe
+- Roar of Time
+- Stealth Rock
+- Fire Blast
+- Earth Power
+
+Palkia-Origin @ Lustrous Globe
+Ability: Pressure
+Timid Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 0 HP / 4 Atk / 0 Def / 252 SpA / 0 SpD / 252 Spe
+- Spacial Rend
+- Surf
+- Thunder
+- Aura Sphere
+
+Togekiss (M) @ Lum Berry
+Ability: Serene Grace
+Timid Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 0 HP / 0 Atk / 0 Def / 252 SpA / 4 SpD / 252 Spe
+- Air Slash
+- Aura Sphere
+- Fire Blast
+- Thunder Wave
+
+Garchomp (F) @ Haban Berry
+Ability: Sand Veil
+Jolly Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 0 Def / 0 SpA / 0 SpD / 252 Spe
+- Swords Dance
+- Dragon Claw
+- Earthquake
+- Fire Fang
+
+Giratina-Origin @ Griseous Orb
+Ability: Levitate
+Adamant Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 84 HP / 216 Atk / 0 Def / 0 SpA / 96 SpD / 112 Spe
+- Shadow Force
+- Shadow Sneak
+- Earthquake
+- Will-O-Wisp

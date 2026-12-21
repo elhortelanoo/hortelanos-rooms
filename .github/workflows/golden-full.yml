@@ -1,0 +1,15 @@
+# Banco dorado COMPLETO (365 fechas x 2 modos) de todas las rooms de la matriz de ci.yml. A mano; ~2 h por room.
+# Es el criterio antes de mover o unificar código de motor (docs/ARQUITECTURA.md).
+name: Banco dorado completo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  completo:
+    uses: ./.github/workflows/ci.yml
+    with:
+      full: true

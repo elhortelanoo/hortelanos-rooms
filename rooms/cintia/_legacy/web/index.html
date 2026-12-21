@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daily Cintia</title>
+  <meta name="description" content="Un combate Pokémon al día: seis Pokémon aleatorios de nivel 100 contra CINTIA.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/pixelify-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main class="app" data-state="title">
+    <header class="masthead">
+      <h1 class="title">Daily Cintia</h1>
+    </header>
+
+    <section class="console" id="console" aria-label="Juego">
+      <div class="bezel">
+        <div class="screen" id="screen">
+          <div class="card card-title">
+            <div class="snow" aria-hidden="true"></div>
+            <img class="red-sprite" src="game/maximo.png" width="64" height="64" alt="CINTIA">
+            <dl class="stats">
+              <div><dt>Victorias</dt><dd id="stat-wins">0</dd></div>
+              <div><dt>Derrotas</dt><dd id="stat-losses">0</dd></div>
+              <div><dt>Racha de victorias</dt><dd id="stat-win-streak">0</dd></div>
+              <div><dt>Días seguidos</dt><dd id="stat-day-streak">0</dd></div>
+            </dl>
+            <button class="button button-play" id="play" type="button">Jugar</button>
+            <div class="played" id="played" hidden>
+              <p class="played-result" id="played-result"></p>
+              <p class="played-next" id="played-next"></p>
+            </div>
+            <p class="card-note" id="practice-note" hidden>Modo práctica: los resultados no se guardan.</p>
+          </div>
+          <div class="card card-loading" role="status" aria-live="polite">
+            <p class="card-heading" id="loading-text">Descargando el juego</p>
+            <div class="meter"><div class="meter-fill" id="meter"></div></div>
+            <p class="card-note" id="loading-detail"></p>
+          </div>
+          <div class="card card-error" role="alert">
+            <p class="card-heading">El juego no ha arrancado</p>
+            <p class="card-note" id="error-text"></p>
+            <button class="button button-play" id="retry" type="button">Reintentar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <button class="button button-quiet" id="sound" type="button" aria-pressed="false" disabled>Silenciar</button>
+        <button class="button button-quiet" id="fullscreen" type="button" disabled>Pantalla completa</button>
+      </div>
+
+      <div class="pad" aria-label="Controles táctiles">
+        <div class="dpad" aria-label="Cruceta" role="group">
+          <span class="dpad-arm dpad-up"></span>
+          <span class="dpad-arm dpad-left"></span>
+          <span class="dpad-arm dpad-center"></span>
+          <span class="dpad-arm dpad-right"></span>
+          <span class="dpad-arm dpad-down"></span>
+        </div>
+        <div class="face">
+          <button class="pad-button pad-b" type="button" data-button="b">B</button>
+          <button class="pad-button pad-a" type="button" data-button="a">A</button>
+        </div>
+        <div class="meta">
+          <button class="pad-pill" type="button" data-button="select">Select</button>
+          <button class="pad-pill" type="button" data-button="start">Start</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide">
+      <h2 class="guide-heading">Teclado</h2>
+      <dl class="keys">
+        <div><dt><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></dt><dd>Andar, mover el cursor</dd></div>
+        <div><dt><kbd>X</kbd></dt><dd>Botón A: hablar, aceptar</dd></div>
+        <div><dt><kbd>Z</kbd></dt><dd>Botón B: volver, cancelar</dd></div>
+        <div><dt><kbd>Enter</kbd></dt><dd>Start: abrir el menú</dd></div>
+        <div><dt><kbd>Right Shift</kbd></dt><dd>Select</dd></div>
+      </dl>
+      <p class="guide-note">En el móvil o la tablet, usa los botones bajo la pantalla.</p>
+    </section>
+
+    <footer class="footer">
+      <p>Daily Cintia es un proyecto de fans, gratuito y no oficial. No está afiliado ni respaldado por Nintendo, Creatures Inc., GAME FREAK inc. ni The Pokémon Company. Pokémon y todo el contenido del juego son © Nintendo, Creatures Inc. y GAME FREAK inc.</p>
+      <p><a href="licenses.txt">Licencias</a> · <a href="https://github.com/elhortelanoo/dailycintia">Código</a></p>
+    </footer>
+  </main>
+</body>
+</html>

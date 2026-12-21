@@ -1,0 +1,8 @@
+# Base común de todas las rooms. Formato KEY=VALUE (válido para `source` y para $GITHUB_ENV).
+# Cambiar algo aquí cambia las ROMs: pasa por el banco dorado completo.
+# pokeemerald-expansion (RHH), commit fijado
+EXPANSION_COMMIT=8fb02c6f2b81271e795d3f6aca61733fec739016
+# Parche de Hall of Legends (SHA-256 del archivo, el de rooms/cintia/_legacy/patches/hall-of-legends.patch)
+HOL_PATCH_SHA256=d5b9fc19942e4fe7286ef88696117618b088f980dd759f5f560d9cafe882c025
+# Compilador ARM (arm-none-eabi-gcc 14.2.1)
+ARM_GCC_VERSION=14.2.rel1
