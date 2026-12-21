@@ -18,15 +18,17 @@ if [ ! -d "$GAME" ]; then
 fi
 
 cp -f "$ROOT/overlay/include/dailymaximo.h" "$GAME/include/dailymaximo.h"
-# Motor común (rooms/<id>/_legacy/ -> ../../../engine): hoy solo daily_seed.h.
+# Motor común (rooms/<id>/_legacy/ -> ../../../engine): daily_seed.h, daily_core.h y daily_core.c.
 ENGINE="${HORTELANO_ENGINE:-$ROOT/../../../engine}"
-[ -f "$ENGINE/overlay/include/daily_seed.h" ] || { echo "Falta $ENGINE/overlay/include/daily_seed.h (motor común). Compila con scripts/build.sh --room <id> desde hortelanos-rooms." >&2; exit 1; }
+[ -f "$ENGINE/overlay/include/daily_seed.h" ] && [ -f "$ENGINE/overlay/src/daily_core.c" ] || { echo "Falta $ENGINE/overlay/include/daily_seed.h (motor común). Compila con scripts/build.sh --room <id> desde hortelanos-rooms." >&2; exit 1; }
 cp -f "$ENGINE/overlay/include/daily_seed.h" "$GAME/include/daily_seed.h"
+cp -f "$ENGINE/overlay/include/daily_core.h" "$GAME/include/daily_core.h"
 cp -f "$ROOT/overlay/include/dailymaximo_partner.h" "$GAME/include/dailymaximo_partner.h"
 cp -f "$ROOT/overlay/include/dailymax_texts.h" "$GAME/include/dailymax_texts.h"
 cp -f "$ROOT/overlay/include/dailymax_emerald.h" "$GAME/include/dailymax_emerald.h"
 mkdir -p "$GAME/include/constants"
 cp -f "$ROOT/overlay/include/constants/dailymaximo.h" "$GAME/include/constants/dailymaximo.h"
+cp -f "$ENGINE/overlay/src/daily_core.c" "$GAME/src/daily_core.c"
 cp -f "$ROOT/overlay/src/dailymaximo.c" "$GAME/src/dailymaximo.c"
 cp -f "$ROOT/overlay/src/dailymaximo_team.c" "$GAME/src/dailymaximo_team.c"
 mkdir -p "$GAME/data/scripts"

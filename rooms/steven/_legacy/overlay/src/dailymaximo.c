@@ -28,172 +28,13 @@
 #include "constants/flags.h"
 #include "constants/opponents.h"
 #include "constants/species.h"
+#include "daily_seed.h"
+#include "daily_core.h"
 
-struct DailyMaxRomConfig const gDailyMaxRomConfig __attribute__((used, aligned(4))) =
-{
-    .magic = {'D', 'A', 'I', 'L', 'Y', 'M', 'A', 'X', '-', 'C', 'O', 'N', 'F', '-', 'V', '1'},
-};
-
-struct DailyMaxStatus
-{
-    u8 magic[16];
-    u32 seed;
-    u8 phase;
-    u8 result;
-    u8 mode;       // offset 22: modo usado (DAILYMAX_MODE_*); lo lee el cliente para comprobar que coincide con el pedido
-    u8 padding;
-};
-
-_Static_assert(offsetof(struct DailyMaxStatus, phase) == 20 && offsetof(struct DailyMaxStatus, result) == 21
-               && offsetof(struct DailyMaxStatus, mode) == 22, "Status block layout changed");
-
-// Stable archive records built through the expansion's own Pokémon accessors.
-// The normal Gen 3 decoder cannot read the expansion's bit-packed moves/ability.
-#define ARCHIVE_NAME_BYTES 24
-struct DailyMaxArchiveMon
-{
-    u16 species, ability, item, moves[4], stats[6];
-    u8 nature, level, shiny, pp[4], ivs[6], evs[6];
-    u8 names[7][ARCHIVE_NAME_BYTES]; // species, ability, item, four moves
-    u8 padding[3];
-};
-
-struct DailyMaxArchive
-{
-    u32 seed;
-    struct DailyMaxArchiveMon party[PARTY_SIZE];
-};
-
-_Static_assert(offsetof(struct DailyMaxArchiveMon, names) == 45, "Archive fields changed");
-_Static_assert(sizeof(struct DailyMaxArchiveMon) == 216, "Archive stride changed");
-_Static_assert(offsetof(struct DailyMaxArchive, party) == 4 && PARTY_SIZE == 6, "Archive party changed");
-_Static_assert(B_TRAINER_PLAYER == 0 && sizeof(struct Pokemon) == 100, "Player party symbols changed");
-EWRAM_DATA struct DailyMaxArchive gDailyMaxArchive = {0};
-
-static void ArchiveName(u8 *out, const u8 *name)
-{
-    u8 i;
-    for (i = 0; i < ARCHIVE_NAME_BYTES - 1 && name[i] != EOS; i++)
-        out[i] = name[i];
-    out[i] = EOS;
-}
-
-static void CaptureArchiveParty(struct Pokemon *party, u32 seed)
-{
-    u8 i, j;
-    u8 itemName[64];
-
-    gDailyMaxArchive.seed = 0;
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        struct Pokemon *mon = &party[i];
-        struct DailyMaxArchiveMon *out = &gDailyMaxArchive.party[i];
-        out->species = GetMonData(mon, MON_DATA_SPECIES);
-        if (out->species == SPECIES_NONE)
-            return;
-        out->ability = GetMonAbility(mon);
-        out->item = GetMonData(mon, MON_DATA_HELD_ITEM);
-        out->nature = GetNature(mon);
-        out->level = mon->level;
-        out->shiny = GetMonData(mon, MON_DATA_IS_SHINY);
-        out->stats[0] = mon->maxHP;
-        out->stats[1] = mon->attack;
-        out->stats[2] = mon->defense;
-        out->stats[3] = mon->speed;
-        out->stats[4] = mon->spAttack;
-        out->stats[5] = mon->spDefense;
-        ArchiveName(out->names[0], GetSpeciesName(out->species));
-        ArchiveName(out->names[1], gAbilitiesInfo[out->ability].name);
-        CopyItemName(out->item, itemName);
-        ArchiveName(out->names[2], itemName);
-        for (j = 0; j < MAX_MON_MOVES; j++)
-        {
-            out->moves[j] = GetMonData(mon, MON_DATA_MOVE1 + j);
-            out->pp[j] = GetMonData(mon, MON_DATA_PP1 + j);
-            ArchiveName(out->names[3 + j], GetMoveName(out->moves[j]));
-        }
-        for (j = 0; j < NUM_STATS; j++)
-        {
-            out->ivs[j] = GetMonData(mon, MON_DATA_HP_IV + j);
-            out->evs[j] = GetMonData(mon, MON_DATA_HP_EV + j);
-        }
-    }
-    gDailyMaxArchive.seed = seed;
-}
-
-static const u8 sStatusMagic[16] = {'D', 'A', 'I', 'L', 'Y', 'M', 'A', 'X', '-', 'S', 'T', 'A', 'T', 'U', 'S', '1'};
-static EWRAM_DATA struct DailyMaxStatus sStatus = {0};
-// Dos semillas distintas:
-//   sDaySeed  = la del día (la inyectada por el cliente; con arranque desde el título, una al azar). Es la que
-//               usan el compañero (AURA/BLASCO), el estado (InitStatus), las semillas de depuración y todo lo del rival.
-//   sTeamSeed = la del generador del equipo del jugador y SOLO la usa él. En modo daily es igual a sDaySeed.
-static EWRAM_DATA u32 sDaySeed = 0;
-static EWRAM_DATA u32 sTeamSeed = 0;
-static EWRAM_DATA bool32 sDailyMaxActive = FALSE;
-
-// El jugador se llama HORTE en todo (guardado, combate, textos del motor). El nombre está en dailymax_texts.h.
-static const u8 sText_PlayerName[] = _(DAILYMAX_NAME_PLAYER);
-
-static u32 GetInjectedSeed(void)
-{
-    return *(const vu32 *)&gDailyMaxRomConfig.seed;
-}
-
-static u32 GetDaySeed(void)
-{
-    return sDaySeed;
-}
-
-// Modo pedido por el cliente en gDailyMaxRomConfig.padding[0] (lectura volátil): 1 = llorón, cualquier otro valor = daily.
-static u8 GetMode(void)
-{
-    return *(const vu8 *)&gDailyMaxRomConfig.padding[0] == DAILYMAX_MODE_LLORON ? DAILYMAX_MODE_LLORON : DAILYMAX_MODE_DAILY;
-}
-
-// Semilla del generador del equipo: daily = la del día; llorón = derivada, para que el equipo cambie pero siga
-// dependiendo solo de la fecha. El rival y el compañero nunca la leen.
-static u32 TeamSeedFor(u32 daySeed, u8 mode)
-{
-    return mode == DAILYMAX_MODE_LLORON ? DailyMax_MixSeed(daySeed ^ DAILYMAX_LLORON_SEED_SALT) : daySeed;
-}
-
-static bool32 IsDailyGame(void)
-{
-    return *(const vu8 *)&gDailyMaxRomConfig.daily != 0;
-}
-
-static void InitStatus(u32 seed, u8 mode)
-{
-    memcpy(sStatus.magic, sStatusMagic, sizeof(sStatus.magic));
-    sStatus.seed = seed;
-    sStatus.phase = DAILYMAX_PHASE_EXPLORING;
-    sStatus.result = DAILYMAX_RESULT_NONE;
-    sStatus.mode = mode;
-}
-
-bool32 DailyMax_IsActive(void)
-{
-    return sDailyMaxActive;
-}
-
-u32 DailyMax_GetSeed(void)
-{
-    return GetInjectedSeed();
-}
-
-bool32 DailyMax_IsDailyMode(void)
-{
-    return IsDailyGame();
-}
-
-u8 DailyMax_GetMode(void)
-{
-    return sStatus.mode;
-}
 
 u8 DailyMax_GetPartnerCharacter(void)
 {
-    return DailyMax_SeedSelectsBlasco(GetDaySeed()) ? HOL_CHAR_WALLY : HOL_CHAR_MAY;
+    return DailyMax_SeedSelectsBlasco(DailyCore_GetDaySeed()) ? HOL_CHAR_WALLY : HOL_CHAR_MAY;
 }
 
 const u8 *DailyMax_GetStevenIconicSlots(void)
@@ -206,7 +47,7 @@ const u8 *DailyMax_GetStevenIconicSlots(void)
 
 // Solo player vs Máximo + partner. TAG keeps opponent slot 1 + 3+3 iconic teams;
 // players[1] stays NONE so HoL_PlayerHasPartner is false (you control all 6).
-static void SetupVersusTagRun(void)
+void DailyRoom_SetupRun(void)
 {
     memset(&gHoLRun, 0, sizeof(gHoLRun));
     gHoLRun.format = HOL_FORMAT_TAG;
@@ -217,7 +58,7 @@ static void SetupVersusTagRun(void)
     gHoLRun.opponents[1] = DailyMax_GetPartnerCharacter();
     gHoLRun.room = 0;
     gHoLRun.active = TRUE;
-    sDailyMaxActive = TRUE;
+    DailyCore_SetActive();
 }
 
 #if DAILYMAX_DEBUG
@@ -251,9 +92,9 @@ EWRAM_DATA struct DailyMaxBatch gDailyMaxBatch = {0};
 
 static void RunTeamBatch(void)
 {
-    u32 start = GetInjectedSeed();
+    u32 start = DailyCore_GetInjectedSeed();
     u32 count = *(const vu16 *)&gDailyMaxRomConfig.wins;
-    u8 mode = GetMode();
+    u8 mode = DailyCore_GetRequestedMode();
     u32 i, rng, seed;
 
     if (count > DAILYMAX_BATCH_MAX)
@@ -271,10 +112,8 @@ static void RunTeamBatch(void)
     for (i = 0; i < count; i++)
     {
         seed = DailyMax_MixSeed(start + i);
-        sDaySeed = seed;
-        InitStatus(seed, mode);
-        sTeamSeed = TeamSeedFor(seed, mode);
-        rng = sTeamSeed;
+        DailyCore_SelectBatchSeed(seed, mode);
+        rng = DailyCore_GetTeamSeed();
         DailyMax_GenerateTeam(gParties[B_TRAINER_PLAYER], &rng);
         gDailyMaxBatch.seeds[i] = seed;
         gDailyMaxBatch.rngEnd[i] = rng;
@@ -287,88 +126,15 @@ static void RunTeamBatch(void)
     while (TRUE)
         ;
 }
-#endif
 
-// Called from HoL_InitNewRun after NewGameInitData zeros the party.
-void DailyMax_RebuildPlayerParty(void)
+// Lo llama el núcleo (daily_core.c) justo antes de generar el equipo de la partida.
+void DailyRoom_DebugBeforeTeam(void)
 {
-    u32 rng = sTeamSeed;
-
-#if DAILYMAX_DEBUG
     if (*(const vu8 *)&gDailyMaxRomConfig.padding[1] == DAILYMAX_BATCH_MAGIC)
         RunTeamBatch();
+}
 #endif
 
-    DailyMax_GenerateTeam(gParties[B_TRAINER_PLAYER], &rng);
-    DailyMax_MaybeApplyStatus(gParties[B_TRAINER_PLAYER], sTeamSeed);
-    CalculatePlayerPartyCount();
-    CaptureArchiveParty(gParties[B_TRAINER_PLAYER], GetInjectedSeed());
-}
-
-static void PreparePartyAndStart(void)
-{
-    SetupVersusTagRun();
-#if IS_FRLG
-    StringCopy(gSaveBlock1Ptr->rivalName, gHoLCharacters[HOL_CHAR_BLUE].name);
-#endif
-    StringCopy(gSaveBlock2Ptr->playerName, sText_PlayerName);
-    gSaveBlock2Ptr->playerGender = MALE;
-    gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_FAST;
-    gSaveBlock2Ptr->optionsBattleStyle = OPTIONS_BATTLE_STYLE_SET;
-    SetMainCallback2(CB2_NewGame);
-}
-
-void CB2_DailyMax_StartFromCopyright(void)
-{
-    u32 seed = GetInjectedSeed();
-    u8 mode = GetMode();
-
-    SeedRng(seed);
-    sDaySeed = seed;
-    sTeamSeed = TeamSeedFor(sDaySeed, mode);
-    InitStatus(seed, mode);
-    if (IsDailyGame())
-        gSoftResetDisabled = TRUE;
-
-    SetSaveBlocksPointers(GetSaveBlocksPointersBaseOffset());
-    ResetMenuAndMonGlobals();
-    Save_ResetSaveCounters();
-    LoadGameSave(SAVE_NORMAL);
-    InitHeap(gHeap, HEAP_SIZE);
-    Sav2_ClearSetDefault();
-    SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
-    PreparePartyAndStart();
-}
-
-void CB2_DailyMax_StartFromTitle(void)
-{
-    sDaySeed = Random32();
-    sTeamSeed = sDaySeed;
-    InitStatus(0, DAILYMAX_MODE_DAILY); // sin semilla inyectada: siempre daily
-    Sav2_ClearSetDefault();
-    PreparePartyAndStart();
-}
-
-void DailyMax_OnBattleStart(void)
-{
-    sStatus.phase = DAILYMAX_PHASE_BATTLE;
-}
-
-void DailyMax_OnBattleEnd(void)
-{
-    sStatus.result = gSpecialVar_Result ? DAILYMAX_RESULT_WON : DAILYMAX_RESULT_LOST;
-    sStatus.phase = DAILYMAX_PHASE_RESULT;
-}
-
-void DailyMax_FinishDaily(void)
-{
-    sStatus.phase = DAILYMAX_PHASE_FINISHED;
-}
-
-u16 DailyMax_IsDailyActive(void)
-{
-    return DailyMax_IsActive();
-}
 
 // ---------------------------------------------------------------------------
 // Escena de entrada en la sala de Bruno (ver data/scripts/dailymax_bruno.inc).
@@ -511,7 +277,7 @@ void DailyMax_BufferResult(void)
         COMPOUND_STRING(DAILYMAX_TEXT_RESULT_LOST "\p" DAILYMAX_TEXT_RECORD "\p" DAILYMAX_TEXT_OUTRO_LOST),
         COMPOUND_STRING(DAILYMAX_TEXT_RESULT_WON "\p" DAILYMAX_TEXT_RECORD "\p" DAILYMAX_TEXT_OUTRO_WON),
     };
-    bool32 won = sStatus.result == DAILYMAX_RESULT_WON;
+    bool32 won = DailyCore_GetResult() == DAILYMAX_RESULT_WON;
     u32 wins = *(const vu16 *)&gDailyMaxRomConfig.wins;
     u32 battles = *(const vu16 *)&gDailyMaxRomConfig.battles;
 
@@ -543,7 +309,7 @@ void DailyMax_DebugOnOpponents(void)
         gDailyMaxFoeDump[6 + i] = GetMonData(&gParties[B_TRAINER_OPPONENT_B][i], MON_DATA_SPECIES);
     }
 
-    if (GetInjectedSeed() != DAILYMAX_DEBUG_SEED_WIN && GetInjectedSeed() != DAILYMAX_DEBUG_SEED_WIN2)
+    if (DailyCore_GetInjectedSeed() != DAILYMAX_DEBUG_SEED_WIN && DailyCore_GetInjectedSeed() != DAILYMAX_DEBUG_SEED_WIN2)
         return;
     for (i = 0; i < PARTY_SIZE; i++)
     {
