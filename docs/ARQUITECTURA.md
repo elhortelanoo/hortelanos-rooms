@@ -1,7 +1,7 @@
 # Arquitectura de hortelanos-rooms
 
 ```
-engine/        motor común (base.lock y daily_seed.h; el resto llega por capas)
+engine/        motor común: base.lock, daily_seed.h, patches/ (Hall of Legends), locale/es/ y overlay/graphics/ comunes; el resto llega por capas
 rooms/<id>/    una carpeta por room; hoy cintia y steven, con su motor propio en _legacy/
 shared/seed/   especificación, implementaciones de referencia y vectores de la semilla
 tests/         banco dorado y pruebas comunes (llegan al extraer el motor)
