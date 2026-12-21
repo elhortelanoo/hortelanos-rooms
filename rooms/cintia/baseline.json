@@ -1,0 +1,7 @@
+{
+  "comment": "Paso A del traslado (docs/ARQUITECTURA.md): la ROM compilada aquí debe ser la de la release de origen.",
+  "sourceTag": "content-v0.1.6",
+  "sourceRepo": "elhortelanoo/dailycintia-content",
+  "romSha256": "52ad79a2f9a482fe0c0973b53a2e5ee361bff06b8c7bbf8dd066443372b45791",
+  "romBytes": 33554432
+}

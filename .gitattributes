@@ -1,0 +1,12 @@
+# Los scripts y el código se guardan y se descargan siempre con LF (WSL y Linux fallan con CRLF).
+# Manda sobre core.autocrlf de cada PC. Lo que Cintia ya fijaba dentro de rooms/cintia/_legacy/ se respeta tal cual.
+*.sh   text eol=lf
+*.py   text eol=lf
+*.mjs  text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.ps1  text eol=lf
+
+# Se guardan byte a byte (el traslado de Cintia es literal).
+*.pal  -text

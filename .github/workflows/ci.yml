@@ -1,0 +1,134 @@
+# CI de las rooms: en cada pull request, para cada room de la matriz,
+#   1. compila la ROM desde cero (scripts/build.sh) con el compilador exacto de engine/base.lock;
+#   2. comprueba que sale el mismo SHA-256 que la release de origen (rooms/<id>/baseline.json, paso A del traslado);
+#   3. pasa las pruebas de la room (mecánicas Gen4, reglas de los equipos) y el banco dorado de equipos, por MUESTRA
+#      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
+# No publica nada: las releases son otro workflow, a mano (release-room.yml, más adelante).
+name: CI
+
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: 'Banco dorado completo (365 fechas x 2 modos, ~2 h por room)'
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      full:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  room:
+    name: room ${{ matrix.room }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        room: [cintia]
+    env:
+      LEGACY: rooms/${{ matrix.room }}/_legacy
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Base común (engine/base.lock)
+        run: grep -v '^#' engine/base.lock | grep . >> "$GITHUB_ENV"
+
+      - name: Dependencias (compilación, mGBA sin ventana, Xvfb)
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential git python3 python3-pip libpng-dev libelf1 zip xz-utils curl mgba-sdl xvfb
+          echo "/usr/games" >> "$GITHUB_PATH"
+          mgba --version || /usr/games/mgba --version
+
+      - name: Compilador ARM exacto (GCC 14.2.1)
+        run: |
+          set -euo pipefail
+          URL="https://developer.arm.com/-/media/Files/downloads/gnu/${ARM_GCC_VERSION}/binrel/arm-gnu-toolchain-${ARM_GCC_VERSION}-x86_64-arm-none-eabi.tar.xz"
+          curl -fsSL "$URL" -o /tmp/arm.tar.xz
+          sudo mkdir -p /opt/arm && sudo tar -xJf /tmp/arm.tar.xz -C /opt/arm --strip-components=1
+          echo "/opt/arm/bin" >> "$GITHUB_PATH"
+          /opt/arm/bin/arm-none-eabi-gcc --version | head -1 | tee /tmp/gcc.txt
+          grep -q "14.2.1" /tmp/gcc.txt || { echo "El compilador no es GCC 14.2.1" >&2; exit 1; }
+
+      - name: El parche de Hall of Legends es el de base.lock
+        run: |
+          set -euo pipefail
+          echo "${HOL_PATCH_SHA256}  ${LEGACY}/patches/hall-of-legends.patch" | sha256sum -c -
+
+      - name: Compilar la ROM desde cero
+        run: scripts/build.sh --room "${{ matrix.room }}" --clean
+
+      - name: ROM normal como artefacto (para comparar si el SHA no coincide)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rom-${{ matrix.room }}
+          path: build/${{ matrix.room }}/rom.gba
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Mismo SHA-256 que la release de origen (rooms/<id>/baseline.json)
+        id: sha
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          python3 - "${{ matrix.room }}" <<'PY'
+          import hashlib, json, sys
+          room = sys.argv[1]
+          want = json.load(open(f"rooms/{room}/baseline.json"))
+          rom = open(f"build/{room}/rom.gba", "rb").read()
+          got = hashlib.sha256(rom).hexdigest()
+          print(f"origen  {want['sourceTag']}: {want['romSha256']} ({want['romBytes']} bytes)")
+          print(f"compilada aqui:            {got} ({len(rom)} bytes)")
+          if got != want["romSha256"]:
+              sys.exit("El SHA-256 de la ROM NO coincide con el de la release de origen.")
+          print("OK: ROM identica a la de origen.")
+          PY
+
+      - name: Reparto diario de los equipos del rival
+        working-directory: ${{ env.LEGACY }}
+        run: python3 tests/rival_distribution.py
+
+      - name: Pruebas de mecánicas de 4.ª generación (Gen4)
+        working-directory: ${{ env.LEGACY }}
+        run: |
+          set -euo pipefail
+          GAME_DIR="$PWD/pokeemerald-expansion" HOL_PLAY=1 bash scripts/run-gen3-tests.sh Gen4 2>&1 | sed 's/\x1b\[[0-9;]*m//g' | tee /tmp/gen4.log | tail -15
+          grep -aE 'Tests PASSED:[[:space:]]*[1-9][0-9]*[[:space:]]*$' /tmp/gen4.log
+          if grep -aq "Tests FAILED:" /tmp/gen4.log; then echo "Hay pruebas Gen4 que fallan" >&2; exit 1; fi
+
+      - name: Reglas de los equipos del jugador (dump_teams + verify_teams)
+        working-directory: ${{ env.LEGACY }}
+        run: |
+          set -euo pipefail
+          python3 tests/teams/dump_teams.py --days 400 -o /tmp/equipos.txt
+          python3 tests/teams/verify_teams.py /tmp/equipos.txt pokeemerald-expansion
+
+      - name: ROM de pruebas (-Debug)
+        run: scripts/build.sh --room "${{ matrix.room }}" --debug
+
+      - name: Banco dorado de equipos
+        working-directory: ${{ env.LEGACY }}
+        env:
+          COMPLETO: ${{ inputs.full }}
+        run: |
+          set -euo pipefail
+          FULL=""
+          if [ "${COMPLETO:-false}" = "true" ]; then FULL="--full"; fi
+          python3 tests/teams/test_golden.py "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.gba" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.elf" \
+            --expansion pokeemerald-expansion --con-partida 2 $FULL
+
+      - name: Falla si la ROM no era la de origen
+        if: steps.sha.outcome == 'failure'
+        run: |
+          echo "::error title=SHA-256 distinto::La ROM de ${{ matrix.room }} no coincide con la de su release de origen. El resto de pruebas se ha ejecutado igualmente; mira el paso del SHA." >&2
+          exit 1
