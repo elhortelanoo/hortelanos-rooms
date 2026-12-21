@@ -1,0 +1,27 @@
+# Recreated by the scripts in scripts/ (see README).
+
+# scripts/setup-macos.sh / local make
+/.toolchain/
+# scripts/get-expansion.sh
+/pokeemerald-expansion/
+# scripts/fetch-vendor.sh
+/web/vendor/
+# local extracts / caches
+/.cache/
+scripts/__pycache__/
+
+*.gba
+*.gba.gz
+*.elf
+*.sav
+.DS_Store
+
+# scripts/build-wsl.ps1 (huella de la última ROM compilada)
+/web/game/BUILD-INFO*.txt
+/web/game/archive/
+
+# salidas de tests/web/cycle.mjs
+/tests/web/out/
+
+# paquete local de content (scripts/package-content.sh)
+/dist/

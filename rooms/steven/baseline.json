@@ -1,0 +1,7 @@
+{
+  "comment": "Paso A del traslado (docs/ARQUITECTURA.md): la ROM compilada aquí debe ser la de la release de origen.",
+  "sourceTag": "content-v0.1.13",
+  "sourceRepo": "unaisdev/dailysteven",
+  "romSha256": "d61fae98567480abcd073e15cb863817ff07986b413513359c50aed6376bb3a4",
+  "romBytes": 16777216
+}

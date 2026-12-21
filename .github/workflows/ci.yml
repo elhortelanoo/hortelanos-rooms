@@ -1,7 +1,7 @@
 # CI de las rooms: en cada pull request, para cada room de la matriz,
 #   1. compila la ROM desde cero (scripts/build.sh) con el compilador exacto de engine/base.lock;
 #   2. comprueba que sale el mismo SHA-256 que la release de origen (rooms/<id>/baseline.json, paso A del traslado);
-#   3. pasa las pruebas de la room (mecánicas Gen4, reglas de los equipos) y el banco dorado de equipos, por MUESTRA
+#   3. pasa las pruebas de la room (hoy, solo Cintia trae mecánicas Gen4 y reglas de equipos; Steven, solo el banco) y el banco dorado de equipos, por MUESTRA
 #      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
 # No publica nada: las releases son otro workflow, a mano (release-room.yml, más adelante).
 name: CI
@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        room: [cintia]
+        room: [cintia, steven]
     env:
       LEGACY: rooms/${{ matrix.room }}/_legacy
     steps:
@@ -95,10 +95,12 @@ jobs:
           PY
 
       - name: Reparto diario de los equipos del rival
+        if: matrix.room == 'cintia'
         working-directory: ${{ env.LEGACY }}
         run: python3 tests/rival_distribution.py
 
       - name: Pruebas de mecánicas de 4.ª generación (Gen4)
+        if: matrix.room == 'cintia'
         working-directory: ${{ env.LEGACY }}
         run: |
           set -euo pipefail
@@ -107,6 +109,7 @@ jobs:
           if grep -aq "Tests FAILED:" /tmp/gen4.log; then echo "Hay pruebas Gen4 que fallan" >&2; exit 1; fi
 
       - name: Reglas de los equipos del jugador (dump_teams + verify_teams)
+        if: matrix.room == 'cintia'
         working-directory: ${{ env.LEGACY }}
         run: |
           set -euo pipefail
