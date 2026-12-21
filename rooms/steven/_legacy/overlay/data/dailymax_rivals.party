@@ -1,0 +1,181 @@
+/*
+ * ===========================================================================
+ *  EQUIPOS DE LOS RIVALES DE DAILY STEVEN
+ * ===========================================================================
+ *  Fuentes:
+ *    Aura:   https://pokepast.es/30fcfe031e43cb26
+ *    Blasco: https://pokepast.es/65e82ca89516f510
+ *
+ *  STEVEN tiene DOS tríos (6 Pokémon): slots 0-2 = matchup Aura, 3-5 = matchup Blasco.
+ *  El parche elige iconic {0,1,2} o {3,4,5} según el compañero del día.
+ *  AURA y BLASCO: exactamente 3 cada uno.
+ *
+ *  Ajuste Gen3 (check-gen3.py): Telepathy → Trace.
+ *  Blaziken sin EVs/naturaleza en el paste → Adamant 4 HP / 252 Atk / 252 Spe.
+ *
+ *  Nombres en INGLÉS. Pantalla: overlay/include/dailymax_texts.h.
+ * ===========================================================================
+ */
+
+=== TRAINER_HOL_STEVEN ===
+Name: STEVEN
+Class: Champion Frlg
+Pic: Steven
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Omniscient / Smart Switching / Smart Mon Choices / PP Stall Prevention / Randomize Switchin / Prediction
+Mugshot: Blue
+
+Skarmory @ Sitrus Berry
+Ability: Keen Eye
+Adamant Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 56 Atk / 24 Def / 176 SpD
+- Toxic
+- Spikes
+- Protect
+- Air Cutter
+
+Cradily @ Leftovers
+Ability: Suction Cups
+Relaxed Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 40 Atk / 80 Def / 36 SpA / 100 SpD
+- Rock Slide
+- Confuse Ray
+- Recover
+- Giga Drain
+
+Metagross @ Metal Coat
+Ability: Clear Body
+Adamant Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 92 HP / 252 Atk / 60 SpD / 104 Spe
+- Meteor Mash
+- Shadow Ball
+- Earthquake
+- Protect
+
+Skarmory @ Sitrus Berry
+Ability: Keen Eye
+Adamant Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 56 Atk / 24 Def / 176 SpD
+- Toxic
+- Spikes
+- Protect
+- Air Cutter
+
+Metagross @ Metal Coat
+Ability: Clear Body
+Adamant Nature
+Level: 100
+Shiny: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 92 HP / 252 Atk / 60 SpD / 104 Spe
+- Meteor Mash
+- Shadow Ball
+- Earthquake
+- Protect
+
+Aggron @ Choice Band
+Ability: Rock Head
+Jolly Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 6 Def
+- Rock Slide
+- Earthquake
+- Double-Edge
+- Iron Tail
+
+=== TRAINER_HOL_MAY ===
+Name: MAY
+Class: Champion Frlg
+Pic: May
+Gender: Female
+Music: Female
+Double Battle: No
+AI: Basic Trainer / Omniscient / Smart Switching / Smart Mon Choices / PP Stall Prevention / Randomize Switchin / Prediction
+Mugshot: Pink
+
+Blaziken @ White Herb
+Ability: Blaze
+Adamant Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Protect
+- Overheat
+- Sky Uppercut
+- Swords Dance
+
+Swellow @ Silk Scarf
+Ability: Guts
+Adamant Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Facade
+- Aerial Ace
+- Quick Attack
+- Protect
+
+Salamence @ Liechi Berry
+Ability: Intimidate
+Jolly Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 124 HP / 88 Atk / 4 Def / 40 SpD / 252 Spe
+- Protect
+- Dragon Dance
+- Crunch
+- Earthquake
+
+=== TRAINER_HOL_WALLY ===
+Name: WALLY
+Class: Champion Frlg
+Pic: Wally
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Omniscient / Smart Switching / Smart Mon Choices / PP Stall Prevention / Randomize Switchin / Prediction
+Mugshot: Green
+
+Altaria @ Lum Berry
+Ability: Natural Cure
+Bold Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 24 Def / 176 SpA / 4 SpD / 52 Spe
+- Sing
+- Dragon Claw
+- Flamethrower
+- Protect
+
+Gardevoir @ Twisted Spoon
+Ability: Trace
+Mild Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Calm Mind
+- Psychic
+- Protect
+- Thunderbolt
+
+Dusclops @ Leftovers
+Ability: Pressure
+Calm Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 136 Def / 120 SpD
+- Curse
+- Pain Split
+- Will-O-Wisp
+- Protect
