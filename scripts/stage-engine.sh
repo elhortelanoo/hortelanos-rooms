@@ -16,8 +16,10 @@ ROOM="${1:?uso: stage-engine.sh <id>}"
 LEGACY="$ROOT/rooms/$ROOM/_legacy"
 [ -d "$LEGACY" ] || { echo "No existe rooms/$ROOM/_legacy" >&2; exit 1; }
 GEN=3
+VALIDATORS=""
+# room.env se lee sin los CR de un checkout de Windows (si no, GEN="4\r" nunca es 4).
 # shellcheck disable=SC1090
-[ -f "$ROOT/rooms/$ROOM/room.env" ] && source "$ROOT/rooms/$ROOM/room.env"
+[ -f "$ROOT/rooms/$ROOM/room.env" ] && source <(tr -d '\r' < "$ROOT/rooms/$ROOM/room.env")
 
 mkdir -p "$LEGACY/patches" "$LEGACY/locale/es" "$LEGACY/overlay/graphics" "$LEGACY/scripts/hooks"
 cp -a "$ROOT/engine/patches/." "$LEGACY/patches/"
@@ -30,5 +32,16 @@ mkdir -p "$LEGACY/scripts/hooks"
 cp -a "$ROOT/engine/hooks/." "$LEGACY/scripts/hooks/"
 [ -f "$ROOT/rooms/$ROOM/hooks.py" ] || { echo "Falta rooms/$ROOM/hooks.py" >&2; exit 1; }
 cp -f "$ROOT/rooms/$ROOM/hooks.py" "$LEGACY/scripts/patch-dailymaximo-hooks.py"
+# Validadores: locale_guard.py (común) y los de VALIDATORS de room.env, con los nombres que espera su build.sh.
+cp -f "$ROOT/engine/validators/locale_guard.py" "$LEGACY/scripts/locale_guard.py"
+declare -A VALIDATOR_FILE=(
+  [gen3]="gen3.py:check-gen3.py" [gen4]="gen4.py:check-gen4.py"
+  [abilities]="mods/abilities.py:check-abilities.py" [kings_rock]="mods/kings_rock.py:check-kings-rock.py"
+  [tmhm_platinum]="mods/tmhm_platinum.py:check-tmhm.py" [tmhm_emerald]="mods/tmhm_emerald.py:check-tmhm.py"
+)
+for v in $VALIDATORS; do
+  [ -n "${VALIDATOR_FILE[$v]:-}" ] || { echo "Validador desconocido en rooms/$ROOM/room.env: $v" >&2; exit 1; }
+  cp -f "$ROOT/engine/validators/${VALIDATOR_FILE[$v]%%:*}" "$LEGACY/scripts/${VALIDATOR_FILE[$v]##*:}"
+done
 if [ "$GEN" != 4 ]; then rm -rf "$LEGACY/locale/es/gen4"; fi
-echo "engine/ -> rooms/$ROOM/_legacy (GEN=$GEN)"
+echo "engine/ -> rooms/$ROOM/_legacy (GEN=$GEN, validadores: ${VALIDATORS:-ninguno})"
