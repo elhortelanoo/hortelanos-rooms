@@ -11,7 +11,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from hooks import common, gen3  # noqa: E402
 from hooks.common import dm_name, replace_once  # noqa: E402
-from hooks.mods import single_rival  # noqa: E402
+from hooks.mods import firered_ai, single_rival  # noqa: E402
 
 SUMMIT = "MAP_DAILY_RED_SUMMIT"
 
@@ -123,6 +123,7 @@ def main() -> None:
     red_team(ctx)
     summit(ctx)
     single_rival.apply(ctx)
+    firered_ai.apply(ctx)
 
     common.nature_color(ctx)
     gen3.move_description(ctx)

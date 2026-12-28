@@ -7,6 +7,7 @@
 *.md   text eol=lf
 *.json text eol=lf
 *.ps1  text eol=lf
+engine/hooks/mods/firered_ai/* text eol=lf
 
 # Se guardan byte a byte (el traslado de Cintia es literal).
 *.pal  -text
