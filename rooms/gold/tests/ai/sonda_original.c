@@ -119,9 +119,9 @@ static void SondaPrepara(const struct SondaCaso *c)
     gDisableStructs[1].perishSongTimer = c->perishTimer;
     memset(&gWishFutureKnock, 0, sizeof(gWishFutureKnock));
     gWishFutureKnock.wishCounter[1] = c->wish;
-    // La habilidad que anuncia el juego. En la ROM original solo la ponía si Typhlosion salía el primero.
+    // Su única habilidad en 3.ª gen. La ROM original le ponía otra solo si salía el primero, y nunca sale el primero.
     if (gBattleMons[1].species == SPECIES_TYPHLOSION)
-        gBattleMons[1].ability = ABILITY_FLASH_FIRE;
+        gBattleMons[1].ability = ABILITY_BLAZE;
     for (i = 0; i < 8; i++)
         gBattleResources->battleHistory->usedMoves[0][i] = c->usedMoves[i];
     gBattleResources->battleHistory->abilities[0] = c->seenAbility;

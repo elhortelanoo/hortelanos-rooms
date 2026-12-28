@@ -3,7 +3,7 @@
  *  movimientos, nivel 100, IV 31, EV, naturalezas y habilidades. Gyarados es variocolor.
  *
  *  Sexo: en Rojo Fuego sale de una fórmula (CreateNPCTrainerParty, entrenador masculino): todos machos y Ho-Oh, sin sexo.
- *  Typhlosion lleva Absorbe Fuego, como anuncia el juego original (allí solo la tenía si salía el primero).
+ *  Typhlosion lleva Mar Llamas, su única habilidad en 3.ª gen y la que tenía en combate en el Gold original.
  *
  *  Nombres en INGLÉS. Lo que se ve en pantalla: overlay/include/dailymax_texts.h y locale/es.
  */
@@ -75,7 +75,7 @@ EVs: 252 HP / 252 Atk / 6 Spe
 - Recover
 
 Typhlosion (M) @ Charcoal
-Ability: Flash Fire
+Ability: Blaze
 Timid Nature
 Level: 100
 IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe

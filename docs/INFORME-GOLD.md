@@ -13,7 +13,7 @@ Antes de publicar falta lo mismo que en Red: subir el lanzador a la 3.2.1 y camb
 | Compilación desde cero, ROM normal y de pruebas | Bien. La de pruebas sale igual byte a byte en dos compilaciones |
 | Validadores de 3.ª gen, nombres, castellano y movimientos de Esmeralda | Los cuatro bien |
 | IA de GOLD frente a la ROM publicada (0.1.18) | Ninguna diferencia en 8.992 situaciones: 2.892 fijas y 6.100 al azar. La CI repite 4.392 |
-| Equipo de GOLD, leído en combate en las dos ROM | Iguales especies, orden, movimientos, estadísticas, naturalezas, IV y EV. Objetos, los mismos |
+| Equipo de GOLD, leído en combate en las dos ROM | Iguales especies, orden, movimientos, estadísticas, naturalezas, IV y EV. Objetos, los mismos. Typhlosion sale con Mar Llamas |
 | Partida ganada (daily) y perdida (llorón) | Las dos llegan al final y dejan el estado correcto para el lanzador |
 | Banco dorado | 365 fechas × 2 modos desde el 1 de noviembre de 2026, las mismas que las otras rooms. Leído entero de dos formas, jugando la partida y con la herramienta oficial: idéntico. Las 730 fechas cumplen las reglas y todos los movimientos se pueden aprender |
 | Pack de prueba | `verify-pack` lo da por válido, con los mismos avisos que el de Red: hace falta el lanzador 3.2.1 y cambiar el protocolo de Gold en el catálogo |
@@ -27,10 +27,10 @@ Origen: `elhortelanoo/dailygold` 0.1.18 (commit `7914bf0`), una ROM de Rojo Fueg
 |---|---|---|---|
 | Semilla | `dailyred:AAAA-MM-DD` | `dailyoro:AAAA-MM-DD` | `room.json` |
 | Suelo de BST | 2700 | 2850 | `room.json` |
-| Modo llorón | 2800 | No existía; 2900, ya decidido | `room.json` |
+| Modo llorón | 2800 | No existía; 2900, aprobado | `room.json` |
 | Legendarios, IV, EV y objetos | — | Las mismas reglas | `room.json` |
 | Movimientos del jugador | Nivel y MT/MO | Además, tutores y movimientos huevo de Rojo Fuego; Comesueños, solo por nivel | `overlay/src/dailymaximo_team.c` |
-| Rival | RED | GOLD: Gyarados variocolor, Ampharos, Heracross, Umbreon, Ho-Oh y Typhlosion | `overlay/data/dailymax_rivals.party` |
+| Rival | RED | GOLD: Gyarados variocolor, Ampharos, Heracross, Umbreon, Ho-Oh y Typhlosion, este con Mar Llamas | `overlay/data/dailymax_rivals.party` |
 | IA | La de Rojo Fuego | La de Rojo Fuego con unas 470 líneas de retoques | `hooks.py` y `overlay/include/gold_ai.h` |
 | Escena | Cima nevada | Sala de Lorelei, sin puertas ni otros personajes | `overlay/data/maps/DailyGold_Room` |
 | Textos | De RED | De GOLD, «ELITE FOUR de CAMPEONES» | `overlay/include/dailymax_texts.h` |
@@ -47,11 +47,11 @@ Lo que fui apuntando y cómo ha quedado tras traer los cambios de Red:
 | Gold retoca la IA común y no había una forma prevista de hacerlo | **Resuelto:** `firered_ai.patch()`. Red no lo usa. Si la IA común cambia, la compilación de Gold falla y avisa |
 | La CI no conocía Gold | **Resuelto:** compila Gold y pasa su prueba de IA, su banco y la comprobación de tutores y huevos |
 | Comentarios del motor que decían «solo Red» | **Resuelto** |
-| Fondo de combate de Lorelei, que el motor no trae | **Decidido:** Gold usa el de Glacia, el de hielo de Esmeralda |
+| Fondo de combate de Lorelei, que el motor no trae | **Aprobado:** Gold usa el de Glacia, el de hielo de Esmeralda |
 | Cambiar el equipo del rival y añadir un mapa: Red y Gold tienen dos funciones casi iguales | **Pendiente:** unificarlo obliga a tocar `rooms/red` |
 | Prueba de IA, simulación y ROM de un día: copias adaptadas de las de Red | **Pendiente**, por lo mismo. La prueba de IA de Gold crea menos Pokémon por situación y va unas 6 veces más rápida; a Red le valdría |
 | Límite de procesos al compilar | Gold acepta `JOBS=n`; **pendiente** en las demás |
-| `release-room.yml` no ofrece Gold | Sin tocar, a propósito: no toca publicar. Red ya lo tiene preparado; para Gold basta con añadirlo a la lista |
+| `release-room.yml` no ofrecía Gold | **Resuelto:** ya está en la lista |
 
 ## Simulación: ¿es el mismo reto?
 
@@ -95,17 +95,16 @@ La prueba da a las dos ROM las mismas situaciones y los mismos números al azar,
 
 | Diferencia | Qué he hecho |
 |---|---|
-| **Absorbe Fuego de Typhlosion.** El Gold actual lo anuncia, pero por un fallo solo lo tiene si sale el primero, y nunca sale el primero | En el nuevo lo tiene siempre, como anuncia el juego. Un ataque de fuego ya no le hace daño |
-| **Fondo del combate.** El motor no trae el de Lorelei | El de Glacia, también de hielo |
-| **Modo llorón** | Nuevo, con suelo 2900 |
+| **Fondo del combate.** El motor no trae el de Lorelei | El de Glacia, también de hielo. Aprobado |
+| **Modo llorón** | Nuevo, con suelo 2900. Aprobado |
 | Garra Rápida y momento en que sale el sustituto | Los del motor nuevo, igual que en Red |
 
 ## Cómo probar la ROM
 
-En `build/gold/` de la carpeta de este worktree (`orca/workspaces/hortelanos-rooms/gold`), con el día 28 de diciembre ya puesto:
+En `build/gold/` de la carpeta de este worktree (`orca/workspaces/hortelanos-rooms/gold`), con el día 29 de diciembre ya puesto:
 
-- `gold-2026-12-28-daily.gba`
-- `gold-2026-12-28-lloron.gba`
+- `gold-2026-12-29-daily.gba`
+- `gold-2026-12-29-lloron.gba`
 
 Sube, habla con GOLD y juega. Al terminar, la pantalla se queda en negro: es lo normal, ahí el lanzador cierra la partida.
 

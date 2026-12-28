@@ -15,7 +15,7 @@ on:
       room:
         description: 'Room'
         type: choice
-        options: [cintia, red, steven]
+        options: [cintia, gold, red, steven]
         required: true
       version:
         description: 'Versión del pack (x.y.z, sin «v»)'
@@ -54,7 +54,7 @@ jobs:
           if grep -qx "$TAG" <<<"$TAGS" || [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
             echo "::error::Ya hay una release o etiqueta $TAG"; exit 1
           fi
-          scripts/stage-engine.sh "$ROOM"   # Red no versiona su _legacy: se genera aquí
+          scripts/stage-engine.sh "$ROOM"   # Red y Gold no versionan su _legacy: se genera aquí
           bash "rooms/$ROOM/_legacy/scripts/build-release-notes.sh" /tmp/notas.md "$TAG" "$VERSION" - -
 
   pruebas:

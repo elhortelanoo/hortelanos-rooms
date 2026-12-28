@@ -121,7 +121,7 @@ static void SondaPrepara(const struct SondaCaso *c)
     gBattleMons[1].volatiles.perishSongTimer = c->perishTimer;
     gBattleStruct->wish[1].counter = c->wish;
     if (gBattleMons[1].species == SPECIES_TYPHLOSION)
-        gBattleMons[1].ability = ABILITY_FLASH_FIRE;
+        gBattleMons[1].ability = ABILITY_BLAZE;
     for (u32 i = 0; i < 8; i++)
         gFrAiHistory.usedMoves[i] = c->usedMoves[i];
     gFrAiHistory.lastMoves[0] = c->lastMoves[0];
