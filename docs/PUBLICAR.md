@@ -1,7 +1,7 @@
 # Publicar el pack de una room
 
-1. Escribir las novedades en `rooms/<id>/_legacy/content/NOVEDADES.md` (una PR normal). Son para jugadores; si está vacío, el workflow falla.
-2. Lanzar a mano **Release de una room (borrador)** (`release-room.yml`) desde `main`, con `room` y `version`.
+1. Escribir las novedades en `rooms/<id>/_legacy/content/NOVEDADES.md` (en Red, `rooms/red/content/NOVEDADES.md`; una PR normal). Son para jugadores; si está vacío, el workflow falla.
+2. Lanzar a mano **Release de una room (borrador)** (`release-room.yml`) desde `main`, con `room` y `version`. Con **ensayo** marcado hace todo menos crear el borrador, y deja el pack como artefacto de la ejecución.
 3. Sale un **borrador** marcado como **pre-release**, con etiqueta `<pack>-v<versión>`, `<pack>-content.zip` y `SHA256SUMS`.
 4. Publicar es cosa de una persona. Publicado como pre-release, ningún lanzador lo instala; la marca se quita cuando está probado.
 5. Vaciar las novedades en una PR.

@@ -6,6 +6,7 @@
 #   2. compila desde cero con el compilador de engine/base.lock y exige la misma ROM que la de las pruebas;
 #   3. scripts/package.sh -> <pack>-content.zip, SHA256SUMS y las novedades de content/NOVEDADES.md;
 #   4. scripts/verify-pack.sh: esquema v2 y comprobaciones de publish-pack del lanzador (rama web).
+# Con «ensayo» se hace todo eso y no se crea ningún borrador.
 name: Release de una room (borrador)
 
 on:
@@ -14,12 +15,16 @@ on:
       room:
         description: 'Room'
         type: choice
-        options: [cintia, steven]
+        options: [cintia, red, steven]
         required: true
       version:
         description: 'Versión del pack (x.y.z, sin «v»)'
         type: string
         required: true
+      ensayo:
+        description: 'Ensayo: hace todo menos crear el borrador (el pack queda como artefacto)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -49,6 +54,7 @@ jobs:
           if grep -qx "$TAG" <<<"$TAGS" || [ -n "$(git ls-remote --tags origin "refs/tags/$TAG")" ]; then
             echo "::error::Ya hay una release o etiqueta $TAG"; exit 1
           fi
+          scripts/stage-engine.sh "$ROOM"   # Red no versiona su _legacy: se genera aquí
           bash "rooms/$ROOM/_legacy/scripts/build-release-notes.sh" /tmp/notas.md "$TAG" "$VERSION" - -
 
   pruebas:
@@ -108,7 +114,19 @@ jobs:
         run: scripts/package.sh --room "$ROOM" --version "$VERSION"
       - name: Verificar
         run: scripts/verify-pack.sh "dist/$(jq -r .pack.id "rooms/$ROOM/room.json")" "$VERSION"
+      - name: Pack del ensayo como artefacto
+        if: inputs.ensayo
+        uses: actions/upload-artifact@v4
+        with:
+          name: ensayo-${{ inputs.room }}-${{ inputs.version }}
+          path: |
+            dist/*/*-content.zip
+            dist/*/SHA256SUMS
+            dist/*/NOTAS.md
+          retention-days: 7
+          if-no-files-found: error
       - name: Crear el borrador (pre-release)
+        if: ${{ !inputs.ensayo }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
