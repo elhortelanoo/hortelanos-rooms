@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { changedFields } from './pack-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const [launcherArg, zip, version] = process.argv.slice(2);
@@ -60,18 +61,9 @@ try {
   errors.push(...result.errors);
   warnings.push(...result.warnings);
 
-  // v2 añade campos y no quita ninguno: lo del pack publicado hoy sigue igual (salvo versión y lanzador mínimo).
+  // v2 añade campos y no quita ninguno: lo del pack publicado hoy sigue igual, salvo lo que dice pack-fields.mjs.
   const ported = portedFrom && current.protocolId === portedFrom ? ['protocolId', 'rom', 'compat.runnerAdapters'] : [];
-  const keep = (before, after, path) => {
-    if (ported.includes(path)) return;
-    if (path === 'contentVersion' || path === 'compat.minLauncherVersion') return;
-    if (before && typeof before === 'object' && !Array.isArray(before)) {
-      for (const [k, v] of Object.entries(before)) keep(v, after?.[k], path ? `${path}.${k}` : k);
-    } else if (JSON.stringify(before) !== JSON.stringify(after)) {
-      errors.push(`Cambia o falta un campo del pack publicado: ${path} (${JSON.stringify(before)} -> ${JSON.stringify(after)}).`);
-    }
-  };
-  keep(current, manifest, '');
+  errors.push(...changedFields(current, manifest, ported));
 
   // Una variante reservada lleva las dos cosas: oculta en la tarjeta y con su logro.
   for (const v of manifest.rival?.variants ?? []) {

@@ -4,7 +4,7 @@
 uso:  python3 tools/simular.py ROM_ACTUAL ROM_NUEVA [--equipos 100000] [--markdown F] [--fechas F.json...]
 
   ROM_ACTUAL  dailyred.gba(.gz) de elhortelanoo/dailyred     ROM_NUEVA  build/red/rom.gba
-  --fechas    equipos leídos de la ROM (test_fechas.py --salida): comprueba que la simulación da esas mismas especies
+  --fechas    bancos dorados (tests/golden/red-*.json): comprueba que la simulación da esas mismas especies
 
 Las estadísticas base salen de cada ROM. Semillas: las de «dailyred:AAAA-MM-DD» en días seguidos desde 2000-01-01.
 """
@@ -82,13 +82,14 @@ def main() -> int:
     new, hard = Rules(args.nueva, 386, LEGENDS, 2700), Rules(args.nueva, 386, LEGENDS, 2800)
     checked = 0
     for path in args.fechas:
-        for mode, rows in json.loads(path.read_text(encoding="utf-8")).items():
-            rules, change = (hard, lloron_seed) if mode == "lloron" else (new, int)
-            sim = rules.run(exe, [change(day_seed(r["fecha"])) for r in rows], detail=True)
-            for r, s in zip(rows, sim):
-                if [m[0] for m in r["equipo"]] != s[4:]:
-                    raise SystemExit(f"la simulación no da lo mismo que la ROM: {mode} {r['fecha']}")
-                checked += 1
+        bank = json.loads(path.read_text(encoding="utf-8"))
+        rows = bank["fechas"]
+        rules, change = (hard, lloron_seed) if bank["modo"] == "lloron" else (new, int)
+        sim = rules.run(exe, [change(day_seed(r["fecha"])) for r in rows], detail=True)
+        for r, s in zip(rows, sim):
+            if [m[0] for m in r["equipo"]] != s[4:]:
+                raise SystemExit(f"la simulación no da lo mismo que la ROM: {bank['modo']} {r['fecha']}")
+            checked += 1
 
     seeds = [day_seed((date(2000, 1, 1) + timedelta(days=i)).isoformat()) for i in range(args.equipos)]
     stats = []

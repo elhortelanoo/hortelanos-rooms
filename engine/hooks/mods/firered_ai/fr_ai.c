@@ -515,6 +515,17 @@ static bool32 CanFaintTarget(void)
     return gBattleMons[sAi.target].hp <= damage;
 }
 
+// La tabla del motor no coincide con la de Rojo Fuego: repite la única habilidad de Vaporeon o da a Kangaskhan una de
+// 4.ª gen, que el original no sortea, y no distingue las tres especies en que el original sí la tiene repetida.
+static bool32 HasTwoAbilitiesInFireRed(enum Species species)
+{
+    enum Ability second = gSpeciesInfo[species].abilities[1];
+
+    if (species == SPECIES_GRANBULL || species == SPECIES_VIBRAVA || species == SPECIES_FLYGON)
+        return TRUE;
+    return second != ABILITY_NONE && second != gSpeciesInfo[species].abilities[0] && second <= ABILITY_AIR_LOCK;
+}
+
 static u32 GetKnownAbility(u32 battler)
 {
     enum Ability ability = gBattleMons[battler].ability;
@@ -527,7 +538,7 @@ static u32 GetKnownAbility(u32 battler)
     if (ability == ABILITY_SHADOW_TAG || ability == ABILITY_MAGNET_PULL || ability == ABILITY_ARENA_TRAP)
         return ability;
     // No conoce la habilidad: si la especie tiene dos, elige una al azar.
-    if (gSpeciesInfo[species].abilities[1] != ABILITY_NONE && !(Random() % 2))
+    if (HasTwoAbilitiesInFireRed(species) && !(Random() % 2) && gSpeciesInfo[species].abilities[1] <= ABILITY_AIR_LOCK)
         return gSpeciesInfo[species].abilities[1];
     return gSpeciesInfo[species].abilities[0];
 }
