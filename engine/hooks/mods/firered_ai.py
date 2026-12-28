@@ -32,6 +32,18 @@ def apply(ctx: Ctx) -> None:
     replace_once(main, "    const enum Item *items = GetTrainerItemsFromId(trainerId);\n",
                  "    const enum Item *items = GetTrainerItemsFromId(trainerId);\n\n    FrAi_ResetHistory();\n", "firered ai: reset history")
 
+    moves = ctx.game / "src/battle_move_resolution.c"
+    replace_once(moves, '#include "battle_ai_record.h"', '#include "battle_ai_record.h"\n#include "fr_ai.h"', "firered ai moves include")
+    landed = "            gLastHitByType[cv->battlerDef] = TYPE_MYSTERY;\n            gLastLandedMoves[cv->battlerDef] = MOVE_UNAVAILABLE;\n        }\n"
+    replace_once(moves, landed, landed + "        FrAi_RecordMove(cv->battlerAtk, cv->battlerDef, gBattleStruct->unableToUseMove);\n", "firered ai: record move")
+    util = ctx.game / "src/battle_util.c"
+    replace_once(util, '#include "battle_ai_record.h"', '#include "battle_ai_record.h"\n#include "fr_ai.h"', "firered ai util include")
+    replace_once(util, "    gCurrentMove = MOVE_NONE;\n    ClearDamageCalcResults();", "    FrAi_ActionFinished();\n    gCurrentMove = MOVE_NONE;\n    ClearDamageCalcResults();",
+                 "firered ai: action finished")
+    battle = ctx.game / "src/battle_main.c"
+    replace_once(battle, '#include "battle_ai_record.h"', '#include "battle_ai_record.h"\n#include "fr_ai.h"', "firered ai main include")
+    replace_once(battle, "    gLastMoves[battler] = MOVE_NONE;\n", "    FrAi_SwitchIn(battler);\n    gLastMoves[battler] = MOVE_NONE;\n", "firered ai: switch in")
+
     record = ctx.game / "src/battle_ai_record.c"
     replace_once(record, '#include "battle_factory.h"', '#include "battle_factory.h"\n#include "fr_ai.h"', "firered ai record include")
     for what, args in (("Ability", "enum Ability abilityId"), ("ItemEffect", "enum HoldEffect itemEffect")):

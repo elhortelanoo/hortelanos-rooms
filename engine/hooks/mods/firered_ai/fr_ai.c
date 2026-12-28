@@ -652,7 +652,7 @@ static void RunScript(const u8 *script)
             sAi.ptr = ptr + 2;
             break;
         case 0x24: RESULT(GetHowPowerfulMoveIs(), 1); break;
-        case 0x25: RESULT(gLastMoves[battler], 2); break;
+        case 0x25: RESULT(gFrAiHistory.lastMoves[GetBattlerSide(battler)], 2); break;
         case 0x28: JUMP_IF(WhoStrikesFirst(sAi.user, sAi.target) == ptr[1], 2); break;
         case 0x2C: RESULT(CountReserves(battler), 2); break;
         case 0x2F: RESULT(GetKnownAbility(battler), 2); break;
@@ -778,7 +778,7 @@ static bool32 HasSuperEffectiveMove(u32 battler, bool32 noRng)
 
 static bool32 FindMonThatAbsorbsLastMove(u32 battler, struct Pokemon *party)
 {
-    u32 lastMove = gLastLandedMoves[battler];
+    u32 lastMove = gFrAiHistory.lastLanded;
     enum Ability absorbing;
 
     if ((HasSuperEffectiveMove(battler, TRUE) && Random() % 3) || lastMove == MOVE_NONE)
@@ -805,7 +805,7 @@ static bool32 FindMonThatAbsorbsLastMove(u32 battler, struct Pokemon *party)
 
 static bool32 FindMonThatResistsLastMove(u32 battler, struct Pokemon *party, u32 flags, u32 modulo)
 {
-    u32 lastMove = gLastLandedMoves[battler];
+    u32 lastMove = gFrAiHistory.lastLanded;
     u32 excluded = battler;
 
     if (lastMove == MOVE_NONE || lastMove == MOVE_UNAVAILABLE || gLastHitBy[battler] == 0xFF || GetMove(lastMove)->power == 0)
@@ -830,7 +830,7 @@ static bool32 FindMonThatResistsLastMove(u32 battler, struct Pokemon *party, u32
 
 static bool32 ShouldSwitchIfNaturalCure(u32 battler, struct Pokemon *party)
 {
-    u32 lastMove = gLastLandedMoves[battler];
+    u32 lastMove = gFrAiHistory.lastLanded;
 
     if (!(gBattleMons[battler].status1 & STATUS1_SLEEP) || gBattleMons[battler].ability != ABILITY_NATURAL_CURE
      || gBattleMons[battler].hp < gBattleMons[battler].maxHP / 2)
@@ -905,7 +905,7 @@ static u32 GetMostSuitableMon(u32 battler)
 {
     struct Pokemon *party = GetBattlerParty(battler);
     u32 foe = GetOppositeBattler(battler);
-    u32 currentMove = gCurrentMove;
+    u32 currentMove = gFrAiHistory.faintMove;
     u32 invalid = 0;
     u8 bestDamage;
     u32 best;
@@ -1009,6 +1009,32 @@ void FrAi_StartTurn(void)
     gFrAiTurnRandom = Random();
 }
 
+// Al terminar un movimiento, justo después de que el motor anote los suyos.
+void FrAi_RecordMove(enum BattlerId attacker, enum BattlerId target, bool32 unableToUseMove)
+{
+    gFrAiHistory.lastMoves[GetBattlerSide(attacker)] = unableToUseMove ? MOVE_UNAVAILABLE : gChosenMove;
+    if (GetBattlerSide(target) == B_SIDE_OPPONENT)
+        gFrAiHistory.lastLanded = gLastLandedMoves[target];
+}
+
+void FrAi_ActionFinished(void)
+{
+    if (GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT)
+        gFrAiHistory.lastLanded = MOVE_NONE;
+    if (gBattleMons[B_BATTLER_1].hp == 0 && gFrAiHistory.faintMove == MOVE_NONE)
+        gFrAiHistory.faintMove = gCurrentMove;
+}
+
+void FrAi_SwitchIn(enum BattlerId battler)
+{
+    gFrAiHistory.lastMoves[GetBattlerSide(battler)] = MOVE_NONE;
+    if (GetBattlerSide(battler) == B_SIDE_OPPONENT)
+    {
+        gFrAiHistory.lastLanded = MOVE_NONE;
+        gFrAiHistory.faintMove = MOVE_NONE;
+    }
+}
+
 void FrAi_RecordAbility(enum BattlerId battler, enum Ability ability)
 {
     // El original no toma nota de estas dos: solo cambian el daño.
@@ -1053,7 +1079,7 @@ u32 FrAi_ChooseMove(enum BattlerId battler)
     {
         if (gFrAiHistory.usedMoves[i] == MOVE_NONE)
         {
-            gFrAiHistory.usedMoves[i] = gLastMoves[sAi.target];
+            gFrAiHistory.usedMoves[i] = gFrAiHistory.lastMoves[B_SIDE_PLAYER];
             break;
         }
     }
