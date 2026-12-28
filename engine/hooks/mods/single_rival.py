@@ -8,9 +8,13 @@ from ..common import Ctx, hol_path, replace_once
 
 
 def party_menu(ctx: Ctx) -> None:
-    """El equipo lo fija la semilla: el menú de equipo no ofrece OBJETO (solo datos, cambiar orden y salir)."""
+    """El equipo lo fija la semilla: el menú de equipo no ofrece OBJETO ni movimientos de campo (solo datos, cambiar
+    orden y salir): en un mapa exterior, VUELO o TELETRANSPORTE sacarían al jugador del reto."""
     path = ctx.game / "src/party_menu.c"
     replace_once(path, '#include "party_menu.h"', '#include "party_menu.h"\n#include "dailymaximo.h"', "party_menu include")
+    moves = "    // Add field moves to action list\n    for (i = 0; i < MAX_MON_MOVES; i++)\n"
+    replace_once(path, moves, "    // Add field moves to action list\n    for (i = 0; i < MAX_MON_MOVES && !DailyMax_IsActive(); i++)\n",
+                 f"hide party menu field moves for {ctx.label}")
     tail = ("            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_ITEM);\n"
             "    }\n"
             "    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_CANCEL1);")

@@ -3,6 +3,7 @@
 #   2. imprime el SHA-256 frente al de la release de origen (rooms/<id>/baseline.json); desde la capa B.3 es solo informativo;
 #   3. pasa las pruebas de la room (hoy, solo Cintia trae mecánicas Gen4 y reglas de equipos; Steven, solo el banco) y el banco dorado de equipos, por MUESTRA
 #      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
+#      Red aún no tiene banco definitivo: lee dos veces 20 fechas por modo y exige que salgan iguales.
 # No publica nada: las releases son otro workflow, a mano (release-room.yml).
 name: CI
 
@@ -48,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        room: ${{ fromJSON(inputs.room && format('["{0}"]', inputs.room) || '["cintia","steven"]') }}
+        room: ${{ fromJSON(inputs.room && format('["{0}"]', inputs.room) || '["cintia","red","steven"]') }}
     env:
       LEGACY: rooms/${{ matrix.room }}/_legacy
     steps:
@@ -72,6 +73,7 @@ jobs:
 
       - name: SHA-256 frente al de la release de origen (informativo desde la capa B.3)
         id: sha
+        if: hashFiles(format('rooms/{0}/baseline.json', matrix.room)) != ''   # Red no tiene: su ROM de origen es de otro motor
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -116,7 +118,13 @@ jobs:
       - name: ROM de pruebas (-Debug)
         run: scripts/build.sh --room "${{ matrix.room }}" --debug
 
+      - name: 20 fechas por modo, dos veces (Red, sin banco definitivo todavía)
+        if: matrix.room == 'red'
+        working-directory: ${{ env.LEGACY }}
+        run: python3 tests/teams/test_fechas.py "$GITHUB_WORKSPACE/build/red/rom-debug.gba" "$GITHUB_WORKSPACE/build/red/rom-debug.elf" --con-partida 1
+
       - name: Banco dorado de equipos
+        if: matrix.room != 'red'
         working-directory: ${{ env.LEGACY }}
         env:
           COMPLETO: ${{ inputs.full }}
