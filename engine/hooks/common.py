@@ -139,9 +139,10 @@ def title_screen(ctx: Ctx) -> None:
                  "title callback")
 
 
-def hol_run(ctx: Ctx, room: str, scene: str) -> None:
+def hol_run(ctx: Ctx, room: str, scene: str, warp: tuple[str, str, str] | None = None) -> None:
     """Arranque de la partida: equipo del reto, sin compañero y entrada por la puerta de la sala `room`
-    (`Agatha`, `Bruno`...), cuya escena es data/scripts/<scene>.inc."""
+    (`Agatha`, `Bruno`...), cuya escena es data/scripts/<scene>.inc. Con `warp` = (MAP_*, x, y) se empieza en esa casilla
+    de un mapa propio de la room (`room` y `scene` quedan solo para los comentarios)."""
     hol = hol_path(ctx)
     replace_once(hol, '#include "hall_of_legends.h"', '#include "hall_of_legends.h"\n#include "dailymaximo.h"', "hol include")
     replace_once(hol, '#include "trainer_util.h"', '#include "trainer.h"\n#include "trainer_util.h"', "hol trainer.h")
@@ -225,7 +226,11 @@ def hol_run(ctx: Ctx, room: str, scene: str) -> None:
 """,
         "partner follower guard",
     )
-    macro = room.upper() + "S_ROOM"
+    macro = "MAP_POKEMON_LEAGUE_" + room.upper() + "S_ROOM"
+    warp_id, x, y = "0", "-1", "-1"
+    where = f"at the door of {room}'s room (entrance scene, data/scripts/{scene}.inc)"
+    if warp is not None:
+        (macro, x, y), warp_id, where = warp, "WARP_ID_NONE", f"in {room} ({scene})"
     replace_once(
         hol,
         """#if IS_FRLG
@@ -239,11 +244,11 @@ def hol_run(ctx: Ctx, room: str, scene: str) -> None:
 """,
         f"""#if IS_FRLG
     // Elite Four runs start at the door of Lorelei's room, the rest in the Champion's room.
-    // Daily: start at the door of {room}'s room (entrance scene, data/scripts/{scene}.inc).
+    // Daily: start {where}.
     if (gHoLRun.runType == HOL_RUN_ELITE_FOUR)
         SetWarpDestination(MAP_GROUP(MAP_POKEMON_LEAGUE_LORELEIS_ROOM), MAP_NUM(MAP_POKEMON_LEAGUE_LORELEIS_ROOM), 0, -1, -1);
     else if (DailyMax_IsActive())
-        SetWarpDestination(MAP_GROUP(MAP_POKEMON_LEAGUE_{macro}), MAP_NUM(MAP_POKEMON_LEAGUE_{macro}), 0, -1, -1);
+        SetWarpDestination(MAP_GROUP({macro}), MAP_NUM({macro}), {warp_id}, {x}, {y});
     else
         SetWarpDestination(MAP_GROUP(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM), MAP_NUM(MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM), 0, -1, -1);
     WarpIntoMap();

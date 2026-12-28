@@ -28,6 +28,11 @@ ROOT = HERE.parent
 GAME = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / "pokeemerald-expansion"
 ERRORS: list[str] = []
 rd = locale_guard.rd
+# Entrenadores rivales y cuántos Pokémon lleva cada uno. Por defecto, los de Steven (6 = trío matchup Aura 0-2 + trío
+# matchup Blasco 3-5; compañeros: 3). Otra room lo cambia con «rivals» en su checks.json.
+CHECKS = ROOT / "checks.json"
+RIVALS: dict[str, int] = (json.loads(rd(CHECKS))["rivals"] if CHECKS.is_file() else
+                          {"TRAINER_HOL_STEVEN": 6, "TRAINER_HOL_MAY": 3, "TRAINER_HOL_WALLY": 3})
 
 
 def fail(msg: str) -> None:
@@ -176,13 +181,11 @@ def check_party(label: str, text: str) -> None:
     items_json = json.loads(rd(ROOT / "locale/es/src/data/items.json"))["items"]
     gen3_items = {c_item[i["itemId"]] for i in items_json if i["itemId"] in c_item}
     parties = parse_party(text)
-    for trainer in ("TRAINER_HOL_STEVEN", "TRAINER_HOL_MAY", "TRAINER_HOL_WALLY"):
+    for trainer, want in RIVALS.items():
         mons = parties.get(trainer)
         if mons is None:
             fail(f"RIVALES ({label}): falta {trainer}")
             continue
-        # STEVEN: 6 = trío matchup Aura (0-2) + trío matchup Blasco (3-5). Compañeros: exactamente 3.
-        want = 6 if trainer == "TRAINER_HOL_STEVEN" else 3
         if len(mons) != want:
             fail(f"RIVALES ({label}) {trainer}: tiene {len(mons)} Pokémon y deben ser exactamente {want}")
         for mon in mons:

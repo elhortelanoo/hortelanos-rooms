@@ -1,0 +1,85 @@
+/*
+ *  EQUIPO DE RED (Monte Plata), copiado de elhortelanoo/dailyred v0.2.3 (src/dailyred_boss.c): especies, orden,
+ *  objetos, movimientos, nivel 100, IV 31 y EV.
+ *
+ *  Naturaleza, habilidad y sexo: en Rojo Fuego no se escriben, salen de una fórmula (CreateNPCTrainerParty: suma de
+ *  las letras de «RED» y de las especies). Aquí van escritas las que da esa fórmula en la ROM 0.2.3.
+ *
+ *  Nombres en INGLÉS. Lo que se ve en pantalla: overlay/include/dailymax_texts.h y locale/es.
+ */
+
+=== TRAINER_HOL_RED ===
+Name: RED
+Class: Champion Frlg
+Pic: Dailyred Red
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer / Omniscient / Smart Switching / Smart Mon Choices / PP Stall Prevention / Randomize Switchin / Prediction
+Mugshot: Yellow
+
+Pikachu (M) @ Light Ball
+Ability: Static
+Sassy Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 124 Atk / 132 SpA / 252 Spe
+- Volt Tackle
+- Thunderbolt
+- Iron Tail
+- Quick Attack
+
+Espeon (M) @ Twisted Spoon
+Ability: Synchronize
+Sassy Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Psychic
+- Shadow Ball
+- Calm Mind
+- Morning Sun
+
+Snorlax (M) @ Leftovers
+Ability: Immunity
+Serious Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 4 Def
+- Body Slam
+- Earthquake
+- Shadow Ball
+- Rest
+
+Venusaur (M) @ Miracle Seed
+Ability: Overgrow
+Lonely Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Spe
+- Giga Drain
+- Sludge Bomb
+- Sleep Powder
+- Leech Seed
+
+Charizard (M) @ Charcoal
+Ability: Blaze
+Impish Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Flamethrower
+- Dragon Claw
+- Earthquake
+- Aerial Ace
+
+Blastoise (M) @ Mystic Water
+Ability: Torrent
+Quirky Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 4 Spe
+- Surf
+- Ice Beam
+- Earthquake
+- Hydro Cannon

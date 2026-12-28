@@ -1,0 +1,5 @@
+{
+  "rivals": { "TRAINER_HOL_RED": 6 },
+  "names": { "DAILYMAX_NAME_BOSS": "RED", "DAILYMAX_NAME_PLAYER": "HORTE" },
+  "classes": { "DAILYMAX_TEXT_CLASS_BOSS": "ENTRENADOR" }
+}

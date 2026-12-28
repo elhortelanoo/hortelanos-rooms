@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import csv
 import glob
+import json
 import re
 import sys
 from collections import Counter
@@ -52,6 +53,14 @@ ENGLISH_WORDS = re.compile(
 )
 # Falsos positivos legítimos: nombres propios o siglas dentro de textos en castellano.
 SPANISH_HINT = re.compile(r"[¡¿áéíóúñÁÉÍÓÚÑ]|\b(el|la|los|las|de|del|un|una|que|se|su|sus|ha|han|es|con|por|para|al|en|no|lo|te)\b")
+
+# Nombres y clases definitivos. Por defecto, los de Steven; otra room los cambia con su checks.json.
+CHECKS = {
+    "names": {"DAILYMAX_NAME_BOSS": "STEVEN", "DAILYMAX_NAME_AURA": "AURA", "DAILYMAX_NAME_BLASCO": "BLASCO", "DAILYMAX_NAME_PLAYER": "HORTE"},
+    "classes": {"DAILYMAX_TEXT_CLASS_BOSS": "ELITE FOUR de CAMPEONES", "DAILYMAX_TEXT_CLASS_PARTNER": "ASPIRANTE"},
+}
+if (ROOT / "checks.json").is_file():
+    CHECKS.update(json.loads((ROOT / "checks.json").read_text(encoding="utf-8")))
 
 errors: list[str] = []
 
@@ -236,8 +245,7 @@ def check_dailymax_texts() -> dict[str, str]:
         pieces = re.findall(r'"((?:\\.|[^"\\])*)"', m.group(2))
         defs[m.group(1)] = "".join(pieces)
     names = {k: v for k, v in defs.items() if k.startswith("DAILYMAX_NAME_")}
-    want = {"DAILYMAX_NAME_BOSS": "STEVEN", "DAILYMAX_NAME_AURA": "AURA", "DAILYMAX_NAME_BLASCO": "BLASCO", "DAILYMAX_NAME_PLAYER": "HORTE"}
-    for k, v in want.items():
+    for k, v in CHECKS["names"].items():
         if names.get(k) != v:
             fail(f"dailymax_texts.h: {k} debe ser «{v}» (vale «{names.get(k)}»)")
     if re.search(r"PROVISIONAL", text, re.I):
@@ -278,7 +286,7 @@ def check_glyphs_and_classes(cur_s: dict[str, str], visible_keys: set[str]) -> N
             fail(f"fonts.c: el glifo Nv. de {table} debería medir {want} px (¿no se aplicó patch-dailymaximo-hooks.py?)")
     # clases de entrenador
     texts = (ROOT / "overlay/include/dailymax_texts.h").read_text(encoding="utf-8")
-    for macro, want in (("DAILYMAX_TEXT_CLASS_BOSS", "ELITE FOUR de CAMPEONES"), ("DAILYMAX_TEXT_CLASS_PARTNER", "ASPIRANTE")):
+    for macro, want in CHECKS["classes"].items():
         m = re.search(r'#define\s+' + macro + r'\s+"([^"]*)"', texts)
         if not m or m.group(1) != want:
             fail(f"dailymax_texts.h: {macro} debe ser «{want}» (vale «{m.group(1) if m else 'no existe'}»)")

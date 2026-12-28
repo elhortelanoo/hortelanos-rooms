@@ -14,12 +14,32 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ROOM="${1:?uso: stage-engine.sh <id>}"
 [[ "$ROOM" =~ ^[a-z0-9_-]+$ ]] || { echo "Room no válida: $ROOM" >&2; exit 2; }
 LEGACY="$ROOT/rooms/$ROOM/_legacy"
-[ -d "$LEGACY" ] || { echo "No existe rooms/$ROOM/_legacy" >&2; exit 1; }
 GEN=3
 VALIDATORS=""
+SHARED_FROM=""
+SHARED_FILES=""
 # room.env se lee sin los CR de un checkout de Windows (si no, GEN="4\r" nunca es 4).
 # shellcheck disable=SC1090
 [ -f "$ROOT/rooms/$ROOM/room.env" ] && source <(tr -d '\r' < "$ROOT/rooms/$ROOM/room.env")
+
+# Room sin _legacy propio (SHARED_FROM en room.env): _legacy se genera entero, con los archivos que esa room comparte de
+# otra (SHARED_FILES, los que aún no están en engine/) y, encima, lo suyo. No se versiona; se conserva solo el árbol compilado.
+if [ -n "$SHARED_FROM" ]; then
+  [[ "$SHARED_FROM" =~ ^[a-z0-9_-]+$ ]] || { echo "SHARED_FROM no válido: $SHARED_FROM" >&2; exit 1; }
+  FROM="$ROOT/rooms/$SHARED_FROM/_legacy"
+  mkdir -p "$LEGACY"
+  find "$LEGACY" -mindepth 1 -maxdepth 1 ! -name pokeemerald-expansion ! -name .cache -exec rm -rf {} +
+  for f in $SHARED_FILES; do
+    [ -f "$FROM/$f" ] || { echo "Falta rooms/$SHARED_FROM/_legacy/$f (SHARED_FILES de $ROOM)" >&2; exit 1; }
+    mkdir -p "$LEGACY/$(dirname "$f")"
+    cp -a "$FROM/$f" "$LEGACY/$f"
+  done
+  for d in overlay scripts content tests checks.json; do
+    [ -e "$ROOT/rooms/$ROOM/$d" ] || continue
+    if [ -d "$ROOT/rooms/$ROOM/$d" ]; then mkdir -p "$LEGACY/$d"; cp -a "$ROOT/rooms/$ROOM/$d/." "$LEGACY/$d/"; else cp -a "$ROOT/rooms/$ROOM/$d" "$LEGACY/$d"; fi
+  done
+fi
+[ -d "$LEGACY" ] || { echo "No existe rooms/$ROOM/_legacy" >&2; exit 1; }
 
 mkdir -p "$LEGACY/patches" "$LEGACY/locale/es" "$LEGACY/overlay/graphics" "$LEGACY/scripts/hooks"
 cp -a "$ROOT/engine/patches/." "$LEGACY/patches/"
