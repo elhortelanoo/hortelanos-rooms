@@ -19,7 +19,7 @@
 | Partida ganada y perdida | Las dos llegan al final y dejan el estado correcto para el lanzador |
 | Steven y Cintia | Sus ROM salen byte a byte iguales que en `main` (`6d2d550d…` y `3dc2d8a4…`) |
 | Pack de prueba sin variantes | `verify-pack` lo da por válido, con los avisos del apartado «Pack y lanzador» |
-| CI | Pendiente de la última pasada |
+| CI | En verde en el commit `340aad5`: Red, Steven y Cintia. Muestra del banco dorado idéntica en cada modo: Red 20/20 fechas, Steven 20/20 y Cintia 22/22. IA de RED: 1.560/1.560. El trabajo de Red tarda ahora 13 minutos |
 
 Dos ajustes para que se comporte como el Red actual:
 
