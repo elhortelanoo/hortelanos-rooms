@@ -51,7 +51,7 @@ Lo que fui apuntando y cómo ha quedado tras traer los cambios de Red:
 | Cambiar el equipo del rival y añadir un mapa: Red y Gold tienen dos funciones casi iguales | **Pendiente:** unificarlo obliga a tocar `rooms/red` |
 | Prueba de IA, simulación y ROM de un día: copias adaptadas de las de Red | **Pendiente**, por lo mismo. La prueba de IA de Gold crea menos Pokémon por situación y va unas 6 veces más rápida; a Red le valdría |
 | Límite de procesos al compilar | Gold acepta `JOBS=n`; **pendiente** en las demás |
-| `release-room.yml` no ofrece Red ni Gold | Sin tocar, a propósito: no toca publicar |
+| `release-room.yml` no ofrece Gold | Sin tocar, a propósito: no toca publicar. Red ya lo tiene preparado; para Gold basta con añadirlo a la lista |
 
 ## Simulación: ¿es el mismo reto?
 
