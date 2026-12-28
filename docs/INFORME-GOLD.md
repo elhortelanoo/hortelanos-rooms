@@ -2,7 +2,7 @@
 
 28 de diciembre de 2026. Rama `gold-motor-comun`, PR en borrador. Parte de la rama de Daily Red (PR #11).
 
-**Resultado:** Daily Gold compila y se juega sobre el motor común, y GOLD decide como en el Gold actual. No se ha cambiado nada del motor ni de Red, Steven o Cintia. No se ha publicado nada.
+**Resultado:** Daily Gold compila y se juega sobre el motor común, y GOLD decide como en el Gold actual. En el motor solo hay un punto de extensión nuevo; las ROM de Red, Steven y Cintia no cambian ni un byte. No se ha publicado nada.
 
 Antes de publicar falta lo mismo que en Red: subir el lanzador a la 3.2.1 y cambiar en él el protocolo de Gold, y leer cada día del historial con su versión.
 
@@ -12,12 +12,12 @@ Antes de publicar falta lo mismo que en Red: subir el lanzador a la 3.2.1 y camb
 |---|---|
 | Compilación desde cero, ROM normal y de pruebas | Bien. La de pruebas sale igual byte a byte en dos compilaciones |
 | Validadores de 3.ª gen, nombres, castellano y movimientos de Esmeralda | Los cuatro bien |
-| IA de GOLD frente a la ROM publicada (0.1.18) | Ninguna diferencia en 7.492 situaciones: 2.892 fijas y 4.600 al azar |
+| IA de GOLD frente a la ROM publicada (0.1.18) | Ninguna diferencia en 8.992 situaciones: 2.892 fijas y 6.100 al azar. La CI repite 4.392 |
 | Equipo de GOLD, leído en combate en las dos ROM | Iguales especies, orden, movimientos, estadísticas, naturalezas, IV y EV. Objetos, los mismos |
 | Partida ganada (daily) y perdida (llorón) | Las dos llegan al final y dejan el estado correcto para el lanzador |
-| Banco dorado | @BANCO@ |
+| Banco dorado | 365 fechas × 2 modos desde el 1 de noviembre de 2026, las mismas que las otras rooms. Leído entero de dos formas, jugando la partida y con la herramienta oficial: idéntico. Las 730 fechas cumplen las reglas y todos los movimientos se pueden aprender |
 | Pack de prueba | `verify-pack` lo da por válido, con los mismos avisos que el de Red: hace falta el lanzador 3.2.1 y cambiar el protocolo de Gold en el catálogo |
-| CI | @CI@ |
+| CI | En verde: Gold, Red, Steven, Cintia y la semilla común. Las ROM de Red, Steven y Cintia salen byte a byte iguales que en la PR #11, y sus bancos no cambian |
 
 ## Inventario: qué tiene Gold distinto de Red
 
@@ -70,6 +70,11 @@ Las 730 fechas del banco dan en la simulación las mismas seis especies que en l
 
 **El equipo de un mismo día no será el mismo** en el Gold actual y en el nuevo. Cambian la numeración de las especies de Hoenn y los movimientos, como en Red.
 
+## Qué no está probado
+
+- **Dentro del lanzador:** solo se ha probado en emulador, no en navegador ni en móvil.
+- **Dificultad real:** la simulación mide los equipos, no cuántas partidas se ganan.
+
 ## Movimientos del jugador
 
 Los de nivel y MT/MO salen de Esmeralda, como en las demás rooms. A eso Gold suma lo que ya daba: los 15 tutores de Rojo Fuego, los de los iniciales de Kanto (Planta Feroz, Anillo Ígneo e Hidrocañón) y los movimientos huevo de la propia especie, sin Comesueños. Son 3.011 movimientos más, repartidos en 372 especies. Los genera `rooms/gold/tools/frlg_extra.py` a partir de `pret/pokefirered`.
@@ -97,7 +102,14 @@ La prueba da a las dos ROM las mismas situaciones y los mismos números al azar,
 
 ## Cómo probar la ROM
 
-En WSL: `scripts/build.sh --room gold --clean`. Para ponerle un día: `python rooms/gold/tools/rom_de_un_dia.py build/gold/rom.gba 2026-12-31 daily` (o `lloron`).
+En `build/gold/` de la carpeta de este worktree (`orca/workspaces/hortelanos-rooms/gold`), con el día 28 de diciembre ya puesto:
+
+- `gold-2026-12-28-daily.gba`
+- `gold-2026-12-28-lloron.gba`
+
+Sube, habla con GOLD y juega. Al terminar, la pantalla se queda en negro: es lo normal, ahí el lanzador cierra la partida.
+
+Para compilarla de nuevo, en WSL: `scripts/build.sh --room gold --clean`. Para ponerle otro día: `python rooms/gold/tools/rom_de_un_dia.py build/gold/rom.gba 2026-12-31 daily` (o `lloron`).
 
 Para repetir las comprobaciones:
 
