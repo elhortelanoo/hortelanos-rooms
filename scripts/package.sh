@@ -37,12 +37,16 @@ mkdir -p "$STAGING/rom" "$STAGING/assets" "$STAGING/archive" "$WORK"
 # Novedades primero: es lo más barato que puede fallar.
 bash "$LEGACY/scripts/build-release-notes.sh" "$OUT/NOTAS.md" "$ID-v$VERSION" "$VERSION" - -
 
+TITLE="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["pack"].get("titleAsset", "assets/maximo.png"))' "$ROOT/rooms/$ROOM/room.json")"
 LAUNCHER="$("$ROOT/scripts/get-launcher.sh")"
 # Nombres ya conocidos de un equipo real, para localizar las tablas de la ROM (los guarda el lanzador).
-KNOWN="$(ls "$LAUNCHER"/scripts/names-es-known/"$ID"-*.json | sort -V | tail -1)"
+KNOWN="$(find "$LAUNCHER/scripts/names-es-known" -name "$ID-*.json" | sort -V | tail -1)"
+# Un juego recién portado aún no tiene el suyo: vale el de Steven (misma base, mismos números y nombres; el extractor
+# falla si alguno no coincide con la ROM).
+[ -n "$KNOWN" ] || KNOWN="$(find "$LAUNCHER/scripts/names-es-known" -name "dailysteven-*.json" | sort -V | tail -1)"
 
 gzip -9 -n -c "$BUILD/rom.gba" > "$STAGING/rom/dailymaximo.gba.gz"
-cp "$LEGACY/web/game/maximo.png" "$STAGING/assets/maximo.png"
+cp "$LEGACY/web/game/maximo.png" "$STAGING/$TITLE"
 cp "$LEGACY/content/licenses.txt" "$STAGING/licenses.txt"
 python3 "$ROOT/scripts/pack-symbols.py" "$BUILD/rom.gba" "$BUILD/rom.elf" "$GAME/charmap.txt" "$STAGING/archive/symbols.json"
 python3 -I "$LAUNCHER/scripts/extract-expansion-names.py" "$BUILD/rom.gba" "$STAGING/archive/symbols.json" "$KNOWN" \

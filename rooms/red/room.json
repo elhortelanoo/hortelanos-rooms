@@ -83,27 +83,14 @@
       "lloron"
     ],
     "bossLabel": "RED",
+    "titleAsset": "assets/red.png",
     "seedPrefix": "dailyred:",
-    "minLauncherVersion": "3.2.0",
+    "minLauncherVersion": "3.2.1",
     "speciesMax": 1572,
     "turnCountOffset": 21,
     "opponentParties": [
       1
     ],
-    "accent": "#d85a4a",
-    "rivalVariants": [
-      {
-        "id": "red",
-        "label": "Equipo de RED",
-        "species": [
-          25,
-          196,
-          143,
-          3,
-          6,
-          9
-        ]
-      }
-    ]
+    "accent": "#d85a4a"
   }
 }

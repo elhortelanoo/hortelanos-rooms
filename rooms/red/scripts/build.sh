@@ -15,10 +15,9 @@ done
 make -C "$GAME" -j"$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)" BUILD=firered "$@"
 
 if [ "$#" -eq 0 ]; then
-  # Lo que espera scripts/package.sh: ROM comprimida, símbolos del archivo y retrato de RED para el lanzador.
-  mkdir -p "$ROOT/web/game" "$ROOT/content/assets"
+  # Lo que espera scripts/package.sh: ROM comprimida, símbolos del archivo y el retrato que ya usa el lanzador (content/assets/red.png).
+  mkdir -p "$ROOT/web/game"
   gzip -9 -n -c "$GAME/pokefirered.gba" > "$ROOT/web/game/dailymaximo.gba.gz"
   "$PY" "$ROOT/scripts/gen-archive-assets.py"
-  cp -f "$GAME/graphics/trainers/front_pics/red.png" "$ROOT/web/game/maximo.png"
-  cp -f "$GAME/graphics/trainers/front_pics/red.png" "$ROOT/content/assets/maximo.png"
+  cp -f "$ROOT/content/assets/red.png" "$ROOT/web/game/maximo.png"
 fi
