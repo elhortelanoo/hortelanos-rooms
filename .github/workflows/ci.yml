@@ -3,7 +3,7 @@
 #   2. imprime el SHA-256 frente al de la release de origen (rooms/<id>/baseline.json); desde la capa B.3 es solo informativo;
 #   3. pasa las pruebas de la room (hoy, solo Cintia trae mecánicas Gen4 y reglas de equipos; Steven, solo el banco) y el banco dorado de equipos, por MUESTRA
 #      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
-#      Red aún no tiene banco definitivo: lee dos veces 20 fechas por modo y exige que salgan iguales.
+#      Red, además, compara la IA de RED con la del Daily Red original (rooms/red/tests/ai).
 # No publica nada: las releases son otro workflow, a mano (release-room.yml).
 name: CI
 
@@ -118,13 +118,12 @@ jobs:
       - name: ROM de pruebas (-Debug)
         run: scripts/build.sh --room "${{ matrix.room }}" --debug
 
-      - name: 20 fechas por modo, dos veces (Red, sin banco definitivo todavía)
+      - name: IA de RED frente a la del Daily Red original
         if: matrix.room == 'red'
         working-directory: ${{ env.LEGACY }}
-        run: python3 tests/teams/test_fechas.py "$GITHUB_WORKSPACE/build/red/rom-debug.gba" "$GITHUB_WORKSPACE/build/red/rom-debug.elf" --con-partida 1
+        run: python3 tests/ai/test_ia.py "$GITHUB_WORKSPACE/build/red/rom-debug.gba" "$GITHUB_WORKSPACE/build/red/rom-debug.elf" --expansion pokeemerald-expansion
 
       - name: Banco dorado de equipos
-        if: matrix.room != 'red'
         working-directory: ${{ env.LEGACY }}
         env:
           COMPLETO: ${{ inputs.full }}
@@ -132,7 +131,9 @@ jobs:
           set -euo pipefail
           FULL=""
           if [ "${COMPLETO:-false}" = "true" ]; then FULL="--full"; fi
-          python3 tests/teams/test_golden.py "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.gba" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.elf" \
+          TEST=test_golden.py   # Red usa el mismo con su semilla y sus reglas
+          if [ "${{ matrix.room }}" = red ]; then TEST=test_banco.py; fi
+          python3 "tests/teams/$TEST" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.gba" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.elf" \
             --expansion pokeemerald-expansion --con-partida 2 $FULL
 
       - name: Falla si la ROM no era la de origen

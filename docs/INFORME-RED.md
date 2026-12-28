@@ -2,7 +2,7 @@
 
 28 de diciembre de 2026. Rama `red-motor-comun`, PR #11 en borrador.
 
-**Resultado:** Daily Red compila y se juega sobre el motor común, y es el mismo reto que el actual según los cuatro criterios de la simulación. No se ha publicado nada ni se ha tocado el lanzador, el ranking ni el banco dorado. Tus respuestas del 28 de diciembre ya están aplicadas. Antes de publicar falta el trabajo del lanzador y el banco definitivo.
+**Resultado:** Daily Red compila y se juega sobre el motor común, y es el mismo reto que el actual según los cuatro criterios de la simulación. RED decide como en el Red actual y ya tiene su banco dorado definitivo. No se ha publicado nada ni se ha tocado el lanzador o el ranking. Antes de publicar falta el trabajo del lanzador.
 
 ## Qué funciona
 
@@ -10,7 +10,8 @@
 |---|---|
 | Compilación desde cero, ROM normal y de pruebas | Bien |
 | Validadores de 3.ª gen, nombres, castellano y movimientos de Esmeralda | Los cuatro bien |
-| 20 fechas por modo (1–20 nov 2026), leídas dos veces de la ROM | Iguales. En una fecha por modo, la partida real da el mismo equipo que la lectura en lote |
+| Banco dorado definitivo | 365 fechas × 2 modos desde el 1 de noviembre de 2026, las mismas que Steven y Cintia. Leído entero dos veces de la ROM de pruebas compilada en limpio: idéntico. Las 730 fechas cumplen las reglas y coinciden con la simulación |
+| IA de RED | Decide lo mismo que la original en las 1.560 situaciones de la prueba de la CI |
 | Objetos y potenciadores de tipo frente a `elhortelanoo/dailyred` | Los mismos y en el mismo orden; los 21 legendarios también |
 | Equipo de RED | Idéntico al leído en combate de la ROM 0.2.3: especies, orden, objetos, movimientos, naturalezas, IV, EV y estadísticas |
 | Escena | La cima nevada funciona, con el mismo mapa que el Red actual. No ha hecho falta la sala del Campeón |
@@ -18,7 +19,7 @@
 | Partida ganada y perdida | Las dos llegan al final y dejan el estado correcto para el lanzador |
 | Steven y Cintia | Sus ROM salen byte a byte iguales que en `main` (`6d2d550d…` y `3dc2d8a4…`) |
 | Pack de prueba sin variantes | `verify-pack` lo da por válido, con los avisos del apartado «Pack y lanzador» |
-| CI | En verde en el commit `8f86698`: Red, Steven y Cintia. Muestra del banco dorado idéntica: Steven 20/20 y Cintia 22/22 fechas en cada modo. El trabajo de Red tarda 32 minutos; convendría repartirlo |
+| CI | Pendiente de la última pasada |
 
 Dos ajustes para que se comporte como el Red actual:
 
@@ -36,7 +37,7 @@ Dos ajustes para que se comporte como el Red actual:
 | Intentos medios | 12.26 | 12.25 | -0.02 | ≤ 40 | sí | 31.36 |
 | Agotan los 1000 intentos | 0.0000 % | 0.0000 % | +0.0000 puntos | ≤ 0,1 % | sí | 0.0000 % |
 
-La simulación da las mismas especies que las ROM reales: 40 de 40 equipos del Red nuevo y 10 de 10 del actual.
+La simulación da las mismas especies que las ROM reales: 730 de 730 equipos del Red nuevo y 10 de 10 del actual.
 
 Lo que compara es la elección de especies. Los movimientos cambian a propósito: antes salían de Rojo Fuego y ahora de Esmeralda. **El equipo de un mismo día no será el mismo** en el Red actual y en el nuevo, porque la numeración es distinta.
 
@@ -62,7 +63,6 @@ Del 1 al 251 coinciden todas. De las 135 de Hoenn solo coincide una (la 360, Wyn
 ## Qué no está hecho
 
 - **Lanzador:** leer cada día del historial con su versión. Es la tarea previa que ya marca el diseño para 7.10, y queda fuera de este encargo.
-- **Banco dorado definitivo de Red:** a la espera de que lo pidas.
 - **Prueba dentro del lanzador:** solo se ha probado en mGBA. No hay prueba en navegador ni en móvil.
 - **Dificultad real del combate:** la simulación mide los equipos, no cuántas partidas se ganan.
 
@@ -70,7 +70,7 @@ Del 1 al 251 coinciden todas. De las 135 de Hoenn solo coincide una (la 360, Wyn
 
 | Tema | Decisión |
 |---|---|
-| IA de RED | «Basic Trainer», las mismas tres reglas que en el Red actual |
+| IA de RED | La del Red actual, sobre la base «Basic Trainer» |
 | Sello | Red no lleva: el pack no declara variantes del rival |
 | Lanzador mínimo | 3.2.1 |
 | Presentación con retratos, «ENTRENADOR RED» y color `#d85a4a` | Se quedan |
@@ -78,29 +78,66 @@ Del 1 al 251 coinciden todas. De las 135 de Hoenn solo coincide una (la 360, Wyn
 | Excepción `portedFrom` | Se queda. Ahora es más estricta: el retrato tampoco puede cambiar |
 | Novedades | Las tres líneas acordadas |
 
-## IA: qué cambia frente al Red actual
+## IA: RED decide como en el Red actual
 
-**La básica es la que más se parece al original, pero no es idéntica.** En los dos motores los cambios de Pokémon van aparte de las tres reglas de la IA, así que he leído el código y además he hecho jugar a un jugador automático que pulsa botones al azar, con las mismas semillas en las tres ROM.
+La lógica de Rojo Fuego está en el motor común como módulo opcional, `engine/hooks/mods/firered_ai.py`: qué ataque usa, cuándo cambia de Pokémon y a quién saca, con sus fallos. Solo la activa Red. En el equipo de RED se mantiene «Basic Trainer» como base, pero en este combate decide el módulo.
 
-| | Red actual | IA básica | IA avanzada |
-|---|---:|---:|---:|
-| Combates | 24 | 23 | 20 |
-| Turnos | 407 | 406 | 388 |
-| Cambios voluntarios de RED | 4 | 0 | 42 |
-| Cambios por combate | 0,17 | 0 | 2,1 |
-| Pokémon de RED derrotados por combate | 1,29 | 1,61 | 1,40 |
+### Situaciones iguales
 
-Son pocos combates y el jugador es malo. Sirve para ver cuánto cambia RED de Pokémon, no para medir la dificultad.
+Las dos ROM, la publicada (0.2.3) y la nueva, resuelven las mismas situaciones: mismos equipos, PS, estados, características, clima, historial y números al azar. En cada una se comparan el cambio de Pokémon, el ataque, el sustituto, la puntuación de los cuatro ataques y cuántos números al azar se gastan.
 
-| Situación | Red actual | IA básica nueva |
+| Tanda | Situaciones | Cambios distintos | Ataques distintos | Sustitutos distintos |
+|---|---:|---:|---:|---:|
+| Al azar, la mitad con el equipo de RED | 4.000 | 0 | 1 (Deoxys) | 0 |
+| Casos fijos | 660 | 0 | 0 | 0 |
+
+Los casos fijos cubren cada motivo de cambio y los que lo impiden, con 24 tiradas de azar cada uno. Los números son los mismos en las dos ROM:
+
+| Caso | Cambia, de 24 |
+|---|---:|
+| Canto Mortal, último turno / queda uno | 24 / 0 |
+| Superguarda, sin ataque eficaz / con él | 24 / 0 |
+| Un compañero absorbe el agua, el fuego o la electricidad | 12 en cada uno |
+| Cura Natural, dormido / tras recibir un ataque / con poca vida | 19 / 24 / 0 |
+| Un compañero es inmune y tiene ataque eficaz | 12 |
+| Un compañero resiste y tiene ataque eficaz | 4 |
+| Ya tiene un ataque eficaz | 3 |
+| Características subidas, atrapado, Arraigo, Sombra Trampa, Trampa Arena, Imán, sin compañeros | 0 en todos |
+
+La elección tras una derrota se prueba con el equipo de RED ante diez rivales distintos y dos casos especiales: sin ataques eficaces y solo con ataques de estado. Siempre sale el mismo Pokémon que en el original.
+
+### Diferencias encontradas
+
+| Diferencia | Causa | Qué he hecho |
 |---|---|---|
-| Un compañero resiste tu último ataque y tiene un golpe supereficaz | Puede cambiar, si el que está en combate no tiene uno | **No cambia nunca** |
-| Ninguno de sus movimientos te afecta | Sin regla propia | **Cambia siempre que puede** |
-| Canto Mortal en el último turno | Cambia | Cambia |
-| Superguarda y no tiene golpe supereficaz | Suele cambiar | Cambia |
-| Sustituto cuando le derrotas a uno | Uno con golpe supereficaz, pero por un fallo del juego original prefiere al **más débil** a tus tipos | Uno con golpe supereficaz que **resista** tus tipos |
+| Al suponer tu habilidad, sorteaba una segunda que en 3.ª gen no existe (Kangaskhan, Vaporeon) | IA | Corregida |
+| Recordaba tu último ataque aunque RED ya hubiera actuado; el original lo olvida, y por eso cambia menos | IA | Corregida |
+| Si un Pokémon no podía actuar, seguía contando su ataque anterior | IA | Corregida |
+| Elegía sustituto sin saber qué ataque había derrotado al anterior | IA | Corregida |
+| Deoxys tiene la forma Ataque en Rojo Fuego y la Normal en el motor nuevo, con otras estadísticas | Datos del motor | Sin tocar |
+| Garra Rápida: el original sabe si se activará ese turno. El motor nuevo lo sortea más tarde, así que la IA usa su propia tirada, con la misma probabilidad | Mecánica del motor | Sin tocar |
+| El sustituto sale al acabar el turno; en Rojo Fuego, justo tras la derrota | Mecánica del motor | Sin tocar |
 
-Lo que se puede notar: RED ya no hace ese cambio defensivo ocasional, más o menos uno cada seis combates en la prueba, y elige mejor al sustituto. No he añadido código para imitar el original. La regla del cambio defensivo se podría recuperar solo para RED, si la echas en falta al jugar.
+No se han copiado el efecto de las medallas ni la Baya Enigma: en Daily Red no existen.
+
+### 200 combates automáticos por versión
+
+El jugador automático pulsa botones al azar. Los equipos no son los mismos en las dos ROM, porque cambian la numeración y los movimientos, así que aquí se comparan frecuencias.
+
+| | Red actual | Red nuevo |
+|---|---:|---:|
+| Turnos | 3.251 | 3.602 |
+| Cambios voluntarios de RED | 29 | 26 |
+| Combates con algún cambio voluntario | 29 | 25 |
+| Cambios forzados por el jugador (Rugido, Remolino) | 12 | 21 |
+| Sustitutos tras una derrota | 267 | 297 |
+
+| Sustituto elegido | Pikachu | Espeon | Snorlax | Venusaur | Charizard | Blastoise |
+|---|---:|---:|---:|---:|---:|---:|
+| Red actual | 3 | 68 | 63 | 49 | 47 | 37 |
+| Red nuevo | 4 | 75 | 74 | 44 | 48 | 52 |
+
+Esto mide el comportamiento, no la dificultad.
 
 
 ## Pack y lanzador
@@ -117,18 +154,16 @@ Para poder empaquetar y verificar una room recién portada he cambiado dos herra
 - `verify-pack.mjs` aplica la excepción `portedFrom` y convierte el punto 2 en aviso.
 - `package.sh` usa los nombres conocidos de Steven si el lanzador aún no tiene los del juego. La base es la misma, y el extractor falla si no coinciden con la ROM.
 
-**Aparte de Red:** `verify-pack` rechazaría también el próximo pack de Steven o de Cintia. Compara `engine.rooms`, el commit con el que se hizo el pack, que cambia en cada versión. Ya pasa en `main`; no lo he tocado.
+**Steven y Cintia:** `verify-pack` ya acepta que `engine.rooms`, el commit con el que se hace el pack, cambie entre versiones. El resto de campos sigue protegido. La CI lo prueba con los packs publicados de las dos, campo a campo.
 
 ## Cómo probar la ROM
 
-En `build/red/` de tu carpeta `hortelanos-rooms` hay cuatro ROM para abrir en mGBA, con el día 28 de diciembre ya puesto. Los equipos son los mismos con las dos IA:
+En `build/red/` de tu carpeta `hortelanos-rooms`, con el día 28 de diciembre ya puesto. **La buena es la IA original:**
 
-| Modo | IA básica (la elegida) | IA avanzada (solo para comparar) |
-|---|---|---|
-| Daily | `red-2026-12-28-daily-ia-basica.gba` | `red-2026-12-28-daily-ia-avanzada.gba` |
-| Llorón | `red-2026-12-28-lloron-ia-basica.gba` | `red-2026-12-28-lloron-ia-avanzada.gba` |
+- `red-2026-12-28-daily-ia-original.gba`
+- `red-2026-12-28-lloron-ia-original.gba`
 
-La IA avanzada solo existe en esas ROM locales; no está en el repositorio.
+Siguen ahí las cuatro anteriores (`-ia-basica` y `-ia-avanzada`) para comparar, con los mismos equipos.
 
 Sube las escaleras, habla con RED y juega. Al terminar, la pantalla se queda en negro: es lo normal, ahí el lanzador cierra la partida.
 
@@ -141,7 +176,9 @@ Para repetir las comprobaciones, en WSL:
 ```sh
 python3 rooms/red/tools/simular.py dailyred.gba.gz build/red/rom.gba        # la del Red actual y la nueva
 scripts/build.sh --room red --debug
-python3 rooms/red/_legacy/tests/teams/test_fechas.py build/red/rom-debug.gba build/red/rom-debug.elf
+cd rooms/red/_legacy
+python3 tests/teams/test_banco.py ../../../build/red/rom-debug.gba ../../../build/red/rom-debug.elf          # muestra; con --full, entero
+python3 tests/ai/test_ia.py ../../../build/red/rom-debug.gba ../../../build/red/rom-debug.elf --expansion pokeemerald-expansion
 ```
 
 ## Anexo: inventario de Daily Gold (solo lectura)
@@ -162,6 +199,6 @@ Lo que hará falta en 7.11:
 
 - **Generador:** tutores, los tres tutores de los iniciales de Kanto y movimientos huevo, como opción de la room. Decidido: tutores de Rojo Fuego/Verde Hoja y movimientos huevo.
 - **Rival:** naturalezas escritas a mano y un Typhlosion con Absorbe Fuego, que no es su habilidad normal. El README de Gold dice que las naturalezas no se pueden configurar, pero el código sí las fija.
-- **IA:** Gold retoca bastante la de Rojo Fuego (unas 470 líneas) y tiene pruebas propias en `tests/gold-ai.mjs` y `tests/eruption.mjs`. En el motor nuevo la IA es otra: hay que comprobar esos casos, no copiar el código.
+- **IA:** Gold retoca bastante la de Rojo Fuego (unas 470 líneas) y tiene pruebas propias en `tests/gold-ai.mjs` y `tests/eruption.mjs`. La base de Rojo Fuego ya está en el motor común (`firered_ai.py`); faltan esos retoques y comprobar sus casos.
 - **Suelo del modo llorón:** 2900, ya decidido.
 - **Numeración de Hoenn:** el mismo problema que en Red.
