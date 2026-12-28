@@ -16,7 +16,7 @@
 #include "pokemon.h"
 
 // SOLO ROM de pruebas (en la normal este archivo queda vacío): lote de equipos y volcado del rival para las rooms de
-// combate individual con reglas de 3.ª gen. Hoy lo usa Red; Steven y Cintia conservan su propia copia en _legacy.
+// combate individual con reglas de 3.ª gen. Hoy lo usan Red y Gold; Steven y Cintia conservan su propia copia en _legacy.
 
 // ---- Lote de equipos --------------------------------------------------------------------------------------------
 // Con gDailyMaxRomConfig.padding[1] == DAILYMAX_BATCH_MAGIC la ROM no sigue con la partida: genera `wins` equipos con las

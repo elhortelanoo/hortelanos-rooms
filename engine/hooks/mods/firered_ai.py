@@ -1,6 +1,8 @@
 """IA de Rojo Fuego en combates individuales contra entrenadores: qué ataque usa, cuándo cambia de Pokémon y a quién
 saca. Sustituye a la del motor en esos combates. Los fuentes están en firered_ai/ y solo entran en las rooms que lo
-activan, así que las demás no cambian ni un byte."""
+activan, así que las demás no cambian ni un byte.
+
+Una room puede retocarla con patch(), después de apply() (hoy, Gold)."""
 from __future__ import annotations
 
 import shutil
@@ -10,6 +12,19 @@ from ..common import Ctx, replace_once
 
 SOURCES = Path(__file__).resolve().parent / "firered_ai"
 FILES = {"fr_ai.c": "src", "fr_ai.h": "include", "fr_ai_data.h": "include", "fr_ai_scripts.s": "data"}
+
+
+def patch(ctx: Ctx, name: str, rows: list[tuple[str, str]]) -> None:
+    """Retoques de una room sobre su copia de un archivo de FILES. apply() deja siempre el original, así que cada cambio
+    tiene que encontrar su sitio exactamente una vez: si la IA común cambia, la compilación falla en vez de saltárselo."""
+    path = ctx.game / FILES[name] / name
+    text = path.read_text(encoding="utf-8")
+    for old, new in rows:
+        if text.count(old) != 1:
+            raise SystemExit(f"patch failed: {path}: {text.count(old)} veces: {old[:90]!r}")
+        text = text.replace(old, new)
+    path.write_text(text, encoding="utf-8")
+    print(f"  patched IA de {ctx.label} en {name}")
 
 
 def apply(ctx: Ctx) -> None:

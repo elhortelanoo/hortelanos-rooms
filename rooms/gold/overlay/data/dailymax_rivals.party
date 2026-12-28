@@ -1,0 +1,86 @@
+/*
+ *  EQUIPO DE GOLD, copiado de elhortelanoo/dailygold v0.1.18 (src/dailyred_boss.c): especies, orden, objetos,
+ *  movimientos, nivel 100, IV 31, EV, naturalezas y habilidades. Gyarados es variocolor.
+ *
+ *  Sexo: en Rojo Fuego sale de una fórmula (CreateNPCTrainerParty, entrenador masculino): todos machos y Ho-Oh, sin sexo.
+ *  Typhlosion lleva Mar Llamas, su única habilidad en 3.ª gen y la que tenía en combate en el Gold original.
+ *
+ *  Nombres en INGLÉS. Lo que se ve en pantalla: overlay/include/dailymax_texts.h y locale/es.
+ */
+
+=== TRAINER_HOL_ETHAN ===
+Name: GOLD
+Class: Champion Frlg
+Pic: Hol Ethan
+Gender: Male
+Music: Male
+Double Battle: No
+AI: Basic Trainer
+Mugshot: Blue
+
+Gyarados (M) @ Lum Berry
+Ability: Intimidate
+Serious Nature
+Level: 100
+Shiny: Yes
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Dragon Dance
+- Earthquake
+- Rock Slide
+- Waterfall
+
+Ampharos (M) @ Magnet
+Ability: Static
+Modest Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 SpA / 6 SpD
+- Thunderbolt
+- Ice Punch
+- Thunder Wave
+- Light Screen
+
+Heracross (M) @ Silver Powder
+Ability: Guts
+Jolly Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Megahorn
+- Brick Break
+- Rock Slide
+
+Umbreon (M) @ Leftovers
+Ability: Synchronize
+Careful Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- Wish
+- Protect
+- Toxic
+- Feint Attack
+
+Ho-Oh @ Sharp Beak
+Ability: Pressure
+Serious Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Atk / 6 Spe
+- Sacred Fire
+- Aerial Ace
+- Earthquake
+- Recover
+
+Typhlosion (M) @ Charcoal
+Ability: Blaze
+Timid Nature
+Level: 100
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Eruption
+- Fire Blast
+- Thunder Punch
+- Extrasensory

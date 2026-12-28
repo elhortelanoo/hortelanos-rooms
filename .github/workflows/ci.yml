@@ -3,7 +3,7 @@
 #   2. imprime el SHA-256 frente al de la release de origen (rooms/<id>/baseline.json); desde la capa B.3 es solo informativo;
 #   3. pasa las pruebas de la room (hoy, solo Cintia trae mecánicas Gen4 y reglas de equipos; Steven, solo el banco) y el banco dorado de equipos, por MUESTRA
 #      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
-#      Red, además, compara la IA de RED con la del Daily Red original (rooms/red/tests/ai).
+#      Red y Gold, además, comparan la IA de su rival con la del juego original (rooms/<id>/tests/ai).
 # No publica nada: las releases son otro workflow, a mano (release-room.yml).
 name: CI
 
@@ -49,7 +49,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        room: ${{ fromJSON(inputs.room && format('["{0}"]', inputs.room) || '["cintia","red","steven"]') }}
+        room: ${{ fromJSON(inputs.room && format('["{0}"]', inputs.room) || '["cintia","gold","red","steven"]') }}
     env:
       LEGACY: rooms/${{ matrix.room }}/_legacy
     steps:
@@ -73,7 +73,7 @@ jobs:
 
       - name: SHA-256 frente al de la release de origen (informativo desde la capa B.3)
         id: sha
-        if: hashFiles(format('rooms/{0}/baseline.json', matrix.room)) != ''   # Red no tiene: su ROM de origen es de otro motor
+        if: hashFiles(format('rooms/{0}/baseline.json', matrix.room)) != ''   # Red y Gold no tienen: su ROM de origen es de otro motor
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -118,10 +118,21 @@ jobs:
       - name: ROM de pruebas (-Debug)
         run: scripts/build.sh --room "${{ matrix.room }}" --debug
 
-      - name: IA de RED frente a la del Daily Red original
-        if: matrix.room == 'red'
+      - name: IA del rival frente a la del juego original
+        if: matrix.room == 'red' || matrix.room == 'gold'
         working-directory: ${{ env.LEGACY }}
-        run: python3 tests/ai/test_ia.py "$GITHUB_WORKSPACE/build/red/rom-debug.gba" "$GITHUB_WORKSPACE/build/red/rom-debug.elf" --expansion pokeemerald-expansion
+        run: python3 tests/ai/test_ia.py "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.gba" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.elf" --expansion pokeemerald-expansion
+
+      - name: Tutores y movimientos huevo de Rojo Fuego
+        if: matrix.room == 'gold'
+        run: |
+          set -euo pipefail
+          git init -q /tmp/pokefirered
+          git -C /tmp/pokefirered fetch -q --depth 1 https://github.com/pret/pokefirered.git "$FIRERED"
+          git -C /tmp/pokefirered checkout -q FETCH_HEAD
+          python3 rooms/gold/tools/frlg_extra.py /tmp/pokefirered "$LEGACY/pokeemerald-expansion" --check
+        env:
+          FIRERED: 037335f4c725d7c9aecdac87066f2002b4bd7e14
 
       - name: Banco dorado de equipos
         working-directory: ${{ env.LEGACY }}
@@ -131,8 +142,8 @@ jobs:
           set -euo pipefail
           FULL=""
           if [ "${COMPLETO:-false}" = "true" ]; then FULL="--full"; fi
-          TEST=test_golden.py   # Red usa el mismo con su semilla y sus reglas
-          if [ "${{ matrix.room }}" = red ]; then TEST=test_banco.py; fi
+          TEST=test_golden.py   # Red y Gold usan el mismo con su semilla y sus reglas
+          case "${{ matrix.room }}" in red|gold) TEST=test_banco.py ;; esac
           python3 "tests/teams/$TEST" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.gba" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.elf" \
             --expansion pokeemerald-expansion --con-partida 2 $FULL
 

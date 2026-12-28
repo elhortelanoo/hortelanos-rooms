@@ -198,7 +198,7 @@ python3 tests/ai/test_ia.py ../../../build/red/rom-debug.gba ../../../build/red/
 Lo que hará falta en 7.11:
 
 - **Generador:** tutores, los tres tutores de los iniciales de Kanto y movimientos huevo, como opción de la room. Decidido: tutores de Rojo Fuego/Verde Hoja y movimientos huevo.
-- **Rival:** naturalezas escritas a mano y un Typhlosion con Absorbe Fuego, que no es su habilidad normal. El README de Gold dice que las naturalezas no se pueden configurar, pero el código sí las fija.
+- **Rival:** naturalezas escritas a mano y un Typhlosion con Mar Llamas, su única habilidad en 3.ª gen. El README de Gold dice que las naturalezas no se pueden configurar, pero el código sí las fija.
 - **IA:** Gold retoca bastante la de Rojo Fuego (unas 470 líneas) y tiene pruebas propias en `tests/gold-ai.mjs` y `tests/eruption.mjs`. La base de Rojo Fuego ya está en el motor común (`firered_ai.py`); faltan esos retoques y comprobar sus casos.
 - **Suelo del modo llorón:** 2900, ya decidido.
 - **Numeración de Hoenn:** el mismo problema que en Red.
