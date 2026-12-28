@@ -13,6 +13,24 @@ from hooks.common import dm_name, replace_once  # noqa: E402
 from hooks.mods import firered_ai, single_rival  # noqa: E402
 
 ROOM_MAP = "MAP_DAILY_GOLD_ROOM"
+# El desempate de FrAi_ChooseMove, que en Gold decide Gold_PickMove.
+TIE_BREAK = """\
+    // Como el original: un nuevo máximo entra dos veces en la lista, así que pesa el doble en los empates.
+    bestScore = sAi.score[0];
+    best[0] = 0;
+    for (u32 i = 1; i < MAX_MON_MOVES; i++)
+    {
+        if (bestScore < sAi.score[i])
+        {
+            count = 1;
+            bestScore = sAi.score[i];
+            best[0] = i;
+        }
+        if (bestScore == sAi.score[i])
+            best[count++] = i;
+    }
+    return best[Random() % count];
+"""
 
 
 def gold_team(ctx: common.Ctx) -> None:
@@ -43,7 +61,6 @@ def gold_room(ctx: common.Ctx) -> None:
 
 def gold_ai_scripts(ctx: common.Ctx) -> None:
     """Guiones: inmunidades y estados que la IA de Rojo Fuego no miraba, Recuperación, Protección, Demolición y Estallido."""
-    path = ctx.game / "data/fr_ai_scripts.s"
     blocked = "\tif_status2 AI_TARGET, STATUS2_SUBSTITUTE, Score_Minus10\n\tif_side_affecting AI_TARGET, SIDE_STATUS_SAFEGUARD, Score_Minus10\n"
     rows = [
         ("\t.set MOVE_EXTREME_SPEED, 0xf5\n", "\t.set MOVE_EXTREME_SPEED, 0xf5\n\t.set MOVE_ERUPTION, 0x11c\n\t.set MOVE_HYPER_VOICE, 0x130\n"),
@@ -65,18 +82,11 @@ def gold_ai_scripts(ctx: common.Ctx) -> None:
          "AI_CV_Eruption_LowHpScoreDown1:\n\tscore -1\n\n"
          "AI_CV_Eruption_CheckType:\n"),
     ]
-    gold_patch(path, rows)
+    firered_ai.patch(ctx, "fr_ai_scripts.s", rows)
 
 
 def gold_ai_code(ctx: common.Ctx) -> None:
     """Código: estima el daño con las inmunidades que conoce y elige el ataque como GOLD (overlay/include/gold_ai.h)."""
-    path = ctx.game / "src/fr_ai.c"
-    text = path.read_text(encoding="utf-8")
-    start = text.find("    // Como el original: un nuevo máximo entra dos veces en la lista")
-    end = text.find("    return best[Random() % count];\n}\n", start)
-    if start < 0 or end < 0:
-        raise SystemExit("patch failed: fr_ai.c: no encuentro el desempate de FrAi_ChooseMove")
-    path.write_text(text[:start] + "    return Gold_PickMove(limitations);\n}\n" + text[end + len("    return best[Random() % count];\n}\n"):], encoding="utf-8")
     simulated = ("        CalcDamage(move, sAi.user, sAi.target);\n        TypeCalc(move, sAi.user, sAi.target);\n"
                  "        damage[i] = sAi.damage * sAi.simulatedRng[i] / 100;\n        if (damage[i] == 0)\n            damage[i] = 1;\n")
     faint = ("    CalcDamage(sAi.move, sAi.user, sAi.target);\n    TypeCalc(sAi.move, sAi.user, sAi.target);\n"
@@ -113,20 +123,10 @@ def gold_ai_code(ctx: common.Ctx) -> None:
         ("        if (gFrAiHistory.usedMoves[i] == MOVE_NONE)\n        {\n",
          "        if (gFrAiHistory.lastMoves[B_SIDE_PLAYER] == MOVE_NONE || gFrAiHistory.lastMoves[B_SIDE_PLAYER] == MOVE_UNAVAILABLE)\n"
          "            break;\n        if (gFrAiHistory.usedMoves[i] == MOVE_NONE)\n        {\n"),
+        (TIE_BREAK, "    return Gold_PickMove(limitations);\n"),
         ("    u8 best[MAX_MON_MOVES + 1];\n    u32 count = 1;\n    s32 bestScore;\n    u32 limitations", "    u32 limitations"),
     ]
-    gold_patch(path, rows)
-
-
-def gold_patch(path: pathlib.Path, rows: list[tuple[str, str]]) -> None:
-    """firered_ai deja siempre el archivo original: cada cambio tiene que encontrar su sitio, una sola vez."""
-    text = path.read_text(encoding="utf-8")
-    for old, new in rows:
-        if text.count(old) != 1:
-            raise SystemExit(f"patch failed: {path}: {text.count(old)} veces: {old[:90]!r}")
-        text = text.replace(old, new)
-    path.write_text(text, encoding="utf-8")
-    print(f"  patched IA de GOLD en {path.name}")
+    firered_ai.patch(ctx, "fr_ai.c", rows)
 
 
 def main() -> None:

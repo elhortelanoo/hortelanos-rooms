@@ -4,19 +4,19 @@
 
 **Resultado:** Daily Gold compila y se juega sobre el motor común, y GOLD decide como en el Gold actual. No se ha cambiado nada del motor ni de Red, Steven o Cintia. No se ha publicado nada.
 
-**Pendiente:** la PR #11 (Red) no está terminada. Cuando lo esté hay que traer sus cambios, resolver lo apuntado abajo y repetir todas las pruebas. Hasta entonces esta PR no está lista para revisar como definitiva.
+Antes de publicar falta lo mismo que en Red: subir el lanzador a la 3.2.1 y cambiar en él el protocolo de Gold, y leer cada día del historial con su versión.
 
 ## Qué funciona
 
 | Comprobación | Resultado |
 |---|---|
-| Compilación desde cero, ROM normal y de pruebas | @BUILD@ |
+| Compilación desde cero, ROM normal y de pruebas | Bien. La de pruebas sale igual byte a byte en dos compilaciones |
 | Validadores de 3.ª gen, nombres, castellano y movimientos de Esmeralda | Los cuatro bien |
-| IA de GOLD frente a la ROM publicada (0.1.18) | Iguales las 2.892 situaciones fijas y 600 al azar. @IA@ |
+| IA de GOLD frente a la ROM publicada (0.1.18) | Ninguna diferencia en 7.492 situaciones: 2.892 fijas y 4.600 al azar |
 | Equipo de GOLD, leído en combate en las dos ROM | Iguales especies, orden, movimientos, estadísticas, naturalezas, IV y EV. Objetos, los mismos |
 | Partida ganada (daily) y perdida (llorón) | Las dos llegan al final y dejan el estado correcto para el lanzador |
 | Banco dorado | @BANCO@ |
-| Pack de prueba | @PACK@ |
+| Pack de prueba | `verify-pack` lo da por válido, con los mismos avisos que el de Red: hace falta el lanzador 3.2.1 y cambiar el protocolo de Gold en el catálogo |
 | CI | @CI@ |
 
 ## Inventario: qué tiene Gold distinto de Red
@@ -38,26 +38,33 @@ Origen: `elhortelanoo/dailygold` 0.1.18 (commit `7914bf0`), una ROM de Rojo Fueg
 
 ## Qué necesita del motor
 
-Nada que haya obligado a cambiarlo: todo lo de Gold está en `rooms/gold/`. Lo que ya había y Gold usa: el generador con reglas por room, la IA de Rojo Fuego como módulo, el combate con un solo rival y los ganchos comunes.
+Casi nada: lo de Gold está en `rooms/gold/`. Usa lo que ya había: el generador con reglas por room, la IA de Rojo Fuego como módulo, el combate con un solo rival y los ganchos comunes.
 
-### Apuntado para el motor, sin tocar
+Lo que fui apuntando y cómo ha quedado tras traer los cambios de Red:
 
-| Qué | Por qué | Mientras tanto |
-|---|---|---|
-| Punto de extensión en `firered_ai` | Gold retoca la IA común; hoy lo hace cambiando el archivo ya copiado al juego | Los cambios exigen encontrar cada línea una sola vez: si la IA común cambia, la compilación falla y avisa |
-| `SHARED_FROM` admite una sola room | Gold comparte con Steven, pero las pruebas de IA, el banco y la simulación son como los de Red | Copias adaptadas en `rooms/gold` |
-| Cambiar el equipo de un rival y añadir un mapa | Red y Gold hacen lo mismo con dos funciones casi iguales | Cada una en su `hooks.py` |
-| Fondos de combate de Rojo Fuego | El motor no los trae: el de Lorelei se ve como el normal | Gold usa el de Glacia, el equivalente de hielo de Esmeralda |
-| Límite de procesos al compilar | `make` usa todos los núcleos | Gold acepta `JOBS=n`; las demás rooms, no |
-| `single_rival` | Su texto dice que solo lo usa Red | Falta actualizar el comentario |
-
-También faltan, y son archivos compartidos con Red, que los está cambiando ahora: añadir Gold a las rooms de la CI, con su prueba de IA y su banco, y mencionarlo en la documentación general.
+| Apuntado | Estado |
+|---|---|
+| Gold retoca la IA común y no había una forma prevista de hacerlo | **Resuelto:** `firered_ai.patch()`. Red no lo usa. Si la IA común cambia, la compilación de Gold falla y avisa |
+| La CI no conocía Gold | **Resuelto:** compila Gold y pasa su prueba de IA, su banco y la comprobación de tutores y huevos |
+| Comentarios del motor que decían «solo Red» | **Resuelto** |
+| Fondo de combate de Lorelei, que el motor no trae | **Decidido:** Gold usa el de Glacia, el de hielo de Esmeralda |
+| Cambiar el equipo del rival y añadir un mapa: Red y Gold tienen dos funciones casi iguales | **Pendiente:** unificarlo obliga a tocar `rooms/red` |
+| Prueba de IA, simulación y ROM de un día: copias adaptadas de las de Red | **Pendiente**, por lo mismo. La prueba de IA de Gold crea menos Pokémon por situación y va unas 6 veces más rápida; a Red le valdría |
+| Límite de procesos al compilar | Gold acepta `JOBS=n`; **pendiente** en las demás |
+| `release-room.yml` no ofrece Red ni Gold | Sin tocar, a propósito: no toca publicar |
 
 ## Simulación: ¿es el mismo reto?
 
 100.000 equipos por columna, con las semillas `dailyoro:` de días seguidos desde el 1 de enero de 2000.
 
-@SIM@
+| Medida | Gold actual, daily (2850) | Gold nuevo, daily (2850) | Diferencia | Criterio | ¿Cumple? | Gold nuevo, llorón (2900) |
+|---|---:|---:|---:|---|---|---:|
+| BST medio | 2924.50 | 2924.43 | -0.002 % | ±1 % | sí | 2967.57 |
+| Equipos con legendario | 12.512 % | 12.512 % | +0.000 puntos | ±0,5 puntos | sí | 12.527 % |
+| Intentos medios | 54.99 | 54.72 | -0.28 | ≤ 40 | NO | 101.57 |
+| Agotan los 1000 intentos | 0.0000 % | 0.0000 % | +0.0000 puntos | ≤ 0,1 % | sí | 0.0170 % |
+
+Las 730 fechas del banco dan en la simulación las mismas seis especies que en la ROM.
 
 **El criterio de intentos no se cumple, y no es por el porte:** el Gold actual tampoco lo cumple, porque su suelo de estadísticas es más alto que el de Red. Los intentos son las veces que el juego sortea seis Pokémon hasta llegar al suelo. En el peor día del primer año (843 intentos, en llorón) el arranque tarda unos 26 fotogramas más, 0,4 segundos. Lo he dejado así: bajarlos exigiría cambiar el suelo, es decir, el reto. En llorón, el 0,017 % de los equipos agota los 1000 intentos, dentro del límite.
 

@@ -1,5 +1,5 @@
 """Combate individual contra un solo rival: estilo SET fijo, sin tocar los objetos del equipo, clase del rival en los
-mensajes y volcado del rival en la ROM de pruebas. Hoy lo usa Red (Cintia lleva lo equivalente en su hooks.py)."""
+mensajes y volcado del rival en la ROM de pruebas. Hoy lo usan Red y Gold (Cintia lleva lo equivalente en su hooks.py)."""
 from __future__ import annotations
 
 import re
