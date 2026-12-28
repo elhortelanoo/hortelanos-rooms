@@ -17,7 +17,7 @@
 | Música | En combate suena la de campeón de Rojo Fuego (`mus_rg_vs_champion`) |
 | Partida ganada y perdida | Las dos llegan al final y dejan el estado correcto para el lanzador |
 | Steven y Cintia | Sus ROM salen byte a byte iguales que en `main` (`6d2d550d…` y `3dc2d8a4…`) |
-| CI | CI_PENDIENTE |
+| CI | En verde en el commit `8f86698`: Red, Steven y Cintia. Muestra del banco dorado idéntica: Steven 20/20 y Cintia 22/22 fechas en cada modo. El trabajo de Red tarda 32 minutos; convendría repartirlo |
 
 Dos ajustes para que se comporte como el Red actual:
 
