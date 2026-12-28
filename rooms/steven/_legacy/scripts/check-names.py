@@ -169,7 +169,7 @@ def main() -> int:
     party_text = rd(tree_party) if tree_party.exists() else rd(ROOT / "overlay/data/dailymax_rivals.party")
     rivals = g3.parse_party(party_text)
     rival_items = set()
-    for trainer in ("TRAINER_HOL_STEVEN", "TRAINER_HOL_MAY", "TRAINER_HOL_WALLY"):
+    for trainer in g3.RIVALS:
         for mon in rivals.get(trainer, []):
             if mon["item"]:
                 rival_items.add(g3.name_to_const("ITEM_", mon["item"]))
@@ -185,7 +185,7 @@ def main() -> int:
     # TODOS los Pokémon, movimientos, habilidades y objetos de los equipos rivales: existen, son de 3.ª gen
     # y tienen nombre oficial en castellano (los de movimientos/habilidades/especies ya están en las tablas de arriba).
     nriv = Counter()
-    for trainer in ("TRAINER_HOL_STEVEN", "TRAINER_HOL_MAY", "TRAINER_HOL_WALLY"):
+    for trainer in g3.RIVALS:
         for mon in rivals.get(trainer, []):
             ids = [("ESPECIE", spec, c_spec, g3.name_to_const("SPECIES_", mon["species"]))]
             if mon["ability"]:
@@ -203,7 +203,7 @@ def main() -> int:
                     fail(f"RIVALES {trainer} {mon['species']}: {cat} {sym} sin nombre")
     if SAMPLE:
         print(chr(10)+"RIVALES comprobados:", dict(nriv))
-        for trainer in ("TRAINER_HOL_STEVEN", "TRAINER_HOL_MAY", "TRAINER_HOL_WALLY"):
+        for trainer in g3.RIVALS:
             for mon in rivals.get(trainer, []):
                 if mon["item"]:
                     n = c_item.get(g3.name_to_const("ITEM_", mon["item"]))

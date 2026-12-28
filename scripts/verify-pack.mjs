@@ -4,11 +4,12 @@
 //
 //   node scripts/verify-pack.mjs <carpeta-del-lanzador> <zip> <versión>
 import { execFileSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { changedFields } from './pack-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const [launcherArg, zip, version] = process.argv.slice(2);
@@ -43,6 +44,15 @@ try {
     web = { ...web, version: needed };
   }
 
+  // Una room portada desde otro motor (pack.portedFrom en su room.json: el protocolo publicado) cambia de protocolo, ROM y
+  // modos a propósito. Mientras el catálogo diga el protocolo antiguo, publish-pack la rechaza: se avisa y se sigue.
+  const portedFrom = readdirSync(join(ROOT, 'rooms')).map((r) => json(join(ROOT, 'rooms', r, 'room.json')).pack)
+    .find((p) => p.id === manifest.id)?.portedFrom;
+  if (portedFrom && catalogGame.protocolId === portedFrom) {
+    warnings.push(`El catálogo declara ${portedFrom} para ${manifest.id} y el pack trae ${manifest.protocolId}: publish-pack lo rechazará hasta que se cambie en el lanzador.`);
+    catalogGame.protocolId = manifest.protocolId;
+  }
+
   const current = json(join(launcher, catalogGame.packPath, 'game.manifest.json'));
   const result = checkPack({
     catalogGame, launcher: web, currentVersion: current.contentVersion, tagVersion: version,
@@ -51,16 +61,9 @@ try {
   errors.push(...result.errors);
   warnings.push(...result.warnings);
 
-  // v2 añade campos y no quita ninguno: lo del pack publicado hoy sigue igual (salvo versión y lanzador mínimo).
-  const keep = (before, after, path) => {
-    if (path === 'contentVersion' || path === 'compat.minLauncherVersion') return;
-    if (before && typeof before === 'object' && !Array.isArray(before)) {
-      for (const [k, v] of Object.entries(before)) keep(v, after?.[k], path ? `${path}.${k}` : k);
-    } else if (JSON.stringify(before) !== JSON.stringify(after)) {
-      errors.push(`Cambia o falta un campo del pack publicado: ${path} (${JSON.stringify(before)} -> ${JSON.stringify(after)}).`);
-    }
-  };
-  keep(current, manifest, '');
+  // v2 añade campos y no quita ninguno: lo del pack publicado hoy sigue igual, salvo lo que dice pack-fields.mjs.
+  const ported = portedFrom && current.protocolId === portedFrom ? ['protocolId', 'rom', 'compat.runnerAdapters'] : [];
+  errors.push(...changedFields(current, manifest, ported));
 
   // Una variante reservada lleva las dos cosas: oculta en la tarjeta y con su logro.
   for (const v of manifest.rival?.variants ?? []) {

@@ -8,6 +8,7 @@ import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { changedFields } from '../scripts/pack-fields.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const launcher = resolve(process.env.LAUNCHER_DIR ?? join(ROOT, 'build', 'launcher'));
@@ -17,21 +18,53 @@ const { validate } = await import(pathToFileURL(join(launcher, 'scripts', 'json-
 const schema = json(join(ROOT, 'docs', 'pack-v2.schema.json'));
 assert.deepEqual(schema, json(join(launcher, 'docs', 'pack-v2.schema.json')), 'docs/pack-v2.schema.json no es el del lanzador');
 
+const checkedNext = [];
 const work = mkdtempSync(join(tmpdir(), 'pack-manifest-'));
 try {
   for (const room of readdirSync(join(ROOT, 'rooms'))) {
     const out = join(work, `${room}.json`);
-    execFileSync('python3', [join(ROOT, 'scripts', 'gen-room-config.py'), room, '--manifest', out, '--version', '9.9.9'], { stdio: 'pipe' });
+    execFileSync('python3', [join(ROOT, 'scripts', 'gen-room-config.py'), room, '--manifest', out, '--version', '9.9.9', '--rooms-commit', 'fedcba987654'], { stdio: 'pipe' });
     const manifest = json(out);
     assert.deepEqual(validate(schema, manifest), [], `${room}: no cumple el esquema`);
     const before = json(join(launcher, 'games', manifest.id, 'game.manifest.json'));
     for (const key of Object.keys(before)) assert.ok(key in manifest, `${room}: falta ${key}`);
-    for (const key of ['id', 'name', 'protocolId', 'rom', 'client', 'modes']) {
-      assert.deepEqual(manifest[key], before[key], `${room}: cambia ${key}`);
+    // Una room portada desde otro motor (pack.portedFrom: su protocolo publicado) cambia de protocolo, ROM y modos a
+    // propósito; el juego, la semilla, el rival, el retrato y las claves del progreso guardado no pueden cambiar.
+    const portedFrom = json(join(ROOT, 'rooms', room, 'room.json')).pack.portedFrom;
+    if (portedFrom && before.protocolId === portedFrom) {
+      for (const key of ['id', 'name', 'client']) assert.deepEqual(manifest[key], before[key], `${room}: cambia ${key}`);
+    } else {
+      for (const key of ['id', 'name', 'protocolId', 'rom', 'client', 'modes']) {
+        assert.deepEqual(manifest[key], before[key], `${room}: cambia ${key}`);
+      }
     }
-    for (const v of manifest.rival.variants) assert.equal(v.hideOnCard === true, Boolean(v.achievement), `${room}: variante ${v.id}: hideOnCard y achievement van juntos`);
+    for (const v of manifest.rival?.variants ?? []) assert.equal(v.hideOnCard === true, Boolean(v.achievement), `${room}: variante ${v.id}: hideOnCard y achievement van juntos`);
+    // La siguiente versión de un pack publicado (scripts/pack-fields.mjs): otro commit en engine.rooms vale; tocar o
+    // quitar cualquier otro campo, no.
+    if (before.engine) {
+      const next = structuredClone(before);
+      next.contentVersion = '9.9.9';
+      next.engine.rooms = 'fedcba987654';
+      assert.deepEqual(changedFields(before, next), [], `${room}: engine.rooms tiene que poder cambiar`);
+      const leaves = (o, path = []) => Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' && !Array.isArray(v) ? leaves(v, [...path, k]) : [[...path, k]]));
+      for (const path of leaves(before)) {
+        const name = path.join('.');
+        const change = (value) => {
+          const copy = structuredClone(before);
+          const parent = path.slice(0, -1).reduce((o, k) => o[k], copy);
+          if (value === undefined) delete parent[path.at(-1)];
+          else parent[path.at(-1)] = value;
+          return changedFields(before, copy).length;
+        };
+        assert.equal(change(undefined), 1, `${room}: se puede quitar ${name}`);
+        if (!['contentVersion', 'compat.minLauncherVersion', 'engine.rooms'].includes(name)) assert.equal(change('otro valor'), 1, `${room}: se puede cambiar ${name}`);
+      }
+      assert.deepEqual(changedFields(before, { ...manifest, contentVersion: '9.9.9' }), [], `${room}: el próximo pack cambia un campo publicado`);
+      checkedNext.push(room);
+    }
     console.log(`OK manifiesto v2 de ${manifest.id}`);
   }
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
+for (const room of ['steven', 'cintia']) assert.ok(checkedNext.includes(room), `${room}: su pack publicado no trae engine y no se ha comprobado`);

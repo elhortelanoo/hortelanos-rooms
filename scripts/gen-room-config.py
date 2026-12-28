@@ -23,8 +23,9 @@ room.json (bloque "team"):
   debugLoseSeeds                    DAILYMAX_DEBUG_SEED_*: semillas del equipo de derrota rápida (solo ROM -Debug)
 
 room.json (bloque "pack"): id, name, modes, bossLabel, seedPrefix, minLauncherVersion, speciesMax, turnCountOffset,
-opponentParties, accent y rivalVariants (tal cual van a rival.variants; una variante reservada lleva hideOnCard y
-achievement, siempre los dos a la vez).
+opponentParties, accent, rivalVariants (opcional: sin ella el pack no lleva «rival» y no hay sello; tal cual van a
+rival.variants; una variante reservada lleva hideOnCard y achievement, siempre los dos a la vez) y titleAsset (opcional:
+ruta del retrato dentro del pack; por defecto, assets/maximo.png).
 """
 from __future__ import annotations
 
@@ -180,7 +181,7 @@ def manifest(room: str, data: dict, version: str, rooms_commit: str | None) -> d
             "statsKey": f"hortelano:{pid}:stats",
             "seedPrefix": pack["seedPrefix"],
             "bossLabel": pack["bossLabel"],
-            "titleAsset": "assets/maximo.png",
+            "titleAsset": pack.get("titleAsset", "assets/maximo.png"),
             "mutedKey": f"hortelano:{pid}:muted",
         },
         "archive": {
@@ -192,7 +193,8 @@ def manifest(room: str, data: dict, version: str, rooms_commit: str | None) -> d
         },
         "engine": engine,
         "battle": {"turnCountOffset": pack["turnCountOffset"], "opponentParties": pack["opponentParties"]},
-        "rival": {"variants": pack["rivalVariants"]},
+        # El esquema no admite una lista vacía: un juego sin variantes no lleva el bloque.
+        **({"rival": {"variants": pack["rivalVariants"]}} if pack.get("rivalVariants") else {}),
         # Sin bossImage ni hofRoom: el lanzador usa los suyos para estos juegos.
         "ui": {"accent": pack["accent"]},
         "rules": {
