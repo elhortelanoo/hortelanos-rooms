@@ -63,6 +63,17 @@ if [ "$ROOM_LANG" = en ]; then
   for g in fonts types battle_interface interface party_menu summary_screen/tiles.png; do rm -rf "${LEGACY:?}/overlay/graphics/$g"; done
   if [ -d "$EN/graphics" ]; then cp -a "$EN/graphics/." "$LEGACY/overlay/graphics/"; fi
   cp -f "$EN/dailymax_texts.h" "$LEGACY/overlay/include/dailymax_texts.h"
+  # Las pruebas de mecánicas comprueban mensajes del juego (MESSAGE): los mismos, en el idioma de esta ROM. Todos tienen que estar.
+  python3 - "$LEGACY/overlay/test" "$EN/test_messages.json" <<'PY'
+import json, re, sys
+from pathlib import Path
+table = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8")) if Path(sys.argv[2]).is_file() else {}
+for f in sorted(Path(sys.argv[1]).glob("*.c")):
+    text = f.read_text(encoding="utf-8")
+    new = re.sub(r'MESSAGE\("([^"]*)"\)', lambda m: f'MESSAGE("{table[m.group(1)]}")', text)
+    if new != text:
+        f.write_text(new, encoding="utf-8", newline="\n")
+PY
 fi
 # Ganchos: engine/hooks/ (común, gen3/gen4 y mods/) y los de la room (rooms/<id>/hooks.py) con el nombre que
 # espera apply-dailymaximo.sh. Se borra antes lo copiado para que un módulo quitado de engine/ no se quede.
