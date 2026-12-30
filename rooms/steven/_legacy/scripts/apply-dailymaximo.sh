@@ -53,8 +53,8 @@ fi
 
 PY="${PYTHON:-python3}"
 
-# 1) Traducción primero.
-if [[ -f "$ROOT/locale/es/SOURCE.json" ]]; then
+# 1) Traducción primero (la ROM inglesa, ROOM_LANG=en, se queda con los textos originales de la expansion).
+if [[ "${ROOM_LANG:-es}" = es && -f "$ROOT/locale/es/SOURCE.json" ]]; then
   PYTHON="$PY" bash "$ROOT/scripts/apply-locale.sh"
 fi
 

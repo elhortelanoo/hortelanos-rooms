@@ -30,6 +30,8 @@ done
 [[ "$ROOM_LANG" =~ ^(es|en)$ ]] || { echo "Idioma no válido: $ROOM_LANG (es o en)" >&2; exit 2; }
 export ROOM_LANG   # lo leen stage-engine.sh, los scripts de la room y sus ganchos
 LEGACY="$ROOT/rooms/$ROOM/_legacy"
+# Con _legacy versionado (sin SHARED_FROM en room.env), la inglesa se compila en una copia aparte (stage-engine.sh).
+if [ "$ROOM_LANG" = en ] && ! grep -q '^SHARED_FROM=' "$ROOT/rooms/$ROOM/room.env"; then LEGACY="$ROOT/rooms/$ROOM/_legacy-en"; fi
 [ -f "$ROOT/rooms/$ROOM/room.json" ] || { echo "No existe rooms/$ROOM/room.json (la room no está trasladada o el id es otro)." >&2; exit 1; }
 HAS_EN=0; [ -d "$ROOT/rooms/$ROOM/locale/en" ] && HAS_EN=1
 [ "$ROOM_LANG" = es ] || [ "$HAS_EN" = 1 ] || { echo "La room $ROOM no tiene inglés (rooms/$ROOM/locale/en)." >&2; exit 1; }

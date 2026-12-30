@@ -1,3 +1,5 @@
 /build/
 /dist/
 __pycache__/
+# copia para compilar en inglés las rooms con _legacy versionado (scripts/stage-engine.sh)
+/rooms/*/_legacy-en/
