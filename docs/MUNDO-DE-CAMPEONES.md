@@ -4,8 +4,8 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 
 | Paso | Estado |
 |---|---|
-| 1. Que compile sin daily | Compila y arranca en los dos idiomas. **Pendiente del visto bueno de Javier** |
-| 2. Arranque y reglas de 4.ª generación | Sin empezar |
+| 1. Que compile sin daily | Compila y arranca en los dos idiomas. Visto bueno de Javier |
+| 2. Arranque y reglas de 4.ª generación | Hecho |
 | 3. 16 campeones | Sin empezar |
 | 4. Menús | Sin empezar |
 | 5. Español e inglés | Sin empezar |
@@ -42,3 +42,18 @@ Jugado en el emulador (mGBA), con las dos ROM: introducción, portada, selecció
 
 ![ROM española](img/campeones/paso1-es.png)
 ![ROM inglesa](img/campeones/paso1-en.png)
+
+CI de este paso ([ejecución](https://github.com/elhortelanoo/hortelanos-rooms/actions/runs/52844180310)): los cuatro dailies en verde en los dos idiomas, con el banco dorado por muestra.
+
+## Paso 2: arranque y reglas de 4.ª generación
+
+- Tras el copyright se pasa directo al menú.
+- Reglas de 4.ª generación de Daily Cintia (`gen4.py`) y los arreglos generales de `engine/hooks/mods/`. No lleva nada que sea solo de Cintia ni que mire si hay daily.
+- Los equipos están en un solo archivo, `rooms/campeones/overlay/data/equipos.party`, copiado del documento de equipos. Para cambiar uno se edita ese archivo y nada más.
+- Todos llevan las mismas banderas de IA que Daily Cintia. El estilo de combate es siempre SET.
+- `check-campeones.py` se ejecuta en cada compilación. Lee la ROM ya hecha y la compara con ese archivo dato a dato: especie, sexo, objeto, habilidad, naturaleza, EV, IV, ataques, tipo de Poder Oculto y dificultad. Compara también las habilidades y la Roca del Rey con las de Platino. No limita los ataques a los de Platino.
+- **Añadido que no estaba en el encargo:** amistad 255 para todos. Sin ella, Retribución pega con potencia 1.
+
+Resultado: los 13 equipos que ya tienen personaje salen idénticos en las dos ROM. Blanca, Débora y Helio entran en el paso 3.
+
+![Paso 2, inglés arriba y español abajo](img/campeones/paso2.png)

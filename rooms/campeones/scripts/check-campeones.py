@@ -30,6 +30,7 @@ PROBE = f"""#include "global.h"
 #include "data.h"
 #include "battle_ai_main.h"
 #include "constants/battle_ai.h"
+#include "constants/difficulty.h"
 #include "constants/trainers.h"
 #include "constants/opponents.h"
 #include "constants/items.h"
@@ -38,7 +39,9 @@ PROBE = f"""#include "global.h"
 #include "constants/species.h"
 #include "constants/pokemon.h"
 const unsigned int gLayout[] = {{ sizeof(struct TrainerMon), {", ".join(f"offsetof(struct TrainerMon, {f})" for f in FIELDS)},
-    sizeof(enum Move), sizeof(struct Trainer), offsetof(struct Trainer, party), TRAINERS_COUNT }};
+    sizeof(enum Move), sizeof(struct Trainer), offsetof(struct Trainer, party), TRAINERS_COUNT, DIFFICULTY_NORMAL, offsetof(struct Trainer, aiFlags) }};
+const unsigned long long gAi[] = {{ AI_FLAG_BASIC_TRAINER | AI_FLAG_OMNISCIENT | AI_FLAG_SMART_SWITCHING | AI_FLAG_SMART_MON_CHOICES
+    | AI_FLAG_PP_STALL_PREVENTION | AI_FLAG_RANDOMIZE_SWITCHIN | AI_FLAG_PREDICTION }};
 const struct TrainerMon gBitsNature = {{ .nature = -1 }};
 const struct TrainerMon gBitsGender = {{ .gender = -1 }};
 const struct Trainer gBitsSize = {{ .partySize = -1 }};
@@ -88,11 +91,12 @@ def main() -> None:
     obj = compile_probe(game, "const unsigned int gIds[] = {" + ", ".join(want_ids) + "};\n"
                         "const unsigned int gWant[] = {" + ", ".join(names) + "};\n")
     u32 = lambda raw: struct.unpack(f"<{len(raw) // 4}I", raw)
-    size, *off, move_size, tsize, off_party, count = u32(abil.symbol_bytes(obj, "gLayout"))
+    size, *off, move_size, tsize, off_party, count, normal, off_ai = u32(abil.symbol_bytes(obj, "gLayout"))
     off = dict(zip(FIELDS, off))
     nature, gender, psize = (bits(abil.symbol_bytes(obj, s)) for s in ("gBitsNature", "gBitsGender", "gBitsSize"))
     ids, want = u32(abil.symbol_bytes(obj, "gIds")), iter(u32(abil.symbol_bytes(obj, "gWant")))
     trainers = abil.symbol_bytes(elf, "gTrainers")
+    ai = abil.symbol_bytes(obj, "gAi")   # la dificultad de Daily Cintia
     refs = json.loads(abil.REFERENCE.read_text(encoding="utf-8"))
     half = lambda raw, at: struct.unpack_from("<H", raw, at)[0]
 
@@ -100,13 +104,13 @@ def main() -> None:
     for (name, team), tid in zip(teams.items(), ids):
         for diff in range(len(trainers) // (tsize * count)):
             raw = trainers[(diff * count + tid) * tsize:][:tsize]
-            if diff and not any(raw):
-                continue
-            if diff:
+            if diff != normal and any(raw):
                 errors.append(f"{name}: tiene otro equipo en la dificultad {diff}")
-        raw = trainers[tid * tsize:][:tsize]
+        raw = trainers[(normal * count + tid) * tsize:][:tsize]
         if (int.from_bytes(raw, "little") >> psize[0]) & psize[1] != 6:
             errors.append(f"{name}: no lleva seis Pokémon")
+        if raw[off_ai:off_ai + 8] != ai:
+            errors.append(f"{name}: no lleva la dificultad de Daily Cintia")
         ptr = struct.unpack_from("<I", raw, off_party)[0] - 0x08000000
         for i, mon in enumerate(team.mons):
             raw = rom[ptr + i * size:][:size]
@@ -124,7 +128,7 @@ def main() -> None:
             }
             exp = {
                 "especie": species, "objeto": item, "habilidad": ability, "nivel": 100, "amistad": 255,
-                "naturaleza": nat, "sexo": {"": 0, "M": 1, "F": 2}[mon.gender], "ataques": moves,
+                "naturaleza": nat, "sexo": {"": 3, "M": 1, "F": 2}[mon.gender], "ataques": moves,
                 "IV": [mon.ivs[s] for s in STAT_ORDER], "EV": [mon.evs[s] for s in equipos.STATS],
             }
             mons += 1
