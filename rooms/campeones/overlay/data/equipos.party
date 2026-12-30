@@ -278,16 +278,16 @@ EVs: 4 HP / 252 Atk / 252 Spe
 - Stone Edge
 - Night Slash
 
-Togekiss @ Life Orb
-Ability: Serene Grace
-Timid Nature
-EVs: 252 SpA / 4 SpD / 252 Spe
-- Air Slash
-- Aura Sphere
-- Fire Blast
-- Thunder Wave
+Umbreon @ Leftovers
+Ability: Synchronize
+Careful Nature
+EVs: 252 HP / 4 Def / 252 SpD
+- Wish
+- Protect
+- Curse
+- Payback
 
-Ho-Oh @ Leftovers
+Ho-Oh @ Lum Berry
 Ability: Pressure
 Adamant Nature
 EVs: 216 HP / 180 Atk / 112 Spe
@@ -619,14 +619,15 @@ EVs: 252 HP / 4 Def / 252 SpD
 - Roost
 - Toxic
 
-Ludicolo @ Life Orb
-Ability: Swift Swim
-Modest Nature
-EVs: 60 HP / 252 SpA / 196 Spe
-- Rain Dance
-- Surf
-- Grass Knot
-- Ice Beam
+Raichu @ Life Orb
+Ability: Static
+Timid Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Nasty Plot
+- Thunderbolt
+- Hidden Power [Ice]
+- Focus Blast
 
 Swellow @ Flame Orb
 Ability: Guts

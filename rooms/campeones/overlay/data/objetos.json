@@ -70,5 +70,21 @@
  "RINDO_BERRY": {
   "name": "BAYA TAMAR",
   "description": "Debilita un golpe\nsupereficaz de\ntipo Planta."
+ },
+ "FULL_RESTORE": {
+  "name": "RESTAU. TODO",
+  "description": "Cura del todo los\nPS y el estado de\nun Pokémon."
+ },
+ "REVIVE": {
+  "name": "REVIVIR",
+  "description": "Revive a un\nPokémon con la\nmitad de sus PS."
+ },
+ "MAX_REVIVE": {
+  "name": "MÁX. REVIVIR",
+  "description": "Revive a un\nPokémon con todos\nsus PS."
+ },
+ "MAX_ELIXIR": {
+  "name": "ELIXIR MÁX.",
+  "description": "Restaura los PP\nde todos los\nataques."
  }
 }

@@ -137,7 +137,7 @@
    "en": "Congratulations, {STR_VAR_1}!\\pYou and your POKéMON will be remembered in the HALL OF FAME!"
   },
   "start_quit": {
-   "es": "sText_MenuQuit[] = _(\"SALIR\")",
+   "es": "sText_MenuQuit[] = _(\"AL MENÚ\")",
    "en": "sText_MenuQuit[] = _(\"QUIT\")"
   },
   "inc_quit": {
@@ -232,5 +232,109 @@
     "en": "Menu map: author pending"
    }
   ]
- ]
+ ],
+ "_motor": {
+  "src/option_menu.c": [
+   [
+    "gText_Option[]             = _(\"OPTION\")",
+    "gText_Option[]             = _(\"OPCIONES\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}BAJA\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}MID\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}MEDIA\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}FAST\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}ALTA\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}ON\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}SÍ\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}OFF\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}NO\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}SHIFT\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}CAMBIO\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}SET\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}MANTENER\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}STEREO\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}ESTÉREO\")"
+   ],
+   [
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}TYPE\")",
+    "{COLOR GREEN}{SHADOW LIGHT_GREEN}TIPO\")"
+   ],
+   [
+    "= COMPOUND_STRING(\"TEXT SPEED\")",
+    "= COMPOUND_STRING(\"VEL. TEXTO\")"
+   ],
+   [
+    "= COMPOUND_STRING(\"BATTLE SCENE\")",
+    "= COMPOUND_STRING(\"ANIMACIÓN\")"
+   ],
+   [
+    "= COMPOUND_STRING(\"BATTLE STYLE\")",
+    "= COMPOUND_STRING(\"ESTILO\")"
+   ],
+   [
+    "= COMPOUND_STRING(\"SOUND\")",
+    "= COMPOUND_STRING(\"SONIDO\")"
+   ],
+   [
+    "= COMPOUND_STRING(\"BUTTON MODE\")",
+    "= COMPOUND_STRING(\"BOTONES\")"
+   ],
+   [
+    "= COMPOUND_STRING(\"FRAME\")",
+    "= COMPOUND_STRING(\"MARCO\")"
+   ],
+   [
+    "= COMPOUND_STRING(\"CANCEL\")",
+    "= COMPOUND_STRING(\"SALIR\")"
+   ]
+  ],
+  "src/strings.c": [
+   [
+    "gText_TheField[] = _(\"the field\")",
+    "gText_TheField[] = _(\"la sala\")"
+   ],
+   [
+    "[POCKET_ITEMS]      = COMPOUND_STRING(\"ITEMS\")",
+    "[POCKET_ITEMS]      = COMPOUND_STRING(\"OBJETOS\")"
+   ],
+   [
+    "[POCKET_TM_HM]      = COMPOUND_STRING(\"TMs & HMs\")",
+    "[POCKET_TM_HM]      = COMPOUND_STRING(\"MT y MO\")"
+   ],
+   [
+    "[POCKET_BERRIES]    = COMPOUND_STRING(\"BERRIES\")",
+    "[POCKET_BERRIES]    = COMPOUND_STRING(\"BAYAS\")"
+   ],
+   [
+    "[POCKET_KEY_ITEMS]  = COMPOUND_STRING(\"KEY ITEMS\")",
+    "[POCKET_KEY_ITEMS]  = COMPOUND_STRING(\"OBJ. CLAVE\")"
+   ],
+   [
+    ".\\nConseguido en {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}\\ncon {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.\");\n",
+    ".\\nRecibido en {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}\\ncon {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.\");\n"
+   ]
+  ],
+  "src/data/region_map/region_map_sections.json": [
+   [
+    "\"name\": \"PALLET TOWN\"",
+    "\"name\": \"PUEBLO PALETA\""
+   ]
+  ]
+ }
 }
