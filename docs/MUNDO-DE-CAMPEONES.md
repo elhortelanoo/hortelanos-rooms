@@ -1,6 +1,6 @@
 # Mundo de Campeones: avance
 
-Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hall of Legends, de [amoi-builds](https://github.com/amoi-builds/halloflegends), con su permiso. Rama `mundo-de-campeones`, desde `bd7efc0`.
+Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hall of Legends, de [amoi-builds](https://github.com/amoi-builds/halloflegends). Rama `mundo-de-campeones`, desde `bd7efc0`.
 
 | Paso | Estado |
 |---|---|
