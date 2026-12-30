@@ -25,7 +25,7 @@ import locale_guard  # noqa: E402
 
 abil = engine_data.abil
 FIELDS = ("nickname", "ev", "iv", "moves", "species", "heldItem", "ability", "lvl", "friendship")
-STAT_ORDER = ("HP", "Atk", "Def", "Spe", "SpA", "SpD")   # orden del motor en TRAINER_PARTY_EVS/IVS
+STAT_ORDER = ("HP", "Atk", "Def", "Spe", "SpA", "SpD")   # orden de los bits de IV en el motor (los EV van en el de equipos.STATS)
 PROBE = f"""#include "global.h"
 #include "data.h"
 #include "battle_ai_main.h"
@@ -125,7 +125,7 @@ def main() -> None:
             exp = {
                 "especie": species, "objeto": item, "habilidad": ability, "nivel": 100, "amistad": 255,
                 "naturaleza": nat, "sexo": {"": 0, "M": 1, "F": 2}[mon.gender], "ataques": moves,
-                "IV": [mon.ivs[s] for s in STAT_ORDER], "EV": [mon.evs[s] for s in STAT_ORDER],
+                "IV": [mon.ivs[s] for s in STAT_ORDER], "EV": [mon.evs[s] for s in equipos.STATS],
             }
             mons += 1
             errors += [f"{name} {mon.species}: {k}: la ROM lleva {got[k]} y el archivo {exp[k]}" for k in exp if got[k] != exp[k]]
