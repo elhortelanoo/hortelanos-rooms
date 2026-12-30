@@ -157,3 +157,7 @@ CI del commit `5b64db1` ([ejecución](https://github.com/elhortelanoo/hortelanos
 - Ganada la Liga, la puerta del Campeón se abre y se entra andando al Hall de la Fama. Antes el juego te llevaba solo.
 - Música y fondo de combate: los que tenía cada una de las cinco salas de Kanto.
 - `ROOMS`, en `salas.py`, es la tabla de salas: mapa y casillas de rivales y Pokémon. El paso 3 sale de ella.
+- Las salas van en un grupo de mapas propio. En el de Kanto, la del Campeón era la número 127, que el motor reserva, y su puerta no llevaba a ella.
+- Seis Ligas ganadas de principio a fin, Hall de la Fama incluido: los tres formatos en los dos idiomas. Las juega un jugador automático con el rival a 1 PS.
+
+![Las cinco salas en el juego: individual (al entrar y ante la puerta abierta) y múltiple](img/campeones/parte2-salas-sinnoh.png)
