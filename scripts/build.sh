@@ -9,6 +9,8 @@
 #             Sale en build/<id>/rom-debug.gba y rom-debug.elf; la normal no se toca.
 #   --clean   regenera el árbol de la expansion desde cero. Al cambiar de idioma se regenera siempre.
 #
+# Una room con KIND=free en su room.env no es un daily: no tiene semilla, dailymax_texts.h ni ROM de pruebas (--debug).
+#
 # Salida en build/<id>/: rom.gba (o rom-debug.gba), el .elf, charmap.txt, BUILD-INFO.txt (versión, compilador, SHA-256).
 # Hoy las rooms trasladadas compilan con su motor propio (rooms/<id>/_legacy/scripts/*); este script solo
 # lo orquesta, así que el ROM sale exactamente como antes. Pide arm-none-eabi-gcc del base.lock en el PATH.
@@ -22,7 +24,7 @@ while [ $# -gt 0 ]; do
     --lang) ROOM_LANG="${2:?--lang necesita es o en}"; shift 2 ;;
     --debug) DEBUG=1; shift ;;
     --clean) CLEAN=1; shift ;;
-    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
     *) echo "Opción desconocida: $1" >&2; exit 2 ;;
   esac
 done
@@ -33,6 +35,9 @@ LEGACY="$ROOT/rooms/$ROOM/_legacy"
 # Con _legacy versionado (sin SHARED_FROM en room.env), la inglesa se compila en una copia aparte (stage-engine.sh).
 if [ "$ROOM_LANG" = en ] && ! grep -q '^SHARED_FROM=' "$ROOT/rooms/$ROOM/room.env"; then LEGACY="$ROOT/rooms/$ROOM/_legacy-en"; fi
 [ -f "$ROOT/rooms/$ROOM/room.json" ] || { echo "No existe rooms/$ROOM/room.json (la room no está trasladada o el id es otro)." >&2; exit 1; }
+KIND="$(tr -d '\r' < "$ROOT/rooms/$ROOM/room.env" | sed -n 's/^KIND=//p')"; KIND="${KIND:-daily}"
+[[ "$KIND" =~ ^(daily|free)$ ]] || { echo "KIND no válido en rooms/$ROOM/room.env: $KIND (daily o free)" >&2; exit 1; }
+[ "$KIND" = daily ] || [ "$DEBUG" = 0 ] || { echo "La room $ROOM es libre (KIND=free): no tiene ROM de pruebas (--debug)." >&2; exit 1; }
 HAS_EN=0; [ -d "$ROOT/rooms/$ROOM/locale/en" ] && HAS_EN=1
 [ "$ROOM_LANG" = es ] || [ "$HAS_EN" = 1 ] || { echo "La room $ROOM no tiene inglés (rooms/$ROOM/locale/en)." >&2; exit 1; }
 
@@ -59,11 +64,13 @@ if [ "$CLEAN" = 1 ] || [ ! -d "$GAME" ]; then
   if [ "$HAS_EN" = 1 ]; then echo "$ROOM_LANG" > "$MARK"; fi
 fi
 
+if [ "$KIND" = daily ]; then
 H="$GAME/include/constants/dailymaximo.h"
 set_debug() { sed -i "s/^#define DAILYMAX_DEBUG [01]/#define DAILYMAX_DEBUG $1/" "$H"; }
 trap 'set_debug 0 2>/dev/null || true' EXIT
 set_debug "$DEBUG"
 grep -q "^#define DAILYMAX_DEBUG $DEBUG" "$H" || { echo "No se pudo fijar DAILYMAX_DEBUG $DEBUG" >&2; exit 1; }
+fi
 HOL_PLAY=1 scripts/build.sh
 
 OUT="$ROOT/build/$ROOM"; mkdir -p "$OUT"

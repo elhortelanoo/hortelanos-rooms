@@ -8,6 +8,8 @@
 # letras en español (si la room necesita su versión inglesa, está en rooms/<id>/locale/en/graphics/). Una room con _legacy
 # versionado no se toca: la inglesa se prepara en rooms/<id>/_legacy-en/, una copia que no se versiona y se rehace cada vez.
 #
+# Con KIND=free en room.env la room no es un daily: no se genera daily_rules.c ni se pide dailymax_texts.h.
+#
 # Lo copiado no se versiona dentro de _legacy (lo ignora su .gitignore): la fuente es engine/. Se sobrescribe
 # en cada compilación, así que un cambio en engine/ llega siempre. Un archivo propio de la room (que no está
 # en engine/) nunca se toca. Para cambiar algo común, se edita engine/ (los scripts de fetch-* regeneran
@@ -20,6 +22,7 @@ ROOM="${1:?uso: stage-engine.sh <id>}"
 LEGACY="$ROOT/rooms/$ROOM/_legacy"
 ROOM_LANG="${ROOM_LANG:-es}"
 GEN=3
+KIND=daily
 VALIDATORS=""
 SHARED_FROM=""
 SHARED_FILES=""
@@ -58,10 +61,11 @@ cp -a "$ROOT/engine/locale/es/." "$LEGACY/locale/es/"
 cp -a "$ROOT/engine/overlay/graphics/." "$LEGACY/overlay/graphics/"
 if [ "$ROOM_LANG" = en ]; then
   EN="$ROOT/rooms/$ROOM/locale/en"
-  [ -f "$EN/dailymax_texts.h" ] || { echo "Falta rooms/$ROOM/locale/en/dailymax_texts.h" >&2; exit 1; }
+  [ "$KIND" = free ] || [ -f "$EN/dailymax_texts.h" ] || { echo "Falta rooms/$ROOM/locale/en/dailymax_texts.h" >&2; exit 1; }
   # De summary_screen solo lleva letras tiles.png; lo demás es diseño.
   for g in fonts types battle_interface interface party_menu summary_screen/tiles.png; do rm -rf "${LEGACY:?}/overlay/graphics/$g"; done
   if [ -d "$EN/graphics" ]; then cp -a "$EN/graphics/." "$LEGACY/overlay/graphics/"; fi
+  if [ "$KIND" != free ]; then
   cp -f "$EN/dailymax_texts.h" "$LEGACY/overlay/include/dailymax_texts.h"
   # Las pruebas de mecánicas comprueban mensajes del juego (MESSAGE): los mismos, en el idioma de esta ROM. Todos tienen que estar.
   python3 - "$LEGACY/overlay/test" "$EN/test_messages.json" <<'PY'
@@ -74,6 +78,7 @@ for f in sorted(Path(sys.argv[1]).glob("*.c")):
     if new != text:
         f.write_text(new, encoding="utf-8", newline="\n")
 PY
+  fi
 fi
 # Ganchos: engine/hooks/ (común, gen3/gen4 y mods/) y los de la room (rooms/<id>/hooks.py) con el nombre que
 # espera apply-dailymaximo.sh. Se borra antes lo copiado para que un módulo quitado de engine/ no se quede.
@@ -83,7 +88,7 @@ cp -a "$ROOT/engine/hooks/." "$LEGACY/scripts/hooks/"
 [ -f "$ROOT/rooms/$ROOM/hooks.py" ] || { echo "Falta rooms/$ROOM/hooks.py" >&2; exit 1; }
 cp -f "$ROOT/rooms/$ROOM/hooks.py" "$LEGACY/scripts/patch-dailymaximo-hooks.py"
 # Reglas del generador de equipos de la room (gDailyRules): overlay/src/daily_rules.c desde rooms/<id>/room.json.
-python3 "$ROOT/scripts/gen-room-config.py" "$ROOM" "$LEGACY/overlay/src/daily_rules.c"
+[ "$KIND" = free ] || python3 "$ROOT/scripts/gen-room-config.py" "$ROOM" "$LEGACY/overlay/src/daily_rules.c"
 # Validadores: locale_guard.py (común) y los de VALIDATORS de room.env, con los nombres que espera su build.sh.
 cp -f "$ROOT/engine/validators/locale_guard.py" "$LEGACY/scripts/locale_guard.py"
 declare -A VALIDATOR_FILE=(

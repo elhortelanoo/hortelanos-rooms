@@ -22,6 +22,7 @@ const checkedNext = [];
 const work = mkdtempSync(join(tmpdir(), 'pack-manifest-'));
 try {
   for (const room of readdirSync(join(ROOT, 'rooms'))) {
+    if (json(join(ROOT, 'rooms', room, 'room.json')).kind === 'free') continue; // no es un daily: ni semilla ni protocolo
     const out = join(work, `${room}.json`);
     execFileSync('python3', [join(ROOT, 'scripts', 'gen-room-config.py'), room, '--manifest', out, '--version', '9.9.9', '--rooms-commit', 'fedcba987654'], { stdio: 'pipe' });
     const manifest = json(out);
