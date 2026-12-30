@@ -941,11 +941,7 @@ static void PrintCenter(void)
 {
     FillWindowPixelBuffer(WIN_CENTER, PIXEL_FILL(0));
     if (sSelect->stage == STAGE_CONFIRM)
-    {
-        PrintCentered(WIN_CENTER, sText_VS, IsLeague() ? 16 : 24, sColor_Gold);
-        if (IsLeague())
-            PrintCentered(WIN_CENTER, sText_FiveInARow, 34, sColor_Light);
-    }
+        PrintCentered(WIN_CENTER, sText_VS, 24, sColor_Gold);
     CopyWindowToVram(WIN_CENTER, COPYWIN_FULL);
 }
 

@@ -7,7 +7,7 @@ Pokémon y todo su contenido son © Nintendo, Creatures Inc. y GAME FREAK inc.
 
 Base del juego
 --------------
-- Hall of Legends, de amoi-builds, con su permiso:
+- Hall of Legends, de amoi-builds:
   https://github.com/amoi-builds/halloflegends
 - pokeemerald-expansion, de Rom Hacking Hideout (RHH) y sus colaboradores
   (commit 8fb02c6): https://github.com/rh-hideout/pokeemerald-expansion

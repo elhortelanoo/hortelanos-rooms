@@ -687,15 +687,14 @@ EVs: 252 HP / 252 Def / 4 SpD
 - Rest
 - Sleep Talk
 
-Magneton @ Choice Scarf
-Ability: Magnet Pull
-Naive Nature
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 Atk / 252 SpA / 252 Spe
-- Thunderbolt
-- Hidden Power [Ice]
-- Flash Cannon
-- Explosion
+Azumarill (M) @ Choice Band
+Ability: Huge Power
+Adamant Nature
+EVs: 152 HP / 252 Atk / 104 Spe
+- Waterfall
+- Aqua Jet
+- Return
+- Ice Punch
 
 Gallade (M) @ Focus Sash
 Ability: Steadfast

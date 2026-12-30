@@ -87,10 +87,6 @@
   "es": "ALTO MANDO",
   "en": "ELITE FOUR"
  },
- "FiveInARow": {
-  "es": "Cinco seguidos",
-  "en": "Five in a row"
- },
  "AlreadyPicked": {
   "es": " ya está en tu bando",
   "en": " is already picked"
@@ -158,8 +154,8 @@
     "en": "Based on HALL OF LEGENDS"
    },
    {
-    "es": "de amoi-builds, con su permiso.",
-    "en": "by amoi-builds, with permission."
+    "es": "de amoi-builds.",
+    "en": "by amoi-builds."
    }
   ],
   [

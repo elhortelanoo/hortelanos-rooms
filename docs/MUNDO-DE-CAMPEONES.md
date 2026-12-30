@@ -59,11 +59,11 @@ Resultado: los 16 equipos, más el de Helio para el Arcade, salen idénticos en 
 
 ![Paso 2, inglés arriba y español abajo](img/campeones/paso2.png)
 
-### Cambios de equipos del 30/12/2026
+### Cambios de equipos del 30 y 31/12/2026
 
-El archivo `equipos.party` se saca con un script del documento de Javier (versión de las 23:30) y se comparan los 16 equipos, no solo los que cambian.
+El archivo `equipos.party` se saca con un script del documento de Javier (versión del 31/12/2026) y se comparan los 16 equipos, no solo los que cambian.
 
-- Pokémon nuevos: Machamp (Azul), Rhyperior (Giovanni), Umbreon (Gold), Magnezone y Weavile (Silver), Swampert y Sharpedo (Plubio), Salamence y Raichu (Aura), Dusclops (Blasco), Tangrowth y Froslass (Maya).
+- Pokémon nuevos: Machamp (Azul), Rhyperior (Giovanni), Umbreon (Gold), Magnezone y Weavile (Silver), Swampert y Sharpedo (Plubio), Salamence y Raichu (Aura), Dusclops y Azumarill (Blasco), Tangrowth y Froslass (Maya).
 - Tríos nuevos: Giovanni, Silver, Débora, Steven, Plubio, Aura, Maya y Helio.
 - Dentro de un equipo no se repite objeto. Entre los dos compañeros del formato múltiple, sí: probado en el emulador.
 - **Mineral Evolutivo (Dusclops): funciona.** Mismo golpe, con y sin el objeto, cinco veces cada uno: el especial baja de 166 a 109 de media y el físico de 87 a 61 (sin contar un golpe crítico). Son unas defensas ×1,5. En la ficha sale como «MINERAL EVOLUTIVO». Su descripción está en castellano en la ROM, pero ninguna pantalla del juego la enseña.
