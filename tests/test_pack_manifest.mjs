@@ -18,14 +18,27 @@ const { validate } = await import(pathToFileURL(join(launcher, 'scripts', 'json-
 const schema = json(join(ROOT, 'docs', 'pack-v2.schema.json'));
 assert.deepEqual(schema, json(join(launcher, 'docs', 'pack-v2.schema.json')), 'docs/pack-v2.schema.json no es el del lanzador');
 
+const freeSchema = json(join(ROOT, 'docs', 'pack-v2-free.schema.json'));
+
 const checkedNext = [];
 const work = mkdtempSync(join(tmpdir(), 'pack-manifest-'));
 try {
   for (const room of readdirSync(join(ROOT, 'rooms'))) {
-    if (json(join(ROOT, 'rooms', room, 'room.json')).kind === 'free') continue; // no es un daily: ni semilla ni protocolo
+    const free = json(join(ROOT, 'rooms', room, 'room.json')).kind === 'free';
     const out = join(work, `${room}.json`);
     execFileSync('python3', [join(ROOT, 'scripts', 'gen-room-config.py'), room, '--manifest', out, '--version', '9.9.9', '--rooms-commit', 'fedcba987654'], { stdio: 'pipe' });
     const manifest = json(out);
+    if (free) { // no es un daily: ni semilla ni protocolo, y su propio esquema
+      assert.deepEqual(validate(freeSchema, manifest), [], `${room}: no cumple el esquema de los juegos libres`);
+      assert.notDeepEqual(validate(schema, manifest), [], `${room}: un juego libre no puede pasar por un daily`);
+      for (const key of ['protocolId', 'client', 'modes', 'archive']) {
+        assert.notDeepEqual(validate(freeSchema, { ...manifest, [key]: {} }), [], `${room}: un juego libre no lleva ${key}`);
+      }
+      console.log(`OK manifiesto libre de ${manifest.id}`);
+      continue;
+    }
+    assert.notDeepEqual(validate(freeSchema, manifest), [], `${room}: un daily no puede pasar por un juego libre`);
+    assert.notDeepEqual(validate(schema, { ...manifest, kind: 'free' }), [], `${room}: un daily no admite kind`);
     assert.deepEqual(validate(schema, manifest), [], `${room}: no cumple el esquema`);
     const before = json(join(launcher, 'games', manifest.id, 'game.manifest.json'));
     for (const key of Object.keys(before)) assert.ok(key in manifest, `${room}: falta ${key}`);

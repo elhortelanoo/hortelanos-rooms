@@ -28,17 +28,55 @@ LEGACY="$ROOT/rooms/$ROOM/_legacy"
 BUILD="${BUILD_DIR:-$ROOT/build/$ROOM}"
 GAME="${GAME_DIR:-$LEGACY/pokeemerald-expansion}"
 ID="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["pack"]["id"])' "$ROOT/rooms/$ROOM/room.json")"
+KIND="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8")).get("kind", "daily"))' "$ROOT/rooms/$ROOM/room.json")"
 HAS_EN=0; [ -d "$ROOT/rooms/$ROOM/locale/en" ] && HAS_EN=1
 if [ "$HAS_EN" = 1 ]; then
   for f in rom-en.gba rom-en.elf charmap-en.txt; do
     [ -f "$BUILD/$f" ] || { echo "Falta $BUILD/$f (compila antes: scripts/build.sh --room $ROOM --lang en)" >&2; exit 1; }
   done
 fi
+OUT="$ROOT/dist/$ID"; STAGING="$OUT/staging"; WORK="$OUT/work"
+
+make_zip() {
+python3 - "$STAGING" "$OUT" "$ID" <<'PY'
+import hashlib, sys, zipfile
+from pathlib import Path
+staging, out, ident = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+upload = out / f"{ident}-content.zip"
+# Zip reproducible: orden fijo, fecha fija, game.manifest.json en la raíz.
+with zipfile.ZipFile(upload, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    for f in sorted(staging.rglob("*")):
+        if f.is_file():
+            info = zipfile.ZipInfo(f.relative_to(staging).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, f.read_bytes())
+line = f"{hashlib.sha256(upload.read_bytes()).hexdigest()}  {upload.name}"
+(out / "SHA256SUMS").write_text(line + "\n", encoding="utf-8", newline="\n")
+print(line)
+PY
+}
+
+# Un juego libre solo lleva las dos ROM, sus créditos y el manifiesto: ni símbolos, ni nombres, ni retrato, ni novedades.
+if [ "$KIND" = free ]; then
+  for f in "$BUILD/rom.gba" "$BUILD/rom-en.gba" "$ROOT/rooms/$ROOM/content/licenses.txt"; do
+    [ -f "$f" ] || { echo "Falta $f (compila antes en los dos idiomas: scripts/build.sh --room $ROOM [--lang en])" >&2; exit 1; }
+  done
+  rm -rf "$OUT"; mkdir -p "$STAGING/rom"
+  gzip -9 -n -c "$BUILD/rom.gba" > "$STAGING/rom/$ID.gba.gz"
+  gzip -9 -n -c "$BUILD/rom-en.gba" > "$STAGING/rom/$ID-en.gba.gz"
+  cp "$ROOT/rooms/$ROOM/content/licenses.txt" "$STAGING/licenses.txt"
+  COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD 2>/dev/null || true)"
+  python3 "$ROOT/scripts/gen-room-config.py" "$ROOM" --manifest "$STAGING/game.manifest.json" --version "$VERSION" \
+    ${COMMIT:+--rooms-commit "$COMMIT"}
+  make_zip
+  echo "Pack listo en $OUT"
+  exit 0
+fi
 for f in "$BUILD/rom.gba" "$BUILD/rom.elf" "$BUILD/charmap.txt" "$LEGACY/web/game/maximo.png" "$LEGACY/content/licenses.txt"; do
   [ -f "$f" ] || { echo "Falta $f (compila antes: scripts/build.sh --room $ROOM)" >&2; exit 1; }
 done
 
-OUT="$ROOT/dist/$ID"; STAGING="$OUT/staging"; WORK="$OUT/work"
 rm -rf "$OUT"
 mkdir -p "$STAGING/rom" "$STAGING/assets" "$STAGING/archive" "$WORK"
 
@@ -68,22 +106,6 @@ COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD 2>/dev/null || true)"
 python3 "$ROOT/scripts/gen-room-config.py" "$ROOM" --manifest "$STAGING/game.manifest.json" --version "$VERSION" \
   ${COMMIT:+--rooms-commit "$COMMIT"}
 
-python3 - "$STAGING" "$OUT" "$ID" <<'PY'
-import hashlib, sys, zipfile
-from pathlib import Path
-staging, out, ident = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
-upload = out / f"{ident}-content.zip"
-# Zip reproducible: orden fijo, fecha fija, game.manifest.json en la raíz.
-with zipfile.ZipFile(upload, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-    for f in sorted(staging.rglob("*")):
-        if f.is_file():
-            info = zipfile.ZipInfo(f.relative_to(staging).as_posix(), date_time=(2026, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            info.external_attr = 0o644 << 16
-            z.writestr(info, f.read_bytes())
-line = f"{hashlib.sha256(upload.read_bytes()).hexdigest()}  {upload.name}"
-(out / "SHA256SUMS").write_text(line + "\n", encoding="utf-8", newline="\n")
-print(line)
-PY
+make_zip
 rm -rf "$WORK"
 echo "Pack listo en $OUT"

@@ -172,6 +172,8 @@ def outside_menus(ctx: common.Ctx) -> None:
         for key, value in table["_fuera"].items():
             path = {"start": "src/start_menu.c", "msg": "src/battle_message.c", "inc": "data/scripts/hall_of_legends.inc"}.get(key.split("_")[0])
             replace_once(ctx.game / path if path else hol, value["en"], value["es"], f"texto {key}")
+        # Sale en la ficha de cada Pokémon («Conseguido en...»).
+        replace_once(ctx.game / "src/data/region_map/region_map_sections.json", '"name": "PALLET TOWN"', '"name": "PUEBLO PALETA"', "pueblo")
     hol = ctx.game / "src/hall_of_legends.c"
     replace_once(hol, '        StringAppend(gStringVar1, COMPOUND_STRING(" and "));\n        StringAppend(gStringVar1, gHoLCharacters[gHoLRun.players[1]].name);\n',
                  "        HoL_AppendAndName(gStringVar1, gHoLRun.players[1]);\n", "result names")
