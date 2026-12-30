@@ -103,14 +103,14 @@ Un combate por formato: individual, doble y múltiple.
 
 ## Pruebas finales
 
-ROM del commit `5b64db1`, compiladas desde cero en WSL con GCC 14.2.1:
+ROM del commit `0934179`, compiladas desde cero en WSL con GCC 14.2.1:
 
 | ROM | SHA-256 |
 |---|---|
-| Español | `431b90e5a64c8441f263db3ea3ff9e0ccc9a9e3cf35c1ff8c2412735ca5b36b3` |
-| Inglés | `fb7fca11a98d52f78e75a46b4f0b764d1e9a74ff0ff6ce2130529a8e05663018` |
+| Español | `beed52d0bbc5d6117ce4ce22fd37bce9211ece0d38c5ed25761c4560c1745236` |
+| Inglés | `6b3f5e132cfe17b7f06b69686351c54b32f73982b1813476e9af882cb401f365` |
 
-**Los cuatro dailies, recompilados desde cero en los dos idiomas con ese mismo commit, salen idénticos** a los del paso 1.
+**Los cuatro dailies, recompilados desde cero en los dos idiomas con el commit `5b64db1`, salen idénticos** a los del paso 1.
 
 Jugado en el emulador (libmgba, sin ventana) por un jugador automático. **Para acabar los combates se tocan los PS:** en las victorias el rival queda a 1 PS y los nuestros se curan; en las derrotas, al revés. Prueba que el juego funciona, no lo difícil que es.
 
@@ -127,3 +127,9 @@ Comprobado leyendo la ROM, sin jugarlo: equipos completos (17 de 17, con el tipo
 Sin comprobar: consola real, la dificultad jugando de verdad y el launcher.
 
 CI del commit `5b64db1` ([ejecución](https://github.com/elhortelanoo/hortelanos-rooms/actions/runs/52853541269)): todo en verde. Los cuatro dailies, con el banco dorado por muestra, y este juego, en los dos idiomas.
+
+### Retoques del 31/12/2026 (`0934179`)
+
+- Blasco lleva Azumarill en lugar de Magneton. Jugados cuatro combates individuales con su equipo nuevo, como jugador y como rival.
+- Antes de la Liga solo pone «VS». En los créditos se quita «con su permiso».
+- Las demás pruebas de arriba son de antes de estos retoques. Los dailies no se han recompilado: no se ha tocado nada fuera de `rooms/campeones` y `docs`.
