@@ -92,14 +92,14 @@ EVs: 4 HP / 252 SpA / 252 Spe
 - Focus Blast
 - Shadow Ball
 
-Rhydon (M) @ Custap Berry
-Ability: Rock Head
+Machamp (M) @ Focus Sash
+Ability: No Guard
 Adamant Nature
-EVs: 136 HP / 36 Atk / 252 SpD / 84 Spe
-- Stealth Rock
-- Earthquake
-- Rock Blast
-- Megahorn
+EVs: 204 HP / 252 Atk / 52 Spe
+- Dynamic Punch
+- Payback
+- Bullet Punch
+- Stone Edge
 
 Arcanine (M) @ Flame Plate
 Ability: Intimidate
@@ -130,7 +130,7 @@ EVs: 252 HP / 252 Def / 4 SpA
 
 /* Giovanni */
 === TRAINER_HOL_GIOVANNI ===
-Múltiple: Persian, Nidoking, Rhydon
+Múltiple: Persian, Nidoking, Rhyperior
 
 Persian (M) @ Life Orb
 Ability: Technician
@@ -178,14 +178,14 @@ EVs: 4 HP / 252 SpA / 252 Spe
 - Earth Power
 - Ice Beam
 
-Rhydon (M) @ Custap Berry
-Ability: Rock Head
+Rhyperior (M) @ Leftovers
+Ability: Solid Rock
 Adamant Nature
-EVs: 136 HP / 36 Atk / 252 SpD / 84 Spe
+EVs: 136 HP / 208 Atk / 164 Spe
 - Substitute
 - Earthquake
-- Rock Blast
-- Megahorn
+- Stone Edge
+- Ice Punch
 
 /* Lance */
 === TRAINER_HOL_LANCE ===
@@ -308,26 +308,26 @@ EVs: 252 SpA / 4 SpD / 252 Spe
 
 /* Silver */
 === TRAINER_HOL_SILVER ===
-Múltiple: Feraligatr, Crobat, Sneasel
+Múltiple: Feraligatr, Crobat, Weavile
 
-Sneasel (M) @ Focus Sash
-Ability: Inner Focus
+Weavile (M) @ Expert Belt
+Ability: Pressure
 Jolly Nature
 EVs: 252 Atk / 4 SpD / 252 Spe
-- Fake Out
 - Pursuit
-- Ice Punch
+- Ice Shard
 - Low Kick
+- Night Slash
 
-Magneton @ Choice Scarf
+Magnezone @ Leftovers
 Ability: Magnet Pull
-Naive Nature
-IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
-EVs: 4 Atk / 252 SpA / 252 Spe
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Magnet Rise
 - Thunderbolt
-- Hidden Power [Ice]
-- Flash Cannon
-- Explosion
+- Hidden Power [Fire]
+- Thunder Wave
 
 Gengar (M) @ Life Orb
 Ability: Levitate
@@ -375,7 +375,7 @@ Jolly Nature
 EVs: 40 HP / 252 Atk / 216 Spe
 - Return
 - Earthquake
-- Heal Bell
+- Rollout
 - Milk Drink
 
 Blissey (F) @ Leftovers
@@ -425,7 +425,7 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 
 /* Débora */
 === TRAINER_HOL_CLAIR ===
-Múltiple: Kingdra, Dragonite, Garchomp
+Múltiple: Kingdra, Dragonite, Flygon
 
 Garchomp (F) @ Haban Berry
 Ability: Sand Veil
@@ -483,7 +483,7 @@ EVs: 252 SpA / 4 SpD / 252 Spe
 
 /* Steven */
 === TRAINER_HOL_STEVEN ===
-Múltiple: Metagross, Skarmory, Aggron
+Múltiple: Skarmory, Metagross, Cradily
 
 Skarmory (M) @ Shed Shell
 Ability: Keen Eye
@@ -541,7 +541,7 @@ EVs: 252 HP / 252 Atk / 4 SpD
 
 /* Plubio */
 === TRAINER_HOL_WALLACE ===
-Múltiple: Milotic, Ludicolo, Whiscash
+Múltiple: Milotic, Ludicolo, Swampert
 
 Wailord (M) @ Choice Scarf
 Ability: Water Veil
@@ -561,7 +561,7 @@ EVs: 244 HP / 100 Def / 164 SpD
 - Toxic Spikes
 - Sludge Bomb
 
-Ludicolo (M) @ Damp Rock
+Ludicolo (M) @ Life Orb
 Ability: Swift Swim
 Modest Nature
 EVs: 60 HP / 252 SpA / 196 Spe
@@ -570,23 +570,23 @@ EVs: 60 HP / 252 SpA / 196 Spe
 - Grass Knot
 - Ice Beam
 
-Whiscash (M) @ Life Orb
-Ability: Anticipation
+Swampert (M) @ Rindo Berry
+Ability: Torrent
 Adamant Nature
-EVs: 4 HP / 252 Atk / 252 Spe
-- Dragon Dance
-- Waterfall
+EVs: 240 HP / 252 Atk / 16 Spe
+- Stealth Rock
 - Earthquake
-- Bounce
+- Waterfall
+- Ice Punch
 
-Gyarados (M) @ Wacan Berry
-Ability: Intimidate
-Adamant Nature
-EVs: 252 Atk / 4 Def / 252 Spe
-- Dragon Dance
-- Waterfall
-- Earthquake
-- Ice Fang
+Sharpedo (M) @ Focus Sash
+Ability: Rough Skin
+Hasty Nature
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Aqua Jet
 
 Milotic (M) @ Leftovers
 Ability: Marvel Scale
@@ -599,16 +599,16 @@ EVs: 248 HP / 252 Def / 8 SpD
 
 /* Aura */
 === TRAINER_HOL_MAY ===
-Múltiple: Blaziken, Tropius, Pelipper
+Múltiple: Blaziken, Salamence, Pelipper
 
-Tropius @ Life Orb
-Ability: Chlorophyll
-Adamant Nature
+Salamence @ Lum Berry
+Ability: Intimidate
+Jolly Nature
 EVs: 252 Atk / 4 Def / 252 Spe
-- Swords Dance
-- Leaf Blade
-- Aerial Ace
+- Dragon Dance
+- Outrage
 - Earthquake
+- Fire Blast
 
 Pelipper @ Leftovers
 Ability: Keen Eye
@@ -619,7 +619,7 @@ EVs: 252 HP / 4 Def / 252 SpD
 - Roost
 - Toxic
 
-Ludicolo @ Damp Rock
+Ludicolo @ Life Orb
 Ability: Swift Swim
 Modest Nature
 EVs: 60 HP / 252 SpA / 196 Spe
@@ -677,14 +677,14 @@ EVs: 172 HP / 176 Atk / 160 Spe
 - Heal Bell
 - Return
 
-Roselia (M) @ Black Sludge
-Ability: Natural Cure
-Calm Nature
-EVs: 240 HP / 208 SpD / 60 Spe
-- Spikes
-- Stun Spore
-- Leech Seed
-- Energy Ball
+Dusclops (M) @ Eviolite
+Ability: Pressure
+Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Seismic Toss
+- Will-O-Wisp
+- Rest
+- Sleep Talk
 
 Magneton @ Choice Scarf
 Ability: Magnet Pull
@@ -780,9 +780,9 @@ EVs: 4 HP / 252 Atk / 0 Def / 0 SpA / 0 SpD / 252 Spe
 
 /* Maya */
 === TRAINER_HOL_DAWN ===
-Múltiple: Empoleon, Pachirisu, Togekiss
+Múltiple: Empoleon, Mamoswine, Froslass
 
-Pachirisu @ Leftovers
+Pachirisu @ Light Clay
 Ability: Pickup
 Calm Nature
 EVs: 252 HP / 4 SpA / 252 SpD
@@ -791,24 +791,24 @@ EVs: 252 HP / 4 SpA / 252 SpD
 - Super Fang
 - Toxic
 
-Lopunny @ Choice Scarf
-Ability: Cute Charm
-Jolly Nature
-EVs: 252 Atk / 4 SpD / 252 Spe
-- Return
-- Jump Kick
-- Ice Punch
-- Iron Tail
+Tangrowth @ Leftovers
+Ability: Chlorophyll
+Relaxed Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- Power Whip
+- Synthesis
+- Hidden Power [Ice]
+- Earthquake
 
-Glaceon @ Choice Specs
+Froslass (F) @ Focus Sash
 Ability: Snow Cloak
 Timid Nature
-IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 31 Spe
-EVs: 40 HP / 252 SpA / 4 SpD / 212 Spe
-- Ice Beam
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Spikes
+- Icy Wind
 - Shadow Ball
-- Hidden Power [Ground]
-- Water Pulse
+- Taunt
 
 Mamoswine @ Expert Belt
 Ability: Oblivious
@@ -895,9 +895,9 @@ EVs: 252 Atk / 4 Def / 252 Spe
 - Stone Edge
 - Synthesis
 
-/* Helio en Combate y en Liga */
+/* Helio */
 === TRAINER_HOL_CYRUS ===
-Múltiple: Dialga, Weavile, Honchkrow
+Múltiple: Dialga, Honchkrow, Houndoom
 
 Crobat (M) @ Black Sludge
 Ability: Inner Focus
@@ -954,9 +954,9 @@ EVs: 144 HP / 252 SpA / 112 Spe
 - Fire Blast
 - Thunder
 
-/* Helio en el Arcade: el mismo equipo con Palkia en lugar de Dialga */
+/* Helio, solo en el Arcade */
 === TRAINER_HOL_CYRUS_ARCADE ===
-Múltiple: Palkia, Weavile, Honchkrow
+Múltiple: Palkia, Honchkrow, Houndoom
 Como: TRAINER_HOL_CYRUS, 5
 
 Palkia @ Lustrous Orb

@@ -1,0 +1,74 @@
+{
+ "ADAMANT_ORB": {
+  "name": "DIAMANSFERA",
+  "description": "Potencia ataques\nDragón y Acero\nde Dialga."
+ },
+ "LUSTROUS_ORB": {
+  "name": "LUSTRESFERA",
+  "description": "Potencia ataques\nDragón y Agua\nde Palkia."
+ },
+ "COLBUR_BERRY": {
+  "name": "BAYA DILLO",
+  "description": "Debilita un golpe\nsupereficaz de\ntipo Siniestro."
+ },
+ "SHUCA_BERRY": {
+  "name": "BAYA ACARDO",
+  "description": "Debilita un golpe\nsupereficaz de\ntipo Tierra."
+ },
+ "WACAN_BERRY": {
+  "name": "BAYA GUALOT",
+  "description": "Debilita un golpe\nsupereficaz de\ntipo Eléctrico."
+ },
+ "FLAME_ORB": {
+  "name": "LLAMASFERA",
+  "description": "Quema a quien la\nlleva durante el\ncombate."
+ },
+ "TOXIC_ORB": {
+  "name": "TOXISFERA",
+  "description": "Envenena mucho a\nquien la lleva en\ncombate."
+ },
+ "FLAME_PLATE": {
+  "name": "TABLA LLAMA",
+  "description": "Potencia los\nataques de tipo\nFuego."
+ },
+ "SHED_SHELL": {
+  "name": "MUDA CONCHA",
+  "description": "Quien la lleva\nsiempre puede\nser relevado."
+ },
+ "CHESTO_BERRY": {
+  "name": "BAYA ATANIA",
+  "description": "Despierta a quien\nla lleva en\ncombate."
+ },
+ "LUM_BERRY": {
+  "name": "BAYA ZIUELA",
+  "description": "Cura cualquier\nestado de quien\nla lleva."
+ },
+ "PETAYA_BERRY": {
+  "name": "BAYA YAPATI",
+  "description": "Sube el At. Esp.\ncon pocos PS."
+ },
+ "CHOICE_BAND": {
+  "name": "CINTA ELECCIÓN",
+  "description": "Sube el Ataque,\npero solo deja\nusar un ataque."
+ },
+ "LIGHT_BALL": {
+  "name": "BOLALUMINOSA",
+  "description": "Sube el Ataque y\nel At. Esp. de\nPikachu."
+ },
+ "SILK_SCARF": {
+  "name": "PAÑUELO SEDA",
+  "description": "Potencia los\nataques de tipo\nNormal."
+ },
+ "EVIOLITE": {
+  "name": "MINERAL EVOLUTIVO",
+  "description": "Sube las defensas\nde quien aún puede\nevolucionar."
+ },
+ "LIGHT_CLAY": {
+  "name": "REFLELUZ",
+  "description": "Alarga barreras\ncomo Pantalla de\nLuz."
+ },
+ "RINDO_BERRY": {
+  "name": "BAYA TAMAR",
+  "description": "Debilita un golpe\nsupereficaz de\ntipo Planta."
+ }
+}

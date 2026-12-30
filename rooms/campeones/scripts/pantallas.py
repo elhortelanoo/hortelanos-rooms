@@ -186,6 +186,22 @@ def outside_menus(ctx: common.Ctx) -> None:
                  "void HoL_BufferResultText(void);\nvoid HoL_AppendAndName(u8 *dest, u32 character);\n", "HoL_AppendAndName decl")
 
 
+def items(ctx: common.Ctx) -> None:
+    """Objetos de los equipos que engine/locale/es no traduce (los dailies no los llevan): overlay/data/objetos.json."""
+    path = ctx.game / "src/data/items.h"
+    src = path.read_text(encoding="utf-8")
+    for key, item in json.loads((ctx.root / "overlay/data/objetos.json").read_text(encoding="utf-8")).items():
+        start = src.index(f"    [ITEM_{key}] =\n")
+        end = src.index("\n    },\n", start)
+        block, a = re.subn(r'\.name = ITEM_NAME\("[^"]*"\)', f'.name = ITEM_NAME("{item["name"]}")', src[start:end], count=1)
+        block, b = re.subn(r"\.description = COMPOUND_STRING\(.*?\),\n(?:\s*#endif\n)?(?=[^\n]*\.pocket)",
+                           lambda m: f".description = COMPOUND_STRING({c_string(item['description'])}),\n", block, count=1, flags=re.S)
+        if (a, b) != (1, 1):
+            raise SystemExit(f"patch failed: ITEM_{key}")
+        src = src[:start] + block + src[end:]
+    path.write_text(src, encoding="utf-8")
+
+
 def apply(ctx: common.Ctx) -> None:
     src, out = ctx.root / "overlay/graphics/campeones", ctx.game / "graphics/campeones"
     out.mkdir(parents=True, exist_ok=True)
@@ -193,4 +209,6 @@ def apply(ctx: common.Ctx) -> None:
     texts(ctx, faces(ctx.game, out), sizes)
     (ctx.game / "src/hall_of_legends_select.c").write_bytes((ctx.root / "overlay/src/hall_of_legends_select.c").read_bytes().replace(b"\r\n", b"\n"))
     outside_menus(ctx)
+    if ctx.lang == "es":
+        items(ctx)
     print(f"  patched menús ({', '.join(f'{k}: {v} cuadros' for k, v in sizes.items())})")
