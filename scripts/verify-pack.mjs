@@ -73,10 +73,12 @@ try {
   }
   if (!files.has('licenses.txt')) errors.push('Falta licenses.txt.');
   if (!files.has(manifest.client?.titleAsset)) errors.push(`Falta client.titleAsset (${manifest.client?.titleAsset}).`);
-  const rom = gunzipSync(readFileSync(join(work, 'pack', manifest.rom.path)));
-  const magic = Buffer.from(manifest.rom.configMagic);
-  const first = rom.indexOf(magic);
-  if (first < 0 || rom.indexOf(magic, first + 1) >= 0) errors.push(`La firma ${manifest.rom.configMagic} debe aparecer una sola vez en la ROM.`);
+  for (const path of [manifest.rom.path, ...Object.values(manifest.locales ?? {}).map((l) => l.rom)]) {
+    const rom = gunzipSync(readFileSync(join(work, 'pack', path)));
+    const magic = Buffer.from(manifest.rom.configMagic);
+    const first = rom.indexOf(magic);
+    if (first < 0 || rom.indexOf(magic, first + 1) >= 0) errors.push(`La firma ${manifest.rom.configMagic} debe aparecer una sola vez en ${path}.`);
+  }
 
   cpSync(join(work, 'pack'), staged, { recursive: true });
   execFileSync('bash', ['scripts/verify-protocol.sh', 'games/_verify-pack'], { cwd: launcher, stdio: 'inherit' });

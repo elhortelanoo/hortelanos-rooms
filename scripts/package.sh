@@ -3,10 +3,12 @@
 #
 #   scripts/package.sh --room cintia --version 0.1.7
 #
+# Una room con inglés (rooms/<id>/locale/en/) necesita las dos ROM compiladas (también con --lang en) y las lleva en el mismo zip.
+#
 # Salida en dist/<pack>/: <pack>-content.zip (reproducible), SHA256SUMS y NOTAS.md (novedades de jugador).
 # Falla si content/NOVEDADES.md de la room está vacío. No publica nada.
-# Variables opcionales: LAUNCHER_DIR (ver get-launcher.sh), BUILD_DIR (rom.gba y rom.elf) y GAME_DIR (árbol de la
-# expansion con el que se compilaron).
+# Variables opcionales: LAUNCHER_DIR (ver get-launcher.sh), BUILD_DIR (rom.gba, rom.elf y charmap.txt, y los de «-en») y
+# GAME_DIR (árbol de la expansion con el que se compilaron, en cualquier idioma).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,7 +17,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --room) ROOM="${2:?--room necesita un id}"; shift 2 ;;
     --version) VERSION="${2:?--version necesita x.y.z}"; shift 2 ;;
-    -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
     *) echo "Opción desconocida: $1" >&2; exit 2 ;;
   esac
 done
@@ -26,7 +28,13 @@ LEGACY="$ROOT/rooms/$ROOM/_legacy"
 BUILD="${BUILD_DIR:-$ROOT/build/$ROOM}"
 GAME="${GAME_DIR:-$LEGACY/pokeemerald-expansion}"
 ID="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1], encoding="utf-8"))["pack"]["id"])' "$ROOT/rooms/$ROOM/room.json")"
-for f in "$BUILD/rom.gba" "$BUILD/rom.elf" "$GAME/charmap.txt" "$LEGACY/web/game/maximo.png" "$LEGACY/content/licenses.txt"; do
+HAS_EN=0; [ -d "$ROOT/rooms/$ROOM/locale/en" ] && HAS_EN=1
+if [ "$HAS_EN" = 1 ]; then
+  for f in rom-en.gba rom-en.elf charmap-en.txt; do
+    [ -f "$BUILD/$f" ] || { echo "Falta $BUILD/$f (compila antes: scripts/build.sh --room $ROOM --lang en)" >&2; exit 1; }
+  done
+fi
+for f in "$BUILD/rom.gba" "$BUILD/rom.elf" "$BUILD/charmap.txt" "$LEGACY/web/game/maximo.png" "$LEGACY/content/licenses.txt"; do
   [ -f "$f" ] || { echo "Falta $f (compila antes: scripts/build.sh --room $ROOM)" >&2; exit 1; }
 done
 
@@ -48,7 +56,11 @@ KNOWN="$(find "$LAUNCHER/scripts/names-es-known" -name "$ID-*.json" | sort -V | 
 gzip -9 -n -c "$BUILD/rom.gba" > "$STAGING/rom/dailymaximo.gba.gz"
 cp "$LEGACY/web/game/maximo.png" "$STAGING/$TITLE"
 cp "$LEGACY/content/licenses.txt" "$STAGING/licenses.txt"
-python3 "$ROOT/scripts/pack-symbols.py" "$BUILD/rom.gba" "$BUILD/rom.elf" "$GAME/charmap.txt" "$STAGING/archive/symbols.json"
+python3 "$ROOT/scripts/pack-symbols.py" "$BUILD/rom.gba" "$BUILD/rom.elf" "$BUILD/charmap.txt" "$STAGING/archive/symbols.json"
+if [ "$HAS_EN" = 1 ]; then
+  gzip -9 -n -c "$BUILD/rom-en.gba" > "$STAGING/rom/dailymaximo-en.gba.gz"
+  python3 "$ROOT/scripts/pack-symbols.py" "$BUILD/rom-en.gba" "$BUILD/rom-en.elf" "$BUILD/charmap-en.txt" "$STAGING/archive/symbols-en.json"
+fi
 python3 -I "$LAUNCHER/scripts/extract-expansion-names.py" "$BUILD/rom.gba" "$STAGING/archive/symbols.json" "$KNOWN" \
   "$GAME/include/constants" "$WORK/names-table.json"
 node "$ROOT/scripts/pack-names.mjs" "$LAUNCHER" "$WORK/names-table.json" "$STAGING/archive/names-es.json"

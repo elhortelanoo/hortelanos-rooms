@@ -4,6 +4,9 @@
 #
 #   scripts/stage-engine.sh <id>        lo llama scripts/build.sh --room <id>
 #
+# Con ROOM_LANG=en (build.sh --lang en), los textos de la room son los de rooms/<id>/locale/en/ y no se copian los gráficos con
+# letras en español. Necesita una room sin _legacy versionado (SHARED_FROM), que se genera entera cada vez.
+#
 # Lo copiado no se versiona dentro de _legacy (lo ignora su .gitignore): la fuente es engine/. Se sobrescribe
 # en cada compilación, así que un cambio en engine/ llega siempre. Un archivo propio de la room (que no está
 # en engine/) nunca se toca. Para cambiar algo común, se edita engine/ (los scripts de fetch-* regeneran
@@ -14,6 +17,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 ROOM="${1:?uso: stage-engine.sh <id>}"
 [[ "$ROOM" =~ ^[a-z0-9_-]+$ ]] || { echo "Room no válida: $ROOM" >&2; exit 2; }
 LEGACY="$ROOT/rooms/$ROOM/_legacy"
+ROOM_LANG="${ROOM_LANG:-es}"
 GEN=3
 VALIDATORS=""
 SHARED_FROM=""
@@ -45,6 +49,11 @@ mkdir -p "$LEGACY/patches" "$LEGACY/locale/es" "$LEGACY/overlay/graphics" "$LEGA
 cp -a "$ROOT/engine/patches/." "$LEGACY/patches/"
 cp -a "$ROOT/engine/locale/es/." "$LEGACY/locale/es/"
 cp -a "$ROOT/engine/overlay/graphics/." "$LEGACY/overlay/graphics/"
+if [ "$ROOM_LANG" = en ]; then
+  [ -n "$SHARED_FROM" ] || { echo "La room $ROOM no se puede compilar en inglés: su _legacy está versionado" >&2; exit 1; }
+  for d in fonts types battle_interface summary_screen; do rm -rf "$LEGACY/overlay/graphics/$d"; done
+  cp -f "$ROOT/rooms/$ROOM/locale/en/dailymax_texts.h" "$LEGACY/overlay/include/dailymax_texts.h"
+fi
 # Ganchos: engine/hooks/ (común, gen3/gen4 y mods/) y los de la room (rooms/<id>/hooks.py) con el nombre que
 # espera apply-dailymaximo.sh. Se borra antes lo copiado para que un módulo quitado de engine/ no se quede.
 rm -rf "$LEGACY/scripts/hooks"
@@ -66,4 +75,4 @@ for v in $VALIDATORS; do
   cp -f "$ROOT/engine/validators/${VALIDATOR_FILE[$v]%%:*}" "$LEGACY/scripts/${VALIDATOR_FILE[$v]##*:}"
 done
 if [ "$GEN" != 4 ]; then rm -rf "$LEGACY/locale/es/gen4"; fi
-echo "engine/ -> rooms/$ROOM/_legacy (GEN=$GEN, validadores: ${VALIDATORS:-ninguno})"
+echo "engine/ -> rooms/$ROOM/_legacy (idioma=$ROOM_LANG, GEN=$GEN, validadores: ${VALIDATORS:-ninguno})"

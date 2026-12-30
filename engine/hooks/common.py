@@ -5,6 +5,7 @@ Las diferencias entre rooms se pasan como argumentos; lo que es solo de una room
 """
 from __future__ import annotations
 
+import os
 import pathlib
 import re
 import sys
@@ -16,6 +17,7 @@ class Ctx:
     game: pathlib.Path   # árbol de la expansion (pokeemerald-expansion/)
     root: pathlib.Path   # raíz de la room (rooms/<id>/_legacy): overlay/, data/, tests/...
     label: str           # «Daily Cintia»: sale en los comentarios que se escriben en el C
+    lang: str = "es"     # idioma de la ROM (scripts/build.sh --lang)
 
     @property
     def texts_h(self) -> pathlib.Path:
@@ -25,7 +27,7 @@ class Ctx:
 def make_ctx(label: str, script: str) -> Ctx:
     """Contexto a partir de la línea de órdenes: `hooks.py [árbol]`. La raíz de la room es el padre de scripts/."""
     game = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "pokeemerald-expansion")
-    return Ctx(game=game, root=pathlib.Path(script).resolve().parents[1], label=label)
+    return Ctx(game=game, root=pathlib.Path(script).resolve().parents[1], label=label, lang=os.environ.get("ROOM_LANG", "es"))
 
 
 # ---------------------------------------------------------------------------------------------------------------

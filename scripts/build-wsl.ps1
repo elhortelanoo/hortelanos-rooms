@@ -2,6 +2,7 @@
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\build-wsl.ps1 -Room cintia
 #   powershell -ExecutionPolicy Bypass -File scripts\build-wsl.ps1 -Room cintia -Debug -Clean
+#   powershell -ExecutionPolicy Bypass -File scripts\build-wsl.ps1 -Room gold -Lang en
 #
 # Llama a scripts/build.sh dentro de WSL, sobre esta misma carpeta, y deja la ROM en build\<room>\.
 # Necesita en WSL: build-essential, git, python3, libpng-dev, zip, curl y arm-none-eabi-gcc 14.2.1 en el PATH
@@ -10,6 +11,7 @@
 # Una ROM compilada aquí sirve para trabajar; la que se publica sale siempre de la CI (los SHA pueden diferir).
 param(
     [Parameter(Mandatory = $true)][string]$Room,
+    [ValidateSet("es", "en")][string]$Lang = "es",
     [switch]$Clean,
     [switch]$Debug,
     [string]$Distro = "Ubuntu"
@@ -21,7 +23,7 @@ $repo = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $wslRepo = (& wsl -d $Distro -- wslpath -a ($repo -replace "\\", "/")).Trim()
 if (-not $wslRepo) { throw "No encuentro la distro WSL '$Distro'. Pasala con -Distro NOMBRE." }
 
-$flags = @("--room", $Room)
+$flags = @("--room", $Room, "--lang", $Lang)
 if ($Clean) { $flags += "--clean" }
 if ($Debug) { $flags += "--debug" }
 
@@ -29,7 +31,7 @@ $t0 = Get-Date
 & wsl -d $Distro -- bash "$wslRepo/scripts/build.sh" @flags
 if ($LASTEXITCODE -ne 0) { throw "La compilacion fallo (codigo $LASTEXITCODE). Mira el mensaje de arriba." }
 
-$rom = Join-Path $repo ("build\{0}\{1}" -f $Room, $(if ($Debug) { "rom-debug.gba" } else { "rom.gba" }))
+$rom = Join-Path $repo ("build\{0}\rom{1}{2}.gba" -f $Room, $(if ($Lang -ne "es") { "-$Lang" }), $(if ($Debug) { "-debug" }))
 Write-Host ""
 Write-Host ("ROM lista: {0}" -f $rom)
 Write-Host ("Tiempo total: {0:mm\:ss}" -f ((Get-Date) - $t0))
