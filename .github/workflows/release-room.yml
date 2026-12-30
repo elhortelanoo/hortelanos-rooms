@@ -3,7 +3,7 @@
 # El borrador sale además marcado como PRE-RELEASE: publicado así, ningún lanzador lo instala; la marca se quita
 # a mano cuando el pack está probado.
 #   1. pruebas de la room (ci.yml: banco dorado por muestra y tests);
-#   2. compila desde cero con el compilador de engine/base.lock y exige la misma ROM que la de las pruebas;
+#   2. compila desde cero con el compilador de engine/base.lock y exige la misma ROM que la de las pruebas (en Gold, las dos: español e inglés);
 #   3. scripts/package.sh -> <pack>-content.zip, SHA256SUMS y las novedades de content/NOVEDADES.md;
 #   4. scripts/verify-pack.sh: esquema v2 y comprobaciones de publish-pack del lanzador (rama web).
 # Con «ensayo» se hace todo eso y no se crea ningún borrador.
@@ -90,24 +90,32 @@ jobs:
           node-version: 22
       - uses: ./.github/actions/toolchain
       - name: Compilar la ROM desde cero
-        run: scripts/build.sh --room "$ROOM" --clean
+        run: |
+          set -euo pipefail
+          scripts/build.sh --room "$ROOM" --clean
+          if [ -d "rooms/$ROOM/locale/en" ]; then scripts/build.sh --room "$ROOM" --lang en --clean; fi
       - name: ROM que pasó las pruebas (artefacto del job de pruebas)
         uses: actions/download-artifact@v4
         with:
-          name: rom-${{ inputs.room }}
+          pattern: rom-${{ inputs.room }}*   # con inglés son dos: rom.gba y rom-en.gba
+          merge-multiple: true
           path: ${{ runner.temp }}/rom-probada
       - name: La ROM compilada es la misma que la probada
         env:
-          TESTED: ${{ runner.temp }}/rom-probada/rom.gba
+          TESTED: ${{ runner.temp }}/rom-probada
         run: |
           set -euo pipefail
-          BUILT="$(sha256sum "build/$ROOM/rom.gba" | cut -d' ' -f1)"
-          PROVEN="$(sha256sum "$TESTED" | cut -d' ' -f1)"
-          echo "compilada ahora: $BUILT"
-          echo "probada:         $PROVEN"
-          if [ "$BUILT" != "$PROVEN" ]; then
-            echo "::error::La ROM compilada no es la que pasó las pruebas"; exit 1
-          fi
+          ROMS=(rom.gba)
+          if [ -d "rooms/$ROOM/locale/en" ]; then ROMS+=(rom-en.gba); fi
+          for f in "${ROMS[@]}"; do
+            BUILT="$(sha256sum "build/$ROOM/$f" | cut -d' ' -f1)"
+            PROVEN="$(sha256sum "$TESTED/$f" | cut -d' ' -f1)"
+            echo "$f compilada ahora: $BUILT"
+            echo "$f probada:         $PROVEN"
+            if [ "$BUILT" != "$PROVEN" ]; then
+              echo "::error::$f no es la que pasó las pruebas"; exit 1
+            fi
+          done
       - name: Lanzador (rama web)
         run: echo "LAUNCHER_DIR=$(scripts/get-launcher.sh)" >> "$GITHUB_ENV"
       - name: Empaquetar

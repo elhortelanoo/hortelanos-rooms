@@ -12,6 +12,8 @@ Ningún push publica nada.
 
 `game.manifest.json` (v2, generado desde `room.json`), `rom/dailymaximo.gba.gz`, `archive/symbols.json` (con `gBattleResults`), `archive/names-es.json` (sacado de esa ROM), `assets/maximo.png` y `licenses.txt`.
 
+Una room con inglés (`rooms/<id>/locale/en/`; hoy, Gold) lleva además `rom/dailymaximo-en.gba.gz` y `archive/symbols-en.json`, declarados en `locales.en`. `rom.path`, `archive.symbols` y `names-es.json` son siempre los españoles.
+
 El contrato es el del lanzador (`docs/PACK-V2.md` de `hortelanos-daily`); `docs/pack-v2.schema.json` es su copia y la CI comprueba que no se separen.
 
 ## A mano, para probar
@@ -19,7 +21,7 @@ El contrato es el del lanzador (`docs/PACK-V2.md` de `hortelanos-daily`); `docs/
 Con la room ya compilada (`scripts/build.sh --room <id>`), en Linux o WSL y con `node`:
 
 ```
-scripts/package.sh --room cintia --version 0.1.7
+scripts/package.sh --room cintia --version 0.1.7      # Gold necesita antes también scripts/build.sh --room gold --lang en
 scripts/verify-pack.sh dist/dailycintia 0.1.7
 ```
 
