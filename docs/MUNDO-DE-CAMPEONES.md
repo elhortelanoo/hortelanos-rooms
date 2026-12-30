@@ -29,10 +29,12 @@ Compilados desde cero en `bd7efc0`, en WSL, con GCC 14.2.1. Al acabar tienen que
 
 | Room | Español | Inglés |
 |---|---|---|
-| cintia | `3dc2d8a4a66708720a2e757290eaf7dcfb777955b7743f671ba69e66c24572e3` | pendiente |
-| gold | `c87ceae61da6b2693d0ee34356d5f8544db0e5fb42ae0d2f377e86a4a0e57b5a` | pendiente |
-| red | `5fcf6e40a4c2cdb79105c0739699a262d02c3a973f9dbfbf15d84736354bb8d4` | pendiente |
-| steven | `6d2d550dac55818af4e08bf7452b867b26918709b8621b9352297f1fe5e86564` | pendiente |
+| cintia | `3dc2d8a4a66708720a2e757290eaf7dcfb777955b7743f671ba69e66c24572e3` | `0e4c47be8eaef0a6d763b6fcfc70c3c9814f170515668ebca5688725deae8969` |
+| gold | `c87ceae61da6b2693d0ee34356d5f8544db0e5fb42ae0d2f377e86a4a0e57b5a` | `5dc37301a2cfb5239d5354b0ce4cb502bcf9e62b06fc0792830deef35b35ad2b` |
+| red | `5fcf6e40a4c2cdb79105c0739699a262d02c3a973f9dbfbf15d84736354bb8d4` | `2df49c9f538a870415b799a4f483085cae0a0385823a7420b488a667eb91596b` |
+| steven | `6d2d550dac55818af4e08bf7452b867b26918709b8621b9352297f1fe5e86564` | `908c610b51109b0169a7b7e48c124a2479ee09d9b9690e6d83964c82d8b35dc7` |
+
+Recompilados desde cero con los cambios del paso 1 (`f6192c7`): **las ocho ROM salen idénticas**.
 
 ### Arranque
 
