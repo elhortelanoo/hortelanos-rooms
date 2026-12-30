@@ -39,7 +39,7 @@
   },
   "post": {
    "en": "Why? Why did I lose? I never made any mistakes raising my POKéMON…",
-   "es": "¿Qué? ¿Cómo he podido perder? He entrenado a mis POKéMON a la perfección.",
+   "es": "¿Qué? ¿Cómo he podido perder? He entrenado a mis Pokémon a la perfección.",
    "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L499",
    "juego": "Rojo Fuego/Verde Hoja"
   }
@@ -47,9 +47,10 @@
  "GIOVANNI": {
   "intro": {
    "en": "I am the leader, GIOVANNI! For your insolence, you will feel a world of pain!",
-   "es": "¡Yo soy GIOVANNI, su líder! ¡Y te las vas a tener que ver conmigo, metomentodo!",
+   "es": "¡Yo soy GIOVANNI, el líder del Team Rocket! ¡Y te las vas a tener que ver conmigo, metomentodo!",
    "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L241",
-   "juego": "Rojo Fuego/Verde Hoja"
+   "juego": "Rojo Fuego/Verde Hoja",
+   "adaptada": "¡Yo soy GIOVANNI, su líder! ¡Y te las vas a tener que ver conmigo, metomentodo!"
   },
   "defeat": {
    "en": "WHAT! This can't be!",
@@ -65,9 +66,10 @@
   },
   "post": {
    "en": "A child like you would never understand what I hope to achieve. I shall step aside this time!",
-   "es": "¡Pero jamás entenderías cuáles son mis planes! ¡En esta ocasión te dejaré pasar!",
+   "es": "¡Jamás entenderías cuáles son mis planes! ¡En esta ocasión te dejaré pasar!",
    "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L243",
-   "juego": "Rojo Fuego/Verde Hoja"
+   "juego": "Rojo Fuego/Verde Hoja",
+   "adaptada": "¡Pero jamás entenderías cuáles son mis planes! ¡En esta ocasión te dejaré pasar!"
   }
  },
  "LANCE": {
@@ -147,9 +149,10 @@
  "WHITNEY": {
   "intro": {
    "en": "Pokémon are super cute! You want to battle? I'm warning you… I'm good!",
-   "es": "¡A mí también me encantan! ¡Son tan monos! ¿Qué? ¿Quieres enfrentarte a mí? Como quieras, ¡pero te aviso que soy muy fuerte!",
+   "es": "¡Los Pokémon son tan monos! ¿Quieres enfrentarte a mí? ¡Pues te aviso de que soy muy fuerte!",
    "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L26300",
-   "juego": "HeartGold/SoulSilver"
+   "juego": "HeartGold/SoulSilver",
+   "adaptada": "¡A mí también me encantan! ¡Son tan monos! ¿Qué? ¿Quieres enfrentarte a mí? Como quieras, ¡pero te aviso que soy muy fuerte!"
   },
   "defeat": {
    "en": "Waaaaah! Waaaaah! …Snivel, hic. …You meanie!",
@@ -225,7 +228,7 @@
  "WALLACE": {
   "intro": {
    "en": "Now! Who can most elegantly dance with their POKéMON in HOENN? Show me right here and now!",
-   "es": "¿Quién baila con más elegancia con sus POKéMON en HOENN? ¡Llegó la hora de saberlo!",
+   "es": "¿Quién baila con más elegancia con sus Pokémon en HOENN? ¡Llegó la hora de saberlo!",
    "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2004",
    "juego": "Esmeralda"
   },
@@ -301,9 +304,10 @@
  "CYNTHIA": {
   "intro": {
    "en": "That's enough talking. I, CYNTHIA, accept your challenge as the POKéMON LEAGUE CHAMPION! There won't be any letup from me!",
-   "es": "Pero basta de charla. ¡Yo, Cintia, acepto tu desafío como Campeona de la Liga Pokémon! ¡Será una lucha sin cuartel!",
+   "es": "Basta de charla. ¡Yo, Cintia, acepto tu desafío como Campeona de la Liga Pokémon! ¡Será una lucha sin cuartel!",
    "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L5385",
-   "juego": "Platino"
+   "juego": "Platino",
+   "adaptada": "Pero basta de charla. ¡Yo, Cintia, acepto tu desafío como Campeona de la Liga Pokémon! ¡Será una lucha sin cuartel!"
   },
   "defeat": {
    "en": "Aww! No matter how fun the battle is, it will always end sometime…",

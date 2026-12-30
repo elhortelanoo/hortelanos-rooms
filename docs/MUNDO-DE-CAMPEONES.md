@@ -8,7 +8,7 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 2. Arranque y reglas de 4.ª generación | Hecho |
 | 3. 16 campeones | Hecho |
 | 4. Menús | Hecho |
-| 5. Español e inglés | Hecho. **Falta el visto bueno de Javier a las [frases](CAMPEONES-FRASES.md)** |
+| 5. Español e inglés | Hecho. [Frases](CAMPEONES-FRASES.md) con el visto bueno de Javier |
 | 6. Pack y créditos | Hecho. **Falta el autor del mapa** |
 | Pruebas finales | En marcha |
 
