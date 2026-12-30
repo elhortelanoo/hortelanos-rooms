@@ -219,6 +219,9 @@ def apply(ctx: common.Ctx) -> None:
     texts(ctx, faces(ctx.game, out), sizes)
     (ctx.game / "src/hall_of_legends_select.c").write_bytes((ctx.root / "overlay/src/hall_of_legends_select.c").read_bytes().replace(b"\r\n", b"\n"))
     outside_menus(ctx)
+    # Con el número regional, los de 4.ª generación salían como «N.º 000» en el Hall de la Fama.
+    replace_once(ctx.game / "src/hall_of_fame_frlg.c", "dexNumber = SpeciesToPokedexNum(currMon->species);",
+                 "dexNumber = SpeciesToNationalPokedexNum(currMon->species);", "número nacional")
     if ctx.lang == "es":
         items(ctx)
     print(f"  patched menús ({', '.join(f'{k}: {v} cuadros' for k, v in sizes.items())})")

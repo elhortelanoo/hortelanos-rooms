@@ -335,6 +335,12 @@
     "\"name\": \"PALLET TOWN\"",
     "\"name\": \"PUEBLO PALETA\""
    ]
+  ],
+  "data/text/save.inc": [
+   [
+    "gText_SavingDontTurnOffPower::\n\t.string \"SAVING…\\n\"\n\t.string \"DON'T TURN OFF THE POWER.$\"",
+    "gText_SavingDontTurnOffPower::\n\t.string \"GUARDANDO…\\n\"\n\t.string \"NO APAGUES LA CONSOLA.$\""
+   ]
   ]
  }
 }
