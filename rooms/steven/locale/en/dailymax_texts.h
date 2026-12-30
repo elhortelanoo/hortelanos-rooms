@@ -12,7 +12,8 @@
 #define DAILYMAX_NAME_BLASCO  "WALLY"
 
 #define DAILYMAX_TEXT_CLASS_BOSS      "ELITE FOUR of CHAMPIONS"
-#define DAILYMAX_TEXT_BOSS_WITH_CLASS DAILYMAX_NAME_BOSS " of the ELITE FOUR of CHAMPIONS"
+// En una sola línea no queda sitio para la flecha de continuar: {ZWS}, que no se ve, marca por dónde se puede partir.
+#define DAILYMAX_TEXT_BOSS_WITH_CLASS DAILYMAX_NAME_BOSS " of the {ZWS}ELITE FOUR of {ZWS}CHAMPIONS"
 #define DAILYMAX_TEXT_CLASS_PARTNER   "CHALLENGER"
 
 // Antes del combate
