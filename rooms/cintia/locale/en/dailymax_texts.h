@@ -11,7 +11,8 @@
 #define DAILYMAX_NAME_SPECIAL "VOLO"
 
 #define DAILYMAX_TEXT_CLASS_BOSS      "ELITE FOUR of CHAMPIONS"
-#define DAILYMAX_TEXT_BOSS_WITH_CLASS DAILYMAX_NAME_BOSS " of the " DAILYMAX_TEXT_CLASS_BOSS
+// El motor no parte los nombres en dos líneas y entero no cabe en la caja (208 px): {ZWS}, que no se ve, marca por dónde.
+#define DAILYMAX_TEXT_BOSS_WITH_CLASS DAILYMAX_NAME_BOSS " of the {ZWS}ELITE FOUR of {ZWS}CHAMPIONS"
 
 // Antes del combate
 #define DAILYMAX_TEXT_INTRO_BEFORE \
