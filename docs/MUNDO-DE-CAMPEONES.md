@@ -6,10 +6,11 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 |---|---|
 | 1. Que compile sin daily | Compila y arranca en los dos idiomas. Visto bueno de Javier |
 | 2. Arranque y reglas de 4.ª generación | Hecho |
-| 3. 16 campeones | Sin empezar |
-| 4. Menús | Sin empezar |
-| 5. Español e inglés | Sin empezar |
-| 6. Pack y créditos | Sin empezar |
+| 3. 16 campeones | Hecho |
+| 4. Menús | Hecho |
+| 5. Español e inglés | Hecho. **Falta el visto bueno de Javier a las [frases](CAMPEONES-FRASES.md)** |
+| 6. Pack y créditos | Hecho. **Falta el autor del mapa** |
+| Pruebas finales | En marcha |
 
 ## Paso 1: que compile sin daily
 
@@ -54,6 +55,48 @@ CI de este paso ([ejecución](https://github.com/elhortelanoo/hortelanos-rooms/a
 - `check-campeones.py` se ejecuta en cada compilación. Lee la ROM ya hecha y la compara con ese archivo dato a dato: especie, sexo, objeto, habilidad, naturaleza, EV, IV, ataques, tipo de Poder Oculto y dificultad. Compara también las habilidades y la Roca del Rey con las de Platino. No limita los ataques a los de Platino.
 - **Añadido que no estaba en el encargo:** amistad 255 para todos. Sin ella, Retribución pega con potencia 1.
 
-Resultado: los 13 equipos que ya tienen personaje salen idénticos en las dos ROM. Blanca, Débora y Helio entran en el paso 3.
+Resultado: los 16 equipos, más el de Helio para el Arcade, salen idénticos en las dos ROM.
 
 ![Paso 2, inglés arriba y español abajo](img/campeones/paso2.png)
+
+### Cambios de equipos del 30/12/2026
+
+El archivo `equipos.party` se saca con un script del documento de Javier (versión de las 23:30) y se comparan los 16 equipos, no solo los que cambian.
+
+- Pokémon nuevos: Machamp (Azul), Rhyperior (Giovanni), Umbreon (Gold), Magnezone y Weavile (Silver), Swampert y Sharpedo (Plubio), Salamence y Raichu (Aura), Dusclops (Blasco), Tangrowth y Froslass (Maya).
+- Tríos nuevos: Giovanni, Silver, Débora, Steven, Plubio, Aura, Maya y Helio.
+- Dentro de un equipo no se repite objeto. Entre los dos compañeros del formato múltiple, sí: probado en el emulador.
+- **Mineral Evolutivo (Dusclops): funciona.** Mismo golpe, con y sin el objeto, cinco veces cada uno: el especial baja de 166 a 109 de media y el físico de 87 a 61 (sin contar un golpe crítico). Son unas defensas ×1,5. En la ficha sale como «MINERAL EVOLUTIVO». Su descripción está en castellano en la ROM, pero ninguna pantalla del juego la enseña.
+
+## Paso 3: los 16 campeones
+
+- Orden por región: Red, Azul, Giovanni, Lance · Gold, Silver, Blanca, Débora · Steven, Plubio, Aura, Blasco · Cintia, Maya, Israel, Helio.
+- Blanca, Débora y Helio son nuevos: retrato, sprite, cara, equipo y frases.
+- Helio tiene dos entrenadores: con Dialga en Combate y Liga, y con Palkia en el Arcade. El Arcade no existe todavía. Forzándolo en el emulador, Palkia se carga bien como jugador (los tres formatos) y como rival (individual y múltiple).
+
+## Paso 4: menús
+
+Menú principal, formato, selección de 16 con «?» y créditos con SELECT. B vuelve atrás y se recuerda la última elección. Queda sitio para una tercera opción (Arcade).
+
+![Menús en castellano](img/campeones/paso4-menus-es.png)
+![Menús en inglés](img/campeones/paso4-menus-en.png)
+
+Un combate por formato: individual, doble y múltiple.
+
+![Combates en castellano](img/campeones/paso4-combates-es.png)
+![Combates en inglés](img/campeones/paso4-combates-en.png)
+
+## Paso 5: español e inglés
+
+- Las 64 frases, con su fuente, en [CAMPEONES-FRASES.md](CAMPEONES-FRASES.md). Hay 10 traducidas por mí: las cuatro de Gold, las cuatro de Maya y las de victoria de Aura y Blasco.
+- Los objetos que los dailies no usan estaban en inglés. Se traducen solo en esta room, en `overlay/data/objetos.json`.
+- También estaban en inglés OPCIONES, los bolsillos de la mochila y el pueblo de la ficha. Se traducen en `overlay/data/menus.json`.
+- En la pausa había dos «SALIR» seguidos. El que deja la partida se llama ahora «AL MENÚ».
+
+## Paso 6: pack y créditos
+
+- `scripts/package.sh --room campeones --version X.Y.Z` hace el zip: las dos ROM, `licenses.txt` y el manifiesto con `"kind": "free"`.
+- El esquema de los dailies tiene que ser igual que el del launcher, y el launcher no se toca. Por eso el juego libre tiene el suyo, `docs/pack-v2-free.schema.json`, y `verify-pack.sh` elige según el `room.json`. Un daily no pasa por el del juego libre, ni al revés: lo comprueba `tests/test_pack_manifest.mjs`.
+- El launcher todavía no sabe abrir un pack libre. Es de otra parte.
+- La CI compila la room en los dos idiomas, sin banco dorado.
+- Créditos: falta el autor del mapa del menú. La línea está puesta como pendiente en el juego y en `licenses.txt`.
