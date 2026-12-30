@@ -1,0 +1,290 @@
+{
+ "RED": {
+  "intro": {
+   "en": "……………… ………………",
+   "es": "……………… ………………"
+  },
+  "defeat": {
+   "en": "…!",
+   "es": "…!"
+  },
+  "victory": {
+   "en": "…",
+   "es": "…"
+  },
+  "post": {
+   "en": "……………… ………………",
+   "es": "……………… ………………"
+  }
+ },
+ "BLUE": {
+  "intro": {
+   "en": "Hey! I was looking forward to seeing you! My rival should be strong to keep me sharp. I am the most powerful TRAINER in the world!",
+   "es": "Hey! I was looking forward to seeing you! My rival should be strong to keep me sharp. I am the most powerful TRAINER in the world!"
+  },
+  "defeat": {
+   "en": "NO! That can't be! You beat me at my best!",
+   "es": "NO! That can't be! You beat me at my best!"
+  },
+  "victory": {
+   "en": "Hahaha! I won, I won! I'm too good for you!",
+   "es": "Hahaha! I won, I won! I'm too good for you!"
+  },
+  "post": {
+   "en": "Why? Why did I lose? I never made any mistakes raising my POKéMON…",
+   "es": "Why? Why did I lose? I never made any mistakes raising my POKéMON…"
+  }
+ },
+ "GIOVANNI": {
+  "intro": {
+   "en": "I am the leader, GIOVANNI! For your insolence, you will feel a world of pain!",
+   "es": "I am the leader, GIOVANNI! For your insolence, you will feel a world of pain!"
+  },
+  "defeat": {
+   "en": "WHAT! This can't be!",
+   "es": "WHAT! This can't be!"
+  },
+  "victory": {
+   "en": "Mark my words. Not being able to measure your own strength shows that you are still but a child.",
+   "es": "Mark my words. Not being able to measure your own strength shows that you are still but a child."
+  },
+  "post": {
+   "en": "A child like you would never understand what I hope to achieve. I shall step aside this time!",
+   "es": "A child like you would never understand what I hope to achieve. I shall step aside this time!"
+  }
+ },
+ "LANCE": {
+  "intro": {
+   "en": "There's no need for words now. We will battle to determine who is the stronger of the two of us. I, LANCE the dragon master, accept your challenge!",
+   "es": "There's no need for words now. We will battle to determine who is the stronger of the two of us. I, LANCE the dragon master, accept your challenge!"
+  },
+  "defeat": {
+   "en": "…It's over. But it's an odd feeling. I'm not angry that I lost.",
+   "es": "…It's over. But it's an odd feeling. I'm not angry that I lost."
+  },
+  "victory": {
+   "en": "I never give up, no matter what. You must be the same?",
+   "es": "I never give up, no matter what. You must be the same?"
+  },
+  "post": {
+   "en": "…Whew. You have become truly powerful. Your POKéMON have responded to your strong and upstanding nature.",
+   "es": "…Whew. You have become truly powerful. Your POKéMON have responded to your strong and upstanding nature."
+  }
+ },
+ "ETHAN": {
+  "intro": {
+   "en": "Adventure! Excited! I love POKéMON! Come on, let's battle!",
+   "es": "Adventure! Excited! I love POKéMON! Come on, let's battle!"
+  },
+  "defeat": {
+   "en": "Whoa, you're tough! My partners gave it everything they had!",
+   "es": "Whoa, you're tough! My partners gave it everything they had!"
+  },
+  "victory": {
+   "en": "Yes! My partners and I did it! That was a blast!",
+   "es": "Yes! My partners and I did it! That was a blast!"
+  },
+  "post": {
+   "en": "That was awesome! I'm heading back out to train some more. See ya!",
+   "es": "That was awesome! I'm heading back out to train some more. See ya!"
+  }
+ },
+ "SILVER": {
+  "intro": {
+   "en": "Hold it. My well-trained-beyond-recognition POKéMON are going to pound you. Right now, right here! I challenge you!",
+   "es": "Hold it. My well-trained-beyond-recognition POKéMON are going to pound you. Right now, right here! I challenge you!"
+  },
+  "defeat": {
+   "en": "… OK. I lost…",
+   "es": "… OK. I lost…"
+  },
+  "victory": {
+   "en": "… Whew… With my partners, I'm going to be the CHAMPION!",
+   "es": "… Whew… With my partners, I'm going to be the CHAMPION!"
+  },
+  "post": {
+   "en": "…Oh, no… I still can't win after all that training… I… I have to believe more in my POKéMON…",
+   "es": "…Oh, no… I still can't win after all that training… I… I have to believe more in my POKéMON…"
+  }
+ },
+ "STEVEN": {
+  "intro": {
+   "en": "What has awoken in you because of your journey? I want you to hit me with it all! Now, bring it!",
+   "es": "What has awoken in you because of your journey? I want you to hit me with it all! Now, bring it!"
+  },
+  "defeat": {
+   "en": "You… I had no idea you'd become so strong…",
+   "es": "You… I had no idea you'd become so strong…"
+  },
+  "victory": {
+   "en": "When it comes down to it, I'm still the strongest!",
+   "es": "When it comes down to it, I'm still the strongest!"
+  },
+  "post": {
+   "en": "I thought that you would eventually become the CHAMPION. My predictions usually come true.",
+   "es": "I thought that you would eventually become the CHAMPION. My predictions usually come true."
+  }
+ },
+ "MAY": {
+  "intro": {
+   "en": "How much stronger have you gotten? Let me check for you! Go!",
+   "es": "How much stronger have you gotten? Let me check for you! Go!"
+  },
+  "defeat": {
+   "en": "Yikes! You're better than I expected!",
+   "es": "Yikes! You're better than I expected!"
+  },
+  "victory": {
+   "en": "Yahoo! I won! My POKéMON and I have been training really hard, too!",
+   "es": "Yahoo! I won! My POKéMON and I have been training really hard, too!"
+  },
+  "post": {
+   "en": "I was worried that you might be struggling with your training. But I had absolutely nothing to be worried about!",
+   "es": "I was worried that you might be struggling with your training. But I had absolutely nothing to be worried about!"
+  }
+ },
+ "WALLACE": {
+  "intro": {
+   "en": "Now! Who can most elegantly dance with their POKéMON in HOENN? Show me right here and now!",
+   "es": "Now! Who can most elegantly dance with their POKéMON in HOENN? Show me right here and now!"
+  },
+  "defeat": {
+   "en": "I, the CHAMPION, fall in defeat… That was wonderful work.",
+   "es": "I, the CHAMPION, fall in defeat… That was wonderful work."
+  },
+  "victory": {
+   "en": "I've shown you plenty of the water illusions performed by me and my POKéMON!",
+   "es": "I've shown you plenty of the water illusions performed by me and my POKéMON!"
+  },
+  "post": {
+   "en": "At times they danced like a spring breeze, and at times they struck like lightning. Even I felt bedazzled by your masterful performance!",
+   "es": "At times they danced like a spring breeze, and at times they struck like lightning. Even I felt bedazzled by your masterful performance!"
+  }
+ },
+ "WALLY": {
+  "intro": {
+   "en": "Losing to you that time made me stronger! But I'm not going to lose anymore! Okay… Here I come!",
+   "es": "Losing to you that time made me stronger! But I'm not going to lose anymore! Okay… Here I come!"
+  },
+  "defeat": {
+   "en": "Wow! You are strong, after all!",
+   "es": "Wow! You are strong, after all!"
+  },
+  "victory": {
+   "en": "I… I won? I won! Thank you, everyone, for giving me courage!",
+   "es": "I… I won? I won! Thank you, everyone, for giving me courage!"
+  },
+  "post": {
+   "en": "I couldn't beat you today, but one of these days, I'll catch up to you!",
+   "es": "I couldn't beat you today, but one of these days, I'll catch up to you!"
+  }
+ },
+ "CYNTHIA": {
+  "intro": {
+   "en": "That's enough talking. I, CYNTHIA, accept your challenge as the POKéMON LEAGUE CHAMPION! There won't be any letup from me!",
+   "es": "That's enough talking. I, CYNTHIA, accept your challenge as the POKéMON LEAGUE CHAMPION! There won't be any letup from me!"
+  },
+  "defeat": {
+   "en": "Aww! No matter how fun the battle is, it will always end sometime…",
+   "es": "Aww! No matter how fun the battle is, it will always end sometime…"
+  },
+  "victory": {
+   "en": "What's necessary to become stronger? I think it's important to never lose your love of POKéMON.",
+   "es": "What's necessary to become stronger? I think it's important to never lose your love of POKéMON."
+  },
+  "post": {
+   "en": "That was excellent. Truly, an outstanding battle. You gave the support your POKéMON needed to maximize their power.",
+   "es": "That was excellent. Truly, an outstanding battle. You gave the support your POKéMON needed to maximize their power."
+  }
+ },
+ "DAWN": {
+  "intro": {
+   "en": "I've been helping the professor all over SINNOH, and my POKéMON have grown so much! No need to worry, I won't hold back!",
+   "es": "I've been helping the professor all over SINNOH, and my POKéMON have grown so much! No need to worry, I won't hold back!"
+  },
+  "defeat": {
+   "en": "I… I couldn't beat you… You're really amazing!",
+   "es": "I… I couldn't beat you… You're really amazing!"
+  },
+  "victory": {
+   "en": "Yay, we did it! See? No need to worry!",
+   "es": "Yay, we did it! See? No need to worry!"
+  },
+  "post": {
+   "en": "You and your POKéMON are really something! I'm going to train even harder. OK, bye now!",
+   "es": "You and your POKéMON are really something! I'm going to train even harder. OK, bye now!"
+  }
+ },
+ "BARRY": {
+  "intro": {
+   "en": "What took you so long? I'm fining you ¥100 million! You're not the only one who's getting tougher, you know!",
+   "es": "What took you so long? I'm fining you ¥100 million! You're not the only one who's getting tougher, you know!"
+  },
+  "defeat": {
+   "en": "What just went down?! You're telling me I lost again?!",
+   "es": "What just went down?! You're telling me I lost again?!"
+  },
+  "victory": {
+   "en": "Oh, yeah! When the going gets tough, my POKéMON get tougher!",
+   "es": "Oh, yeah! When the going gets tough, my POKéMON get tougher!"
+  },
+  "post": {
+   "en": "The tougher you get, the tougher we can get, too. There's no end to POKéMON!",
+   "es": "The tougher you get, the tougher we can get, too. There's no end to POKéMON!"
+  }
+ },
+ "WHITNEY": {
+  "intro": {
+   "en": "…",
+   "es": "…"
+  },
+  "defeat": {
+   "en": "…",
+   "es": "…"
+  },
+  "victory": {
+   "en": "…",
+   "es": "…"
+  },
+  "post": {
+   "en": "…",
+   "es": "…"
+  }
+ },
+ "CLAIR": {
+  "intro": {
+   "en": "…",
+   "es": "…"
+  },
+  "defeat": {
+   "en": "…",
+   "es": "…"
+  },
+  "victory": {
+   "en": "…",
+   "es": "…"
+  },
+  "post": {
+   "en": "…",
+   "es": "…"
+  }
+ },
+ "CYRUS": {
+  "intro": {
+   "en": "…",
+   "es": "…"
+  },
+  "defeat": {
+   "en": "…",
+   "es": "…"
+  },
+  "victory": {
+   "en": "…",
+   "es": "…"
+  },
+  "post": {
+   "en": "…",
+   "es": "…"
+  }
+ }
+}
