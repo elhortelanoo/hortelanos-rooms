@@ -8,4 +8,6 @@ Tras publicar, se vacía en una PR normal (ejecutando scripts/clear-novedades.sh
 Si no lo entendería alguien que solo quiere jugar, no lo pongas.
 
 <!-- Ejemplo:
+- Arreglado: el combate del día se reiniciaba si cerrabas a medias.
+- GOLD ya no usa el mismo equipo dos días seguidos.
 -->
