@@ -10,7 +10,7 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 4. Menús | Hecho |
 | 5. Español e inglés | Hecho. [Frases](CAMPEONES-FRASES.md) con el visto bueno de Javier |
 | 6. Pack y créditos | Hecho. **Falta el autor del mapa** |
-| Pruebas finales | En marcha |
+| Pruebas finales | Hechas |
 
 ## Paso 1: que compile sin daily
 
@@ -100,3 +100,30 @@ Un combate por formato: individual, doble y múltiple.
 - El launcher todavía no sabe abrir un pack libre. Es de otra parte.
 - La CI compila la room en los dos idiomas, sin banco dorado.
 - Créditos: falta el autor del mapa del menú. La línea está puesta como pendiente en el juego y en `licenses.txt`.
+
+## Pruebas finales
+
+ROM del commit `5b64db1`, compiladas desde cero en WSL con GCC 14.2.1:
+
+| ROM | SHA-256 |
+|---|---|
+| Español | `431b90e5a64c8441f263db3ea3ff9e0ccc9a9e3cf35c1ff8c2412735ca5b36b3` |
+| Inglés | `fb7fca11a98d52f78e75a46b4f0b764d1e9a74ff0ff6ce2130529a8e05663018` |
+
+**Los cuatro dailies, recompilados desde cero en los dos idiomas con ese mismo commit, salen idénticos** a los del paso 1.
+
+Jugado en el emulador (libmgba, sin ventana) por un jugador automático. **Para acabar los combates se tocan los PS:** en las victorias el rival queda a 1 PS y los nuestros se curan; en las derrotas, al revés. Prueba que el juego funciona, no lo difícil que es.
+
+- Combate de los tres formatos, ganado y perdido, volviendo al menú. Se hizo con los equipos anteriores al cambio del 30/12.
+- Los 16 campeones como jugador y como rival en combate individual, ganando y perdiendo, en los dos idiomas: 64 combates. Se han revisado en captura las frases de los 16.
+- 12 Ligas enteras: tres formatos, dos idiomas, ganadas y perdidas. Hall de la Fama visto en los tres formatos.
+- 32 combates múltiples: trío y objetos de los 16, como jugador y como rival, leídos de la memoria del juego.
+- «?», salir a mitad en Combate y Liga, última elección recordada, SET bloqueado en OPCIONES, créditos, ficha del Pokémon y mochila.
+
+Varias de estas pruebas son de compilaciones algo anteriores a la definitiva. Después de ellas solo han cambiado textos y el número de Pokédex del Hall de la Fama, y eso se ha vuelto a mirar en la ROM definitiva.
+
+Comprobado leyendo la ROM, sin jugarlo: equipos completos (17 de 17, con el tipo de Poder Oculto), habilidades de 4.ª generación, nombre y descripción de todos los objetos, habilidades y ataques de los equipos.
+
+Sin comprobar: consola real, la dificultad jugando de verdad y el launcher.
+
+CI del commit `5b64db1` ([ejecución](https://github.com/elhortelanoo/hortelanos-rooms/actions/runs/52853541269)): todo en verde. Los cuatro dailies, con el banco dorado por muestra, y este juego, en los dos idiomas.
