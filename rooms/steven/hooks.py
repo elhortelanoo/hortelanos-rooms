@@ -107,8 +107,9 @@ def main() -> None:
 
     common.nature_color(ctx)
     gen3.move_description(ctx)
-    common.ability_popup(ctx)
-    common.partner_will_use(ctx)
+    if ctx.lang == "es":  # retoques del castellano: el inglés es el texto original de la expansion
+        common.ability_popup(ctx)
+        common.partner_will_use(ctx)
 
     # ---- Mecánicas y ayudas: 3.ª generación estricta ----------------------------------------------------
     gen3.config(ctx)
@@ -149,32 +150,33 @@ def main() -> None:
         print("  skip trainers_frlg.h (se genera al compilar)")
 
     messages = game / "src/battle_message.c"
-    replace_once(
-        messages,
-        'static const u8 sText_TwoTrainersWantToBattle[] = _("You are challenged by {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\\p");',
-        'static const u8 sText_TwoTrainersWantToBattle[] = _("¡{B_TRAINER1_NAME_WITH_CLASS} y {B_TRAINER2_NAME_WITH_CLASS} quieren combatir!\\p");',
-        "spanish two-trainer intro",
-    )
-    replace_once(
-        messages,
-        'static const u8 sText_TwoTrainersSentPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!\\p{B_TRAINER2_NAME_WITH_CLASS} sent out {B_OPPONENT_MON2_NAME}!");',
-        'static const u8 sText_TwoTrainersSentPkmn[] = _("¡{B_TRAINER1_NAME_WITH_CLASS} envió a {B_OPPONENT_MON1_NAME}!\\p¡{B_TRAINER2_NAME_WITH_CLASS} envió a {B_OPPONENT_MON2_NAME}!");',
-        "spanish two-trainer send",
-    )
-    replace_once(
-        messages,
-        'static const u8 sText_Trainer2SentOutPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} sent out {B_BUFF1}!");',
-        'static const u8 sText_Trainer2SentOutPkmn[] = _("¡{B_TRAINER2_NAME_WITH_CLASS} envió a {B_BUFF1}!");',
-        "spanish trainer2 send",
-    )
-    replace_once(
-        messages,
-        'static const u8 sText_Trainer2WithdrewPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!");',
-        'static const u8 sText_Trainer2WithdrewPkmn[] = _("¡{B_TRAINER2_NAME_WITH_CLASS} retiró a {B_BUFF1}!");',
-        "spanish trainer2 withdraw",
-    )
+    if ctx.lang == "es":
+        replace_once(
+            messages,
+            'static const u8 sText_TwoTrainersWantToBattle[] = _("You are challenged by {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\\p");',
+            'static const u8 sText_TwoTrainersWantToBattle[] = _("¡{B_TRAINER1_NAME_WITH_CLASS} y {B_TRAINER2_NAME_WITH_CLASS} quieren combatir!\\p");',
+            "spanish two-trainer intro",
+        )
+        replace_once(
+            messages,
+            'static const u8 sText_TwoTrainersSentPkmn[] = _("{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!\\p{B_TRAINER2_NAME_WITH_CLASS} sent out {B_OPPONENT_MON2_NAME}!");',
+            'static const u8 sText_TwoTrainersSentPkmn[] = _("¡{B_TRAINER1_NAME_WITH_CLASS} envió a {B_OPPONENT_MON1_NAME}!\\p¡{B_TRAINER2_NAME_WITH_CLASS} envió a {B_OPPONENT_MON2_NAME}!");',
+            "spanish two-trainer send",
+        )
+        replace_once(
+            messages,
+            'static const u8 sText_Trainer2SentOutPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} sent out {B_BUFF1}!");',
+            'static const u8 sText_Trainer2SentOutPkmn[] = _("¡{B_TRAINER2_NAME_WITH_CLASS} envió a {B_BUFF1}!");',
+            "spanish trainer2 send",
+        )
+        replace_once(
+            messages,
+            'static const u8 sText_Trainer2WithdrewPkmn[] = _("{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!");',
+            'static const u8 sText_Trainer2WithdrewPkmn[] = _("¡{B_TRAINER2_NAME_WITH_CLASS} retiró a {B_BUFF1}!");',
+            "spanish trainer2 withdraw",
+        )
 
-    common.trainer_strings(ctx)
+        common.trainer_strings(ctx)
 
     # --- Clases de entrenador de los rivales (STEVEN: como GOLD en Daily Gold; AURA/BLASCO: ASPIRANTE) ---
     # La clase + nombre se arma en dailymaximo.c (DailyMax_GetNameWithClass); aquí solo se engancha.
@@ -216,8 +218,9 @@ def main() -> None:
     else:
         print("  skip clases de entrenador (already applied)")
 
-    common.level_glyph(ctx)
-    common.nickname_order(ctx)
+    if ctx.lang == "es":
+        common.level_glyph(ctx)
+        common.nickname_order(ctx)
 
     print(">> Hooks done")
 

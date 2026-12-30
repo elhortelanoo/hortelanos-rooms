@@ -7,8 +7,10 @@ GAME="$ROOT/pokeemerald-expansion"
 PY="${PYTHON:-python3}"
 [ -d "$GAME" ] || { echo "Falta pokeemerald-expansion/ (scripts/get-expansion.sh)" >&2; exit 1; }
 
-# Nombres, 3.ª gen, castellano y aprendizaje de Esmeralda: si algo falla, no se compila.
-for check in check-names check-gen3 check-spanish check-tmhm; do
+# Nombres, 3.ª gen, castellano y aprendizaje de Esmeralda: si algo falla, no se compila. Los de textos son del castellano.
+CHECKS="check-names check-gen3 check-spanish check-tmhm"
+[ "${ROOM_LANG:-es}" = es ] || CHECKS="check-gen3 check-tmhm"
+for check in $CHECKS; do
   "$PY" "$ROOT/scripts/$check.py" "$GAME" || { echo "ERROR: $check.py encontró problemas; no se compila." >&2; exit 1; }
 done
 

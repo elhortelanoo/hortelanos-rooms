@@ -321,10 +321,11 @@ def main() -> None:
 
     common.nature_color(ctx)
     gen4.move_description(ctx)
-    common.ability_popup(ctx)
-    common.partner_will_use(ctx)
     gen4.config(ctx)
-    common.trainer_strings(ctx)
+    if ctx.lang == "es":  # retoques del castellano: el inglés es el texto original de la expansion
+        common.ability_popup(ctx)
+        common.partner_will_use(ctx)
+        common.trainer_strings(ctx)
 
     # --- Clase de entrenador de CINTIA (como GOLD en Daily Gold) ---
     # La clase + nombre se arma en dailymaximo.c (DailyMax_GetNameWithClass); aquí solo se engancha.
@@ -361,16 +362,17 @@ def main() -> None:
     else:
         print("  skip clases de entrenador (already applied)")
 
-    common.level_glyph(ctx)
-    common.nickname_order(ctx)
+    if ctx.lang == "es":
+        common.level_glyph(ctx)
+        common.nickname_order(ctx)
 
-    # Estados en castellano de España (gText_Psn... de la edición española de Rojo Fuego). Los iconos de combate y de
-    # los menús son gráficos (overlay/graphics); esta lista de la escuela no se ve en la partida diaria.
-    status_menu = "static const struct MenuAction MultichoiceList_StatusInfo[] =\n{\n" + "".join(
-        '    {COMPOUND_STRING("%s")},\n' % name for name in ("PSN", "PAR", "SLP", "BRN", "FRZ"))
-    status_menu_es = "static const struct MenuAction MultichoiceList_StatusInfo[] =\n{\n" + "".join(
-        '    {COMPOUND_STRING("%s")},\n' % name for name in ("ENV", "PAR", "DOR", "QUE", "CON"))
-    replace_once(game / "src/data/script_menu.h", status_menu, status_menu_es, "estados en castellano (lista)")
+        # Estados en castellano de España (gText_Psn... de la edición española de Rojo Fuego). Los iconos de combate y de
+        # los menús son gráficos (overlay/graphics); esta lista de la escuela no se ve en la partida diaria.
+        status_menu = "static const struct MenuAction MultichoiceList_StatusInfo[] =\n{\n" + "".join(
+            '    {COMPOUND_STRING("%s")},\n' % name for name in ("PSN", "PAR", "SLP", "BRN", "FRZ"))
+        status_menu_es = "static const struct MenuAction MultichoiceList_StatusInfo[] =\n{\n" + "".join(
+            '    {COMPOUND_STRING("%s")},\n' % name for name in ("ENV", "PAR", "DOR", "QUE", "CON"))
+        replace_once(game / "src/data/script_menu.h", status_menu, status_menu_es, "estados en castellano (lista)")
 
     gen4_abilities.apply(ctx)
     gen4_kings_rock.apply(ctx)

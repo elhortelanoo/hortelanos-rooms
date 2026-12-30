@@ -127,12 +127,13 @@ def main() -> None:
 
     common.nature_color(ctx)
     gen3.move_description(ctx)
-    common.ability_popup(ctx)
-    common.partner_will_use(ctx)
     gen3.config(ctx)
-    common.trainer_strings(ctx)
-    common.level_glyph(ctx)
-    common.nickname_order(ctx)
+    if ctx.lang == "es":  # retoques del castellano: el inglés es el texto original de la expansion
+        common.ability_popup(ctx)
+        common.partner_will_use(ctx)
+        common.trainer_strings(ctx)
+        common.level_glyph(ctx)
+        common.nickname_order(ctx)
     print(">> Hooks done")
 
 

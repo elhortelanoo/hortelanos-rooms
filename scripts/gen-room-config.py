@@ -25,7 +25,8 @@ room.json (bloque "team"):
 room.json (bloque "pack"): id, name, modes, bossLabel, seedPrefix, minLauncherVersion, speciesMax, turnCountOffset,
 opponentParties, accent, rivalVariants (opcional: sin ella el pack no lleva «rival» y no hay sello; tal cual van a
 rival.variants; una variante reservada lleva hideOnCard y achievement, siempre los dos a la vez) y titleAsset (opcional:
-ruta del retrato dentro del pack; por defecto, assets/maximo.png).
+ruta del retrato dentro del pack; por defecto, assets/maximo.png). Con rooms/<id>/locale/en/, el manifiesto lleva además
+"locales" con la ROM inglesa.
 """
 from __future__ import annotations
 
@@ -202,6 +203,8 @@ def manifest(room: str, data: dict, version: str, rooms_commit: str | None) -> d
             "gen": gen,
             "legendaryOdds": team["legendaryOdds"],
         },
+        **({"locales": {"en": {"rom": "rom/dailymaximo-en.gba.gz", "symbols": "archive/symbols-en.json"}}}
+           if (ROOT / "rooms" / room / "locale/en").is_dir() else {}),
         "compat": {"minLauncherVersion": pack["minLauncherVersion"], "runnerAdapters": [protocol]},
     }
 

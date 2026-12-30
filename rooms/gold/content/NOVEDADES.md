@@ -1,5 +1,4 @@
 # Novedades
 
-- Nuevo modo llorón.
-- Daily Gold estrena motor: el rival y las reglas son los mismos.
-- Los días pasados anteriores a esta versión dan equipos distintos de los que se jugaron.
+- Ahora también se puede jugar en inglés: elige el idioma con ES/EN, arriba a la derecha.
+- En español no cambia nada: mismos equipos, mismo combate y mismo historial.

@@ -15,3 +15,5 @@ engine/hooks/mods/firered_ai/* text eol=lf
 *.png  binary
 *.gz   binary
 engine/locale/** -text
+rooms/*/locale/en/*.h text eol=lf
+rooms/*/locale/en/*.json text eol=lf

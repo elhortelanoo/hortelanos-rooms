@@ -3,6 +3,7 @@
 #   2. imprime el SHA-256 frente al de la release de origen (rooms/<id>/baseline.json); desde la capa B.3 es solo informativo;
 #   3. pasa las pruebas de la room (hoy, solo Cintia trae mecánicas Gen4 y reglas de equipos; Steven, solo el banco) y el banco dorado de equipos, por MUESTRA
 #      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
+#      Cada room se compila y se prueba dos veces, en trabajos separados: en español y en inglés (--lang en).
 #      Red y Gold, además, comparan la IA de su rival con la del juego original (rooms/<id>/tests/ai).
 # No publica nada: las releases son otro workflow, a mano (release-room.yml).
 name: CI
@@ -43,15 +44,19 @@ jobs:
         run: LAUNCHER_DIR="$(scripts/get-launcher.sh)" node tests/test_pack_manifest.mjs
 
   room:
-    name: room ${{ matrix.room }}
+    name: room ${{ matrix.room }}${{ matrix.lang == 'en' && ' (en)' || '' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
       matrix:
         room: ${{ fromJSON(inputs.room && format('["{0}"]', inputs.room) || '["cintia","gold","red","steven"]') }}
+        lang: [es, en]
     env:
-      LEGACY: rooms/${{ matrix.room }}/_legacy
+      # Steven y Cintia versionan su _legacy: la inglesa se compila en una copia, _legacy-en (scripts/stage-engine.sh).
+      LEGACY: rooms/${{ matrix.room }}/_legacy${{ matrix.lang == 'en' && (matrix.room == 'steven' || matrix.room == 'cintia') && '-en' || '' }}
+      ROM: build/${{ matrix.room }}/rom${{ matrix.lang == 'en' && '-en' || '' }}   # sin «.gba» ni «-debug»
+      ROOM_LANG: ${{ matrix.lang }}   # las pruebas que recompilan por su cuenta (dump_teams.py) tienen que saberlo
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -60,20 +65,20 @@ jobs:
         uses: ./.github/actions/toolchain
 
       - name: Compilar la ROM desde cero
-        run: scripts/build.sh --room "${{ matrix.room }}" --clean
+        run: scripts/build.sh --room "${{ matrix.room }}" --lang "${{ matrix.lang }}" --clean
 
       - name: ROM normal como artefacto (para comparar si el SHA no coincide)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rom-${{ matrix.room }}
-          path: build/${{ matrix.room }}/rom.gba
+          name: rom-${{ matrix.room }}${{ matrix.lang == 'en' && '-en' || '' }}
+          path: ${{ env.ROM }}.gba
           retention-days: 7
           if-no-files-found: ignore
 
       - name: SHA-256 frente al de la release de origen (informativo desde la capa B.3)
         id: sha
-        if: hashFiles(format('rooms/{0}/baseline.json', matrix.room)) != ''   # Red y Gold no tienen: su ROM de origen es de otro motor
+        if: matrix.lang == 'es' && hashFiles(format('rooms/{0}/baseline.json', matrix.room)) != ''   # Red y Gold no tienen: su ROM de origen es de otro motor
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -116,15 +121,15 @@ jobs:
           python3 tests/teams/verify_teams.py /tmp/equipos.txt pokeemerald-expansion
 
       - name: ROM de pruebas (-Debug)
-        run: scripts/build.sh --room "${{ matrix.room }}" --debug
+        run: scripts/build.sh --room "${{ matrix.room }}" --lang "${{ matrix.lang }}" --debug
 
       - name: IA del rival frente a la del juego original
         if: matrix.room == 'red' || matrix.room == 'gold'
         working-directory: ${{ env.LEGACY }}
-        run: python3 tests/ai/test_ia.py "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.gba" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.elf" --expansion pokeemerald-expansion
+        run: python3 tests/ai/test_ia.py "$GITHUB_WORKSPACE/$ROM-debug.gba" "$GITHUB_WORKSPACE/$ROM-debug.elf" --expansion pokeemerald-expansion
 
       - name: Tutores y movimientos huevo de Rojo Fuego
-        if: matrix.room == 'gold'
+        if: matrix.room == 'gold' && matrix.lang == 'es'
         run: |
           set -euo pipefail
           git init -q /tmp/pokefirered
@@ -144,7 +149,7 @@ jobs:
           if [ "${COMPLETO:-false}" = "true" ]; then FULL="--full"; fi
           TEST=test_golden.py   # Red y Gold usan el mismo con su semilla y sus reglas
           case "${{ matrix.room }}" in red|gold) TEST=test_banco.py ;; esac
-          python3 "tests/teams/$TEST" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.gba" "$GITHUB_WORKSPACE/build/${{ matrix.room }}/rom-debug.elf" \
+          python3 "tests/teams/$TEST" "$GITHUB_WORKSPACE/$ROM-debug.gba" "$GITHUB_WORKSPACE/$ROM-debug.elf" \
             --expansion pokeemerald-expansion --con-partida 2 $FULL
 
       - name: Falla si la ROM no era la de origen

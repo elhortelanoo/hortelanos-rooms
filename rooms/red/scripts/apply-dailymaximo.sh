@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Copia el motor y lo propio de Daily Red dentro de pokeemerald-expansion/, traduce y aplica los ganchos, en ese orden.
+# Copia el motor y lo propio de Daily Red dentro de pokeemerald-expansion/, traduce (salvo con ROOM_LANG=en) y aplica los
+# ganchos, en ese orden.
 # Lo llama get-expansion.sh. overlay/ tiene la misma forma que el árbol del juego: se copia tal cual.
 set -euo pipefail
 
@@ -14,6 +15,6 @@ PY="${PYTHON:-python3}"
 for d in include src; do cp -Rf "$ENGINE/overlay/$d/." "$GAME/$d/"; done
 for d in include src data graphics; do cp -Rf "$ROOT/overlay/$d/." "$GAME/$d/"; done
 
-PYTHON="$PY" bash "$ROOT/scripts/apply-locale.sh"
+if [ "${ROOM_LANG:-es}" = es ]; then PYTHON="$PY" bash "$ROOT/scripts/apply-locale.sh"; fi
 "$PY" "$ROOT/scripts/patch-dailymaximo-hooks.py" "$GAME"
 echo "Daily Red overlay applied."
