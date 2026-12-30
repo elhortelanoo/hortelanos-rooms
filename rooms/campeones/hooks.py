@@ -8,6 +8,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import equipos  # noqa: E402
+import pantallas  # noqa: E402
 import personajes  # noqa: E402
 from hooks import common, gen4  # noqa: E402
 from hooks.common import replace_once  # noqa: E402
@@ -96,6 +97,7 @@ def main() -> None:
     common.engine_defaults(ctx)
     battle_style(ctx)
     personajes.apply(ctx)
+    pantallas.apply(ctx)
     teams(ctx)
 
     # Reglas de 4.ª generación, como Daily Cintia.

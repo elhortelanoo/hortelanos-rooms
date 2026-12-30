@@ -20,271 +20,383 @@
  "BLUE": {
   "intro": {
    "en": "Hey! I was looking forward to seeing you! My rival should be strong to keep me sharp. I am the most powerful TRAINER in the world!",
-   "es": "Hey! I was looking forward to seeing you! My rival should be strong to keep me sharp. I am the most powerful TRAINER in the world!"
+   "es": "¡Hola! ¡Estaba deseando verte! ¡Mi rival debería ser fuerte para poder mantenerme en forma! ¡Yo soy el mejor ENTRENADOR del mundo!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L495",
+   "juego": "Rojo Fuego/Verde Hoja"
   },
   "defeat": {
    "en": "NO! That can't be! You beat me at my best!",
-   "es": "NO! That can't be! You beat me at my best!"
+   "es": "¡NO! ¡Eso es imposible! ¡Me has derrotado!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L497",
+   "juego": "Rojo Fuego/Verde Hoja"
   },
   "victory": {
    "en": "Hahaha! I won, I won! I'm too good for you!",
-   "es": "Hahaha! I won, I won! I'm too good for you!"
+   "es": "¡Jajaja! ¡Gané, gané! ¡Soy demasiado bueno para ti!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/RedBlue/es_msg.txt#L1374",
+   "juego": "Rojo/Azul (1.ª generación)",
+   "nota": "De los juegos de Game Boy: en Rojo Fuego esa línea quedó sin traducir."
   },
   "post": {
    "en": "Why? Why did I lose? I never made any mistakes raising my POKéMON…",
-   "es": "Why? Why did I lose? I never made any mistakes raising my POKéMON…"
+   "es": "¿Qué? ¿Cómo he podido perder? He entrenado a mis POKéMON a la perfección.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L499",
+   "juego": "Rojo Fuego/Verde Hoja"
   }
  },
  "GIOVANNI": {
   "intro": {
    "en": "I am the leader, GIOVANNI! For your insolence, you will feel a world of pain!",
-   "es": "I am the leader, GIOVANNI! For your insolence, you will feel a world of pain!"
+   "es": "¡Yo soy GIOVANNI, su líder! ¡Y te las vas a tener que ver conmigo, metomentodo!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L241",
+   "juego": "Rojo Fuego/Verde Hoja"
   },
   "defeat": {
    "en": "WHAT! This can't be!",
-   "es": "WHAT! This can't be!"
+   "es": "¿QUÉ? ¡Esto es imposible!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L242",
+   "juego": "Rojo Fuego/Verde Hoja"
   },
   "victory": {
    "en": "Mark my words. Not being able to measure your own strength shows that you are still but a child.",
-   "es": "Mark my words. Not being able to measure your own strength shows that you are still but a child."
+   "es": "Aún eres joven y no sabes cómo controlar tu propia fuerza… Deberías tenerlo presente…",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L6279",
+   "juego": "HeartGold/SoulSilver"
   },
   "post": {
    "en": "A child like you would never understand what I hope to achieve. I shall step aside this time!",
-   "es": "A child like you would never understand what I hope to achieve. I shall step aside this time!"
+   "es": "¡Pero jamás entenderías cuáles son mis planes! ¡En esta ocasión te dejaré pasar!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/FireRedLeafGreen/es_msg.txt#L243",
+   "juego": "Rojo Fuego/Verde Hoja"
   }
  },
  "LANCE": {
   "intro": {
    "en": "There's no need for words now. We will battle to determine who is the stronger of the two of us. I, LANCE the dragon master, accept your challenge!",
-   "es": "There's no need for words now. We will battle to determine who is the stronger of the two of us. I, LANCE the dragon master, accept your challenge!"
+   "es": "No necesitamos más palabras. Debemos luchar para decidir quién es el más fuerte de los dos. ¡Yo, Lance, el maestro dragón, acepto tu desafío!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L25341",
+   "juego": "HeartGold/SoulSilver"
   },
   "defeat": {
    "en": "…It's over. But it's an odd feeling. I'm not angry that I lost.",
-   "es": "…It's over. But it's an odd feeling. I'm not angry that I lost."
+   "es": "Se acabó… Pero es extraño. No estoy enfadado por perder.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L31765",
+   "juego": "HeartGold/SoulSilver"
   },
   "victory": {
    "en": "I never give up, no matter what. You must be the same?",
-   "es": "I never give up, no matter what. You must be the same?"
+   "es": "¡No me rindo jamás! Tú también eres así, ¿no?",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L31764",
+   "juego": "HeartGold/SoulSilver"
   },
   "post": {
    "en": "…Whew. You have become truly powerful. Your POKéMON have responded to your strong and upstanding nature.",
-   "es": "…Whew. You have become truly powerful. Your POKéMON have responded to your strong and upstanding nature."
+   "es": "Fiuuu… Eres realmente fuerte. Tus Pokémon han respondido a tu fuerte naturaleza.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L25343",
+   "juego": "HeartGold/SoulSilver"
   }
  },
  "ETHAN": {
   "intro": {
    "en": "Adventure! Excited! I love POKéMON! Come on, let's battle!",
-   "es": "Adventure! Excited! I love POKéMON! Come on, let's battle!"
+   "es": "¡Aventura! ¡Emoción! ¡Me encantan los Pokémon! ¡Venga, a luchar!",
+   "traduccion": "propia"
   },
   "defeat": {
    "en": "Whoa, you're tough! My partners gave it everything they had!",
-   "es": "Whoa, you're tough! My partners gave it everything they had!"
+   "es": "¡Hala, qué fuerte eres! ¡Mis compañeros lo han dado todo!",
+   "traduccion": "propia"
   },
   "victory": {
    "en": "Yes! My partners and I did it! That was a blast!",
-   "es": "Yes! My partners and I did it! That was a blast!"
+   "es": "¡Sí! ¡Mis compañeros y yo lo hemos conseguido! ¡Ha sido genial!",
+   "traduccion": "propia"
   },
   "post": {
    "en": "That was awesome! I'm heading back out to train some more. See ya!",
-   "es": "That was awesome! I'm heading back out to train some more. See ya!"
+   "es": "¡Ha sido increíble! Me voy a seguir entrenando. ¡Nos vemos!",
+   "traduccion": "propia"
   }
  },
  "SILVER": {
   "intro": {
    "en": "Hold it. My well-trained-beyond-recognition POKéMON are going to pound you. Right now, right here! I challenge you!",
-   "es": "Hold it. My well-trained-beyond-recognition POKéMON are going to pound you. Right now, right here! I challenge you!"
+   "es": "Espera. Mis Pokémon están muy bien entrenados y van a acabar contigo esta vez. ¡Enfréntate a mí!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L25290",
+   "juego": "HeartGold/SoulSilver"
   },
   "defeat": {
    "en": "… OK. I lost…",
-   "es": "… OK. I lost…"
+   "es": "… Vale. He perdido.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L31602",
+   "juego": "HeartGold/SoulSilver"
   },
   "victory": {
    "en": "… Whew… With my partners, I'm going to be the CHAMPION!",
-   "es": "… Whew… With my partners, I'm going to be the CHAMPION!"
+   "es": "… ¡Guau…! Con la ayuda de mis Pokémon, ¡voy a ser el Campeón!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L31603",
+   "juego": "HeartGold/SoulSilver"
   },
   "post": {
    "en": "…Oh, no… I still can't win after all that training… I… I have to believe more in my POKéMON…",
-   "es": "…Oh, no… I still can't win after all that training… I… I have to believe more in my POKéMON…"
+   "es": "¡Maldición! Sigo sin ganar… Tengo que confiar más en mis Pokémon…",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L25291",
+   "juego": "HeartGold/SoulSilver"
+  }
+ },
+ "WHITNEY": {
+  "intro": {
+   "en": "Pokémon are super cute! You want to battle? I'm warning you… I'm good!",
+   "es": "¡A mí también me encantan! ¡Son tan monos! ¿Qué? ¿Quieres enfrentarte a mí? Como quieras, ¡pero te aviso que soy muy fuerte!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L26300",
+   "juego": "HeartGold/SoulSilver"
+  },
+  "defeat": {
+   "en": "Waaaaah! Waaaaah! …Snivel, hic. …You meanie!",
+   "es": "¡Uaaaaa! ¡Uaaaaa! ¡Buaa, buaa…! ¡Eres cruel!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L26302",
+   "juego": "HeartGold/SoulSilver"
+  },
+  "victory": {
+   "en": "See? Didn't I tell ya? My Pokémon are really strong!",
+   "es": "¿Ves? Ya te lo dije. ¡Si es que mis Pokémon son muy fuertes!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L41013",
+   "juego": "Negro 2/Blanco 2 (PWT)"
+  },
+  "post": {
+   "en": "Ah, that was a good cry! I'm going to get even stronger and challenge this again!",
+   "es": "¡Uuuf! ¡La llorera me ha sentado bien! ¡En cuanto mis Pokémon sean más fuertes, volveré a desafiarte!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L41014",
+   "juego": "Negro 2/Blanco 2 (PWT)"
+  }
+ },
+ "CLAIR": {
+  "intro": {
+   "en": "I am Clair. The world's best Dragon-type master. I will use my full power against any opponent!",
+   "es": "¡Soy Débora! ¡La mejor Domadragones del mundo! ¡Te aviso de que no me contengo ante ningún adversario!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L41051",
+   "juego": "Negro 2/Blanco 2 (PWT)"
+  },
+  "defeat": {
+   "en": "I lost? … I don't believe it. There must be some mistake…",
+   "es": "¿Que yo he perdido? No puede ser… ¡Debe de tratarse de un error!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/HeartGoldSoulSilver/es_msg.txt#L31637",
+   "juego": "HeartGold/SoulSilver"
+  },
+  "victory": {
+   "en": "Come on! You've got to get tougher than this!",
+   "es": "¡Pero bueno! ¡Pon algo más de tu parte!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L41053",
+   "juego": "Negro 2/Blanco 2 (PWT)"
+  },
+  "post": {
+   "en": "…You can brag about it. Because you beat me!",
+   "es": "No me extrañaría que te pavoneases. ¡A mí no se me gana todos los días!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L41054",
+   "juego": "Negro 2/Blanco 2 (PWT)"
   }
  },
  "STEVEN": {
   "intro": {
    "en": "What has awoken in you because of your journey? I want you to hit me with it all! Now, bring it!",
-   "es": "What has awoken in you because of your journey? I want you to hit me with it all! Now, bring it!"
+   "es": "Quiero que me enseñes todo lo que has aprendido durante tu viaje. ¡Venga, comencemos!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L40907",
+   "juego": "Negro 2/Blanco 2 (PWT)"
   },
   "defeat": {
    "en": "You… I had no idea you'd become so strong…",
-   "es": "You… I had no idea you'd become so strong…"
+   "es": "Vaya… Pues sí que has mejorado…",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2582",
+   "juego": "Esmeralda"
   },
   "victory": {
    "en": "When it comes down to it, I'm still the strongest!",
-   "es": "When it comes down to it, I'm still the strongest!"
+   "es": "Al final se ha demostrado que yo soy el más fuerte. Impresionante, ¿verdad?",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L40909",
+   "juego": "Negro 2/Blanco 2 (PWT)"
   },
   "post": {
    "en": "I thought that you would eventually become the CHAMPION. My predictions usually come true.",
-   "es": "I thought that you would eventually become the CHAMPION. My predictions usually come true."
-  }
- },
- "MAY": {
-  "intro": {
-   "en": "How much stronger have you gotten? Let me check for you! Go!",
-   "es": "How much stronger have you gotten? Let me check for you! Go!"
-  },
-  "defeat": {
-   "en": "Yikes! You're better than I expected!",
-   "es": "Yikes! You're better than I expected!"
-  },
-  "victory": {
-   "en": "Yahoo! I won! My POKéMON and I have been training really hard, too!",
-   "es": "Yahoo! I won! My POKéMON and I have been training really hard, too!"
-  },
-  "post": {
-   "en": "I was worried that you might be struggling with your training. But I had absolutely nothing to be worried about!",
-   "es": "I was worried that you might be struggling with your training. But I had absolutely nothing to be worried about!"
+   "es": "Ya sabía yo que acabarías por hacerte con el CAMPEONATO. Mis predicciones nunca fallan.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2583",
+   "juego": "Esmeralda"
   }
  },
  "WALLACE": {
   "intro": {
    "en": "Now! Who can most elegantly dance with their POKéMON in HOENN? Show me right here and now!",
-   "es": "Now! Who can most elegantly dance with their POKéMON in HOENN? Show me right here and now!"
+   "es": "¿Quién baila con más elegancia con sus POKéMON en HOENN? ¡Llegó la hora de saberlo!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2004",
+   "juego": "Esmeralda"
   },
   "defeat": {
    "en": "I, the CHAMPION, fall in defeat… That was wonderful work.",
-   "es": "I, the CHAMPION, fall in defeat… That was wonderful work."
+   "es": "Has derrotado al CAMPEÓN… Has hecho un trabajo magnífico.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2005",
+   "juego": "Esmeralda"
   },
   "victory": {
    "en": "I've shown you plenty of the water illusions performed by me and my POKéMON!",
-   "es": "I've shown you plenty of the water illusions performed by me and my POKéMON!"
+   "es": "Acabas de ser testigo de una ilusión acuática en todo su esplendor que mis Pokémon y yo hemos puesto en escena.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L40917",
+   "juego": "Negro 2/Blanco 2 (PWT)"
   },
   "post": {
    "en": "At times they danced like a spring breeze, and at times they struck like lightning. Even I felt bedazzled by your masterful performance!",
-   "es": "At times they danced like a spring breeze, and at times they struck like lightning. Even I felt bedazzled by your masterful performance!"
+   "es": "A veces danzaban con delicadeza, como una ligera brisa, y otras atacaban con la furia del rayo. ¡Tu magistral ejecución me ha deslumbrado incluso a mí!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2006",
+   "juego": "Esmeralda"
+  }
+ },
+ "MAY": {
+  "intro": {
+   "en": "How much stronger have you gotten? Let me check for you! Go!",
+   "es": "¿Has mejorado mucho? Vamos a comprobarlo… ¡Pues adelante!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L607",
+   "juego": "Esmeralda"
+  },
+  "defeat": {
+   "en": "Yikes! You're better than I expected!",
+   "es": "¡Vaya! ¡Eres mejor de lo que esperaba!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L448",
+   "juego": "Esmeralda"
+  },
+  "victory": {
+   "en": "Yahoo! I won! My POKéMON and I have been training really hard, too!",
+   "es": "¡Yuju! ¡He ganado! ¡Mis Pokémon y yo también hemos entrenado muchísimo!",
+   "traduccion": "propia"
+  },
+  "post": {
+   "en": "I was worried that you might be struggling with your training. But I had absolutely nothing to be worried about!",
+   "es": "Me preocupaba pensar que igual no entrenabas bastante… ¡Pero está claro que no tenía ningún motivo para preocuparme!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L608",
+   "juego": "Esmeralda"
   }
  },
  "WALLY": {
   "intro": {
    "en": "Losing to you that time made me stronger! But I'm not going to lose anymore! Okay… Here I come!",
-   "es": "Losing to you that time made me stronger! But I'm not going to lose anymore! Okay… Here I come!"
+   "es": "Desde que perdí ante ti aquel día, he mejorado mucho. ¡Pero esta vez no perderé! Muy bien, ¡allá voy!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2395",
+   "juego": "Esmeralda"
   },
   "defeat": {
    "en": "Wow! You are strong, after all!",
-   "es": "Wow! You are strong, after all!"
+   "es": "¡Guau! Sí que eres fuerte…",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2396",
+   "juego": "Esmeralda"
   },
   "victory": {
    "en": "I… I won? I won! Thank you, everyone, for giving me courage!",
-   "es": "I… I won? I won! Thank you, everyone, for giving me courage!"
+   "es": "¿He… he ganado? ¡He ganado! ¡Gracias a todos por darme ánimos!",
+   "traduccion": "propia"
   },
   "post": {
    "en": "I couldn't beat you today, but one of these days, I'll catch up to you!",
-   "es": "I couldn't beat you today, but one of these days, I'll catch up to you!"
+   "es": "Hoy no he podido vencerte, pero uno de estos días… ¡daremos la vuelta a la tortilla!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Emerald/es_msg.txt#L2397",
+   "juego": "Esmeralda"
   }
  },
  "CYNTHIA": {
   "intro": {
    "en": "That's enough talking. I, CYNTHIA, accept your challenge as the POKéMON LEAGUE CHAMPION! There won't be any letup from me!",
-   "es": "That's enough talking. I, CYNTHIA, accept your challenge as the POKéMON LEAGUE CHAMPION! There won't be any letup from me!"
+   "es": "Pero basta de charla. ¡Yo, Cintia, acepto tu desafío como Campeona de la Liga Pokémon! ¡Será una lucha sin cuartel!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L5385",
+   "juego": "Platino"
   },
   "defeat": {
    "en": "Aww! No matter how fun the battle is, it will always end sometime…",
-   "es": "Aww! No matter how fun the battle is, it will always end sometime…"
+   "es": "¡Oooh! Todo lo bueno se acaba. Incluso un combate Pokémon tan apasionante como este.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L40924",
+   "juego": "Negro 2/Blanco 2 (PWT)"
   },
   "victory": {
    "en": "What's necessary to become stronger? I think it's important to never lose your love of POKéMON.",
-   "es": "What's necessary to become stronger? I think it's important to never lose your love of POKéMON."
+   "es": "¿Qué necesitas para ser aún más fuerte que ahora? Pues yo creo que la clave reside en seguir colmando de atenciones a tus Pokémon.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Black2White2/es_common.txt#L40925",
+   "juego": "Negro 2/Blanco 2 (PWT)"
   },
   "post": {
    "en": "That was excellent. Truly, an outstanding battle. You gave the support your POKéMON needed to maximize their power.",
-   "es": "That was excellent. Truly, an outstanding battle. You gave the support your POKéMON needed to maximize their power."
+   "es": "Excelente. Un combate absolutamente sensacional. Le has dado a tu equipo Pokémon el apoyo necesario y aumentaste su poder.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L5383",
+   "juego": "Platino"
   }
  },
  "DAWN": {
   "intro": {
    "en": "I've been helping the professor all over SINNOH, and my POKéMON have grown so much! No need to worry, I won't hold back!",
-   "es": "I've been helping the professor all over SINNOH, and my POKéMON have grown so much! No need to worry, I won't hold back!"
+   "es": "He estado ayudando al profesor por todo Sinnoh y mis Pokémon han crecido mucho. ¡No te preocupes, que no pienso contenerme!",
+   "traduccion": "propia"
   },
   "defeat": {
    "en": "I… I couldn't beat you… You're really amazing!",
-   "es": "I… I couldn't beat you… You're really amazing!"
+   "es": "N-no he podido ganarte… ¡Eres increíble!",
+   "traduccion": "propia"
   },
   "victory": {
    "en": "Yay, we did it! See? No need to worry!",
-   "es": "Yay, we did it! See? No need to worry!"
+   "es": "¡Bien, lo hemos conseguido! ¿Ves? ¡No había de qué preocuparse!",
+   "traduccion": "propia"
   },
   "post": {
    "en": "You and your POKéMON are really something! I'm going to train even harder. OK, bye now!",
-   "es": "You and your POKéMON are really something! I'm going to train even harder. OK, bye now!"
+   "es": "¡Tus Pokémon y tú sois una pasada! Voy a entrenar todavía más. Bueno, ¡adiós!",
+   "traduccion": "propia"
   }
  },
  "BARRY": {
   "intro": {
    "en": "What took you so long? I'm fining you ¥100 million! You're not the only one who's getting tougher, you know!",
-   "es": "What took you so long? I'm fining you ¥100 million! You're not the only one who's getting tougher, you know!"
+   "es": "¿Por qué has tardado tanto? ¡Una multa de 100 millones de ¥! ¡No eres la única persona que está haciéndose más fuerte!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L5411",
+   "juego": "Platino"
   },
   "defeat": {
    "en": "What just went down?! You're telling me I lost again?!",
-   "es": "What just went down?! You're telling me I lost again?!"
+   "es": "¡¿Qué ha pasado?! ¿He perdido otra vez?",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L27917",
+   "juego": "Platino"
   },
   "victory": {
    "en": "Oh, yeah! When the going gets tough, my POKéMON get tougher!",
-   "es": "Oh, yeah! When the going gets tough, my POKéMON get tougher!"
+   "es": "¿Ah, sí? Cuanto más duro sea el combate, más lo serán mis Pokémon.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L27916",
+   "juego": "Platino"
   },
   "post": {
    "en": "The tougher you get, the tougher we can get, too. There's no end to POKéMON!",
-   "es": "The tougher you get, the tougher we can get, too. There's no end to POKéMON!"
-  }
- },
- "WHITNEY": {
-  "intro": {
-   "en": "…",
-   "es": "…"
-  },
-  "defeat": {
-   "en": "…",
-   "es": "…"
-  },
-  "victory": {
-   "en": "…",
-   "es": "…"
-  },
-  "post": {
-   "en": "…",
-   "es": "…"
-  }
- },
- "CLAIR": {
-  "intro": {
-   "en": "…",
-   "es": "…"
-  },
-  "defeat": {
-   "en": "…",
-   "es": "…"
-  },
-  "victory": {
-   "en": "…",
-   "es": "…"
-  },
-  "post": {
-   "en": "…",
-   "es": "…"
+   "es": "Cuanto más fuerte seas, más fuertes podemos ser nosotros. Los Pokémon no tienen límite.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L5462",
+   "juego": "Platino"
   }
  },
  "CYRUS": {
   "intro": {
-   "en": "…",
-   "es": "…"
+   "en": "Why would you want to protect this incomplete world? As the boss of Team Galactic, I will show you the error of your ways.",
+   "es": "¿Por qué ibas a querer proteger este mundo incompleto? Como líder del Equipo Galaxia, te mostraré la gravedad de tu error.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L22557",
+   "juego": "Platino"
   },
   "defeat": {
-   "en": "…",
-   "es": "…"
+   "en": "I won't accept this! This can't be!",
+   "es": "¡No lo acepto! ¡Y no lo acepto porque no puede ser!",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L27913",
+   "juego": "Platino"
   },
   "victory": {
-   "en": "…",
-   "es": "…"
+   "en": "I will not let anyone get in my way…",
+   "es": "Mi justicia es inapelable y la resistencia, fútil.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/UltraSunUltraMoon/es_script.txt#L7655",
+   "juego": "Ultrasol/Ultraluna",
+   "nota": "No tiene frase oficial al ganar un combate: es de una escena de la historia, y el castellano no traduce el inglés palabra por palabra."
   },
   "post": {
-   "en": "…",
-   "es": "…"
+   "en": "I see. You are indeed strong. And the basis of your power is your compassion toward Pokémon.",
+   "es": "Veo que eres realmente fuerte. Y esa fuerza proviene de tu compasión por los Pokémon.",
+   "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L7672",
+   "juego": "Platino"
   }
  }
 }

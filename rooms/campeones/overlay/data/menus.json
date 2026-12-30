@@ -1,0 +1,236 @@
+{
+ "Combat": {
+  "es": "COMBATE",
+  "en": "BATTLE"
+ },
+ "CombatDesc": {
+  "es": "Tú eliges el rival y el formato",
+  "en": "You pick the opponent and the format"
+ },
+ "League": {
+  "es": "LIGA",
+  "en": "LEAGUE"
+ },
+ "LeagueDesc": {
+  "es": "Derrota a un Alto Mando\ny su campeón aleatorio",
+  "en": "Defeat an ELITE FOUR\nand its random CHAMPION"
+ },
+ "CreditsHint": {
+  "es": "SELECT: Créditos",
+  "en": "SELECT: Credits"
+ },
+ "ChooseFormat": {
+  "es": "Elige formato",
+  "en": "Choose a format"
+ },
+ "Singles": {
+  "es": "INDIVIDUAL",
+  "en": "SINGLES"
+ },
+ "SinglesDesc": {
+  "es": "Uno contra uno, equipos de seis",
+  "en": "One on one, teams of six"
+ },
+ "Doubles": {
+  "es": "DOBLE",
+  "en": "DOUBLES"
+ },
+ "DoublesDesc": {
+  "es": "Dos Pokémon a la vez por bando",
+  "en": "Two POKéMON at a time per side"
+ },
+ "Tag": {
+  "es": "MÚLTIPLE",
+  "en": "MULTI"
+ },
+ "TagDesc": {
+  "es": "Dos entrenadores por bando, 3 y 3",
+  "en": "Two TRAINERS per side, 3 and 3"
+ },
+ "TagLeagueDesc": {
+  "es": "Llevas dos entrenadores, 3 y 3",
+  "en": "You bring two TRAINERS, 3 and 3"
+ },
+ "ChooseTrainer": {
+  "es": "Elige a tu campeón",
+  "en": "Choose your CHAMPION"
+ },
+ "ChooseTrainer1": {
+  "es": "Elige a tu campeón 1 de 2",
+  "en": "Choose CHAMPION 1 of 2"
+ },
+ "ChooseTrainer2": {
+  "es": "Elige a tu campeón 2 de 2",
+  "en": "Choose CHAMPION 2 of 2"
+ },
+ "ChooseOpponent": {
+  "es": "Elige a tu rival",
+  "en": "Choose your opponent"
+ },
+ "ChooseOpponent1": {
+  "es": "Elige a tu rival 1 de 2",
+  "en": "Choose opponent 1 of 2"
+ },
+ "ChooseOpponent2": {
+  "es": "Elige a tu rival 2 de 2",
+  "en": "Choose opponent 2 of 2"
+ },
+ "Confirm": {
+  "es": "A: ¡A luchar!   B: Atrás",
+  "en": "A: Battle!   B: Back"
+ },
+ "Random": {
+  "es": "AL AZAR",
+  "en": "RANDOM"
+ },
+ "EliteFour": {
+  "es": "ALTO MANDO",
+  "en": "ELITE FOUR"
+ },
+ "FiveInARow": {
+  "es": "Cinco seguidos",
+  "en": "Five in a row"
+ },
+ "AlreadyPicked": {
+  "es": " ya está en tu bando",
+  "en": " is already picked"
+ },
+ "AlreadyPickedOpponent": {
+  "es": " ya es tu rival",
+  "en": " is already picked"
+ },
+ "RandomCell": {
+  "es": "?",
+  "en": "?"
+ },
+ "VS": {
+  "es": "VS",
+  "en": "VS"
+ },
+ "Credits": {
+  "es": "CRÉDITOS",
+  "en": "CREDITS"
+ },
+ "CreditsKeys": {
+  "es": "A: Más   B: Volver",
+  "en": "A: More   B: Back"
+ },
+ "_fuera": {
+  "won": {
+   "es": "¡{STR_VAR_1} gana el combate!",
+   "en": "{STR_VAR_1} won the battle!"
+  },
+  "lost": {
+   "es": "{STR_VAR_1} pierde el combate…",
+   "en": "{STR_VAR_1} lost the battle…"
+  },
+  "lostleague": {
+   "es": "Aquí acaba la LIGA de {STR_VAR_1}…",
+   "en": "{STR_VAR_1}'s ELITE FOUR challenge is over…"
+  },
+  "wonleague": {
+   "es": "¡Victoria de {STR_VAR_1} ante los cinco rivales!\\p¡Se abre el camino al HALL DE LA FAMA!",
+   "en": "{STR_VAR_1} defeated all five TRAINERS!\\pThe way to the HALL OF FAME is open!"
+  },
+  "fame": {
+   "es": "¡Enhorabuena, {STR_VAR_1}!\\p¡Tu equipo y tú pasáis a la historia en el HALL DE LA FAMA!",
+   "en": "Congratulations, {STR_VAR_1}!\\pYou and your POKéMON will be remembered in the HALL OF FAME!"
+  },
+  "start_quit": {
+   "es": "sText_MenuQuit[] = _(\"SALIR\")",
+   "en": "sText_MenuQuit[] = _(\"QUIT\")"
+  },
+  "inc_quit": {
+   "es": ".string \"¿Dejas la partida y vuelves al menú\\n\"\n\t.string \"de MUNDO DE CAMPEONES?$\"",
+   "en": ".string \"Leave the HALL OF LEGENDS and go\\n\"\n\t.string \"back to TRAINER select?$\""
+  }
+ },
+ "credits": [
+  [
+   "Mundo de Campeones",
+   {
+    "es": "Versión de HORTELANOO",
+    "en": "Version by HORTELANOO"
+   },
+   "",
+   {
+    "es": "Basado en HALL OF LEGENDS,",
+    "en": "Based on HALL OF LEGENDS"
+   },
+   {
+    "es": "de amoi-builds, con su permiso.",
+    "en": "by amoi-builds, with permission."
+   }
+  ],
+  [
+   {
+    "es": "Motor: pokeemerald-expansion, de RHH",
+    "en": "Engine: pokeemerald-expansion, by RHH"
+   },
+   {
+    "es": "y quienes colaboran en él.",
+    "en": "and its contributors."
+   },
+   "",
+   {
+    "es": "Desensamblados: pokeemerald y",
+    "en": "Decompilations: pokeemerald and"
+   },
+   {
+    "es": "pokefirered, de pret.",
+    "en": "pokefirered, by pret."
+   }
+  ],
+  [
+   {
+    "es": "Sprites (The Spriters Resource):",
+    "en": "Sprites (The Spriters Resource):"
+   },
+   {
+    "es": "Gold: FourLeafSunny",
+    "en": "Ethan: FourLeafSunny"
+   },
+   {
+    "es": "Cintia: lichen",
+    "en": "Cynthia: lichen"
+   },
+   "Silver: Nx-Kun, mufasakong, Dragoon",
+   {
+    "es": "Maya: Kaori",
+    "en": "Dawn: Kaori"
+   },
+   {
+    "es": "Israel: Gridiron, Eevee, Zhen Lin,",
+    "en": "Barry: Gridiron, Eevee, Zhen Lin,"
+   },
+   "pika, Pipian"
+  ],
+  [
+   {
+    "es": "Blanca y Débora: Pokémon Heart & Soul,",
+    "en": "Whitney and Clair: Pokémon Heart & Soul,"
+   },
+   {
+    "es": "de Lil Dill y su equipo.",
+    "en": "by Lil Dill and team."
+   },
+   {
+    "es": "Sus artistas de sprites:",
+    "en": "Its sprite artists:"
+   },
+   "Cesare_CBass, AveonTrainer,",
+   "PurpleZaffre, BatimaTheBat"
+  ],
+  [
+   {
+    "es": "Helio: LiderMorti00 y Jaizu",
+    "en": "Cyrus: LiderMorti00 and Jaizu"
+   },
+   "",
+   {
+    "es": "Mapa del menú: autor pendiente",
+    "en": "Menu map: author pending"
+   }
+  ]
+ ]
+}
