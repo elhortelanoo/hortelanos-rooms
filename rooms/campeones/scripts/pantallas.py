@@ -172,6 +172,12 @@ def outside_menus(ctx: common.Ctx) -> None:
         for key, value in table["_fuera"].items():
             path = {"start": "src/start_menu.c", "msg": "src/battle_message.c", "inc": "data/scripts/hall_of_legends.inc"}.get(key.split("_")[0])
             replace_once(ctx.game / path if path else hol, value["en"], value["es"], f"texto {key}")
+        # «Has vencido a CAMPEONA CINTIA»: la clase es la misma para los 16 y solo tiene la forma masculina.
+        women = " || ".join(f"trainerId == TRAINER_HOL_{key}" for key in ("WHITNEY", "CLAIR", "MAY", "CYNTHIA", "DAWN"))
+        message = ctx.game / "src/battle_message.c"
+        replace_once(message, "    else\n        toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;\n\n    return toCpy;",
+                     f'    else if ({women})\n        toCpy = COMPOUND_STRING("CAMPEONA");\n'
+                     "    else\n        toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;\n\n    return toCpy;", "campeona")
         # Pantallas del motor que los dailies no enseñan: OPCIONES, la mochila y el pueblo de la ficha de cada Pokémon.
         for path, pairs in table["_motor"].items():
             for english, spanish in pairs:
