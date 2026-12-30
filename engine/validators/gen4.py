@@ -30,6 +30,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -57,6 +58,8 @@ RIVALS = ("TRAINER_HOL_CYNTHIA", "TRAINER_HOL_CYNTHIA_2", "TRAINER_HOL_CYNTHIA_3
 SPECIAL = "TRAINER_DAILYMAX_SPECIAL"
 SPECIAL_ID = 639
 SPECIAL_NAME = "VOLUS"
+# Nombre en el árbol compilado: los ganchos ponen el de los textos del idioma de la ROM (scripts/build.sh --lang).
+SPECIAL_TREE_NAME = {"es": SPECIAL_NAME, "en": "VOLO"}[os.environ.get("ROOM_LANG", "es")]
 SPECIAL_ORDER = ["SPECIES_SPIRITOMB", "SPECIES_DIALGA_ORIGIN", "SPECIES_PALKIA_ORIGIN", "SPECIES_TOGEKISS", "SPECIES_GARCHOMP",
                  "SPECIES_GIRATINA_ORIGIN"]
 # forma Origen -> (número nacional, generación, objeto de forma, habilidad de la forma en su juego)
@@ -441,7 +444,7 @@ def check_special(overlay: str, tree: str | None, rivals: str) -> None:
             fail(f"{where}: falta {SPECIAL}")
             continue
         header = parse_header(text, SPECIAL)
-        for key, want in SPECIAL_HEADER.items():
+        for key, want in (SPECIAL_HEADER | ({"Name": SPECIAL_TREE_NAME} if label == "árbol" else {})).items():
             if header.get(key) != want:
                 fail(f"{where}: «{key}» debe ser «{want}» (pone «{header.get(key)}»)")
         ai = [x.strip() for x in header.get("AI", "").split("/")]
