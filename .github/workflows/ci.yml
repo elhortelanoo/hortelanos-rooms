@@ -56,6 +56,7 @@ jobs:
       # Steven y Cintia versionan su _legacy: la inglesa se compila en una copia, _legacy-en (scripts/stage-engine.sh).
       LEGACY: rooms/${{ matrix.room }}/_legacy${{ matrix.lang == 'en' && (matrix.room == 'steven' || matrix.room == 'cintia') && '-en' || '' }}
       ROM: build/${{ matrix.room }}/rom${{ matrix.lang == 'en' && '-en' || '' }}   # sin «.gba» ni «-debug»
+      ROOM_LANG: ${{ matrix.lang }}   # las pruebas que recompilan por su cuenta (dump_teams.py) tienen que saberlo
     steps:
       - name: Checkout
         uses: actions/checkout@v4
