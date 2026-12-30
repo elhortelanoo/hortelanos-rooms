@@ -3,7 +3,7 @@
 #   2. imprime el SHA-256 frente al de la release de origen (rooms/<id>/baseline.json); desde la capa B.3 es solo informativo;
 #   3. pasa las pruebas de la room (hoy, solo Cintia trae mecánicas Gen4 y reglas de equipos; Steven, solo el banco) y el banco dorado de equipos, por MUESTRA
 #      (~20 fechas por modo; con `full` o desde golden-full.yml, las 365 fechas x 2 modos, ~2 h por room).
-#      Gold se compila y se prueba dos veces, en trabajos separados: en español y en inglés (--lang en).
+#      Cada room se compila y se prueba dos veces, en trabajos separados: en español y en inglés (--lang en).
 #      Red y Gold, además, comparan la IA de su rival con la del juego original (rooms/<id>/tests/ai).
 # No publica nada: las releases son otro workflow, a mano (release-room.yml).
 name: CI
@@ -52,12 +52,9 @@ jobs:
       matrix:
         room: ${{ fromJSON(inputs.room && format('["{0}"]', inputs.room) || '["cintia","gold","red","steven"]') }}
         lang: [es, en]
-        exclude:   # solo Gold tiene inglés (rooms/gold/locale/en)
-          - { room: cintia, lang: en }
-          - { room: red, lang: en }
-          - { room: steven, lang: en }
     env:
-      LEGACY: rooms/${{ matrix.room }}/_legacy
+      # Steven y Cintia versionan su _legacy: la inglesa se compila en una copia, _legacy-en (scripts/stage-engine.sh).
+      LEGACY: rooms/${{ matrix.room }}/_legacy${{ matrix.lang == 'en' && (matrix.room == 'steven' || matrix.room == 'cintia') && '-en' || '' }}
       ROM: build/${{ matrix.room }}/rom${{ matrix.lang == 'en' && '-en' || '' }}   # sin «.gba» ni «-debug»
     steps:
       - name: Checkout
@@ -80,7 +77,7 @@ jobs:
 
       - name: SHA-256 frente al de la release de origen (informativo desde la capa B.3)
         id: sha
-        if: hashFiles(format('rooms/{0}/baseline.json', matrix.room)) != ''   # Red y Gold no tienen: su ROM de origen es de otro motor
+        if: matrix.lang == 'es' && hashFiles(format('rooms/{0}/baseline.json', matrix.room)) != ''   # Red y Gold no tienen: su ROM de origen es de otro motor
         continue-on-error: true
         run: |
           set -euo pipefail

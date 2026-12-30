@@ -3,7 +3,7 @@
 # El borrador sale además marcado como PRE-RELEASE: publicado así, ningún lanzador lo instala; la marca se quita
 # a mano cuando el pack está probado.
 #   1. pruebas de la room (ci.yml: banco dorado por muestra y tests);
-#   2. compila desde cero con el compilador de engine/base.lock y exige la misma ROM que la de las pruebas (en Gold, las dos: español e inglés);
+#   2. compila desde cero con el compilador de engine/base.lock y exige la misma ROM que la de las pruebas (las dos: español e inglés);
 #   3. scripts/package.sh -> <pack>-content.zip, SHA256SUMS y las novedades de content/NOVEDADES.md;
 #   4. scripts/verify-pack.sh: esquema v2 y comprobaciones de publish-pack del lanzador (rama web).
 # Con «ensayo» se hace todo eso y no se crea ningún borrador.
