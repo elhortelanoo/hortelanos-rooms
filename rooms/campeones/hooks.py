@@ -10,6 +10,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import equipos  # noqa: E402
 import pantallas  # noqa: E402
 import personajes  # noqa: E402
+import salas  # noqa: E402
 from hooks import common, gen4  # noqa: E402
 from hooks.common import replace_once  # noqa: E402
 from hooks.mods import (  # noqa: E402
@@ -99,6 +100,7 @@ def main() -> None:
     personajes.apply(ctx)
     pantallas.apply(ctx)
     teams(ctx)
+    salas.apply(ctx)
 
     # Reglas de 4.ª generación, como Daily Cintia.
     gen4.rules(ctx)

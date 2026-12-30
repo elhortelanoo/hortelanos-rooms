@@ -12,6 +12,17 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 6. Pack y créditos | Hecho. **Falta el autor del mapa** |
 | Pruebas finales | Hechas |
 
+[Parte 2](#parte-2-liga-de-sinnoh-y-salas-del-combate):
+
+| Paso | Estado |
+|---|---|
+| 1. Las cinco salas de Sinnoh | En el juego. **Esperando el visto bueno de Javier** |
+| 2. Dos rivales por sala en el múltiple | Pendiente |
+| 3. El Combate, en una sala al azar | Pendiente |
+| 4. Variocolor | Pendiente |
+| 5. Menús y textos | Pendiente |
+| Pruebas de la parte 2 | Pendientes |
+
 ## Paso 1: que compile sin daily
 
 - Room `rooms/campeones/`, con `KIND=free` en `room.env`. Id de pack: `mundodecampeones`.
@@ -133,3 +144,16 @@ CI del commit `5b64db1` ([ejecución](https://github.com/elhortelanoo/hortelanos
 - Blasco lleva Azumarill en lugar de Magneton. Jugados cuatro combates individuales con su equipo nuevo, como jugador y como rival.
 - Antes de la Liga solo pone «VS». En los créditos se quita «con su permiso».
 - Las demás pruebas de arriba son de antes de estos retoques. Los dailies no se han recompilado: no se ha tocado nada fuera de `rooms/campeones` y `docs`.
+
+## Parte 2: Liga de Sinnoh y salas del Combate
+
+### Paso 1: las cinco salas
+
+- `scripts/sinnoh.py` convierte las salas (solo se usa a mano) y `scripts/salas.py` las mete en el juego al compilar.
+- El tileset original tiene 505 tiles y en Rojo Fuego caben 384. Se quedan las 213 que usan estas salas, más una negra.
+- Las salas convertidas coinciden, píxel a píxel, con la imagen de referencia.
+- Las luces de las paredes y de la fila de focos siguen animadas. Al ganar se apagan los focos y se abre la puerta, como en el original.
+- La sala del Campeón no tiene puerta de entrada: al entrar, el último tramo de escalera deja de poder pisarse.
+- Ganada la Liga, la puerta del Campeón se abre y se entra andando al Hall de la Fama. Antes el juego te llevaba solo.
+- Música y fondo de combate: los que tenía cada una de las cinco salas de Kanto.
+- `ROOMS`, en `salas.py`, es la tabla de salas: mapa y casillas de rivales y Pokémon. El paso 3 sale de ella.

@@ -40,6 +40,11 @@ Sprites añadidos
 - Cyrus (Helio): LiderMorti00 y Jaizu.
   https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion
 
+Salas de la Liga de Sinnoh
+--------------------------
+- LiderMorti00, adaptadas de:
+  https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion
+
 Imagen de los menús
 -------------------
 - Mapa del menú principal: AUTOR PENDIENTE DE IDENTIFICAR.
