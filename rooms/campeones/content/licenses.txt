@@ -54,8 +54,4 @@ Escenarios del Arcade y del Combate
 - Los demás salen de las decompilaciones de pret.
 
 
-Imagen de los menús
--------------------
-- Mapa del menú principal: AUTOR PENDIENTE DE IDENTIFICAR.
-
 Cada proyecto mencionado conserva su propia licencia; consulta su repositorio.

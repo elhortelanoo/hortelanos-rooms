@@ -9,7 +9,7 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 3. 16 campeones | Hecho |
 | 4. Menús | Hecho |
 | 5. Español e inglés | Hecho. [Frases](CAMPEONES-FRASES.md) con el visto bueno de Javier |
-| 6. Pack y créditos | Hecho. **Falta el autor del mapa** |
+| 6. Pack y créditos | Hecho |
 | Pruebas finales | Hechas |
 
 [Parte 2](#parte-2-liga-de-sinnoh-y-salas-del-combate):
@@ -32,7 +32,7 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 3. VS, ¿CONTINUAR? y sellos | Hecho |
 | 4. Diálogos | Hecho: 224 cruces y 16 escenas, comprobados al compilar |
 | 5. Los cuatro primeros escenarios | Hecho. El Combate sortea ya entre catorce salas |
-| 6. Textos en los dos idiomas y créditos | Hecho. **Sigue faltando el autor del mapa** |
+| 6. Textos en los dos idiomas y créditos | Hecho |
 | Pruebas de la parte 3 | Hechas |
 
 ## Parte 4: los escenarios y el aviso al launcher
@@ -161,7 +161,6 @@ Un combate por formato: individual, doble y múltiple.
 - El esquema de los dailies tiene que ser igual que el del launcher, y el launcher no se toca. Por eso el juego libre tiene el suyo, `docs/pack-v2-free.schema.json`, y `verify-pack.sh` elige según el `room.json`. Un daily no pasa por el del juego libre, ni al revés: lo comprueba `tests/test_pack_manifest.mjs`.
 - El launcher todavía no sabe abrir un pack libre. Es de otra parte.
 - La CI compila la room en los dos idiomas, sin banco dorado.
-- Créditos: falta el autor del mapa del menú. La línea está puesta como pendiente en el juego y en `licenses.txt`.
 
 ## Pruebas finales
 
