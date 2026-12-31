@@ -372,3 +372,5 @@ Commit `85a91bd` (con los arreglos de la revisión), compiladas desde cero en WS
 - El Arcade entero y la Liga se jugaron con las ROM anteriores a los arreglos (`f70e831`).
 
 Sin comprobar: consola real, la dificultad jugando de verdad y el launcher.
+
+**Jugado después con estas mismas ROM**, tocando los PS: un Arcade entero en español (Red, sin perder, sello de oro), otro en inglés (Helio, una derrota y continuar, sello de plata), una Liga individual en español y una múltiple en inglés. Todo bien, con los rivales, equipos y objetos de la Liga comprobados sala por sala.
