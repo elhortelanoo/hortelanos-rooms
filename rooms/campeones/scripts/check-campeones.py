@@ -44,6 +44,7 @@ const unsigned long long gAi[] = {{ AI_FLAG_BASIC_TRAINER | AI_FLAG_OMNISCIENT |
     | AI_FLAG_PP_STALL_PREVENTION | AI_FLAG_RANDOMIZE_SWITCHIN | AI_FLAG_PREDICTION }};
 const struct TrainerMon gBitsNature = {{ .nature = -1 }};
 const struct TrainerMon gBitsGender = {{ .gender = -1 }};
+const struct TrainerMon gBitsShiny = {{ .isShiny = -1 }};
 const struct Trainer gBitsSize = {{ .partySize = -1 }};
 """
 
@@ -93,7 +94,8 @@ def main() -> None:
     u32 = lambda raw: struct.unpack(f"<{len(raw) // 4}I", raw)
     size, *off, move_size, tsize, off_party, count, normal, off_ai = u32(abil.symbol_bytes(obj, "gLayout"))
     off = dict(zip(FIELDS, off))
-    nature, gender, psize = (bits(abil.symbol_bytes(obj, s)) for s in ("gBitsNature", "gBitsGender", "gBitsSize"))
+    nature, gender, shiny, psize = (
+        bits(abil.symbol_bytes(obj, s)) for s in ("gBitsNature", "gBitsGender", "gBitsShiny", "gBitsSize"))
     ids, want = u32(abil.symbol_bytes(obj, "gIds")), iter(u32(abil.symbol_bytes(obj, "gWant")))
     trainers = abil.symbol_bytes(elf, "gTrainers")
     ai = abil.symbol_bytes(obj, "gAi")   # la dificultad de Daily Cintia
@@ -123,12 +125,14 @@ def main() -> None:
                 "especie": half(raw, off["species"]), "objeto": half(raw, off["heldItem"]),
                 "habilidad": half(raw, off["ability"]), "nivel": raw[off["lvl"]], "amistad": raw[off["friendship"]],
                 "naturaleza": (whole >> nature[0]) & nature[1], "sexo": (whole >> gender[0]) & gender[1],
+                "variocolor": bool((whole >> shiny[0]) & shiny[1]),
                 "ataques": [int.from_bytes(raw[off["moves"] + k * move_size:][:move_size], "little") for k in range(4)],
                 "IV": [(iv >> (5 * k)) & 31 for k in range(6)], "EV": evs,
             }
             exp = {
                 "especie": species, "objeto": item, "habilidad": ability, "nivel": 100, "amistad": 255,
                 "naturaleza": nat, "sexo": {"": 3, "M": 1, "F": 2}[mon.gender], "ataques": moves,
+                "variocolor": mon.shiny,
                 "IV": [mon.ivs[s] for s in STAT_ORDER], "EV": [mon.evs[s] for s in equipos.STATS],
             }
             mons += 1

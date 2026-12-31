@@ -161,7 +161,7 @@ struct HoLSelect
     u8 picks[SLOT_COUNT];       // cell values
     u8 remembered[SLOT_COUNT];  // where the cursor starts for each slot
     u8 resolved[SLOT_COUNT];    // picks with RANDOM replaced, set when confirming
-    u8 eliteFour[HOL_E4_ROOM_COUNT];
+    u8 eliteFour[HOL_E4_ROOM_COUNT][2];
     u8 shown[SLOT_COUNT];       // what each portrait currently shows
     u8 shownRoulette[SLOT_COUNT];
     u8 portraitPal[PORTRAIT_PAL_COUNT];   // palette slots (TAG_PORTRAIT_PAL + i)
@@ -326,7 +326,7 @@ static bool32 IsSlotUsed(u32 slot)
     {
     case SLOT_PLAYER_2:   return IsTag();
     case SLOT_OPPONENT_1: return !IsLeague();
-    case SLOT_OPPONENT_2: return IsTag() && !IsLeague(); // the League has one trainer per room
+    case SLOT_OPPONENT_2: return IsTag() && !IsLeague(); // the League draws its own
     }
     return TRUE;
 }
@@ -675,7 +675,7 @@ static u32 GetSlotDisplay(u32 slot)
         return CELL_NONE;
     if (sSelect->stage == STAGE_CONFIRM || sSelect->stage == STAGE_START)
     {
-        if (slot == SLOT_OPPONENT_1 && IsLeague())
+        if ((slot == SLOT_OPPONENT_1 || (slot == SLOT_OPPONENT_2 && IsTag())) && IsLeague())
             return CELL_LEAGUE;
         return IsSlotUsed(slot) ? sSelect->resolved[slot] : CELL_NONE;
     }
@@ -709,7 +709,11 @@ static void SetPortrait(u32 slot, u32 display)
     else
     {
         // Random and the League spin through silhouettes
-        pic = gHoLCharacters[sSelect->rouletteChar].frontPic;
+        u32 character = sSelect->rouletteChar;
+
+        if (slot == SLOT_OPPONENT_2) // never the same one twice
+            character = (character + HOL_CHAR_COUNT / 2) % HOL_CHAR_COUNT;
+        pic = gHoLCharacters[character].frontPic;
         silhouette = TRUE;
     }
     GetPicPosition(slot, &x, &y);
@@ -850,8 +854,6 @@ static void PrintItems(const struct MenuItem *items, u32 count)
         u32 y = (items[i].top - top) * 8;
         const u8 *desc = items[i].desc;
 
-        if (desc == sText_TagDesc && IsLeague())
-            desc = sText_TagLeagueDesc;
         Print(WIN_BODY, FONT_NORMAL, items[i].name, 8, y + 1, sColor_White);
         Print(WIN_BODY, FONT_NORMAL, desc, 8, y + 15, sColor_Light);
     }
@@ -909,7 +911,11 @@ static void PrintSideNames(u32 windowId, u32 slotA, u32 slotB, u32 center, const
     const u8 *str = NULL;
 
     FillWindowPixelBuffer(windowId, PIXEL_FILL(0));
-    if (a != CELL_NONE && b != CELL_NONE)
+    if (a == CELL_LEAGUE)
+    {
+        str = GetDisplayName(a); // once for both silhouettes
+    }
+    else if (a != CELL_NONE && b != CELL_NONE)
     {
         StringCopy(gStringVar4, GetDisplayName(a));
         if (IsCharacterCell(b))
@@ -981,7 +987,7 @@ static void Refresh(void)
         UpdateBlackedFaces();
         PrintSelectHeader();
         PrintSideNames(WIN_NAME_LEFT, SLOT_PLAYER_1, SLOT_PLAYER_2, IsTag() ? 56 : 40, sColor_Red);
-        PrintSideNames(WIN_NAME_RIGHT, SLOT_OPPONENT_1, SLOT_OPPONENT_2, IsTag() && !IsLeague() ? 56 : 72, sColor_Green);
+        PrintSideNames(WIN_NAME_RIGHT, SLOT_OPPONENT_1, SLOT_OPPONENT_2, IsTag() ? 56 : 72, sColor_Green);
         PrintCenter();
         break;
     }
@@ -1069,16 +1075,22 @@ static void ResolvePicks(void)
 
     if (IsLeague())
     {
-        u8 exclude[SLOT_COUNT + HOL_E4_ROOM_COUNT];
-        u32 numExclude = 0;
+        u8 exclude[SLOT_COUNT + HOL_E4_ROOM_COUNT * 2];
+        u32 numExclude = 0, j;
 
         exclude[numExclude++] = sSelect->resolved[SLOT_PLAYER_1];
         if (IsTag())
             exclude[numExclude++] = sSelect->resolved[SLOT_PLAYER_2];
         for (i = 0; i < HOL_E4_ROOM_COUNT; i++)
         {
-            sSelect->eliteFour[i] = PickRandomCharacter(exclude, numExclude);
-            exclude[numExclude++] = sSelect->eliteFour[i];
+            for (j = 0; j < 2; j++)
+            {
+                sSelect->eliteFour[i][j] = HOL_CHAR_NONE;
+                if (j == 1 && !IsTag())
+                    break;
+                sSelect->eliteFour[i][j] = PickRandomCharacter(exclude, numExclude);
+                exclude[numExclude++] = sSelect->eliteFour[i][j];
+            }
         }
     }
 }

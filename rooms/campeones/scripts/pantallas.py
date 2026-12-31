@@ -167,11 +167,13 @@ def texts(ctx: common.Ctx, slots: list, sizes: dict) -> None:
 
 def outside_menus(ctx: common.Ctx) -> None:
     """Lo que el Hall of Legends escribe fuera de la selección: resultados, salir y la «y» entre dos nombres."""
+    hol, table = ctx.game / "src/hall_of_legends.c", json.loads((ctx.root / "overlay/data/menus.json").read_text(encoding="utf-8"))
+    for key, value in table["_fuera"].items():   # «original», solo si el inglés tampoco es el del Hall of Legends
+        path = {"start": "src/start_menu.c", "msg": "src/battle_message.c", "inc": "data/scripts/hall_of_legends.inc"}.get(key.split("_")[0])
+        original, text = value.get("original", value["en"]), value["es" if ctx.lang == "es" else "en"]
+        if original != text:
+            replace_once(ctx.game / path if path else hol, original, text, f"texto {key}")
     if ctx.lang == "es":
-        hol, table = ctx.game / "src/hall_of_legends.c", json.loads((ctx.root / "overlay/data/menus.json").read_text(encoding="utf-8"))
-        for key, value in table["_fuera"].items():
-            path = {"start": "src/start_menu.c", "msg": "src/battle_message.c", "inc": "data/scripts/hall_of_legends.inc"}.get(key.split("_")[0])
-            replace_once(ctx.game / path if path else hol, value["en"], value["es"], f"texto {key}")
         # «Has vencido a CAMPEONA CINTIA»: la clase es la misma para los 16 y solo tiene la forma masculina.
         women = " || ".join(f"trainerId == TRAINER_HOL_{key}" for key in ("WHITNEY", "CLAIR", "MAY", "CYNTHIA", "DAWN"))
         message = ctx.game / "src/battle_message.c"

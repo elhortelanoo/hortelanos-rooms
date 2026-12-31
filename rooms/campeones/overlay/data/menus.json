@@ -12,8 +12,8 @@
   "en": "LEAGUE"
  },
  "LeagueDesc": {
-  "es": "Derrota a un Alto Mando\ny su campeón aleatorio",
-  "en": "Defeat an ELITE FOUR\nand its random CHAMPION"
+  "es": "Supera las cinco salas\nde un Alto Mando al azar",
+  "en": "Clear the five rooms of\na random ELITE FOUR"
  },
  "CreditsHint": {
   "es": "SELECT: Créditos",
@@ -46,10 +46,6 @@
  "TagDesc": {
   "es": "Dos entrenadores por bando, 3 y 3",
   "en": "Two TRAINERS per side, 3 and 3"
- },
- "TagLeagueDesc": {
-  "es": "Llevas dos entrenadores, 3 y 3",
-  "en": "You bring two TRAINERS, 3 and 3"
  },
  "ChooseTrainer": {
   "es": "Elige a tu campeón",
@@ -125,8 +121,9 @@
    "en": "{STR_VAR_1}'s ELITE FOUR challenge is over…"
   },
   "wonleague": {
-   "es": "¡Victoria de {STR_VAR_1} ante los cinco rivales!\\p¡Se abre el camino al HALL DE LA FAMA!",
-   "en": "{STR_VAR_1} defeated all five TRAINERS!\\pThe way to the HALL OF FAME is open!"
+   "original": "{STR_VAR_1} defeated all five TRAINERS!\\pThe way to the HALL OF FAME is open!",
+   "es": "¡Victoria de {STR_VAR_1} en la Liga!\\p¡Se abre el camino al HALL DE LA FAMA!",
+   "en": "{STR_VAR_1} conquered the LEAGUE!\\pThe way to the HALL OF FAME is open!"
   },
   "fame": {
    "es": "¡Enhorabuena, {STR_VAR_1}!\\p¡Tu equipo y tú pasáis a la historia en el HALL DE LA FAMA!",

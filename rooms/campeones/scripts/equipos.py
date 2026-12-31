@@ -26,6 +26,7 @@ class Mon:
     evs: dict = field(default_factory=lambda: dict.fromkeys(STATS, 0))
     moves: list = field(default_factory=list)
     hidden_power: str = ""
+    shiny: bool = False
 
 
 @dataclass
@@ -61,6 +62,8 @@ def parse_mon(block: str) -> Mon:
             mon.ivs = parse_spread(line[5:], 31)
         elif line.startswith("EVs: "):
             mon.evs = parse_spread(line[5:], 0)
+        elif line == "Shiny: Yes":
+            mon.shiny = True
         elif line.startswith("- "):
             hp = re.fullmatch(r"- Hidden Power(?: \[(\w+)\])?", line)
             if hp:
@@ -128,5 +131,5 @@ def render(mon: Mon) -> str:
 
     gender = f" ({mon.gender})" if mon.gender else ""
     return "\n".join([f"{mon.species}{gender} @ {mon.item}", f"Ability: {mon.ability}", f"{mon.nature} Nature",
-                      "Level: 100", "Happiness: 255", f"IVs: {spread(mon.ivs)}", f"EVs: {spread(mon.evs)}",
+                      "Level: 100", "Happiness: 255", *(["Shiny: Yes"] if mon.shiny else []), f"IVs: {spread(mon.ivs)}", f"EVs: {spread(mon.evs)}",
                       *(f"- {move}" for move in mon.moves)]) + "\n"

@@ -4,28 +4,49 @@ from __future__ import annotations
 import json
 import re
 import shutil
+from dataclasses import dataclass
 
 from hooks import common
 from hooks.common import replace_once
 
 # La Liga, en orden: (sala, la de Kanto cuya música y fondo de combate hereda)
 LEAGUE = [("Aaron", "Loreleis"), ("Bertha", "Brunos"), ("Flint", "Agathas"), ("Lucian", "Lances"), ("Champion", "Champions")]
-# Todas las salas donde se pelea: las cinco de la Liga delante y en orden (la fila es gHoLRun.room), y después las demás.
-# (mapa, x del rival, y del rival, x de los dos del múltiple, casillas de los Pokémon: los tres primeros, del de la izquierda)
-SINNOH = (6, 7, (6, 7), [(3, 5), (5, 5), (4, 6), (7, 5), (9, 5), (8, 6)])
 
 
-def kanto(y: int) -> tuple:
-    return 6, y, (6, 7), [(3, y - 2), (5, y - 2), (4, y - 1), (7, y - 2), (9, y - 2), (8, y - 1)]
+@dataclass
+class Room:
+    """Una sala donde se pelea. El Combate sortea entre todas las de ROOMS."""
+    map: str                    # MAP_*
+    entry: tuple                # casilla donde se empieza en el Combate
+    rivals: tuple               # el rival o los dos del múltiple: ((x, y), (x, y)); el primero es también el único
+    mons: list                  # las seis casillas de los Pokémon; las tres primeras, del primer rival
+    environment: str = "HOL_ENVIRONMENT_FROM_MAP"   # fondo de combate, si no vale el del propio mapa
+    scene: dict | None = None   # solo si el mapa lo crea esta tabla: ver SUMMIT
 
 
+# Mapa sin puertas, hecho entero desde aquí. El diseño (map.bin y border.bin) va en overlay/data/salas/layouts/<name>/.
+SUMMIT = {   # la cima de Daily Red (rooms/red/overlay): solo el mapa, no su escena
+    "name": "DailyRed_Summit", "size": (19, 25), "tilesets": ("gTileset_General_Frlg", "gTileset_NavelRock_Frlg"), "walk": 1,
+    "music": "MUS_RG_VICTORY_ROAD", "weather": "WEATHER_SNOW", "map_type": "MAP_TYPE_ROUTE", "region_map_section": "MAPSEC_NAVEL_ROCK_FRLG",
+}
+
+
+def sinnoh(room: str, y: int) -> Room:
+    return Room(f"MAP_SINNOH_LEAGUE_{room}_ROOM", (6, y), ((6, 7), (7, 7)), [(3, 5), (5, 5), (4, 6), (7, 5), (9, 5), (8, 6)])
+
+
+def kanto(room: str, entry: int, y: int) -> Room:
+    return Room(f"MAP_POKEMON_LEAGUE_{room}_ROOM", (6, entry), ((6, y), (7, y)),
+                [(3, y - 2), (5, y - 2), (4, y - 1), (7, y - 2), (9, y - 2), (8, y - 1)])
+
+
+# LA TABLA. Las cinco de la Liga van delante y en orden (su fila es gHoLRun.room). Para añadir un escenario (los del Arcade)
+# basta con otra fila al final, con su `scene` si el mapa es nuevo: el sorteo cuenta las filas solo. Un mapa, una fila.
 ROOMS = [
-    *((f"MAP_SINNOH_LEAGUE_{room.upper()}_ROOM", *SINNOH) for room, _ in LEAGUE),
-    ("MAP_POKEMON_LEAGUE_LORELEIS_ROOM", *kanto(6)),
-    ("MAP_POKEMON_LEAGUE_BRUNOS_ROOM", *kanto(6)),
-    ("MAP_POKEMON_LEAGUE_AGATHAS_ROOM", *kanto(6)),
-    ("MAP_POKEMON_LEAGUE_LANCES_ROOM", *kanto(9)),
-    ("MAP_POKEMON_LEAGUE_CHAMPIONS_ROOM", *kanto(8)),
+    sinnoh("AARON", 13), sinnoh("BERTHA", 13), sinnoh("FLINT", 13), sinnoh("LUCIAN", 13), sinnoh("CHAMPION", 12),
+    kanto("LORELEIS", 12, 6), kanto("BRUNOS", 12, 6), kanto("AGATHAS", 12, 6), kanto("LANCES", 18, 9), kanto("CHAMPIONS", 19, 8),
+    Room("MAP_DAILY_RED_SUMMIT", (9, 19), ((9, 17), (10, 17)), [(7, 16), (7, 18), (9, 13), (11, 16), (11, 18), (9, 15)],
+         "BATTLE_ENVIRONMENT_MOUNTAIN", SUMMIT),
 ]
 
 LABELS = {"EntryDoor_ClosedTop": 0x206, "EntryDoor_ClosedBottom": 0x20E, "LeftSpotlightOff": 0x2DD, "RightSpotlightOff": 0x2DE,
@@ -117,6 +138,54 @@ SinnohLeague_{room}Room_EventScript_OpenDoor::
 	call SinnohLeague_EventScript_SetDoorOpen{suffix}
 	special DrawWholeMapView
 	return
+"""
+
+
+SCENE = """{name}_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, {name}_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, {name}_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, {name}_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, {name}_OnFrame
+	.byte 0
+
+{name}_OnResume:
+	special HoL_StaggerTeamDisplay
+	end
+
+{name}_OnTransition:
+	call HallOfLegends_EventScript_SetupRoom
+	end
+
+{name}_OnWarp:
+	map_script_2 VAR_TEMP_1, 0, {name}_EventScript_TurnPlayerNorth
+	.2byte 0
+
+{name}_EventScript_TurnPlayerNorth::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+{name}_OnFrame:
+	map_script_2 VAR_TEMP_1, 0, {name}_EventScript_EnterRoom
+	.2byte 0
+
+{name}_EventScript_EnterRoom::
+	lockall
+	special HoL_SpawnPartnerFollower
+	applymovement LOCALID_PLAYER, {name}_Movement_Enter
+	waitmovement 0
+	call HallOfLegends_EventScript_PartnerStepBeside
+	setvar VAR_TEMP_1, 1
+	releaseall
+	end
+
+{name}_Movement_Enter:
+{walk}	step_end
+
+@ Both trainers (in tag battles) use this.
+{name}_EventScript_Trainer::
+	call HallOfLegends_EventScript_TalkToTrainer
+	release
+	end
 """
 
 
@@ -221,6 +290,28 @@ def maps(ctx: common.Ctx) -> None:
         (folder / "scripts.inc").write_text(
             ROOM.format(room=room, suffix="Champion" if last else "", steps=4 if last else 5), encoding="utf-8")
         includes += f'\t.include "data/maps/{name}/scripts.inc"\n'
+    for room in ROOMS:
+        if room.scene is None:
+            continue
+        name, layout = room.scene["name"], room.map.replace("MAP_", "LAYOUT_", 1)
+        shutil.copytree(ctx.root / "overlay/data/salas/layouts" / name, game / "data/layouts" / name, dirs_exist_ok=True)
+        layouts["layouts"].append({
+            "id": layout, "name": f"{name}_Layout", "width": room.scene["size"][0], "height": room.scene["size"][1],
+            "border_width": 2, "border_height": 2, "primary_tileset": room.scene["tilesets"][0],
+            "secondary_tileset": room.scene["tilesets"][1], "border_filepath": f"data/layouts/{name}/border.bin",
+            "blockdata_filepath": f"data/layouts/{name}/map.bin", "layout_version": "frlg"})
+        groups[group].append(name)
+        data = json.loads((game / "data/maps/PokemonLeague_ChampionsRoom_Frlg/map.json").read_text(encoding="utf-8"))
+        data.update(id=room.map, name=name, layout=layout, warp_events=[],
+                    **{k: room.scene[k] for k in ("music", "weather", "map_type", "region_map_section")})
+        for obj in data["object_events"]:
+            if obj["script"].endswith("Room_EventScript_Trainer"):
+                obj["script"] = f"{name}_EventScript_Trainer"
+        folder = game / "data/maps" / name
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "map.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        (folder / "scripts.inc").write_text(SCENE.format(name=name, walk="\twalk_up\n" * room.scene["walk"]), encoding="utf-8")
+        includes += f'\t.include "data/maps/{name}/scripts.inc"\n'
     layouts_file.write_text(json.dumps(layouts, indent=2) + "\n", encoding="utf-8")
     groups_file.write_text(json.dumps(groups, indent=2) + "\n", encoding="utf-8")
     (game / "data/scripts/sinnoh_league.inc").write_text(DOORS, encoding="utf-8")
@@ -229,20 +320,53 @@ def maps(ctx: common.Ctx) -> None:
 
 
 def table(ctx: common.Ctx) -> None:
+    if len({room.map for room in ROOMS}) != len(ROOMS):
+        raise SystemExit("salas.py: hay un mapa repetido en ROOMS")
+    header = ctx.game / "include/hall_of_legends.h"
+    replace_once(header, "    u8 eliteFour[HOL_E4_ROOM_COUNT];\n",
+                 "    u8 eliteFour[HOL_E4_ROOM_COUNT][2]; // the second one, only for HOL_FORMAT_TAG\n", "two trainers per league room")
+    replace_once(header, "u32 HoL_GetLeagueRoomOpponent(u32 slot);\n",
+                 "u32 HoL_GetLeagueRoomOpponent(u32 slot);\nu32 HoL_PickVersusRoom(void);\nu32 HoL_GetRoomEnvironment(void);\n\n"
+                 "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n", "room functions")
+
     source = ctx.game / "src/hall_of_legends.c"
     text = source.read_text(encoding="utf-8")
     rows = "".join(
-        f"    {{{room}, {x}, {y}, {{{tag[0]}, {tag[1]}}}, {{{', '.join(str(m[0]) for m in mons)}}}, "
-        f"{{{', '.join(str(m[1]) for m in mons)}}}}},\n" for room, x, y, tag, mons in ROOMS)
-    text, n = re.subn(r"#define E4_ROOM_LAYOUT.*?\n};\n", lambda m: (
-        "// The five league rooms first, in order (gHoLRun.room is their row). From scripts/salas.py.\n"
-        "static const struct HoLRoomLayout sRoomLayouts[] =\n{\n" + rows + "};\n"), text, count=1, flags=re.S)
+        f"    {{{room.map}, {room.entry[0]}, {room.entry[1]}, "
+        f"{{{room.rivals[0][0]}, {room.rivals[1][0]}}}, {{{room.rivals[0][1]}, {room.rivals[1][1]}}}, "
+        f"{{{', '.join(str(m[0]) for m in room.mons)}}}, {{{', '.join(str(m[1]) for m in room.mons)}}}, {room.environment}}},\n"
+        for room in ROOMS)
+    text, n = re.subn(r"struct HoLRoomLayout\n\{.*?\n\};\n.*?#define E4_ROOM_LAYOUT.*?\n\};\n", lambda m: ("""struct HoLRoomLayout
+{
+    u16 map;
+    u8 entryX;                          // where a versus run starts
+    u8 entryY;
+    u8 trainerX[2];                     // the first one is also where a lone trainer stands
+    u8 trainerY[2];
+    u8 monX[HOL_TEAM_DISPLAY_COUNT];
+    u8 monY[HOL_TEAM_DISPLAY_COUNT];
+    u8 environment;                     // BATTLE_ENVIRONMENT_*, or HOL_ENVIRONMENT_FROM_MAP
+};
+
+// The five league rooms first, in order (gHoLRun.room is their row). Versus runs draw from the whole table.
+// Written by scripts/salas.py: add rooms there.
+static const struct HoLRoomLayout sRoomLayouts[] =
+{
+""" + rows + "};\n"), text, count=1, flags=re.S)
     if n != 1:
         raise SystemExit("patch failed: sRoomLayouts")
     source.write_text(text, encoding="utf-8")
-    replace_once(source, "struct HoLRoomLayout\n{\n", "struct HoLRoomLayout\n{\n    u16 map;\n", "room map")
-    replace_once(source, "// VAR_0x8004: room (0-3 Elite Four, 4 Champion). Run from MAP_SCRIPT_ON_TRANSITION.\n",
-                 """static u32 GetCurrentRoomRow(void)
+
+    replace_once(source, "        return slot == 0 ? gHoLRun.eliteFour[gHoLRun.room] : HOL_CHAR_NONE;\n    if (slot == 1 && !IsTagBattle())\n        return HOL_CHAR_NONE;\n",
+                 "        return gHoLRun.eliteFour[gHoLRun.room][slot];\n", "second league opponent")
+    replace_once(source, "    if (gHoLRun.runType == HOL_RUN_ELITE_FOUR)\n        return gHoLRun.eliteFour",
+                 "    if (slot == 1 && !IsTagBattle())\n        return HOL_CHAR_NONE;\n    if (gHoLRun.runType == HOL_RUN_ELITE_FOUR)\n        return gHoLRun.eliteFour",
+                 "no second opponent outside tag battles")
+    replace_once(source, "slot 1 is only used by tag battles in a versus run.", "slot 1 is only used by tag battles.", "opponent comment")
+    replace_once(source, "// ---------------------------------------------------------------------------\n// Starting a run", """// ---------------------------------------------------------------------------
+// Rooms
+
+static u32 GetCurrentRoomRow(void)
 {
     u32 i;
 
@@ -254,14 +378,80 @@ def table(ctx: common.Ctx) -> None:
     return i;
 }
 
-// Run from MAP_SCRIPT_ON_TRANSITION: the current map says which row of sRoomLayouts to use.
-""", "room lookup")
+// Any row of the table, but never the one of the last versus run.
+static EWRAM_DATA u8 sLastVersusRoom = 0; // row + 1; 0 before the first run
+u32 HoL_PickVersusRoom(void)
+{
+    u32 row;
+
+    if (sLastVersusRoom == 0)
+    {
+        row = Random() % ARRAY_COUNT(sRoomLayouts);
+    }
+    else
+    {
+        row = Random() % (ARRAY_COUNT(sRoomLayouts) - 1);
+        if (row >= sLastVersusRoom - 1)
+            row++;
+    }
+    sLastVersusRoom = row + 1;
+    return row;
+}
+
+u32 HoL_GetRoomEnvironment(void)
+{
+    return HoL_IsActive() ? sRoomLayouts[GetCurrentRoomRow()].environment : HOL_ENVIRONMENT_FROM_MAP;
+}
+
+// ---------------------------------------------------------------------------
+// Starting a run""", "room functions")
+    replace_once(source, '#include "pokemon.h"\n', '#include "pokemon.h"\n#include "random.h"\n', "random include")
+    text = source.read_text(encoding="utf-8")
+    text, n = re.subn(r"    // Elite Four runs start at the door of.*?(?=    WarpIntoMap\(\);\n)", lambda m: """    {
+        const struct HoLRoomLayout *start = &sRoomLayouts[gHoLRun.runType == HOL_RUN_ELITE_FOUR ? 0 : HoL_PickVersusRoom()];
+
+        SetWarpDestination(MAP_GROUP(start->map), MAP_NUM(start->map), WARP_ID_NONE, start->entryX, start->entryY);
+    }
+""", text, count=1, flags=re.S)
+    if n != 1:
+        raise SystemExit("patch failed: starting room")
+    source.write_text(text, encoding="utf-8")
+    replace_once(source, "// VAR_0x8004: room (0-3 Elite Four, 4 Champion). Run from MAP_SCRIPT_ON_TRANSITION.\n",
+                 "// Run from MAP_SCRIPT_ON_TRANSITION: the current map says which row of sRoomLayouts to use.\n", "room comment")
     replace_once(source, "    const struct HoLRoomLayout *layout = &sRoomLayouts[gSpecialVar_0x8004];\n",
                  "    u32 row = GetCurrentRoomRow();\n    const struct HoLRoomLayout *layout = &sRoomLayouts[row];\n", "room layout")
     replace_once(source, "        gHoLRun.room = gSpecialVar_0x8004;\n", "        gHoLRun.room = row;\n", "room number")
-    replace_once(source, "MAP_GROUP(MAP_POKEMON_LEAGUE_LORELEIS_ROOM), MAP_NUM(MAP_POKEMON_LEAGUE_LORELEIS_ROOM)",
-                 "MAP_GROUP(MAP_SINNOH_LEAGUE_AARON_ROOM), MAP_NUM(MAP_SINNOH_LEAGUE_AARON_ROOM)", "league start")
-    replace_once(source, "start at the door of Lorelei's room", "start at the door of Aaron's room", "league start comment")
+    text = source.read_text(encoding="utf-8")
+    for old, new in (("TRAINER_A, layout->tagX[0], layout->trainerY)", "TRAINER_A, layout->trainerX[0], layout->trainerY[0])"),
+                     ("TRAINER_B, layout->tagX[1], layout->trainerY)", "TRAINER_B, layout->trainerX[1], layout->trainerY[1])"),
+                     ("TRAINER_A, layout->trainerX, layout->trainerY)", "TRAINER_A, layout->trainerX[0], layout->trainerY[0])")):
+        if text.count(old) != 1:
+            raise SystemExit(f"patch failed: {old}")
+        text = text.replace(old, new)
+    source.write_text(text, encoding="utf-8")
+
+    # La sala no cambia el combate: ni su tiempo (la nieve de la cima sería granizo) ni un terreno. Solo, si la tabla lo dice, el fondo.
+    util = ctx.game / "src/battle_util.c"
+    replace_once(util, '#include "battle_util.h"\n', '#include "battle_util.h"\n#include "hall_of_legends.h"\n', "battle_util include")
+    for case in ("TERRAIN", "WEATHER"):
+        text = util.read_text(encoding="utf-8")
+        text, n = re.subn(rf"( +case FIELD_EFFECT_OVERWORLD_{case}:[^\n]*\n)", lambda m: m.group(1)
+                          + "        if (HoL_IsActive())\n            break; // Mundo de Campeones: the room doesn't change the battle\n", text)
+        if n != 1:
+            raise SystemExit(f"patch failed: FIELD_EFFECT_OVERWORLD_{case}")
+        util.write_text(text, encoding="utf-8")
+    replace_once(ctx.game / "src/battle_setup.c", "enum BattleEnvironments BattleSetup_GetEnvironmentId(void)\n{\n    u16 tileBehavior;\n    s16 x, y;\n\n",
+                 "enum BattleEnvironments BattleSetup_GetEnvironmentId(void)\n{\n    u16 tileBehavior;\n    s16 x, y;\n\n"
+                 "    if (HoL_GetRoomEnvironment() != HOL_ENVIRONMENT_FROM_MAP)\n        return HoL_GetRoomEnvironment();\n\n", "room battle background")
+
+    # La sala de Lance ya solo se usa en el Combate: se empieza al pie de la suya, sin el pasillo.
+    lance = ctx.game / "data/maps/PokemonLeague_LancesRoom_Frlg/scripts.inc"
+    text = lance.read_text(encoding="utf-8")
+    text, n = re.subn(r"(PokemonLeague_LancesRoom_Movement_WalkThroughCorridor::\n)(?:\twalk_\w+\n)+", lambda m: m.group(1) + "\twalk_up\n" * 8, text)
+    if n != 1:
+        raise SystemExit("patch failed: Lance's corridor")
+    lance.write_text(text, encoding="utf-8")
+
     # Ganada la Liga se abre la puerta, como en las otras salas, y se entra andando al Hall de la Fama.
     replace_once(ctx.game / "data/scripts/hall_of_legends.inc", """	call HallOfLegends_EventScript_ShowResult
 	closemessage

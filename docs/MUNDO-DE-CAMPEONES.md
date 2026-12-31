@@ -16,12 +16,12 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 
 | Paso | Estado |
 |---|---|
-| 1. Las cinco salas de Sinnoh | En el juego. **Esperando el visto bueno de Javier** |
-| 2. Dos rivales por sala en el múltiple | Pendiente |
-| 3. El Combate, en una sala al azar | Pendiente |
-| 4. Variocolor | Pendiente |
-| 5. Menús y textos | Pendiente |
-| Pruebas de la parte 2 | Pendientes |
+| 1. Las cinco salas de Sinnoh | Hecho. Visto bueno de Javier el 31/12/2026 |
+| 2. Dos rivales por sala en el múltiple | En el juego, en pruebas |
+| 3. El Combate, en una sala al azar | En el juego, en pruebas |
+| 4. Variocolor | En el juego, en pruebas |
+| 5. Menús y textos | En el juego, en pruebas |
+| Pruebas de la parte 2 | En marcha |
 
 ## Paso 1: que compile sin daily
 
