@@ -53,5 +53,10 @@ Escenarios del Arcade y del Combate
   https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion
 - Los demás salen de las decompilaciones de pret.
 
+Músicas
+-------
+- Músicas de Johto y Sinnoh: Pokémon Heart & Soul, de Lil Dill:
+  https://github.com/PokemonHnS-Development/pokemonHnS
+- Las demás vienen con el motor: Rojo Fuego y Esmeralda.
 
 Cada proyecto mencionado conserva su propia licencia; consulta su repositorio.

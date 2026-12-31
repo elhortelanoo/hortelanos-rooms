@@ -1,0 +1,46 @@
+#include "global.h"
+#include "hall_of_legends.h"
+#include "overworld.h"
+#include "constants/songs.h"
+
+// Mundo de Campeones: which song plays in battle. The one of each room is in its map (rooms/campeones/scripts/salas.py).
+
+// Versus: the opponent's, from their own game
+static const u16 sRivalMusic[HOL_CHAR_COUNT] =
+{
+    [HOL_CHAR_RED]      = MUS_HG_VS_CHAMPION,
+    [HOL_CHAR_BLUE]     = MUS_RG_VS_CHAMPION,
+    [HOL_CHAR_GIOVANNI] = MUS_RG_VS_GYM_LEADER,
+    [HOL_CHAR_LANCE]    = MUS_HG_VS_CHAMPION,
+    [HOL_CHAR_ETHAN]    = MUS_HG_VS_TRAINER,
+    [HOL_CHAR_SILVER]   = MUS_HG_VS_RIVAL,
+    [HOL_CHAR_WHITNEY]  = MUS_HG_VS_GYM_LEADER,
+    [HOL_CHAR_CLAIR]    = MUS_HG_VS_GYM_LEADER,
+    [HOL_CHAR_STEVEN]   = MUS_VS_CHAMPION,
+    [HOL_CHAR_WALLACE]  = MUS_VS_CHAMPION,
+    [HOL_CHAR_MAY]      = MUS_VS_RIVAL,
+    [HOL_CHAR_WALLY]    = MUS_VS_TRAINER,
+    [HOL_CHAR_CYNTHIA]  = MUS_DP_VS_CHAMPION,
+    [HOL_CHAR_DAWN]     = MUS_DP_VS_TRAINER,
+    [HOL_CHAR_BARRY]    = MUS_DP_VS_RIVAL,
+    [HOL_CHAR_CYRUS]    = MUS_DP_VS_GALACTIC_BOSS,
+};
+
+u32 HoL_GetBattleMusic(void)
+{
+    switch (gHoLRun.runType)
+    {
+    case HOL_RUN_ELITE_FOUR: // the room decides, whoever is in it
+        return gHoLRun.room == HOL_ROOM_CHAMPION ? MUS_DP_VS_CHAMPION : MUS_DP_VS_ELITE_FOUR;
+    case HOL_RUN_ARCADE:
+        return GetCurrLocationDefaultMusic();
+    default: // in a tag battle, the first opponent
+        return sRivalMusic[HoL_GetLeagueRoomOpponent(0)];
+    }
+}
+
+// The Arcade plays the music of the place, also during the battle: it goes on without starting again.
+bool32 HoL_KeepsMapMusic(void)
+{
+    return HoL_IsActive() && gHoLRun.runType == HOL_RUN_ARCADE;
+}

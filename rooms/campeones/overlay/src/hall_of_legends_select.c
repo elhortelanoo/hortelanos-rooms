@@ -29,6 +29,10 @@
 // (big portraits on each side, the team in between, a portrait grid below).
 // Texts, faces and backgrounds are prepared by rooms/campeones/scripts/pantallas.py.
 
+// The music of the menus: the main one (and the credits), and everything after picking BATTLE, LEAGUE or ARCADE
+#define MUSIC_MENU      MUS_B_FRONTIER
+#define MUSIC_SELECT    MUS_B_ARENA
+
 enum
 {
     STAGE_MENU,
@@ -1069,9 +1073,19 @@ static void SetStage(u32 stage)
     Refresh();
 }
 
+// Only starts a song when it changes
+static void PlayStageMusic(u32 stage)
+{
+    u32 song = (stage == STAGE_MENU || stage == STAGE_CREDITS) ? MUSIC_MENU : MUSIC_SELECT;
+
+    if (GetCurrentMapMusic() != song)
+        PlayNewMapMusic(song);
+}
+
 // Fades to black first if the stage is on another screen
 static void GoToStage(u8 taskId, u32 stage)
 {
+    PlayStageMusic(stage);
     if (GetScreen(stage) == sSelect->screen)
     {
         SetStage(stage);
@@ -1528,7 +1542,7 @@ void CB2_InitHallOfLegendsSelect(void)
         BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_HoLSelect);
         SetMainCallback2(CB2_HoLSelect);
-        PlayNewMapMusic(MUS_RG_TRAINER_TOWER);
+        PlayNewMapMusic(MUSIC_MENU);
         CreateTask(Task_HoLSelect, 0);
         break;
     }

@@ -11,7 +11,7 @@ from pathlib import Path
 from hooks import common
 from hooks.common import replace_once
 
-# La Liga, en orden: (sala, la de Kanto cuya música y fondo de combate hereda)
+# La Liga, en orden: (sala, la de Kanto cuyo fondo de combate hereda)
 LEAGUE = [("Aaron", "Loreleis"), ("Bertha", "Brunos"), ("Flint", "Agathas"), ("Lucian", "Lances"), ("Champion", "Champions")]
 
 
@@ -72,34 +72,34 @@ ROOMS = [
          "BATTLE_ENVIRONMENT_MOUNTAIN", SUMMIT),
     # Torre Hojalata (Gold), Cueva Meteoro (Steven) y Columna Lanza (Helio)
     scenario("johto", (10, 11), ((10, 9), (11, 9)), [(8, 8), (9, 7), (8, 10), (13, 8), (12, 7), (13, 10)],
-             "BATTLE_ENVIRONMENT_PLAIN", "MUS_RG_POKE_TOWER", INDOOR),
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_HG_BELL_TOWER", INDOOR),
     scenario("hoenn", (15, 24), ((15, 22), (16, 22)), [(13, 21), (14, 20), (13, 23), (18, 21), (17, 20), (18, 23)],
-             "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", CAVE),
+             "BATTLE_ENVIRONMENT_CAVE", "MUS_CAVE_OF_ORIGIN", CAVE),
     scenario("sinnoh", (14, 23), ((14, 21), (15, 21)), [(11, 19), (13, 19), (12, 20), (15, 19), (17, 19), (16, 20)],
-             "BATTLE_ENVIRONMENT_MOUNTAIN", "MUS_SEALED_CHAMBER", CAVE),
+             "BATTLE_ENVIRONMENT_MOUNTAIN", "MUS_DP_SPEAR_PILLAR", CAVE),
     # Azul, Giovanni, Silver, Blanca, Débora, Plubio, Aura, Blasco, Cintia, Maya e Israel
     scenario("blue", (16, 19), ((16, 17), (17, 17)), [(14, 16), (15, 15), (14, 18), (19, 16), (18, 15), (19, 18)],
              "BATTLE_ENVIRONMENT_GYM", "MUS_RG_GYM", INDOOR),
     scenario("giovanni", (8, 13), ((8, 11), (9, 11)), [(6, 10), (7, 9), (6, 12), (11, 10), (10, 9), (11, 12)],
-             "BATTLE_ENVIRONMENT_BUILDING", "MUS_RG_ROCKET_HIDEOUT", INDOOR),
+             "BATTLE_ENVIRONMENT_BUILDING", "MUS_RG_SILPH", INDOOR),
     scenario("silver", (31, 39), ((31, 37), (32, 37)), [(29, 37), (28, 38), (29, 39), (34, 37), (35, 38), (34, 39)],
-             "BATTLE_ENVIRONMENT_CAVE", "MUS_SEALED_CHAMBER", CAVE),
+             "BATTLE_ENVIRONMENT_CAVE", "MUS_HG_DRAGONS_DEN", CAVE),
     scenario("whitney", (15, 15), ((15, 13), (16, 13)), [(13, 12), (14, 11), (13, 14), (18, 12), (17, 11), (18, 14)],
-             "BATTLE_ENVIRONMENT_GYM", "MUS_GYM", INDOOR),
+             "BATTLE_ENVIRONMENT_GYM", "MUS_HG_GYM", INDOOR),
     scenario("clair", (17, 44), ((17, 42), (18, 42)), [(15, 41), (14, 42), (15, 43), (20, 41), (21, 42), (20, 43)],
-             "BATTLE_ENVIRONMENT_GYM", "MUS_GYM", INDOOR),
+             "BATTLE_ENVIRONMENT_GYM", "MUS_HG_GYM", INDOOR),
     scenario("wallace", (8, 8), ((8, 6), (9, 6)), [(6, 6), (5, 7), (6, 8), (11, 6), (12, 7), (11, 8)],
-             "BATTLE_ENVIRONMENT_GYM", "MUS_SOOTOPOLIS", INDOOR),
+             "BATTLE_ENVIRONMENT_GYM", "MUS_GYM", INDOOR),
     scenario("may", (43, 33), ((43, 31), (44, 31)), [(41, 30), (42, 29), (41, 32), (45, 30), (44, 29), (45, 32)],
              "BATTLE_ENVIRONMENT_SAND", "MUS_LILYCOVE", OUTDOOR),
     scenario("wally", (10, 31), ((10, 29), (11, 29)), [(8, 28), (9, 27), (8, 30), (13, 29), (15, 29), (13, 31)],
              "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", CAVE),
     scenario("cynthia", (18, 23), ((18, 21), (19, 21)), [(16, 20), (17, 19), (16, 22), (21, 20), (20, 19), (21, 22)],
-             "BATTLE_ENVIRONMENT_PLAIN", "MUS_FORTREE", OUTDOOR),
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_DP_ETERNA_DAY", OUTDOOR),
     scenario("dawn", (38, 39), ((38, 37), (39, 37)), [(36, 36), (37, 35), (36, 39), (41, 36), (40, 35), (41, 39)],
-             "BATTLE_ENVIRONMENT_POND", "MUS_VERDANTURF", OUTDOOR),
+             "BATTLE_ENVIRONMENT_POND", "MUS_DP_LAKE", OUTDOOR),
     scenario("barry", (10, 13), ((10, 11), (11, 11)), [(8, 10), (9, 9), (8, 12), (13, 10), (12, 9), (13, 12)],
-             "BATTLE_ENVIRONMENT_GRASS", "MUS_LITTLEROOT", OUTDOOR),
+             "BATTLE_ENVIRONMENT_GRASS", "MUS_DP_TWINLEAF_DAY", OUTDOOR),
 ]
 
 
@@ -399,7 +399,8 @@ def maps(ctx: common.Ctx) -> None:
         groups[group].append(name)
         # Los ocho objetos son los de las salas de Kanto; HoL_SetupRoom los coloca según la tabla.
         data = json.loads((game / f"data/maps/PokemonLeague_{origin}Room_Frlg/map.json").read_text(encoding="utf-8"))
-        data.update(id=ids[i], name=name, layout=f"LAYOUT_SINNOH_LEAGUE_{room.upper()}_ROOM")
+        data.update(id=ids[i], name=name, layout=f"LAYOUT_SINNOH_LEAGUE_{room.upper()}_ROOM",
+                    music="MUS_DP_INSIDE_POKEMON_LEAGUE")
         for obj in data["object_events"]:
             if obj["script"].endswith("Room_EventScript_Trainer"):
                 obj["script"] = f"{name}_EventScript_Trainer"

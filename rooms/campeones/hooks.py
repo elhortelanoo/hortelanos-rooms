@@ -9,7 +9,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import arcade  # noqa: E402
 import equipos  # noqa: E402
-import mundo, rival  # noqa: E402
+import mundo, musicas, rival  # noqa: E402
 import pantallas  # noqa: E402
 import personajes  # noqa: E402
 import salas  # noqa: E402
@@ -106,6 +106,7 @@ def main() -> None:
     arcade.apply(ctx)
     mundo.apply(ctx)
     rival.apply(ctx)
+    musicas.apply(ctx)
 
     # Reglas de 4.ª generación, como Daily Cintia.
     gen4.rules(ctx)
