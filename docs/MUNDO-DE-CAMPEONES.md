@@ -50,13 +50,29 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 |---|---|
 | 1. El rival empieza con un Pokémon al azar | Hecho |
 | 2. Menú principal | Hecho: [captura](img/campeones/parte6-menu.png) |
-| 3. ROM y pack 0.1.1 | En marcha |
-| Pruebas | En marcha |
+| 3. ROM y pack 0.1.1 | Hecho, sin publicar |
+| Pruebas | Hechas |
 
 - **Sorteo:** en cada combate, al crear el equipo rival (`scripts/rival.py`). Individual, uno de los seis; doble, dos distintos; múltiple, uno de los tres de cada rival. El sorteado cambia su puesto con el primero y el resto no se mueve. El equipo del jugador no pasa por ahí.
 - No se usa `AI_FLAG_RANDOMIZE_PARTY_INDICES`: el Hall of Legends no crea los equipos por esa vía, y la marca iría en los datos de entrenador, que son también los del jugador.
 - **Reparto**, 600 combates por formato creando los equipos con la función de la ROM, contra Lance (y Steven en el múltiple). Individual: de 90 a 114 veces cada uno en español y de 84 a 120 en inglés. Doble: de 83 a 123, nunca el mismo en los dos puestos. Múltiple: de 176 a 218 cada uno de los tres. Lance sale siempre con sus seis, tres Dragonite incluidos.
 - **Menú:** cuatro píxeles entre recuadros, y también encima del primero y debajo del último. LIGA es más alto por su frase. SELECT sigue abriendo los créditos, sin anunciarse.
+
+ROM y pack del commit `da773a3`, compilados desde cero. Sustituyen a los de la parte 4. `check-campeones.py` y `verify-pack.sh` pasan.
+
+| Archivo | Bytes | SHA-256 |
+|---|---|---|
+| `build/campeones/rom.gba` | 33554432 | `6190f3ed5db83e70678e598df3978ac7b4ba32a8858c734cdec6abe77ea567d4` |
+| `build/campeones/rom-en.gba` | 33554432 | `f92d3bd55ddad38d94854991234ee95f444c9c9beab7446f7cc541c0cbdc4794` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.1) | 19701961 | `251cf946111ed58afe80056dfac2e46aefd9adc32865764ad5307f7caac30183` |
+
+**Jugado con el mismo código** (compilación rápida), con un jugador automático que cambia los PS:
+
+- Dos Arcades enteros: uno en español con una derrota y «¿Continuar?» (sello de plata) y otro en inglés sin perder (sello de oro). Nuestro equipo sale en su orden en todos los combates.
+- Tres Ligas enteras: individual y múltiple en español, doble en inglés. En cada sala, los Pokémon y objetos del rival son los suyos y cambia quién sale.
+- Tres Combates enteros: individual y múltiple ganados en español, doble perdido en inglés.
+- Tres derrotas más con «¿Continuar?»: en dos cambió el primero del rival y en la otra volvió a tocar el mismo, como puede pasar en un sorteo.
+- Los cuatro dailies, recompilados en los dos idiomas con ese commit, salen idénticos.
 
 ## Paso 1: que compile sin daily
 
