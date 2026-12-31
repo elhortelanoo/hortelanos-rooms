@@ -17,11 +17,11 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | Paso | Estado |
 |---|---|
 | 1. Las cinco salas de Sinnoh | Hecho. Visto bueno de Javier el 31/12/2026 |
-| 2. Dos rivales por sala en el múltiple | En el juego, en pruebas |
-| 3. El Combate, en una sala al azar | En el juego, en pruebas |
-| 4. Variocolor | En el juego, en pruebas |
-| 5. Menús y textos | En el juego, en pruebas |
-| Pruebas de la parte 2 | En marcha |
+| 2. Dos rivales por sala en el múltiple | Hecho |
+| 3. El Combate, en una sala al azar | Hecho |
+| 4. Variocolor | Hecho |
+| 5. Menús y textos | Hecho |
+| Pruebas de la parte 2 | Hechas |
 
 ## Paso 1: que compile sin daily
 
@@ -160,4 +160,59 @@ CI del commit `5b64db1` ([ejecución](https://github.com/elhortelanoo/hortelanos
 - Las salas van en un grupo de mapas propio. En el de Kanto, la del Campeón era la número 127, que el motor reserva, y su puerta no llevaba a ella.
 - Seis Ligas ganadas de principio a fin, Hall de la Fama incluido: los tres formatos en los dos idiomas. Las juega un jugador automático con el rival a 1 PS.
 
-![Las cinco salas en el juego: individual (al entrar y ante la puerta abierta) y múltiple](img/campeones/parte2-salas-sinnoh.png)
+![Las cinco salas en el juego: individual y múltiple, al hablar con el rival y ante la puerta abierta](img/campeones/parte2-salas-sinnoh.png)
+
+### Paso 2: dos rivales por sala en el múltiple
+
+- Se sortean diez campeones distintos, sin los dos tuyos. En individual y doble siguen siendo cinco.
+- Un rival, en (6, 7); dos, en (6, 7) y (7, 7). Se puede rodear a los rivales para llegar a la puerta, también con el compañero detrás.
+
+### Paso 3: el Combate, en una sala al azar
+
+- Once salas: cinco de Kanto, cinco de Sinnoh y la cima de Daily Red. No se repite la del combate anterior.
+- **Para añadir un escenario (Arcade):** una fila en `ROOMS`, en `rooms/campeones/scripts/salas.py`, y, si el mapa es nuevo, su diseño en `overlay/data/salas/layouts/`. El sorteo cuenta las filas solo. Si un mapa se repite, no compila.
+- La sala no cambia el combate: la nieve de la cima no mete granizo. Su fondo de combate es el de montaña, como en Daily Red.
+- La cima es un exterior: se ve de día o de noche según el reloj, igual que en Daily Red.
+- La sala de Lance empieza al pie del campo, sin el pasillo largo. Ya solo se usa en el Combate.
+
+![Las otras seis salas del Combate, individual y múltiple](img/campeones/parte2-salas-combate.png)
+
+### Paso 4: variocolor
+
+- Gyarados de Gold, Metagross de Steven, Gardevoir de Blasco y Spiritomb de Cintia, con `Shiny: Yes` en `equipos.party`. `check-campeones.py` comprueba que lo son esos cuatro y ninguno más.
+- En la sala solo salen fuera los Pokémon del rival. Los del jugador se ven variocolor en el combate.
+
+![Gyarados, Metagross, Gardevoir y Spiritomb: en la sala, como rival y como jugador](img/campeones/parte2-variocolor.png)
+
+### Paso 5: menús y textos
+
+- Antes de la Liga múltiple salen dos siluetas distintas y un solo «ALTO MANDO».
+- Al ganar: «¡Victoria de CINTIA en la Liga!», y luego el aviso del Hall de la Fama.
+- La Liga se describe como «Supera las cinco salas de un Alto Mando al azar». Antes decía «y su campeón aleatorio», y en el múltiple son dos. El formato múltiple dice lo mismo en Combate y en Liga: «Dos entrenadores por bando, 3 y 3».
+- El menú de los objetos seguía en inglés en la ROM española: ahora dice USAR, TIRAR, REGISTRAR y DAR.
+
+### Pruebas de la parte 2
+
+Todo lo jugado lo juega un jugador automático en el emulador, sin ventana.
+
+**Jugado tocando los PS** (el que tiene que perder se queda a 1 PS):
+
+- 14 Ligas: los tres formatos en los dos idiomas, ganadas y perdidas, y dos múltiples ganadas más, con otros campeones. En cada sala se comprueban en la memoria del juego los rivales, sus Pokémon, sus objetos y cuáles son variocolor. En el múltiple se alterna hablar con el de la izquierda y con el de la derecha.
+- Relevos en el múltiple: cuando un compañero se queda sin Pokémon salen los del otro, en los dos bandos y los dos idiomas.
+- Un Combate acabado en cada una de las once salas, ganando o perdiendo, en español. Siempre se vuelve al menú.
+- Mochila en la Liga múltiple: Restaurar Todo cura en los dos idiomas.
+
+**Jugado sin tocar los PS:**
+
+- Combate en las once salas y los tres formatos (el múltiple, hablando con cada uno de los dos rivales) hasta el primer turno: 44 partidas. Nadie encima de otro ni en una pared, y ningún efecto de tiempo. Cada formato, en un idioma: individual en español, doble en inglés y múltiple en los dos.
+- Salir a mitad de la Liga múltiple y volver a entrar: rivales nuevos y todos en su sitio.
+- Los cuatro variocolor, como jugador y como rival. Para que salieran los primeros se cambió el orden del equipo en la memoria.
+
+**Sorteos**, ejecutando las funciones de la propia ROM, en los dos idiomas:
+
+- 1.000 de la Liga múltiple y 1.000 de la individual: ningún repetido y nunca uno de los tuyos. Salen los 16.
+- 1.000 de sala: salen las once (entre 76 y 104 veces cada una) y nunca dos veces seguidas la misma.
+
+**Leído, sin jugarlo:** `check-campeones.py` compara en la ROM los equipos completos, variocolor incluido.
+
+Estas pruebas son de la compilación de trabajo. Las seis derrotas en español e inglés, los relevos y los Combates acabados llevan ya el menú de objetos traducido; el resto es de antes, y ese texto es lo único que ha cambiado después.
