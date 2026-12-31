@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 from dataclasses import dataclass
+from pathlib import Path
 
 from hooks import common
 from hooks.common import replace_once
@@ -40,6 +41,21 @@ def kanto(room: str, entry: int, y: int) -> Room:
                 [(3, y - 2), (5, y - 2), (4, y - 1), (7, y - 2), (9, y - 2), (8, y - 1)])
 
 
+# Los escenarios del Arcade (scripts/escenarios.py): overlay/data/salas/escenarios/<nombre>/ es su tileset.
+SCENARIOS = {"johto": "Arcade_TinTower", "hoenn": "Arcade_MeteorCave", "sinnoh": "Arcade_SpearPillar"}
+ESCENARIOS = Path(__file__).resolve().parent.parent / "overlay/data/salas/escenarios"
+
+
+def scenario(name: str, entry: tuple, rivals: tuple, mons: list, environment: str, music: str, map_type: str, section: str) -> Room:
+    info = json.loads((ESCENARIOS / name / "escenario.json").read_text())
+    own = f"gTileset_{info['sala']}"
+    scene = {"name": info["sala"], "size": tuple(info["size"]),
+             "tilesets": (own + "_Primary" if info["primary"] else "gTileset_BuildingFrlg", own), "walk": 1,
+             "music": music, "weather": "WEATHER_NONE", "map_type": map_type, "region_map_section": section}
+    words = re.findall(r"[A-Z][a-z0-9]*", info["sala"].replace("_", ""))
+    return Room("MAP_" + "_".join(w.upper() for w in words), entry, rivals, mons, environment, scene)
+
+
 # LA TABLA. Las cinco de la Liga van delante y en orden (su fila es gHoLRun.room). Para añadir un escenario (los del Arcade)
 # basta con otra fila al final, con su `scene` si el mapa es nuevo: el sorteo cuenta las filas solo. Un mapa, una fila.
 ROOMS = [
@@ -47,7 +63,16 @@ ROOMS = [
     kanto("LORELEIS", 12, 6), kanto("BRUNOS", 12, 6), kanto("AGATHAS", 12, 6), kanto("LANCES", 18, 9), kanto("CHAMPIONS", 19, 8),
     Room("MAP_DAILY_RED_SUMMIT", (9, 19), ((9, 17), (10, 17)), [(7, 16), (7, 18), (9, 13), (11, 16), (11, 18), (9, 15)],
          "BATTLE_ENVIRONMENT_MOUNTAIN", SUMMIT),
+    scenario("johto", (10, 11), ((10, 9), (11, 9)), [(8, 8), (9, 7), (8, 10), (12, 8), (11, 7), (12, 10)],
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_RG_POKE_TOWER", "MAP_TYPE_INDOOR", "MAPSEC_NAVEL_ROCK_FRLG"),
+    scenario("hoenn", (15, 24), ((15, 22), (16, 22)), [(13, 21), (14, 20), (13, 23), (17, 21), (16, 20), (17, 23)],
+             "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", "MAP_TYPE_UNDERGROUND", "MAPSEC_NAVEL_ROCK_FRLG"),
+    scenario("sinnoh", (14, 18), ((14, 16), (15, 16)), [(11, 14), (13, 14), (12, 15), (15, 14), (17, 14), (16, 15)],
+             "BATTLE_ENVIRONMENT_MOUNTAIN", "MUS_SEALED_CHAMBER", "MAP_TYPE_UNDERGROUND", "MAPSEC_NAVEL_ROCK_FRLG"),
 ]
+
+# En el Arcade, cada rival pelea de momento en el escenario de su región: Kanto, Johto, Hoenn, Sinnoh.
+ARCADE_ARENAS = ["MAP_DAILY_RED_SUMMIT", *[r.map for r in ROOMS[-3:]]]
 
 LABELS = {"EntryDoor_ClosedTop": 0x206, "EntryDoor_ClosedBottom": 0x20E, "LeftSpotlightOff": 0x2DD, "RightSpotlightOff": 0x2DE,
           "OpenDoor_Frame": 0x344, "OpenDoor_Opening": 0x345, "OpenDoorChampion_Frame": 0x346, "OpenDoorChampion_Opening": 0x347}
@@ -250,6 +275,29 @@ void InitTilesetAnim_SinnohLeague(void)
     at = text.rindex("#endif")
     header.write_text(text[:at] + "// gTileset_SinnohLeague\n" + "".join(f"#define {k:<52}0x{v:03X}\n" for k, v in labels.items())
                       + "\n" + text[at:], encoding="utf-8")
+
+
+def scenario_tilesets(ctx: common.Ctx) -> None:
+    game = ctx.game
+    tilesets = game / "src/data/tilesets"
+    for name in SCENARIOS:
+        info = json.loads((ESCENARIOS / name / "escenario.json").read_text())
+        halves = [("secondary", "", "TRUE")] + ([("primary", "_Primary", "FALSE")] if info["primary"] else [])
+        for half, suffix, secondary in halves:
+            symbol, folder = info["sala"] + suffix, f"data/tilesets/{half}/{info['sala'].lower()}"
+            shutil.copytree(ESCENARIOS / name / half, game / folder, dirs_exist_ok=True)
+            with open(tilesets / "graphics.h", "a", encoding="utf-8", newline="\n") as f:
+                f.write(f'\nconst u32 gTilesetTiles_{symbol}[] = INCGFX_U32("{folder}/tiles.png", ".4bpp.fastSmol");\n\n'
+                        f"const u16 gTilesetPalettes_{symbol}[][16] =\n{{\n"
+                        + "".join(f'    INCGFX_U16("{folder}/palettes/{i:02}.pal", ".gbapal"),\n' for i in range(16)) + "};\n")
+            with open(tilesets / "metatiles.h", "a", encoding="utf-8", newline="\n") as f:
+                f.write(f'\nconst u16 gMetatiles_{symbol}[] = INCBIN_U16("{folder}/metatiles.bin");\n'
+                        f'const u16 gMetatileAttributes_{symbol}[] = INCBIN_U16("{folder}/metatile_attributes.bin");\n')
+            with open(tilesets / "headers.h", "a", encoding="utf-8", newline="\n") as f:
+                f.write(f"\nconst struct Tileset gTileset_{symbol} =\n{{\n    .isCompressed = TRUE,\n    .isSecondary = {secondary},\n"
+                        f"    .tiles = gTilesetTiles_{symbol},\n    .palettes = gTilesetPalettes_{symbol},\n"
+                        f"    .metatiles = gMetatiles_{symbol},\n    .metatileAttributes = gMetatileAttributes_{symbol},\n"
+                        "    .callback = NULL,\n};\n")
 
 
 def maps(ctx: common.Ctx) -> None:
@@ -469,5 +517,6 @@ u32 HoL_GetRoomEnvironment(void)
 
 def apply(ctx: common.Ctx) -> None:
     tileset(ctx)
+    scenario_tilesets(ctx)
     maps(ctx)
     table(ctx)

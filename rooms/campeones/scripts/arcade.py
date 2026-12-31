@@ -10,6 +10,7 @@ import re
 from pathlib import Path
 
 import arcade_gfx
+import salas
 from hooks import common
 from hooks.common import replace_once
 from personajes import CHAMPIONS
@@ -127,6 +128,8 @@ def header(ctx: common.Ctx) -> None:
         text += f"    [{ch(key)}] =\n    {{\n" + "".join(
             f"        {{{ch(who)}, COMPOUND_STRING({c_string(line)})}},\n" for who, line in lines) + "    },\n"
     text += "};\n"
+    maps = [room.map for room in salas.ROOMS]
+    text += f"\n// Where each region's rivals fight: rows of sRoomLayouts\nstatic const u8 sArcadeArenaRows[] = {{{', '.join(str(maps.index(m)) for m in salas.ARCADE_ARENAS)}}};\n"
     (ctx.game / "src/data/campeones_arcade.h").write_text(text, encoding="utf-8")
     print(f"  patched arcade: {len(out['scene'])} escenas y {len(out['cross'])} cruces")
 

@@ -45,6 +45,14 @@ Salas de la Liga de Sinnoh
 - LiderMorti00, adaptadas de:
   https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion
 
+Escenarios del Arcade
+---------------------
+- Torre Hojalata: Pokémon Heart & Soul, de Lil Dill y su equipo:
+  https://github.com/PokemonHnS-Development/pokemonHnS
+- Columna Lanza: LiderMorti00:
+  https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion
+
+
 Imagen de los menús
 -------------------
 - Mapa del menú principal: AUTOR PENDIENTE DE IDENTIFICAR.

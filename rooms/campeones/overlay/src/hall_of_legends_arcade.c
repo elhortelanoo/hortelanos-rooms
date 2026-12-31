@@ -150,10 +150,10 @@ void HoL_ArcadeStart(u32 champion)
     sArcadeStage = SCREEN_MAP;
 }
 
-// Row of sRoomLayouts for the battle that's next. For now, all of them in the Sinnoh Champion's room.
+// Row of sRoomLayouts for the battle that's next: the arena of the rival's region.
 u32 HoL_ArcadeRoomRow(void)
 {
-    return HOL_ROOM_CHAMPION;
+    return sArcadeArenaRows[gHoLArcade.rivals[gHoLArcade.fight] / 4];
 }
 
 static void SavePartyOrder(void)
