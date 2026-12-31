@@ -41,7 +41,8 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 |---|---|
 | 1. Un escenario y un fondo de VS por campeón | Hecho. El Combate sortea ya entre 25 salas |
 | 2. Aviso al launcher | Hecho: [protocolo](PROTOCOLO-MUNDO.md) |
-| 3. Pack de prueba y ROM definitivas | Pendiente |
+| 3. Pack de prueba y ROM definitivas | Hecho |
+| Pruebas de la parte 4 | Hechas |
 
 ## Paso 1: que compile sin daily
 
@@ -340,3 +341,19 @@ Decisiones:
 - ¿CONTINUAR? y el VS cuentan como «1» (Arcade entre combates).
 - Continuar tras una derrota no pasa por el mapa, así que no suma punto de guardado.
 - Si se reinicia la consola los dos contadores vuelven a 0.
+
+## Parte 4: ROM definitivas y pack de prueba
+
+Commit `f70e831`, compiladas desde cero en WSL con GCC 14.2.1. `check-campeones.py` pasa en las dos.
+
+| Archivo | Bytes | SHA-256 |
+|---|---|---|
+| `build/campeones/rom.gba` | 33554432 | `bcc7414dcd6dc8f7febbec92f6a0023af4450095b37d5be20f435938233eb8c4` |
+| `build/campeones/rom-en.gba` | 33554432 | `013ae668dcb6e2f0242d683e210ea64d95074274fd79e34de53a0d125581b264` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.0) | 19703728 | `1bdc247953814bb905d1adf80d1a827fa55205e13bd0f0d75326b13c832657dd` |
+
+- El pack pasa `verify-pack.sh`. No está publicado ni en el repo (`dist/` está ignorado).
+- **Los cuatro dailies, recompilados desde cero en los dos idiomas con ese commit, salen idénticos.** El banco dorado por muestra lo pasa la CI.
+- Con estas ROM se han vuelto a jugar las 16 salas del Arcade en los dos idiomas (una como primer rival, otra como noveno), un Arcade entero y una Liga, tocando los PS.
+
+Sin comprobar: consola real, la dificultad jugando de verdad y el launcher.
