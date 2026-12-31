@@ -325,6 +325,22 @@
    [
     ".\\nConseguido en {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}\\ncon {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.\");\n",
     ".\\nRecibido en {DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}\\ncon {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}.\");\n"
+   ],
+   [
+    "gMenuText_Use[] = _(\"USE\")",
+    "gMenuText_Use[] = _(\"USAR\")"
+   ],
+   [
+    "gMenuText_Toss[] = _(\"TOSS\")",
+    "gMenuText_Toss[] = _(\"TIRAR\")"
+   ],
+   [
+    "gMenuText_Register[] = _(\"REGISTER\")",
+    "gMenuText_Register[] = _(\"REGISTRAR\")"
+   ],
+   [
+    "gMenuText_Give[] = _(\"GIVE\")",
+    "gMenuText_Give[] = _(\"DAR\")"
    ]
   ],
   "src/data/region_map/region_map_sections.json": [
