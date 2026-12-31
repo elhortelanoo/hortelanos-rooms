@@ -259,6 +259,15 @@ ROM del commit `8cc8147`, compiladas desde cero en WSL con GCC 14.2.1. `check-ca
 
 **Leído en el código:** antes de ganar el octavo ninguna pantalla nombra un noveno combate; todas dicen «8».
 
+ROM del commit `58cd0f2`, compiladas desde cero. `check-campeones.py` pasa en las dos y el pack de prueba es válido.
+
+| ROM | SHA-256 |
+|---|---|
+| Español | `618a5ee1aab1a48a8da3dbbda6a026656978d87f160e65b25ed1dd03efcaa756` |
+| Inglés | `45cdf36b128ed6427cf4e3e424e7186c175669d15ed1ba6dfcc6aab437b6ac09` |
+
+**Los cuatro dailies, recompilados desde cero en los dos idiomas con ese commit, salen idénticos.**
+
 ## Decisiones de la noche (parte 3)
 
 - El equipo conserva el orden que le des entre combate y combate del Arcade.
