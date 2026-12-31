@@ -44,6 +44,20 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 3. Pack de prueba y ROM definitivas | Hecho |
 | Pruebas de la parte 4 | Hechas |
 
+## Parte 6: cambios tras probarlo Javier
+
+| Paso | Estado |
+|---|---|
+| 1. El rival empieza con un Pokémon al azar | Hecho |
+| 2. Menú principal | Hecho: [captura](img/campeones/parte6-menu.png) |
+| 3. ROM y pack 0.1.1 | En marcha |
+| Pruebas | En marcha |
+
+- **Sorteo:** en cada combate, al crear el equipo rival (`scripts/rival.py`). Individual, uno de los seis; doble, dos distintos; múltiple, uno de los tres de cada rival. El sorteado cambia su puesto con el primero y el resto no se mueve. El equipo del jugador no pasa por ahí.
+- No se usa `AI_FLAG_RANDOMIZE_PARTY_INDICES`: el Hall of Legends no crea los equipos por esa vía, y la marca iría en los datos de entrenador, que son también los del jugador.
+- **Reparto**, 600 combates por formato creando los equipos con la función de la ROM, contra Lance (y Steven en el múltiple). Individual: de 90 a 114 veces cada uno en español y de 84 a 120 en inglés. Doble: de 83 a 123, nunca el mismo en los dos puestos. Múltiple: de 176 a 218 cada uno de los tres. Lance sale siempre con sus seis, tres Dragonite incluidos.
+- **Menú:** cuatro píxeles entre recuadros, y también encima del primero y debajo del último. LIGA es más alto por su frase. SELECT sigue abriendo los créditos, sin anunciarse.
+
 ## Paso 1: que compile sin daily
 
 - Room `rooms/campeones/`, con `KIND=free` en `room.env`. Id de pack: `mundodecampeones`.

@@ -129,7 +129,8 @@ enum
     UITILE_RED,
     UITILE_GREEN,
     UITILE_FRAMES,
-    UITILE_COUNT = UITILE_FRAMES + FRAME_COUNT * 9,
+    UITILE_LOW_FRAMES = UITILE_FRAMES + FRAME_COUNT * 9, // FRAME_BOX and FRAME_SELECTED, four pixels lower
+    UITILE_COUNT = UITILE_LOW_FRAMES + 2 * 6,
 };
 
 #define FACE_TILES      (CELL_WIDTH * CELL_HEIGHT)
@@ -145,6 +146,7 @@ struct MenuItem
     u8 top;         // tile row
     u8 height;      // in tiles
     u8 runType;     // HOL_RUN_* (main menu)
+    bool8 low;      // drawn four pixels lower: half a tile row
 };
 
 struct HoLSelect
@@ -202,9 +204,10 @@ static const struct BgTemplate sBgTemplates[] =
 
 static const struct MenuItem sMenuItems[] =
 {
-    { sText_Combat, sText_CombatDesc, 5, 4, HOL_RUN_VERSUS },
-    { sText_League, sText_LeagueDesc, 10, 6, HOL_RUN_ELITE_FOUR },
-    { sText_Arcade, sText_ArcadeDesc, 16, 4, HOL_RUN_ARCADE },
+    // Four pixels between the boxes, and also above the first and below the last
+    { sText_Combat, sText_CombatDesc, 4, 4, HOL_RUN_VERSUS, TRUE },
+    { sText_League, sText_LeagueDesc, 9, 6, HOL_RUN_ELITE_FOUR },
+    { sText_Arcade, sText_ArcadeDesc, 15, 4, HOL_RUN_ARCADE, TRUE },
 };
 
 static const struct MenuItem sFormatItems[] =
@@ -469,6 +472,24 @@ static void LoadUiTiles(void)
             }
         }
     }
+    // The first and last rows of a box that starts and ends in the middle of a tile
+    for (frame = FRAME_BOX; frame <= FRAME_SELECTED; frame++)
+    {
+        for (piece = 0; piece < 6; piece++)
+        {
+            u8 *tile = &tiles[(UITILE_LOW_FRAMES + frame * 6 + piece) * TILE_SIZE_4BPP];
+            u32 first = piece < 3 ? 4 : 0, x, y;
+
+            for (y = first; y < first + 4; y++)
+            {
+                for (x = 0; x < 8; x++)
+                {
+                    bool32 edge = y == (piece < 3 ? 4 : 3) || (piece % 3 == 0 && x == 0) || (piece % 3 == 2 && x == 7);
+                    WriteTilePixel(tile, x, y, sFrameColors[frame][edge ? 1 : 0]);
+                }
+            }
+        }
+    }
     CpuCopy16(tiles, (void *)BG_CHAR_ADDR(1), UITILE_COUNT * TILE_SIZE_4BPP);
     Free(tiles);
 }
@@ -489,6 +510,21 @@ static void DrawFrame(u32 frame, u32 x, u32 y, u32 w, u32 h)
     }
 }
 
+// Only for FRAME_BOX and FRAME_SELECTED: it takes one more row
+static void DrawLowFrame(u32 frame, u32 x, u32 y, u32 w, u32 h)
+{
+    u32 base = UITILE_LOW_FRAMES + frame * 6;
+    u32 i;
+
+    DrawFrame(frame, x, y, w, h + 1);
+    for (i = 0; i < w; i++)
+    {
+        u32 col = i == 0 ? 0 : i == w - 1 ? 2 : 1;
+        FillBgTilemapBufferRect(3, base + col, x + i, y, 1, 1, PAL_UI);
+        FillBgTilemapBufferRect(3, base + 3 + col, x + i, y + h, 1, 1, PAL_UI);
+    }
+}
+
 static void DrawHeaderBand(void)
 {
     FillBgTilemapBufferRect(3, UITILE_NAVY, 0, 0, 30, 1, PAL_UI);
@@ -500,7 +536,14 @@ static void DrawItems(const struct MenuItem *items, u32 count, u32 cursor)
     u32 i;
 
     for (i = 0; i < count; i++)
-        DrawFrame(i == cursor ? FRAME_SELECTED : FRAME_BOX, 2, items[i].top, 26, items[i].height);
+    {
+        u32 frame = i == cursor ? FRAME_SELECTED : FRAME_BOX;
+
+        if (items[i].low)
+            DrawLowFrame(frame, 2, items[i].top, 26, items[i].height);
+        else
+            DrawFrame(frame, 2, items[i].top, 26, items[i].height);
+    }
     ScheduleBgCopyTilemapToVram(3);
 }
 
@@ -860,7 +903,7 @@ static void PrintItems(const struct MenuItem *items, u32 count)
     FillWindowPixelBuffer(WIN_BODY, PIXEL_FILL(0));
     for (i = 0; i < count; i++)
     {
-        u32 y = (items[i].top - top) * 8;
+        u32 y = (items[i].top - top) * 8 + (items[i].low ? 4 : 0);
         const u8 *desc = items[i].desc;
 
         Print(WIN_BODY, FONT_NORMAL, items[i].name, 8, y + 1, sColor_White);
@@ -872,8 +915,6 @@ static void PrintItems(const struct MenuItem *items, u32 count)
 static void PrintMenu(void)
 {
     PrintItems(sMenuItems, ARRAY_COUNT(sMenuItems));
-    // On the line of the ARCADE's name, at the right of its box
-    Print(WIN_BODY, FONT_SMALL, sText_CreditsHint, 200 - GetStringWidth(FONT_SMALL, sText_CreditsHint, 0), 106, sColor_White);
     CopyWindowToVram(WIN_BODY, COPYWIN_FULL);
 }
 
