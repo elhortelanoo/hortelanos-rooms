@@ -99,11 +99,11 @@ def merge(a: dict, b: dict):
     return error, final
 
 
-def faces(game: Path, out: Path) -> list:
-    """Las 16 caras recortadas de los retratos, con una paleta de 15 colores para cada dos. Devuelve la de cada una."""
+def portraits(game: Path) -> list:
+    """(píxeles 64 x 64, colores, faceX, faceY) del retrato de cada campeón, en orden."""
     chars = (game / "src/data/hall_of_legends.h").read_text(encoding="utf-8")
     pics = (game / "src/data/graphics/trainers.h").read_text(encoding="utf-8")
-    crops = []
+    out = []
     for key in CHAMPIONS:
         entry = chars[chars.index(f"[HOL_CHAR_{key}] ="):]
         pic, x, y = (re.search(rf"\.{f} = (\w+)", entry).group(1) for f in ("frontPic", "faceX", "faceY"))
@@ -112,9 +112,17 @@ def faces(game: Path, out: Path) -> list:
         width, _, px, colors = read_png(image)
         if pal.suffix == ".pal":
             colors = [tuple(map(int, line.split())) for line in pal.read_text().split("\n")[3:19] if line.strip()]
-        x0 = min(max(int(x) - FACE_W // 2, 0), 64 - FACE_W)
-        y0 = min(max(int(y) - EYE_ROW, 0), 64 - FACE_H)
-        index = [px[(y0 + r) * width + x0 + c] for r in range(FACE_H) for c in range(FACE_W)]
+        out.append(([px[r * width + c] for r in range(64) for c in range(64)], colors, int(x), int(y)))
+    return out
+
+
+def faces(game: Path, out: Path) -> list:
+    """Las 16 caras recortadas de los retratos, con una paleta de 15 colores para cada dos. Devuelve la de cada una."""
+    crops = []
+    for px, colors, x, y in portraits(game):
+        x0 = min(max(x - FACE_W // 2, 0), 64 - FACE_W)
+        y0 = min(max(y - EYE_ROW, 0), 64 - FACE_H)
+        index = [px[(y0 + r) * 64 + x0 + c] for r in range(FACE_H) for c in range(FACE_W)]
         crops.append([None if v == 0 else rgb555(colors[v]) for v in index])
     counts = [{c: crop.count(c) for c in set(crop) - {None}} for crop in crops]
     n = len(crops)

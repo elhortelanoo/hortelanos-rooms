@@ -1,6 +1,8 @@
 #include "global.h"
 #include "hall_of_legends.h"
 #include "bg.h"
+#include "data.h"
+#include "decompress.h"
 #include "event_data.h"
 #include "field_name_box.h"
 #include "gpu_regs.h"
@@ -17,11 +19,13 @@
 #include "string_util.h"
 #include "task.h"
 #include "text.h"
+#include "trainer_pokemon_sprites.h"
 #include "window.h"
 #include "constants/maps.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "data/campeones_arcade.h"
+#include "data/campeones_arcade_gfx.h"
 
 // Mundo de Campeones, Arcade: eight rivals, two from each region, and a secret ninth. Between battles this file
 // shows the map, the VS screen, "continue?" and the seal; each battle itself is a normal Hall of Legends run
@@ -38,19 +42,67 @@ enum
 
 #define CONTINUE_SECONDS    10
 #define VS_FRAMES           240
+#define WORLD_FRAMES        150     // the whole world, only when the run starts
 
-// Text palette
-enum { COLOR_TEXT_WHITE = 1, COLOR_TEXT_SHADOW, COLOR_TEXT_GOLD, COLOR_TEXT_RED, COLOR_TEXT_GREEN, COLOR_TEXT_GREY, COLOR_BACKGROUND, COLOR_PANEL };
+// The map screen: header on top, the map in the middle, your champion and the sixteen faces below
+#define MAP_TOP             16
+#define MAP_HEIGHT          88
+#define PANEL_TOP           (MAP_TOP + MAP_HEIGHT)
+#define CELL_LEFT           48
+#define CELL_TOP            106
+#define CELL_SIZE           24
+#define CELL_ROW            26
+
+#define REGION_ROWS         36      // of the 240 x 288 picture of the four regions, streamed a row at a time
+#define RING_ROWS           13
+#define SITE_TILES          (30 * 11)
+
+#define VS_WIDTH            240
+#define VS_HEIGHT           112
+#define VS_COLORS           96
+#define PAL_VS_LEFT         16
+#define PAL_VS_RIGHT        (PAL_VS_LEFT + VS_COLORS)
+#define PAL_VS_LINE         (PAL_VS_RIGHT + VS_COLORS)
+
+enum
+{
+    VIEW_WORLD,
+    VIEW_ANNOUNCE,      // "someone else wants to battle you"
+    VIEW_TRAVEL,
+    VIEW_SITE,
+};
+
+enum
+{
+    TAG_CELLS = 0x4D00, TAG_CROSS, TAG_FRAMES, TAG_RING, TAG_HEAD, TAG_PORTRAIT, TAG_DIGITS, TAG_SEAL,
+    TAG_UI, TAG_GREY, TAG_PIC_LEFT, TAG_PIC_RIGHT, TAG_FACES,       // and the seven after it
+};
+
+// Text palette; the last eight are the region colors and their edges
+enum
+{
+    COLOR_TEXT_WHITE = 1, COLOR_TEXT_SHADOW, COLOR_TEXT_GOLD, COLOR_TEXT_RED, COLOR_TEXT_GREEN, COLOR_TEXT_GREY, COLOR_BACKGROUND,
+    COLOR_REGION,
+    COLOR_REGION_EDGE = COLOR_REGION + 4,
+};
 
 struct ArcadeScreen
 {
     u16 tilemap[BG_SCREEN_SIZE / 2];
-    u16 timer;          // frames on this screen
+    u16 timer;          // frames on this screen or view
     u8 count;           // continue countdown
     u8 askQuit;         // the "leave the Arcade?" box is up
     u8 cursor;          // in that box: 0 yes, 1 no
-    u8 announced;       // the secret rival has been announced
+    u8 view;            // VIEW_*
     u8 next;            // where the fade out leads: SCREEN_*, or NEXT_*
+    u8 from;            // the marker travels from this champion's site...
+    u8 to;              // ...to this one's
+    u16 travel;         // frames travelled
+    u16 travelTime;
+    s16 scroll;         // of the region picture
+    u8 rowIn[RING_ROWS];    // which picture row each row of tiles holds
+    u8 markerIds[2];
+    u8 digitIds[2];
 };
 
 enum { NEXT_BATTLE = 0x40, NEXT_MENU };
@@ -191,11 +243,12 @@ void HoL_ArcadeLeaveRoom(void)
 }
 
 // ---------------------------------------------------------------------------
-// Screens
+// Screens: BG1 is the picture (the map or the arenas, 8bpp), BG0 one window over the whole screen
 
 static const struct BgTemplate sArcadeBgTemplates[] =
 {
-    { .bg = 0, .charBaseIndex = 0, .mapBaseIndex = 31, .priority = 0 },
+    { .bg = 0, .charBaseIndex = 2, .mapBaseIndex = 31, .priority = 0 },
+    { .bg = 1, .charBaseIndex = 0, .mapBaseIndex = 30, .paletteMode = 1, .priority = 2 },
 };
 
 static const struct WindowTemplate sArcadeWindows[] =
@@ -208,12 +261,14 @@ static const u16 sArcadePalette[16] =
 {
     [COLOR_TEXT_WHITE]  = RGB_WHITE,
     [COLOR_TEXT_SHADOW] = RGB(3, 3, 6),
-    [COLOR_TEXT_GOLD]   = RGB(31, 26, 8),
+    [COLOR_TEXT_GOLD]   = RGB(31, 25, 6),
     [COLOR_TEXT_RED]    = RGB(31, 11, 11),
     [COLOR_TEXT_GREEN]  = RGB(10, 27, 15),
     [COLOR_TEXT_GREY]   = RGB(21, 22, 25),
     [COLOR_BACKGROUND]  = RGB(1, 1, 5),
-    [COLOR_PANEL]       = RGB(3, 4, 11),
+    // Kanto, Johto, Hoenn, Sinnoh: as in the select screen
+    [COLOR_REGION]      = RGB(15, 4, 5), RGB(15, 11, 2), RGB(3, 12, 7), RGB(4, 7, 16),
+    [COLOR_REGION_EDGE] = RGB(24, 8, 8), RGB(25, 19, 4), RGB(7, 21, 12), RGB(9, 14, 27),
 };
 
 static const u8 sWhite[] = {TEXT_COLOR_TRANSPARENT, COLOR_TEXT_WHITE, COLOR_TEXT_SHADOW};
@@ -222,14 +277,19 @@ static const u8 sGrey[]  = {TEXT_COLOR_TRANSPARENT, COLOR_TEXT_GREY, COLOR_TEXT_
 static const u8 sRed[]   = {TEXT_COLOR_TRANSPARENT, COLOR_TEXT_RED, COLOR_TEXT_SHADOW};
 static const u8 sGreen[] = {TEXT_COLOR_TRANSPARENT, COLOR_TEXT_GREEN, COLOR_TEXT_SHADOW};
 
-static void Print(const u8 *str, u32 x, u32 y, const u8 *color)
+static void Print(u32 font, const u8 *str, u32 x, u32 y, const u8 *color)
 {
-    AddTextPrinterParameterized3(0, FONT_NORMAL, x, y, color, TEXT_SKIP_DRAW, str);
+    AddTextPrinterParameterized3(0, font, x, y, color, TEXT_SKIP_DRAW, str);
+}
+
+static void PrintAt(u32 font, const u8 *str, u32 center, u32 y, const u8 *color)
+{
+    Print(font, str, center - GetStringWidth(font, str, 0) / 2, y, color);
 }
 
 static void PrintCentered(const u8 *str, u32 y, const u8 *color)
 {
-    Print(str, (DISPLAY_WIDTH - GetStringWidth(FONT_NORMAL, str, 0)) / 2, y, color);
+    PrintAt(FONT_NORMAL, str, DISPLAY_WIDTH / 2, y, color);
 }
 
 // Each line of the text centered on its own
@@ -256,6 +316,17 @@ static void PrintCenteredLines(const u8 *str, u32 y, const u8 *color)
     }
 }
 
+static void Fill(u32 color, u32 x, u32 y, u32 w, u32 h)
+{
+    FillWindowPixelRect(0, PIXEL_FILL(color), x, y, w, h);
+}
+
+static void Frame(u32 color, u32 edge, u32 x, u32 y, u32 w, u32 h)
+{
+    Fill(edge, x, y, w, h);
+    Fill(color, x + 1, y + 1, w - 2, h - 2);
+}
+
 static const u8 *ChampionName(u32 character)
 {
     return gHoLCharacters[character].name;
@@ -271,87 +342,144 @@ static const u8 *FightTitle(void)
     return gStringVar4;
 }
 
-static void DrawMap(void)
+static bool32 IsBeaten(u32 character)
 {
-    u32 i, secret = gHoLArcade.fight >= HOL_ARCADE_FIGHTS;
-    const u8 *title;
+    u32 i;
 
-    if (secret && !sArcade->announced)
+    for (i = 0; i < gHoLArcade.fight && i <= HOL_ARCADE_FIGHTS; i++)
     {
-        PrintCenteredLines(sArcadeText_Wait, 56, sGold);
-        return;
+        if (gHoLArcade.rivals[i] == character)
+            return TRUE;
     }
-    Print(sArcadeText_Arcade, 6, 0, sGold);
-    title = FightTitle();
-    Print(title, 234 - GetStringWidth(FONT_NORMAL, title, 0), 0, sWhite);
-    Print(ChampionName(gHoLArcade.champion), 6, 18, sRed);
-    for (i = 0; i < HOL_ARCADE_FIGHTS; i++)
+    return FALSE;
+}
+
+static void DrawHeader(const u8 *left, const u8 *right)
+{
+    Fill(COLOR_BACKGROUND, 0, 0, 240, 15);
+    Fill(COLOR_TEXT_GOLD, 0, 15, 240, 1);
+    Print(FONT_NORMAL, left, 6, 0, sGold);
+    Print(FONT_NORMAL, right, 234 - GetStringWidth(FONT_NORMAL, right, 0), 0, sWhite);
+}
+
+static void DrawPanel(void)
+{
+    u32 you = gHoLArcade.champion, i;
+
+    Fill(COLOR_BACKGROUND, 0, PANEL_TOP, 240, 160 - PANEL_TOP);
+    Fill(COLOR_TEXT_GOLD, 0, PANEL_TOP, 240, 1);
+    Frame(COLOR_REGION + you / 4, COLOR_TEXT_GOLD, 1, PANEL_TOP + 2, 46, 53);
+    Fill(COLOR_BACKGROUND, 2, 148, 44, 10);
+    PrintAt(GetStringWidth(FONT_SMALL, ChampionName(you), 0) <= 44 ? FONT_SMALL : FONT_SMALL_NARROW, ChampionName(you), 24, 146, sGold);
+    for (i = 0; i < HOL_CHAR_COUNT; i++)
     {
-        u32 x = 16 + (i / 4) * 120, y = 40 + (i % 4) * 16;
+        u32 x = CELL_LEFT + (i % 8) * CELL_SIZE, y = CELL_TOP + (i / 8) * CELL_ROW;
 
-        Print(ChampionName(gHoLArcade.rivals[i]), x, y,
-              i < gHoLArcade.fight ? sGrey : i == gHoLArcade.fight ? sGold : sWhite);
-        if (i < gHoLArcade.fight)
-            Print(COMPOUND_STRING("×"), x - 10, y, sRed);
-        else if (i == gHoLArcade.fight)
-            Print(COMPOUND_STRING("▶"), x - 10, y, sGold);
+        if (IsBeaten(i))
+            Frame(COLOR_TEXT_SHADOW, COLOR_TEXT_GREY, x, y, CELL_SIZE, CELL_SIZE);
+        else
+            Frame(COLOR_REGION + i / 4, COLOR_REGION_EDGE + i / 4, x, y, CELL_SIZE, CELL_SIZE);
     }
-    if (secret)
-        PrintCentered(ChampionName(gHoLArcade.rivals[HOL_ARCADE_FIGHTS]), 112, sGold);
-    PrintCentered(sArcadeSiteNames[gHoLArcade.rivals[gHoLArcade.fight]], 136, sGrey);
 }
 
-static void DrawVersus(void)
+static void DrawBox(void)
 {
-    u32 rival = gHoLArcade.rivals[gHoLArcade.fight];
-
-    ConvertIntToDecimalStringN(gStringVar1, gHoLArcade.fight + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
-    StringCopy(gStringVar2, sArcadeRegionNames[rival / 4]);
-    StringExpandPlaceholders(gStringVar4, gHoLArcade.fight < HOL_ARCADE_FIGHTS ? sArcadeText_Versus : sArcadeText_VersusFinal);
-    PrintCentered(gStringVar4, 8, sWhite);
-    PrintCentered(ChampionName(gHoLArcade.champion), 56, sRed);
-    PrintCentered(sArcadeText_Vs, 76, sGold);
-    PrintCentered(ChampionName(rival), 96, sGreen);
-}
-
-static void DrawContinue(void)
-{
-    PrintCentered(sArcadeText_Continue, 40, sGold);
-    ConvertIntToDecimalStringN(gStringVar1, sArcade->count, STR_CONV_MODE_LEFT_ALIGN, 2);
-    PrintCentered(gStringVar1, 72, sWhite);
-    PrintCentered(sArcadeText_ContinueKeys, 120, sGrey);
-}
-
-static void DrawSeal(void)
-{
-    const u8 *color = gHoLArcade.continued ? sGrey : sGold;
-
-    PrintCentered(sArcadeText_Complete, 56, color);
-    StringCopy(gStringVar1, ChampionName(gHoLArcade.champion));
-    StringExpandPlaceholders(gStringVar4, sArcadeText_Seal);
-    PrintCentered(gStringVar4, 88, color);
+    Frame(COLOR_BACKGROUND, COLOR_TEXT_GOLD, 16, 30, 208, 68);
 }
 
 static void DrawQuitBox(void)
 {
     u32 i;
 
-    FillWindowPixelRect(0, PIXEL_FILL(COLOR_TEXT_GOLD), 20, 42, 200, 78);
-    FillWindowPixelRect(0, PIXEL_FILL(COLOR_PANEL), 22, 44, 196, 74);
-    PrintCenteredLines(sArcadeText_Quit, 48, sWhite);
+    DrawBox();
+    PrintCenteredLines(sArcadeText_Quit, 35, sWhite);
     for (i = 0; i < 2; i++)
     {
         const u8 *label = i == 0 ? sArcadeText_Yes : sArcadeText_No;
 
-        Print(label, 80 + i * 60, 92, i == sArcade->cursor ? sGold : sWhite);
+        Print(FONT_NORMAL, label, 80 + i * 60, 76, i == sArcade->cursor ? sGold : sWhite);
         if (i == sArcade->cursor)
-            Print(COMPOUND_STRING("▶"), 70 + i * 60, 92, sGold);
+            Print(FONT_NORMAL, COMPOUND_STRING("▶"), 70 + i * 60, 76, sGold);
     }
+}
+
+static void DrawMap(void)
+{
+    if (sArcade->view != VIEW_WORLD)
+    {
+        DrawHeader(sArcadeText_Arcade, sArcade->view == VIEW_ANNOUNCE ? COMPOUND_STRING("") : FightTitle());
+        DrawPanel();
+    }
+    if (sArcade->view == VIEW_SITE)
+    {
+        u32 width;
+
+        StringCopy(gStringVar4, sArcadeSiteNames[sArcade->to]);
+        StringAppend(gStringVar4, COMPOUND_STRING(" · "));
+        StringAppend(gStringVar4, sArcadeRegionNames[sArcade->to / 4]);
+        width = GetStringWidth(FONT_NORMAL, gStringVar4, 0) + 16;
+        Frame(COLOR_BACKGROUND, COLOR_TEXT_GOLD, (240 - width) / 2, MAP_TOP + 3, width, 17);
+        PrintCentered(gStringVar4, MAP_TOP + 3, sWhite);
+    }
+    if (sArcade->view == VIEW_ANNOUNCE)
+    {
+        DrawBox();
+        PrintCenteredLines(sArcadeText_Wait, 48, sGold);
+    }
+}
+
+static void DrawVersus(void)
+{
+    u32 you = gHoLArcade.champion, rival = gHoLArcade.rivals[gHoLArcade.fight];
+    s32 x, y;
+
+    Fill(COLOR_BACKGROUND, 0, 0, 240, 15);
+    Fill(COLOR_TEXT_GOLD, 0, 15, 240, 1);
+    ConvertIntToDecimalStringN(gStringVar1, gHoLArcade.fight + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringCopy(gStringVar2, sArcadeRegionNames[rival / 4]);
+    StringExpandPlaceholders(gStringVar4, gHoLArcade.fight < HOL_ARCADE_FIGHTS ? sArcadeText_Versus : sArcadeText_VersusFinal);
+    PrintCentered(gStringVar4, 0, sWhite);
+    Fill(COLOR_TEXT_GOLD, 0, 128, 240, 1);
+    Fill(COLOR_BACKGROUND, 0, 129, 240, 22);
+    Fill(COLOR_TEXT_GOLD, 0, 151, 240, 1);
+    Fill(COLOR_BACKGROUND, 0, 152, 240, 8);
+    PrintAt(FONT_NORMAL, ChampionName(you), 60, 132, sRed);
+    PrintAt(FONT_NORMAL, ChampionName(rival), 180, 132, sGreen);
+    // A gold disc with "VS", over the line between the two arenas
+    for (y = -18; y <= 18; y++)
+    {
+        for (x = -18; x <= 18; x++)
+        {
+            if (x * x + y * y <= 18 * 18)
+                Fill(x * x + y * y <= 15 * 15 ? COLOR_TEXT_GOLD : COLOR_BACKGROUND, 120 + x, 72 + y, 1, 1);
+        }
+    }
+    PrintCentered(sArcadeText_Vs, 64, sRed);
+}
+
+static void DrawContinue(void)
+{
+    Fill(COLOR_BACKGROUND, 0, 0, 240, 160);
+    Fill(COLOR_TEXT_GOLD, 0, 34, 240, 1);
+    Fill(COLOR_TEXT_GOLD, 0, 126, 240, 1);
+    PrintCentered(sArcadeText_Continue, 14, sGold);
+    PrintCentered(sArcadeText_ContinueKeys, 136, sGrey);
+}
+
+static void DrawSeal(void)
+{
+    const u8 *color = gHoLArcade.continued ? sGrey : sGold;
+
+    Frame(COLOR_BACKGROUND, gHoLArcade.continued ? COLOR_TEXT_GREY : COLOR_TEXT_GOLD, -1, 106, 242, 46);
+    PrintCentered(sArcadeText_Complete, 112, color);
+    StringCopy(gStringVar1, ChampionName(gHoLArcade.champion));
+    StringExpandPlaceholders(gStringVar4, sArcadeText_Seal);
+    PrintCentered(gStringVar4, 130, sWhite);
 }
 
 static void Draw(void)
 {
-    FillWindowPixelBuffer(0, PIXEL_FILL(COLOR_BACKGROUND));
+    FillWindowPixelBuffer(0, PIXEL_FILL(0));
     switch (sArcadeStage)
     {
     case SCREEN_MAP:      DrawMap(); break;
@@ -362,6 +490,333 @@ static void Draw(void)
     if (sArcade->askQuit)
         DrawQuitBox();
     CopyWindowToVram(0, COPYWIN_FULL);
+}
+
+// ---------------------------------------------------------------------------
+// Sprites
+
+static const struct OamData sOam16x16 = { .shape = SPRITE_SHAPE(16x16), .size = SPRITE_SIZE(16x16) };
+static const struct OamData sOam32x32 = { .shape = SPRITE_SHAPE(32x32), .size = SPRITE_SIZE(32x32) };
+static const struct OamData sOam32x64 = { .shape = SPRITE_SHAPE(32x64), .size = SPRITE_SIZE(32x64) };
+static const struct OamData sOam64x64 = { .shape = SPRITE_SHAPE(64x64), .size = SPRITE_SIZE(64x64) };
+
+static void LoadArt(u32 tag, const u16 *tiles, u32 size)
+{
+    struct SpriteSheet sheet = {tiles, size, tag};
+
+    LoadSpriteSheet(&sheet);
+}
+
+static void LoadArtPalette(u32 tag, const u16 *colors)
+{
+    struct SpritePalette palette = {colors, tag};
+
+    LoadSpritePalette(&palette);
+}
+
+static u32 AddSprite(const struct OamData *oam, u32 tileTag, u32 palTag, s32 x, s32 y, u32 frameTile, u32 priority, u32 subpriority)
+{
+    struct SpriteTemplate template =
+    {
+        .tileTag = tileTag,
+        .paletteTag = palTag,
+        .oam = oam,
+        .anims = gDummySpriteAnimTable,
+        .images = NULL,
+        .affineAnims = gDummySpriteAffineAnimTable,
+        .callback = SpriteCallbackDummy,
+    };
+    u32 id = CreateSprite(&template, x, y, subpriority);
+
+    gSprites[id].oam.tileNum += frameTile;
+    gSprites[id].oam.priority = priority;
+    return id;
+}
+
+static void CreatePanelSprites(void)
+{
+    u32 you = gHoLArcade.champion, i;
+
+    LoadArt(TAG_CELLS, sArtCeldas, HOL_CHAR_COUNT * 16 * TILE_SIZE_4BPP);
+    LoadArt(TAG_CROSS, sArtAspa, 16 * TILE_SIZE_4BPP);
+    LoadArt(TAG_FRAMES, sArtMarcos, 32 * TILE_SIZE_4BPP);
+    LoadArt(TAG_PORTRAIT, &sArtRetratos[you * 64 * TILE_SIZE_4BPP / 2], 64 * TILE_SIZE_4BPP);
+    LoadArtPalette(TAG_UI, sArtUiPal);
+    LoadArtPalette(TAG_GREY, sArtGrisPal);
+    LoadArtPalette(TAG_PIC_LEFT, &sArtRetratosPal[you * 16]);
+    for (i = 0; i < HOL_CHAR_COUNT; i++)
+        LoadArtPalette(TAG_FACES + sArtFacePalette[i], &sArtFacePals[sArtFacePalette[i] * 16]);
+
+    AddSprite(&sOam64x64, TAG_PORTRAIT, TAG_PIC_LEFT, 32, PANEL_TOP + 3 + 32, 0, 0, 2);
+    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    {
+        s32 x = CELL_LEFT + (i % 8) * CELL_SIZE + 16, y = CELL_TOP + (i / 8) * CELL_ROW + 16;
+        bool32 beaten = IsBeaten(i);
+
+        AddSprite(&sOam32x32, TAG_CELLS, beaten ? TAG_GREY : TAG_FACES + sArtFacePalette[i], x, y, i * 16, 0, 3);
+        if (beaten)
+            AddSprite(&sOam32x32, TAG_CROSS, TAG_UI, x, y, 0, 0, 2);
+        if (i == sArcade->to && !beaten)
+            AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x, y, 0, 0, 1);
+        else if (i == you)
+            AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x, y, 16, 0, 1);
+    }
+}
+
+static void CreateMarker(void)
+{
+    u32 you = gHoLArcade.champion;
+
+    LoadArt(TAG_RING, sArtAnillo, 16 * TILE_SIZE_4BPP);
+    LoadArt(TAG_HEAD, &sArtCabezas[you * 4 * TILE_SIZE_4BPP / 2], 4 * TILE_SIZE_4BPP);
+    LoadArtPalette(TAG_UI, sArtUiPal);
+    LoadArtPalette(TAG_FACES + sArtFacePalette[you], &sArtFacePals[sArtFacePalette[you] * 16]);
+    sArcade->markerIds[0] = AddSprite(&sOam32x32, TAG_RING, TAG_UI, -32, -32, 0, 1, 1);
+    sArcade->markerIds[1] = AddSprite(&sOam16x16, TAG_HEAD, TAG_FACES + sArtFacePalette[you], -32, -32, 0, 1, 0);
+}
+
+static void MoveMarker(s32 x, s32 y)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        gSprites[sArcade->markerIds[i]].x = x;
+        gSprites[sArcade->markerIds[i]].y = y;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// The map, at its three distances
+
+static u16 *MapScreenblock(void)
+{
+    return (u16 *)BG_SCREEN_ADDR(30);
+}
+
+static void SetMapTiles(u32 columns, u32 rows)
+{
+    u32 x, y;
+
+    for (y = 0; y < rows; y++)
+    {
+        for (x = 0; x < columns; x++)
+            MapScreenblock()[y * 32 + x] = y * columns + x;
+    }
+}
+
+// Loads the rows of the region picture that show at this scroll
+static void StreamRegion(void)
+{
+    u32 first = sArcade->scroll / 8, row, x;
+
+    for (row = first; row < first + 12 && row < REGION_ROWS; row++)
+    {
+        u32 slot = row % RING_ROWS;
+
+        if (sArcade->rowIn[slot] == row && MapScreenblock()[(row % 32) * 32] == slot * 30)
+            continue;
+        sArcade->rowIn[slot] = row;
+        CpuCopy16(&sMapRegionTiles[row * 30 * 16], (void *)(BG_CHAR_ADDR(0) + slot * 30 * 64), 30 * 64);
+        for (x = 0; x < 30; x++)
+            MapScreenblock()[(row % 32) * 32 + x] = slot * 30 + x;
+    }
+    ChangeBgY(1, (sArcade->scroll - MAP_TOP) << 8, BG_COORD_SET);
+}
+
+static s32 Lerp(s32 a, s32 b, u32 t, u32 end)
+{
+    // Eases in and out
+    u32 k = t * 256 / end;
+
+    k = (k * k * (3 * 256 - 2 * k)) >> 16;
+    return a + (b - a) * (s32)k / 256;
+}
+
+static void UpdateTravel(void)
+{
+    s32 x = Lerp(sArcadeRegionPos[sArcade->from][0], sArcadeRegionPos[sArcade->to][0], sArcade->travel, sArcade->travelTime);
+    s32 y = Lerp(sArcadeRegionPos[sArcade->from][1], sArcadeRegionPos[sArcade->to][1], sArcade->travel, sArcade->travelTime);
+
+    sArcade->scroll = min(max(y - MAP_HEIGHT / 2, 0), REGION_ROWS * 8 - MAP_HEIGHT);
+    StreamRegion();
+    MoveMarker(x, MAP_TOP + y - sArcade->scroll);
+}
+
+static void SetView(u32 view)
+{
+    sArcade->view = view;
+    sArcade->timer = 0;
+    HideBg(1);
+    CpuFill16(0, MapScreenblock(), BG_SCREEN_SIZE);
+    switch (view)
+    {
+    case VIEW_WORLD:
+        CpuCopy16(sMapWorldTiles, (void *)BG_CHAR_ADDR(0), sizeof(sMapWorldTiles));
+        CpuCopy16(sMapWorldMap, MapScreenblock(), sizeof(sMapWorldMap));
+        ChangeBgY(1, 0, BG_COORD_SET);
+        MoveMarker(sArcadeWorldPos[sArcade->from][0], sArcadeWorldPos[sArcade->from][1]);
+        break;
+    case VIEW_ANNOUNCE:
+    case VIEW_TRAVEL:
+        memset(sArcade->rowIn, 0xFF, sizeof(sArcade->rowIn));
+        sArcade->travel = 0;
+        sArcade->travelTime = 110;
+        UpdateTravel();
+        break;
+    case VIEW_SITE:
+        CpuCopy16(&sMapSiteTiles[sArcade->to * SITE_TILES * 16], (void *)BG_CHAR_ADDR(0), SITE_TILES * 64);
+        SetMapTiles(30, 11);
+        ChangeBgY(1, -MAP_TOP << 8, BG_COORD_SET);
+        MoveMarker(120, MAP_TOP + 44);
+        break;
+    }
+    Draw();
+    ShowBg(1);
+}
+
+static void LoadMapScreen(void)
+{
+    u32 fight = gHoLArcade.fight;
+
+    sArcade->from = fight == 0 ? gHoLArcade.champion : gHoLArcade.rivals[fight - 1];
+    // Before the announcement the ninth rival isn't marked anywhere
+    sArcade->to = fight == HOL_ARCADE_FIGHTS ? HOL_CHAR_NONE : gHoLArcade.rivals[fight];
+    LoadPalette(sMapPal, 0, 64 * sizeof(u16));
+    CreateMarker();
+    if (fight != 0)
+        CreatePanelSprites();
+    if (fight == HOL_ARCADE_FIGHTS)
+    {
+        sArcade->to = sArcade->from;
+        SetView(VIEW_ANNOUNCE);
+    }
+    else
+    {
+        SetView(fight == 0 ? VIEW_WORLD : VIEW_TRAVEL);
+    }
+}
+
+// Leaving the world view, or the announcement: the panel appears (or gets the new rival) and the journey starts
+static void StartTravel(void)
+{
+    u32 i;
+
+    ResetSpriteData();
+    FreeAllSpritePalettes();
+    sArcade->to = gHoLArcade.rivals[gHoLArcade.fight];
+    CreateMarker();
+    CreatePanelSprites();
+    for (i = 0; i < 2; i++)
+        gSprites[sArcade->markerIds[i]].invisible = FALSE;
+    PlaySE(SE_M_FLY);
+    SetView(VIEW_TRAVEL);
+}
+
+// ---------------------------------------------------------------------------
+// The other screens
+
+// Both arenas in one picture, cut on a slant: yours on the left, the rival's on the right
+static void LoadVersusPicture(void)
+{
+    u32 left = gHoLArcade.champion / 4, right = gHoLArcade.rivals[gHoLArcade.fight] / 4;
+    u8 *picture = AllocZeroed(VS_WIDTH * VS_HEIGHT);
+    u16 line = RGB(31, 25, 6);
+    u32 x, y;
+
+    for (y = 0; y < VS_HEIGHT; y++)
+    {
+        u32 edge = 134 - y * 28 / VS_HEIGHT;
+
+        for (x = 0; x < VS_WIDTH; x++)
+        {
+            u32 color;
+
+            if (x < edge)
+                color = PAL_VS_LEFT + sVsPixels[left * VS_WIDTH * VS_HEIGHT + y * VS_WIDTH + x];
+            else if (x < edge + 3)
+                color = PAL_VS_LINE;
+            else
+                color = PAL_VS_RIGHT + sVsPixels[right * VS_WIDTH * VS_HEIGHT + y * VS_WIDTH + x];
+            // 8bpp tiles, 30 to a row
+            picture[((y / 8) * 30 + x / 8) * 64 + (y % 8) * 8 + x % 8] = color;
+        }
+    }
+    CpuCopy16(picture, (void *)BG_CHAR_ADDR(0), VS_WIDTH * VS_HEIGHT);
+    Free(picture);
+    SetMapTiles(30, VS_HEIGHT / 8);
+    ChangeBgY(1, -16 << 8, BG_COORD_SET);
+    LoadPalette(&sVsPals[left * VS_COLORS], PAL_VS_LEFT, VS_COLORS * sizeof(u16));
+    LoadPalette(&sVsPals[right * VS_COLORS], PAL_VS_RIGHT, VS_COLORS * sizeof(u16));
+    LoadPalette(&line, PAL_VS_LINE, sizeof(line));
+}
+
+static void CreateVersusSprites(void)
+{
+    u32 i;
+
+    for (i = 0; i < 2; i++)
+    {
+        u32 character = i == 0 ? gHoLArcade.champion : gHoLArcade.rivals[gHoLArcade.fight];
+        u32 palette = AllocSpritePalette(TAG_PIC_LEFT + i);
+        u32 id = CreateTrainerPicSprite(gHoLCharacters[character].frontPic, TRUE, 60 + i * 120, 96, palette, TAG_NONE);
+
+        gSprites[id].oam.priority = 1;
+        // Trainer pics face left: yours is mirrored so both face each other
+        if (i == 0)
+            gSprites[id].hFlip = TRUE;
+    }
+}
+
+static void LoadWorldBackground(void)
+{
+    u16 dark[64];
+    u32 i;
+
+    CpuCopy16(sMapWorldTiles, (void *)BG_CHAR_ADDR(0), sizeof(sMapWorldTiles));
+    CpuCopy16(sMapWorldMap, MapScreenblock(), sizeof(sMapWorldMap));
+    for (i = 0; i < 64; i++)
+        dark[i] = RGB((sMapPal[i] & 31) * 2 / 5, ((sMapPal[i] >> 5) & 31) * 2 / 5, ((sMapPal[i] >> 10) & 31) * 2 / 5);
+    LoadPalette(dark, 0, sizeof(dark));
+}
+
+static void CreateSealSprites(void)
+{
+    u32 you = gHoLArcade.champion, i;
+
+    LoadArt(TAG_SEAL, sArtSello, 4 * 64 * TILE_SIZE_4BPP);
+    LoadArt(TAG_PORTRAIT, &sArtRetratos[you * 64 * TILE_SIZE_4BPP / 2], 64 * TILE_SIZE_4BPP);
+    LoadArtPalette(TAG_UI, gHoLArcade.continued ? sArtPlataPal : sArtUiPal);
+    LoadArtPalette(TAG_PIC_LEFT, &sArtRetratosPal[you * 16]);
+    for (i = 0; i < 4; i++)
+        AddSprite(&sOam64x64, TAG_SEAL, TAG_UI, 88 + (i % 2) * 64, 22 + (i / 2) * 64, i * 64, 1, 2);
+    AddSprite(&sOam64x64, TAG_PORTRAIT, TAG_PIC_LEFT, 128, 64, 0, 1, 0);
+}
+
+static void DrawCount(void)
+{
+    u32 i, count = sArcade->count, digits = count >= 10 ? 2 : 1;
+
+    for (i = 0; i < 2; i++)
+    {
+        struct Sprite *sprite = &gSprites[sArcade->digitIds[i]];
+        u32 digit = i == 0 && digits == 2 ? count / 10 : count % 10;
+
+        sprite->invisible = i >= digits;
+        sprite->x = 120 + (digits == 2 ? (i == 0 ? -15 : 15) : 0);
+        sprite->oam.tileNum = GetSpriteTileStartByTag(TAG_DIGITS) + digit * 32;
+    }
+}
+
+static void CreateDigitSprites(void)
+{
+    u32 i;
+
+    LoadArt(TAG_DIGITS, sArtCifras, 10 * 32 * TILE_SIZE_4BPP);
+    LoadArtPalette(TAG_UI, sArtUiPal);
+    for (i = 0; i < 2; i++)
+        sArcade->digitIds[i] = AddSprite(&sOam32x64, TAG_DIGITS, TAG_UI, 120, 80, 0, 0, 0);
+    DrawCount();
 }
 
 static void Leave(u8 taskId, u32 next)
@@ -383,6 +838,7 @@ static void Task_ArcadeLeave(u8 taskId)
     DestroyTask(taskId);
     FreeAllWindowBuffers();
     UnsetBgTilemapBuffer(0);
+    ResetAllPicSprites();
     FREE_AND_SET_NULL(sArcade);
     ResetSpriteData();
     FreeAllSpritePalettes();
@@ -405,6 +861,8 @@ static void Task_ArcadeLeave(u8 taskId)
 
 static void UpdateMap(u8 taskId)
 {
+    u32 i;
+
     if (sArcade->askQuit)
     {
         if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT | DPAD_UP | DPAD_DOWN))
@@ -414,6 +872,8 @@ static void UpdateMap(u8 taskId)
         else if (JOY_NEW(B_BUTTON) || (JOY_NEW(A_BUTTON) && sArcade->cursor == 1))
         {
             sArcade->askQuit = FALSE;
+            for (i = 0; i < 2; i++)
+                gSprites[sArcade->markerIds[i]].invisible = FALSE;
         }
         else if (JOY_NEW(A_BUTTON))
         {
@@ -427,26 +887,48 @@ static void UpdateMap(u8 taskId)
         }
         PlaySE(SE_SELECT);
         Draw();
+        return;
     }
-    else if (JOY_NEW(B_BUTTON))
+    if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
         sArcade->askQuit = TRUE;
         sArcade->cursor = 1;
+        for (i = 0; i < 2; i++)
+            gSprites[sArcade->markerIds[i]].invisible = TRUE;
         Draw();
+        return;
     }
-    else if (JOY_NEW(A_BUTTON | START_BUTTON))
+    switch (sArcade->view)
     {
-        PlaySE(SE_SELECT);
-        if (gHoLArcade.fight >= HOL_ARCADE_FIGHTS && !sArcade->announced)
+    case VIEW_WORLD:
+        if (sArcade->timer >= WORLD_FRAMES || (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 20))
+            StartTravel();
+        break;
+    case VIEW_ANNOUNCE:
+        if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 20)
+            StartTravel();
+        break;
+    case VIEW_TRAVEL:
+        // A speeds up the journey
+        sArcade->travel = min(sArcade->travel + (JOY_HELD(A_BUTTON) ? 5 : 1), sArcade->travelTime + 30);
+        if (sArcade->travel <= sArcade->travelTime)
         {
-            sArcade->announced = TRUE;
-            Draw();
+            UpdateTravel();
         }
-        else
+        else if (sArcade->travel == sArcade->travelTime + 30)
         {
+            PlaySE(SE_PIN);
+            SetView(VIEW_SITE);
+        }
+        break;
+    case VIEW_SITE:
+        if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 20)
+        {
+            PlaySE(SE_SELECT);
             Leave(taskId, SCREEN_VS);
         }
+        break;
     }
 }
 
@@ -472,7 +954,7 @@ static void UpdateContinue(u8 taskId)
         }
         sArcade->count--;
         PlaySE(SE_PIN);
-        Draw();
+        DrawCount();
     }
 }
 
@@ -540,6 +1022,7 @@ void CB2_InitHoLArcade(void)
     ResetSpriteData();
     FreeAllSpritePalettes();
 
+    ResetAllPicSprites();
     sArcade = AllocZeroed(sizeof(*sArcade));
     sArcade->count = CONTINUE_SECONDS;
     ResetBgsAndClearDma3BusyFlags(0);
@@ -559,10 +1042,31 @@ void CB2_InitHoLArcade(void)
     DeactivateAllTextPrinters();
     LoadPalette(sArcadePalette, BG_PLTT_ID(15), PLTT_SIZE_4BPP);
     PutWindowTilemap(0);
-    Draw();
     CopyBgTilemapBufferToVram(0);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_ON | DISPCNT_OBJ_1D_MAP);
     ShowBg(0);
+    switch (sArcadeStage)
+    {
+    case SCREEN_MAP:
+        LoadMapScreen();
+        break;
+    case SCREEN_VS:
+        LoadVersusPicture();
+        CreateVersusSprites();
+        Draw();
+        ShowBg(1);
+        break;
+    case SCREEN_CONTINUE:
+        CreateDigitSprites();
+        Draw();
+        break;
+    case SCREEN_SEAL:
+        LoadWorldBackground();
+        CreateSealSprites();
+        Draw();
+        ShowBg(1);
+        break;
+    }
     BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
     SetVBlankCallback(VBlankCB_Arcade);
     PlayNewMapMusic(sSongs[sArcadeStage]);

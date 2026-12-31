@@ -9,6 +9,7 @@ import json
 import re
 from pathlib import Path
 
+import arcade_gfx
 from hooks import common
 from hooks.common import replace_once
 from personajes import CHAMPIONS
@@ -230,6 +231,7 @@ HallOfLegends_EventScript_ArcadeLeave::
 
 
 def apply(ctx: common.Ctx) -> None:
+    arcade_gfx.apply(ctx)
     header(ctx)
     patch(ctx)
     (ctx.game / "src/hall_of_legends_arcade.c").write_bytes(
