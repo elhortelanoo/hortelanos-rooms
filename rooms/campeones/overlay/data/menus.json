@@ -12,8 +12,8 @@
   "en": "LEAGUE"
  },
  "LeagueDesc": {
-  "es": "Supera las cinco salas\nde un Alto Mando al azar",
-  "en": "Clear the five rooms of\na random ELITE FOUR"
+  "es": "Derrota a un Alto Mando\ny su campeón aleatorio",
+  "en": "Defeat an ELITE FOUR\nand its random CHAMPION"
  },
  "CreditsHint": {
   "es": "SELECT: Créditos",

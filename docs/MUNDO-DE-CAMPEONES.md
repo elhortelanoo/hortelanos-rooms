@@ -188,7 +188,7 @@ CI del commit `5b64db1` ([ejecución](https://github.com/elhortelanoo/hortelanos
 
 - Antes de la Liga múltiple salen dos siluetas distintas y un solo «ALTO MANDO».
 - Al ganar: «¡Victoria de CINTIA en la Liga!», y luego el aviso del Hall de la Fama.
-- La Liga se describe como «Supera las cinco salas de un Alto Mando al azar». Antes decía «y su campeón aleatorio», y en el múltiple son dos. El formato múltiple dice lo mismo en Combate y en Liga: «Dos entrenadores por bando, 3 y 3».
+- La Liga se describe con la frase de Javier: «Derrota a un Alto Mando y su campeón aleatorio». Vale para los tres formatos. El formato múltiple dice lo mismo en Combate y en Liga: «Dos entrenadores por bando, 3 y 3».
 - El menú de los objetos seguía en inglés en la ROM española: ahora dice USAR, TIRAR, REGISTRAR y DAR.
 
 ### Pruebas de la parte 2
@@ -216,3 +216,12 @@ Todo lo jugado lo juega un jugador automático en el emulador, sin ventana.
 **Leído, sin jugarlo:** `check-campeones.py` compara en la ROM los equipos completos, variocolor incluido.
 
 Estas pruebas son de la compilación de trabajo. Las seis derrotas en español e inglés, los relevos y los Combates acabados llevan ya el menú de objetos traducido; el resto es de antes, y ese texto es lo único que ha cambiado después.
+
+ROM del commit `8cc8147`, compiladas desde cero en WSL con GCC 14.2.1. `check-campeones.py` pasa en las dos y el pack de prueba es válido.
+
+| ROM | SHA-256 |
+|---|---|
+| Español | `dec676172540e7e0fcc87599ecfdd24bab960cb2f5ba57c69ca88d4948747306` |
+| Inglés | `8808cd60e319ee2dc31df37488fe48984f004bbcc373b459bf8cfde11d996fa5` |
+
+**Los cuatro dailies, recompilados desde cero en los dos idiomas con ese commit, salen idénticos.** La frase de la Liga se ha cambiado después de esas ROM: entra en las de la parte 3.
