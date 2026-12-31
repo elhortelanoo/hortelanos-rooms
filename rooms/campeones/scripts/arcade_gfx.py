@@ -18,7 +18,6 @@ from personajes import CHAMPIONS
 REGION_CROP = (942, 150, 573, 686)      # del mapa de 2048 x 1281: el recorte de las cuatro regiones
 REGION_SIZE = (240, 288)
 VS_SIZE = (240, 112)
-ARENAS = ("kanto", "johto", "hoenn", "sinnoh")
 
 # Paleta de los sprites propios (marcador, marcos, cuenta atrás y sello)
 UI = [(0, 0, 0), (248, 200, 48), (248, 248, 248), (8, 8, 40), (224, 40, 40), (64, 40, 8), (176, 184, 200), (120, 32, 40),
@@ -104,11 +103,11 @@ def maps(src: Path, out: Path, sites: dict) -> str:
 
 
 def scenes(src: Path, out: Path) -> str:
-    """Los escenarios de la pantalla de VS: 240 x 112 y 96 colores cada uno, para que quepan dos a la vez."""
+    """Los fondos del VS, uno por campeón (vs.py): 240 x 112 y 96 colores cada uno, para que quepan dos a la vez."""
     head = ""
     pixels, palettes = b"", []
-    for name in ARENAS:
-        px, palette = map_image(src / f"vs_{name}.png", VS_SIZE, 96)
+    for key in CHAMPIONS:
+        px, palette = map_image(src / f"vs_{key.lower()}.png", VS_SIZE, 96)
         pixels += bytes(px)
         palettes += [rgb555(c) for c in palette]
     (out / "vs.bin").write_bytes(pixels)

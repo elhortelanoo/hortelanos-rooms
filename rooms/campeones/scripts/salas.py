@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import shutil
 from dataclasses import dataclass
@@ -42,37 +43,76 @@ def kanto(room: str, entry: int, y: int) -> Room:
 
 
 # Los escenarios del Arcade (scripts/escenarios.py): overlay/data/salas/escenarios/<nombre>/ es su tileset.
-SCENARIOS = {"johto": "Arcade_TinTower", "hoenn": "Arcade_MeteorCave", "sinnoh": "Arcade_SpearPillar"}
 ESCENARIOS = Path(__file__).resolve().parent.parent / "overlay/data/salas/escenarios"
+SCENARIOS = ("johto", "hoenn", "sinnoh", "blue", "giovanni", "silver", "whitney", "clair", "wallace", "may", "wally",
+             "cynthia", "dawn", "barry")
 
 
-def scenario(name: str, entry: tuple, rivals: tuple, mons: list, environment: str, music: str, map_type: str, section: str) -> Room:
+def scenario(name: str, entry: tuple, rivals: tuple, mons: list, environment: str, music: str, map_type: str) -> Room:
+    """Las casillas van en las coordenadas del mapa original: aquí se les resta el recorte."""
     info = json.loads((ESCENARIOS / name / "escenario.json").read_text())
     own = f"gTileset_{info['sala']}"
     scene = {"name": info["sala"], "size": tuple(info["size"]),
              "tilesets": (own + "_Primary" if info["primary"] else "gTileset_BuildingFrlg", own), "walk": 1,
-             "music": music, "weather": "WEATHER_NONE", "map_type": map_type, "region_map_section": section}
+             "music": music, "weather": "WEATHER_NONE", "map_type": map_type, "region_map_section": "MAPSEC_NAVEL_ROCK_FRLG"}
     words = re.findall(r"[A-Z][a-z0-9]*", info["sala"].replace("_", ""))
-    return Room("MAP_" + "_".join(w.upper() for w in words), entry, rivals, mons, environment, scene)
+    ox, oy = info.get("origin", (0, 0))
+    cut = lambda p: (p[0] - ox, p[1] - oy)
+    return Room("MAP_" + "_".join(w.upper() for w in words), cut(entry), tuple(map(cut, rivals)), list(map(cut, mons)),
+                environment, scene)
 
 
 # LA TABLA. Las cinco de la Liga van delante y en orden (su fila es gHoLRun.room). Para añadir un escenario (los del Arcade)
 # basta con otra fila al final, con su `scene` si el mapa es nuevo: el sorteo cuenta las filas solo. Un mapa, una fila.
+INDOOR, CAVE, OUTDOOR = "MAP_TYPE_INDOOR", "MAP_TYPE_UNDERGROUND", "MAP_TYPE_ROUTE"
 ROOMS = [
     sinnoh("AARON", 13), sinnoh("BERTHA", 13), sinnoh("FLINT", 13), sinnoh("LUCIAN", 13), sinnoh("CHAMPION", 12),
     kanto("LORELEIS", 12, 6), kanto("BRUNOS", 12, 6), kanto("AGATHAS", 12, 6), kanto("LANCES", 18, 9), kanto("CHAMPIONS", 19, 8),
     Room("MAP_DAILY_RED_SUMMIT", (9, 19), ((9, 17), (10, 17)), [(7, 16), (7, 18), (9, 13), (11, 16), (11, 18), (9, 15)],
          "BATTLE_ENVIRONMENT_MOUNTAIN", SUMMIT),
+    # Torre Hojalata (Gold), Cueva Meteoro (Steven) y Columna Lanza (Helio)
     scenario("johto", (10, 11), ((10, 9), (11, 9)), [(8, 8), (9, 7), (8, 10), (13, 8), (12, 7), (13, 10)],
-             "BATTLE_ENVIRONMENT_PLAIN", "MUS_RG_POKE_TOWER", "MAP_TYPE_INDOOR", "MAPSEC_NAVEL_ROCK_FRLG"),
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_RG_POKE_TOWER", INDOOR),
     scenario("hoenn", (15, 24), ((15, 22), (16, 22)), [(13, 21), (14, 20), (13, 23), (18, 21), (17, 20), (18, 23)],
-             "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", "MAP_TYPE_UNDERGROUND", "MAPSEC_NAVEL_ROCK_FRLG"),
+             "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", CAVE),
     scenario("sinnoh", (14, 23), ((14, 21), (15, 21)), [(11, 19), (13, 19), (12, 20), (15, 19), (17, 19), (16, 20)],
-             "BATTLE_ENVIRONMENT_MOUNTAIN", "MUS_SEALED_CHAMBER", "MAP_TYPE_UNDERGROUND", "MAPSEC_NAVEL_ROCK_FRLG"),
+             "BATTLE_ENVIRONMENT_MOUNTAIN", "MUS_SEALED_CHAMBER", CAVE),
+    # Azul, Giovanni, Silver, Blanca, Débora, Plubio, Aura, Blasco, Cintia, Maya e Israel
+    scenario("blue", (16, 19), ((16, 17), (17, 17)), [(14, 16), (15, 15), (14, 18), (19, 16), (18, 15), (19, 18)],
+             "BATTLE_ENVIRONMENT_GYM", "MUS_RG_GYM", INDOOR),
+    scenario("giovanni", (8, 13), ((8, 11), (9, 11)), [(6, 10), (7, 9), (6, 12), (11, 10), (10, 9), (11, 12)],
+             "BATTLE_ENVIRONMENT_BUILDING", "MUS_RG_ROCKET_HIDEOUT", INDOOR),
+    scenario("silver", (31, 39), ((31, 37), (32, 37)), [(29, 37), (28, 38), (29, 39), (34, 37), (35, 38), (34, 39)],
+             "BATTLE_ENVIRONMENT_CAVE", "MUS_SEALED_CHAMBER", CAVE),
+    scenario("whitney", (15, 15), ((15, 13), (16, 13)), [(13, 12), (14, 11), (13, 14), (18, 12), (17, 11), (18, 14)],
+             "BATTLE_ENVIRONMENT_GYM", "MUS_GYM", INDOOR),
+    scenario("clair", (17, 44), ((17, 42), (18, 42)), [(15, 41), (14, 42), (15, 43), (20, 41), (21, 42), (20, 43)],
+             "BATTLE_ENVIRONMENT_GYM", "MUS_GYM", INDOOR),
+    scenario("wallace", (8, 8), ((8, 6), (9, 6)), [(6, 6), (5, 7), (6, 8), (11, 6), (12, 7), (11, 8)],
+             "BATTLE_ENVIRONMENT_GYM", "MUS_SOOTOPOLIS", INDOOR),
+    scenario("may", (62, 31), ((62, 29), (63, 29)), [(60, 28), (61, 27), (60, 30), (64, 28), (64, 26), (64, 30)],
+             "BATTLE_ENVIRONMENT_SAND", "MUS_LILYCOVE", OUTDOOR),
+    scenario("wally", (10, 31), ((10, 29), (11, 29)), [(8, 28), (9, 27), (8, 30), (13, 29), (15, 29), (13, 31)],
+             "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", CAVE),
+    scenario("cynthia", (18, 23), ((18, 21), (19, 21)), [(16, 20), (17, 19), (16, 22), (21, 20), (20, 19), (21, 22)],
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_FORTREE", OUTDOOR),
+    scenario("dawn", (38, 39), ((38, 37), (39, 37)), [(36, 36), (37, 35), (36, 39), (41, 36), (40, 35), (41, 39)],
+             "BATTLE_ENVIRONMENT_POND", "MUS_VERDANTURF", OUTDOOR),
+    scenario("barry", (10, 13), ((10, 11), (11, 11)), [(8, 10), (9, 9), (8, 12), (13, 10), (12, 9), (13, 12)],
+             "BATTLE_ENVIRONMENT_GRASS", "MUS_LITTLEROOT", OUTDOOR),
 ]
 
-# En el Arcade, cada rival pelea de momento en el escenario de su región: Kanto, Johto, Hoenn, Sinnoh.
-ARCADE_ARENAS = ["MAP_DAILY_RED_SUMMIT", *[r.map for r in ROOMS[-3:]]]
+
+def arena(name: str) -> str:
+    """El MAP_* de un escenario de SCENARIOS."""
+    return next(r.map for r in ROOMS if r.scene and r.scene["name"] == json.loads((ESCENARIOS / name / "escenario.json").read_text())["sala"])
+
+
+# En el Arcade, cada campeón pelea en su escenario: uno por campeón, en el orden de CHAMPIONS (personajes.py).
+ARCADE_ARENAS = ["MAP_DAILY_RED_SUMMIT", arena("blue"), arena("giovanni"), "MAP_POKEMON_LEAGUE_LANCES_ROOM",
+                 arena("johto"), arena("silver"), arena("whitney"), arena("clair"),
+                 arena("hoenn"), arena("wallace"), arena("may"), arena("wally"),
+                 arena("cynthia"), arena("dawn"), arena("barry"), arena("sinnoh")]
 
 LABELS = {"EntryDoor_ClosedTop": 0x206, "EntryDoor_ClosedBottom": 0x20E, "LeftSpotlightOff": 0x2DD, "RightSpotlightOff": 0x2DE,
           "OpenDoor_Frame": 0x344, "OpenDoor_Opening": 0x345, "OpenDoorChampion_Frame": 0x346, "OpenDoorChampion_Opening": 0x347}
@@ -297,7 +337,42 @@ def scenario_tilesets(ctx: common.Ctx) -> None:
                 f.write(f"\nconst struct Tileset gTileset_{symbol} =\n{{\n    .isCompressed = TRUE,\n    .isSecondary = {secondary},\n"
                         f"    .tiles = gTilesetTiles_{symbol},\n    .palettes = gTilesetPalettes_{symbol},\n"
                         f"    .metatiles = gMetatiles_{symbol},\n    .metatileAttributes = gMetatileAttributes_{symbol},\n"
-                        "    .callback = NULL,\n};\n")
+                        f"    .callback = {'InitTilesetAnim_' + info['sala'] if info.get('anim') and secondary == 'TRUE' else 'NULL'},\n}};\n")
+        if info.get("anim"):
+            scenario_anims(ctx, info, name)
+
+
+def scenario_anims(ctx: common.Ctx, info: dict, name: str) -> None:
+    """Agua, lava y cascadas: cada grupo copia sus cuadros (seguidos) sobre los de la memoria de vídeo."""
+    game, sala = ctx.game, info["sala"]
+    folder = f"data/tilesets/secondary/{sala.lower()}"
+    shutil.copy(ESCENARIOS / name / "anim.bin", game / folder / "anim.bin")
+    replace_once(game / "include/tileset_anims.h", "void InitTilesetAnim_EliteFour(void);\n",
+                 f"void InitTilesetAnim_EliteFour(void);\nvoid InitTilesetAnim_{sala}(void);\n", f"{sala} animation")
+    calls, at, cycle = "", 0, 1
+    for i, group in enumerate(info["anim"]):
+        period, count, total = group["period"], group["count"], group["frames"]
+        phase = i % period
+        calls += (f"    if (timer % {period} == {phase})\n        AppendTilesetAnimToBuffer(&sAnim_{sala}[({at} + timer / {period} % {total} * {count}) * TILE_SIZE_4BPP / 2], "
+                  f"(u16 *)(BG_VRAM + TILE_OFFSET_4BPP({group['slot']})), {count} * TILE_SIZE_4BPP);\n")
+        at += count * total
+        cycle = math.lcm(cycle, period * total)
+    with open(game / "src/tileset_anims.c", "a", encoding="utf-8", newline="\n") as f:
+        f.write(f"""
+// Mundo de Campeones: {sala}
+static const u16 sAnim_{sala}[] = INCBIN_U16("{folder}/anim.bin");
+
+static void TilesetAnim_{sala}(u16 timer)
+{{
+{calls}}}
+
+void InitTilesetAnim_{sala}(void)
+{{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = {cycle};
+    sSecondaryTilesetAnimCallback = TilesetAnim_{sala};
+}}
+""")
 
 
 def maps(ctx: common.Ctx) -> None:

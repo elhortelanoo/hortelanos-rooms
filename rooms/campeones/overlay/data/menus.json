@@ -294,18 +294,36 @@
     "es": "Salas de la Liga: LiderMorti00",
     "en": "League rooms: LiderMorti00"
    },
-   {
-    "es": "Torre Hojalata: Heart & Soul",
-    "en": "Tin Tower: Heart & Soul"
-   },
-   {
-    "es": "Columna Lanza: LiderMorti00",
-    "en": "Spear Pillar: LiderMorti00"
-   },
    "",
    {
     "es": "Mapa del menú: autor pendiente",
     "en": "Menu map: author pending"
+   }
+  ],
+  [
+   {
+    "es": "Escenarios, de Heart & Soul:",
+    "en": "Arenas, from Heart & Soul:"
+   },
+   {
+    "es": "Torre Hojalata, Guarida Dragón,",
+    "en": "Tin Tower, Dragon's Den,"
+   },
+   {
+    "es": "y Gimnasios Trigal y Endrino.",
+    "en": "Goldenrod and Blackthorn Gyms."
+   },
+   {
+    "es": "Y de LiderMorti00:",
+    "en": "And from LiderMorti00:"
+   },
+   {
+    "es": "Columna Lanza, Pueblo Caelestis,",
+    "en": "Spear Pillar, Celestic Town,"
+   },
+   {
+    "es": "Lago Veraz y Pueblo Hojaverde.",
+    "en": "Lake Verity and Twinleaf Town."
    }
   ]
  ],

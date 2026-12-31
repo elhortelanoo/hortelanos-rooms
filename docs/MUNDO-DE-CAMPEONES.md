@@ -35,6 +35,14 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 6. Textos en los dos idiomas y créditos | Hecho. **Sigue faltando el autor del mapa** |
 | Pruebas de la parte 3 | Hechas |
 
+## Parte 4: los escenarios y el aviso al launcher
+
+| Paso | Estado |
+|---|---|
+| 1. Un escenario y un fondo de VS por campeón | Hecho. El Combate sortea ya entre 25 salas |
+| 2. Aviso al launcher | Pendiente |
+| 3. Pack de prueba y ROM definitivas | Pendiente |
+
 ## Paso 1: que compile sin daily
 
 - Room `rooms/campeones/`, con `KIND=free` en `room.env`. Id de pack: `mundodecampeones`.
@@ -293,3 +301,30 @@ ROM del commit `58cd0f2`, compiladas desde cero. `check-campeones.py` pasa en la
 - Torre Hojalata, cueva y Columna Lanza: Pokémon recolocados.
 - Comprobado jugando en los dos idiomas. Las 41 frases de la lista de la revisión, medidas en pantalla.
 - Las ROM de `build/campeones/` y los SHA-256 de arriba son anteriores a estos arreglos: se rehacen al cerrar la parte 4.
+
+## Parte 4: cómo está hecho el paso 1
+
+- `scripts/escenarios.py` convierte los once mapas nuevos. Recorta cada uno a su zona, tapa lo que estorba (la mesa del despacho, las macetas de Trigal y las rocas de Arrecípolis) y deja pisable solo la zona. El agua no se pisa.
+- El primario propio, que no se había usado, lo llevan cuatro: el despacho, la Guarida Dragón, Ciudad Endrino y Pueblo Caelestis. Funciona.
+- Animaciones: el agua de la Guarida Dragón y de la playa, la lava de Endrino y las cascadas de Arrecípolis. El Lago Veraz se queda fijo: su agua no usa cuadros animados.
+- `ROOMS`, en `salas.py`: una fila por escenario y `ARCADE_ARENAS` con el de cada campeón. Las coordenadas van en las del mapa original.
+- VS: un fondo por campeón (`scripts/vs.py`, a mano). Se ve la franja central de cada uno, detrás del entrenador.
+- Créditos: una pantalla nueva con los escenarios, y `licenses.txt`.
+- Capturas: [los 16 escenarios](img/campeones/parte4-escenarios.png) y [los 16 VS](img/campeones/parte4-vs.png).
+
+**Jugado en el emulador:**
+
+- Las 16 salas, llegando por el Arcade como primer rival (español) y como noveno (inglés): mapa correcto, se habla con el rival y empieza el combate.
+- Las 11 salas nuevas en el Combate en los tres formatos (en el múltiple, hablando con cada uno de los dos rivales). Un combate acabado en cada sala y formato, tocando los PS.
+- En las 16 salas del Arcade se ha andado casilla a casilla: se llega a todas las de la zona y a ninguna de fuera.
+
+En Blasco e Israel algunos Pokémon del rival quedan justo fuera de la zona, sobre suelo del mapa: la comprobación automática los marca como «en pared» porque ahí no se puede andar, pero se ven bien.
+
+## Decisiones de la noche (parte 4)
+
+- Los escenarios al aire libre (playa, Pueblo Caelestis, Lago Veraz y Pueblo Hojaverde) se ven de día o de noche según el reloj, como la cima. Los fondos del VS son siempre de día.
+- Silver: se pelea en la franja de la plataforma por delante del templo (26–36, 37–39). Más abajo los personajes quedaban tapados por el tejado.
+- Plubio: los rivales en la fila 6, para que asome la tarima.
+- Aura y Blasco: la zona se ha movido una o dos casillas para que se vea el mar y no chocar con las paredes.
+- En el gimnasio de Azul se ve un borde negro a la derecha: es el borde del mapa original.
+- Música y fondo de combate: los del juego que más se parecen (gimnasios con el de gimnasio; Aura, Lilycove; Cintia, Fortree; Maya, Verdanturf; Israel, Littleroot).

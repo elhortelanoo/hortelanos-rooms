@@ -150,10 +150,10 @@ void HoL_ArcadeStart(u32 champion)
     sArcadeStage = SCREEN_MAP;
 }
 
-// Row of sRoomLayouts for the battle that's next: the arena of the rival's region.
+// Row of sRoomLayouts for the battle that's next: the rival's own arena.
 u32 HoL_ArcadeRoomRow(void)
 {
-    return sArcadeArenaRows[gHoLArcade.rivals[gHoLArcade.fight] / 4];
+    return sArcadeArenaRows[gHoLArcade.rivals[gHoLArcade.fight]];
 }
 
 static void SavePartyOrder(void)
@@ -731,10 +731,11 @@ static void StartTravel(void)
 // ---------------------------------------------------------------------------
 // The other screens
 
-// Both arenas in one picture, cut on a slant: yours on the left, the rival's on the right
+// Both arenas in one picture, cut on a slant: yours on the left, the rival's on the right.
+// Each arena shows its middle, behind its trainer.
 static void LoadVersusPicture(void)
 {
-    u32 left = gHoLArcade.champion / 4, right = gHoLArcade.rivals[gHoLArcade.fight] / 4;
+    u32 left = gHoLArcade.champion, right = gHoLArcade.rivals[gHoLArcade.fight];
     u8 *picture = AllocZeroed(VS_WIDTH * VS_HEIGHT);
     u16 line = RGB(31, 25, 6);
     u32 x, y;
@@ -748,11 +749,11 @@ static void LoadVersusPicture(void)
             u32 color;
 
             if (x < edge)
-                color = PAL_VS_LEFT + sVsPixels[left * VS_WIDTH * VS_HEIGHT + y * VS_WIDTH + x];
+                color = PAL_VS_LEFT + sVsPixels[left * VS_WIDTH * VS_HEIGHT + y * VS_WIDTH + x + 60];
             else if (x < edge + 3)
                 color = PAL_VS_LINE;
             else
-                color = PAL_VS_RIGHT + sVsPixels[right * VS_WIDTH * VS_HEIGHT + y * VS_WIDTH + x];
+                color = PAL_VS_RIGHT + sVsPixels[right * VS_WIDTH * VS_HEIGHT + y * VS_WIDTH + x - 60];
             // 8bpp tiles, 30 to a row
             picture[((y / 8) * 30 + x / 8) * 64 + (y % 8) * 8 + x % 8] = color;
         }
