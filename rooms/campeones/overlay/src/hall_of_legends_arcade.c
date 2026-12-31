@@ -94,6 +94,7 @@ struct ArcadeScreen
     u8 askQuit;         // the "leave the Arcade?" box is up
     u8 cursor;          // in that box: 0 yes, 1 no
     u8 view;            // VIEW_*
+    u8 saved;           // this visit to the map has already counted as a save point
     u8 next;            // where the fade out leads: SCREEN_*, or NEXT_*
     u8 from;            // the marker travels from this champion's site...
     u8 to;              // ...to this one's
@@ -940,8 +941,12 @@ static void UpdateMap(u8 taskId)
         break;
     case VIEW_SITE:
         // The map is still and waiting for you: a save point
-        if (sArcade->timer == 21)
+        // (timer can jump past a frame with the quit box, and wraps after 18 minutes: hence the flag)
+        if (!sArcade->saved && sArcade->timer > 20)
+        {
+            sArcade->saved = TRUE;
             HoL_MundoSavePoint();
+        }
         if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 20)
         {
             PlaySE(SE_SELECT);

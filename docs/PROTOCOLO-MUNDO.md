@@ -62,7 +62,7 @@ Si se apaga la consola o se cierra el emulador a mitad, la partida se queda sin 
 
 El contador sube uno cada vez que el juego llega a un sitio bueno para guardar un estado:
 
-- **Arcade:** el mapa, con el sitio del siguiente combate ya quieto y esperando tu botón. El equipo ya está curado. Al continuar tras una derrota se va directo al VS, sin pasar por el mapa: no sube.
+- **Arcade:** el mapa, con el sitio del siguiente combate ya quieto y esperando tu botón. El equipo ya está curado. Sube una sola vez por cada llegada al mapa. Al continuar tras una derrota se va directo al VS, sin pasar por el mapa: no sube.
 - **Liga:** cada una de las cinco salas, en cuanto recuperas el control.
 - **Combate:** no tiene.
 

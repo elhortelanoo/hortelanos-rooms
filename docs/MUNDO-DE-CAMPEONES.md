@@ -305,7 +305,7 @@ ROM del commit `58cd0f2`, compiladas desde cero. `check-campeones.py` pasa en la
 
 ## Parte 4: cómo está hecho el paso 1
 
-- `scripts/escenarios.py` convierte los once mapas nuevos. Recorta cada uno a su zona, tapa lo que estorba (la mesa del despacho, las macetas de Trigal y las rocas de Arrecípolis) y deja pisable solo la zona. El agua no se pisa.
+- `scripts/escenarios.py` convierte los once mapas nuevos. Recorta cada uno a su zona, tapa lo que estorba (la mesa del despacho, las macetas de Trigal y las rocas de Arrecípolis) y deja pisable solo la zona. El agua no se pisa, tampoco la de la orilla. Donde la cámara enseñaba negro fuera del mapa (gimnasio de Azul, despacho de Giovanni y gimnasio de Plubio) se ha alargado el mapa con casillas que no se pisan.
 - El primario propio, que no se había usado, lo llevan cuatro: el despacho, la Guarida Dragón, Ciudad Endrino y Pueblo Caelestis. Funciona.
 - Animaciones: el agua de la Guarida Dragón y de la playa, la lava de Endrino y las cascadas de Arrecípolis. El Lago Veraz se queda fijo: su agua no usa cuadros animados.
 - `ROOMS`, en `salas.py`: una fila por escenario y `ARCADE_ARENAS` con el de cada campeón. Las coordenadas van en las del mapa original.
@@ -326,9 +326,23 @@ En Blasco e Israel algunos Pokémon del rival quedan justo fuera de la zona, sob
 - Los escenarios al aire libre (playa, Pueblo Caelestis, Lago Veraz y Pueblo Hojaverde) se ven de día o de noche según el reloj, como la cima. Los fondos del VS son siempre de día.
 - Silver: se pelea en la franja de la plataforma por delante del templo (26–36, 37–39). Más abajo los personajes quedaban tapados por el tejado.
 - Plubio: los rivales en la fila 6, para que asome la tarima.
-- Aura y Blasco: la zona se ha movido una o dos casillas para que se vea el mar y no chocar con las paredes.
-- En el gimnasio de Azul se ve un borde negro a la derecha: es el borde del mapa original.
+- Aura: se pelea en la arena de la playa de Calagua, con el mar de la orilla a la derecha.
+- Blasco: la zona se ha movido una o dos casillas para no chocar con las paredes.
+- Azul: a la derecha del gimnasio hay un muro y suelo del propio gimnasio donde antes se veía negro.
+- Giovanni: los huecos negros entre despachos son ahora suelo, y la pared del fondo va de lado a lado.
 - Música y fondo de combate: los del juego que más se parecen (gimnasios con el de gimnasio; Aura, Lilycove; Cintia, Fortree; Maya, Verdanturf; Israel, Littleroot).
+
+## Parte 4: arreglos tras la revisión
+
+| Fallo | Arreglo |
+|---|---|
+| Con B justo en un fotograma, el mapa del Arcade no sumaba el punto de guardado | Una marca por visita al mapa: suma una vez, pase lo que pase con B y NO |
+| Con el mapa quieto, cada 18 minutos volvía a sumar (el contador de fotogramas da la vuelta) | La misma marca. En las demás pantallas la vuelta solo hace que los botones tarden un instante en responder |
+| En Aura se estaba de pie sobre el agua poco profunda | La zona es la arena de al lado. Ningún agua se pisa |
+| Franjas negras en las salas de Azul, Giovanni y Plubio | Tapadas |
+| «AL MENÚ» en Combate y Liga empezaba en SÍ | Empieza en NO en los tres modos y los dos idiomas |
+
+Jugado en el emulador: en las salas de Azul, Giovanni, Plubio y Aura, los tres formatos, hablando con los dos rivales, con un combate acabado (tocando los PS) y andando casilla a casilla; B en los fotogramas 15 a 40 del mapa y el mapa quieto 132.000 fotogramas; las tres preguntas de dejarlo, respondiendo A sin mover y después SÍ.
 
 ## Parte 4: el aviso al launcher
 

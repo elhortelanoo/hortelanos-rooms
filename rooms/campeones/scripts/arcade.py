@@ -175,10 +175,14 @@ extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];
     inc = game / "data/scripts/hall_of_legends.inc"
     menus = json.loads((ctx.root / "overlay/data/menus.json").read_text(encoding="utf-8"))
     quit_lines = menus["_arcade"]["Quit"][ctx.lang].split("\n")
-    replace_once(inc, "	lockall\n	msgbox HallOfLegends_Text_QuitPrompt, MSGBOX_YESNO\n",
+    # En los tres modos la pregunta empieza en NO
+    replace_once(inc, "	lockall\n	msgbox HallOfLegends_Text_QuitPrompt, MSGBOX_YESNO\n"
+                 "	goto_if_eq VAR_RESULT, NO, HallOfLegends_EventScript_QuitCancel\n",
                  "	lockall\n	special HoL_GetRoomType\n"
                  "	goto_if_eq VAR_RESULT, HOL_ROOM_TYPE_ARCADE, HallOfLegends_EventScript_ArcadeQuit\n"
-                 "	msgbox HallOfLegends_Text_QuitPrompt, MSGBOX_YESNO\n", "arcade quit prompt")
+                 "	message HallOfLegends_Text_QuitPrompt\n	waitmessage\n"
+                 "	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE\n"
+                 "	goto_if_ne VAR_RESULT, 0, HallOfLegends_EventScript_QuitCancel\n", "quit prompt")
     replace_once(inc, "HallOfLegends_EventScript_QuitCancel::\n",
                  "HallOfLegends_EventScript_ArcadeQuit::\n	message HallOfLegends_Text_ArcadeQuit\n	waitmessage\n"
                  "	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE\n"   # empieza en NO; 0 es SÍ

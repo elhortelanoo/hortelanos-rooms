@@ -90,7 +90,7 @@ ROOMS = [
              "BATTLE_ENVIRONMENT_GYM", "MUS_GYM", INDOOR),
     scenario("wallace", (8, 8), ((8, 6), (9, 6)), [(6, 6), (5, 7), (6, 8), (11, 6), (12, 7), (11, 8)],
              "BATTLE_ENVIRONMENT_GYM", "MUS_SOOTOPOLIS", INDOOR),
-    scenario("may", (62, 31), ((62, 29), (63, 29)), [(60, 28), (61, 27), (60, 30), (64, 28), (64, 26), (64, 30)],
+    scenario("may", (43, 33), ((43, 31), (44, 31)), [(41, 30), (42, 29), (41, 32), (45, 30), (44, 29), (45, 32)],
              "BATTLE_ENVIRONMENT_SAND", "MUS_LILYCOVE", OUTDOOR),
     scenario("wally", (10, 31), ((10, 29), (11, 29)), [(8, 28), (9, 27), (8, 30), (13, 29), (15, 29), (13, 31)],
              "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", CAVE),

@@ -62,7 +62,11 @@ class Scene:
     crop: bool = True
     anim: tuple = ()
     paint: tuple = ()           # ((x0, y0, x1, y1), (sx, sy)): tapa lo que estorba con la casilla (sx, sy)
-    dry: bool = True            # el agua (elevación 1) no se pisa
+    dry: bool = True            # el agua no se pisa, tampoco la de la orilla
+    # Lo que la cámara enseñaría fuera del mapa (negro): "edge" alarga las columnas de los bordes; una lista de casillas
+    # (sx, sy) pone a la derecha una columna de cada una, por turno. Con cualquiera de las dos, por abajo se repite la
+    # última fila. Nunca se pisa.
+    sides: object = None
 
 
 SCENES = {
@@ -70,17 +74,24 @@ SCENES = {
     "johto": Scene("Arcade_TinTower", FRLG, [(8, 9, 12, 12), (9, 7, 11, 8)], (23, 21), crop=False, dry=False),
     "hoenn": Scene("Arcade_MeteorCave", EMERALD, [(14, 21, 19, 25)], (30, 32), crop=False, dry=False),
     "sinnoh": Scene("Arcade_SpearPillar", EMERALD, [(10, 18, 18, 26)], (29, 58), crop=False, dry=False),
-    "blue": Scene("Arcade_ViridianGym", FRLG, [(14, 15, 19, 19)], (20, 24)),
+    "blue": Scene("Arcade_ViridianGym", FRLG, [(14, 15, 19, 19)], (20, 24),
+                  paint=(((0, 23, 19, 23), (10, 21)),),                                     # suelo bajo la última fila
+                  sides=((2, 14), (3, 14)) + ((17, 17),) * 6),                              # un muro del gimnasio y suelo
     "giovanni": Scene("Arcade_SilphOffice", FRLG, [(5, 9, 12, 14)], (17, 20),
-                      paint=(((7, 10, 11, 14), (6, 9)),)),                              # fuera la mesa del despacho
+                      paint=(((7, 10, 11, 14), (6, 9)),                                 # fuera la mesa del despacho
+                             # y los huecos negros entre despachos: suelo alrededor y la pared del fondo de lado a lado
+                             ((0, 0, 16, 5), (6, 9)), ((0, 6, 4, 6), (12, 6)), ((13, 6, 16, 6), (12, 6)),
+                             ((0, 7, 4, 7), (12, 7)), ((13, 7, 16, 7), (12, 7)), ((0, 8, 4, 8), (12, 8)),
+                             ((13, 8, 16, 8), (12, 8)), ((0, 9, 4, 19), (6, 9)), ((13, 9, 16, 19), (6, 9)),
+                             ((5, 15, 12, 19), (6, 9)), ((5, 9, 5, 14), (6, 9)), ((12, 9, 12, 14), (6, 9))), sides="edge"),
     "silver": Scene("Arcade_DragonsDen", FRLG, [(26, 37, 36, 39)], (60, 54), anim=tuple(JOHTO_SHORE)),
     "whitney": Scene("Arcade_GoldenrodGym", FRLG, [(12, 11, 20, 18)], (34, 27),
                      paint=(((12, 11, 20, 18), (7, 11)),)),                             # fuera las macetas
     "clair": Scene("Arcade_BlackthornGym", FRLG, [(14, 41, 21, 44)], (41, 60), anim=tuple(LAVA)),
     "wallace": Scene("Arcade_SootopolisGym", EMERALD, [(3, 6, 13, 9)], (17, 26), anim=tuple(SOOTOPOLIS),
-                     paint=(((5, 6, 5, 6), (4, 6)), ((4, 8, 4, 8), (6, 8)), ((7, 8, 7, 8), (6, 8)),
+                     sides="edge", paint=(((5, 6, 5, 6), (4, 6)), ((4, 8, 4, 8), (6, 8)), ((7, 8, 7, 8), (6, 8)),
                             ((9, 7, 9, 7), (6, 7)), ((12, 7, 12, 7), (6, 7)), ((11, 9, 11, 9), (6, 9)))),   # fuera las rocas
-    "may": Scene("Arcade_LilycoveBeach", EMERALD, [(55, 24, 64, 31)], (80, 40), anim=tuple(GENERAL)),
+    "may": Scene("Arcade_LilycoveBeach", EMERALD, [(37, 29, 49, 34)], (80, 40), anim=tuple(GENERAL)),
     "wally": Scene("Arcade_VictoryRoad", EMERALD, [(7, 28, 16, 31)], (46, 45), anim=tuple(GENERAL)),
     "cynthia": Scene("Arcade_Celestic", EMERALD, [(12, 17, 24, 23)], (38, 35), anim=tuple(GENERAL)),
     "dawn": Scene("Arcade_LakeVerity", EMERALD, [(35, 35, 41, 42)], (48, 46), anim=tuple(GENERAL)),
@@ -89,6 +100,8 @@ SCENES = {
 PRIMARY_SIZE, SECONDARY_SIZE, SECONDARY_PALETTES = 640, 384, (7, 8, 9, 10, 11, 12)
 BLANK = bytes(64)
 MARGIN_X, MARGIN_Y = 8, 6       # lo que la cámara enseña alrededor de la zona
+# Comportamientos de agua (include/constants/metatile_behaviors.h): estanque, mar, charco, orilla, cascada...
+WATER = {0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17, 0x18, 0x1A, 0x2C, 0x2D}
 
 
 def u16(path: Path) -> list:
@@ -112,13 +125,17 @@ def convert(src: Path, name: str) -> None:
     split_metatiles, split_tiles, split_pals = scene.split
     sides = [src / name / "primary", src / name / "secondary"]
     tables = [u16(s / "metatiles.bin") for s in sides]
-    layer_of = []
+    layer_of, behavior_of = [], []
     for s, t in zip(sides, tables):
         data = (s / "metatile_attributes.bin").read_bytes()
         if len(data) == len(t) // 8 * 4:    # Rojo Fuego: 32 bits
-            layer_of.append([v >> 29 & 3 for v in struct.unpack(f"<{len(data) // 4}I", data)])
+            words = struct.unpack(f"<{len(data) // 4}I", data)
+            layer_of.append([v >> 29 & 3 for v in words])
+            behavior_of.append([v & 0x1FF for v in words])
         else:
-            layer_of.append([v >> 12 for v in struct.unpack(f"<{len(data) // 2}H", data)])
+            words = struct.unpack(f"<{len(data) // 2}H", data)
+            layer_of.append([v >> 12 for v in words])
+            behavior_of.append([v & 0xFF for v in words])
     sheets = [sheet_tiles(s / "tiles.png") for s in sides]
 
     def pixels(number: int) -> bytes:
@@ -152,13 +169,30 @@ def convert(src: Path, name: str) -> None:
     ox = oy = 0
     cw, ch = width, height
     if scene.crop:
-        ox = max(min(z[0] for z in scene.zones) - MARGIN_X, 0)
+        ox = min(z[0] for z in scene.zones) - MARGIN_X
+        x1 = max(z[2] for z in scene.zones) + MARGIN_X
+        if scene.sides is None:
+            ox, x1 = max(ox, 0), min(x1, width - 1)
         oy = max(min(z[1] for z in scene.zones) - MARGIN_Y, 0)
-        cw = min(max(z[2] for z in scene.zones) + MARGIN_X, width - 1) - ox + 1
-        ch = min(max(z[3] for z in scene.zones) + MARGIN_Y, height - 1) - oy + 1
-    cells = [y * width + x for y in range(oy, oy + ch) for x in range(ox, ox + cw)]
+        cw = x1 - ox + 1
+        y1 = max(z[3] for z in scene.zones) + MARGIN_Y
+        if scene.sides is None:
+            y1 = min(y1, height - 1)
+        ch = y1 - oy + 1
 
-    used = sorted({e & 0x3FF for e in [blocks[i] for i in cells] + border})
+    def block(x: int, y: int) -> int:
+        y = min(y, height - 1)      # por abajo se repite la última fila
+        if 0 <= x < width:
+            return blocks[y * width + x]
+        if scene.sides == "edge":
+            return blocks[y * width + min(max(x, 0), width - 1)] | 1 << 10
+        assert x >= width, name
+        sx, sy = scene.sides[(x - width) % len(scene.sides)]
+        return original[sy * width + sx] | 1 << 10
+
+    cells = [(x, y) for y in range(oy, oy + ch) for x in range(ox, ox + cw)]
+
+    used = sorted({e & 0x3FF for e in [block(*c) for c in cells] + border})
     entries, layers = {}, {}
     for m in used:
         side = m >= split_metatiles
@@ -232,15 +266,20 @@ def convert(src: Path, name: str) -> None:
     if anim:
         (out / "anim.bin").write_bytes(data)
 
-    def walkable(i: int) -> bool:
-        x, y = i % width, i // width
+    def water(i: int) -> bool:
+        m = blocks[i] & 0x3FF
+        side = m >= split_metatiles
+        return behavior_of[side][m - split_metatiles * side] in WATER or blocks[i] >> 12 == 1
+
+    def walkable(x: int, y: int) -> bool:
         if not any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in scene.zones):
             return False
-        return i in painted or (not blocks[i] >> 10 & 3 and not (scene.dry and blocks[i] >> 12 == 1))
+        i = y * width + x
+        return i in painted or (not blocks[i] >> 10 & 3 and not (scene.dry and water(i)))
 
     layout = OUT / "layouts" / room
     layout.mkdir(parents=True, exist_ok=True)
-    new = [metatile_slot[blocks[i] & 0x3FF] | (0 if walkable(i) else 1 << 10) | 3 << 12 for i in cells]
+    new = [metatile_slot[block(x, y) & 0x3FF] | (0 if walkable(x, y) else 1 << 10) | 3 << 12 for x, y in cells]
     (layout / "map.bin").write_bytes(struct.pack(f"<{len(new)}H", *new))
     (layout / "border.bin").write_bytes(struct.pack(f"<{len(border)}H", *[metatile_slot[e & 0x3FF] | 1 << 10 | 3 << 12 for e in border]))
     info = {"sala": room, "size": [cw, ch], "primary": own_primary}
@@ -250,7 +289,7 @@ def convert(src: Path, name: str) -> None:
         info["anim"] = anim
     (out / "escenario.json").write_text(json.dumps(info) + "\n")
     blocked = [(x, y) for x0, y0, x1, y1 in scene.zones for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)
-               if not walkable(y * width + x)]
+               if not walkable(x, y)]
     print(f"{name}: {cw} x {ch}, {len(tiles)} cuadros ({sum(isinstance(k, tuple) for k in tiles)} animados), "
           f"{len(used)} metatiles, {len(pals)} paletas{', con primario propio' if own_primary else ''}; "
           f"en la zona no se pisa: {blocked}")

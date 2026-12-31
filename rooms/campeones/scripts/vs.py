@@ -17,11 +17,11 @@ OUT = Path(__file__).resolve().parent.parent / "overlay/graphics/campeones/arcad
 # campeón: (mapa, casilla del centro de la imagen, en el recorte)
 SCENES = {
     "red": ("DailyRed_Summit", (9.5, 15)), "blue": ("Arcade_ViridianGym", (11, 9)),
-    "giovanni": ("Arcade_SilphOffice", (9, 8)), "lance": ("PokemonLeague_LancesRoom_Frlg", (6.5, 7)),
+    "giovanni": ("Arcade_SilphOffice", (12, 6.2)), "lance": ("PokemonLeague_LancesRoom_Frlg", (6.5, 7)),
     "ethan": ("Arcade_TinTower", (10.5, 7)), "silver": ("Arcade_DragonsDen", (13.5, 7)),
     "whitney": ("Arcade_GoldenrodGym", (12, 8)), "clair": ("Arcade_BlackthornGym", (11.5, 7)),
-    "steven": ("Arcade_MeteorCave", (15.5, 20)), "wallace": ("Arcade_SootopolisGym", (8.5, 5)),
-    "may": ("Arcade_LilycoveBeach", (17, 10)), "wally": ("Arcade_VictoryRoad", (10, 7)),
+    "steven": ("Arcade_MeteorCave", (15.5, 20)), "wallace": ("Arcade_SootopolisGym", (13.5, 5)),
+    "may": ("Arcade_LilycoveBeach", (18, 9)), "wally": ("Arcade_VictoryRoad", (10, 7)),
     "cynthia": ("Arcade_Celestic", (14.5, 9.8)), "dawn": ("Arcade_LakeVerity", (7, 7)),
     "barry": ("Arcade_Twinleaf", (10, 5)), "cyrus": ("Arcade_SpearPillar", (12, 24)),
 }
