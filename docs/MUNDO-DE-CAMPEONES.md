@@ -358,16 +358,17 @@ Decisiones:
 
 ## Parte 4: ROM definitivas y pack de prueba
 
-Commit `f70e831`, compiladas desde cero en WSL con GCC 14.2.1. `check-campeones.py` pasa en las dos.
+Commit `85a91bd` (con los arreglos de la revisión), compiladas desde cero en WSL con GCC 14.2.1. `check-campeones.py` pasa en las dos.
 
 | Archivo | Bytes | SHA-256 |
 |---|---|---|
-| `build/campeones/rom.gba` | 33554432 | `bcc7414dcd6dc8f7febbec92f6a0023af4450095b37d5be20f435938233eb8c4` |
-| `build/campeones/rom-en.gba` | 33554432 | `013ae668dcb6e2f0242d683e210ea64d95074274fd79e34de53a0d125581b264` |
-| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.0) | 19703728 | `1bdc247953814bb905d1adf80d1a827fa55205e13bd0f0d75326b13c832657dd` |
+| `build/campeones/rom.gba` | 33554432 | `01506ea085731342ffd95d905d83aa4aa3989cad0cadd6b0ca386d975a634c12` |
+| `build/campeones/rom-en.gba` | 33554432 | `04c49cd4a7b925ffd25a903aba642e680698c0c3c0cec2c3a6e3fd0540a610dc` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.0) | 19700673 | `21dc64b74334defd11ed896b3df287266ee3e49e7d583d3e4ca28961e0df94a7` |
 
 - El pack pasa `verify-pack.sh`. No está publicado ni en el repo (`dist/` está ignorado).
 - **Los cuatro dailies, recompilados desde cero en los dos idiomas con ese commit, salen idénticos.** El banco dorado por muestra lo pasa la CI.
-- Con estas ROM se han vuelto a jugar las 16 salas del Arcade en los dos idiomas (una como primer rival, otra como noveno), un Arcade entero y una Liga, tocando los PS.
+- Con estas ROM se han vuelto a jugar las 16 salas del Arcade en los dos idiomas (en español como primer rival, en inglés como noveno), hasta el inicio del combate. Las capturas de los 16 escenarios se han hecho con ellas, con el reloj del emulador puesto de día.
+- El Arcade entero y la Liga se jugaron con las ROM anteriores a los arreglos (`f70e831`).
 
 Sin comprobar: consola real, la dificultad jugando de verdad y el launcher.
