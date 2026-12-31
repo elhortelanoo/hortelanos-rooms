@@ -74,6 +74,43 @@ ROM y pack del commit `cf4e153`, compilados desde cero. Sustituyen a los de la p
 - Tres derrotas más con «¿Continuar?»: en dos cambió el primero del rival y en la otra volvió a tocar el mismo, como puede pasar en un sorteo.
 - Los cuatro dailies, recompilados en los dos idiomas con `da773a3`, salen idénticos.
 
+## Parte 7: músicas
+
+| Paso | Estado |
+|---|---|
+| 1. Menús | Hecho |
+| 2. Liga, Combate y Arcade | Hecho |
+| 3. ROM y pack 0.1.3 | Hecho, sin publicar |
+| Pruebas | Hechas |
+
+- **Dónde se cambian:** menús, `MUSIC_MENU` y `MUSIC_SELECT`, al principio de `overlay/src/hall_of_legends_select.c`. Combates, `overlay/src/hall_of_legends_musica.c`. Salas y sitios del Arcade, la tabla de `scripts/salas.py`.
+- **Las 17 de Johto y Sinnoh** vienen de Pokémon Heart & Soul, de Lil Dill, que no nombra a los autores de las adaptaciones. `scripts/importa_musicas.py` copia solo esas canciones, sus instrumentos y las muestras y notas que usan. Ocupan 0,9 MB; a la ROM le quedan unos 12 MB.
+- Van al final de la lista de canciones, así que las demás conservan su número y sus instrumentos.
+- **Más voces:** estas canciones necesitan hasta 12 voces y 14 pistas; el motor usa 5 y 10. Las 12 voces solo se ponen mientras suena una de ellas, y se cortan las que ya no se oyen. Las pistas están en EWRAM para no quitarle sitio a la pila.
+- **Volumen:** con el de Heart & Soul casi todas saturaban aquí. Están bajadas al nivel de las de combate del motor.
+- **Arcade:** la música del sitio sigue sonando al entrar en combate, sin volver a empezar. Tras perder, empieza otra vez al volver a la sala.
+- Pueblo Caelestis: en `pret/pokeplatinum` comparte canción con Ciudad Vetusta, como se suponía.
+
+ROM y pack del commit `caede77`, compilados desde cero. Sustituyen a los de la parte 6. `check-campeones.py` y `verify-pack.sh` pasan.
+
+| Archivo | Bytes | SHA-256 |
+|---|---|---|
+| `build/campeones/rom.gba` | 33554432 | `f481c07508885d1711d3cc88d726a5d856ed1c46bcc09aae17cdb9e8a8fa01af` |
+| `build/campeones/rom-en.gba` | 33554432 | `034f006213f448cc8d70b258da0d50639da254609c212253604b9e26e0a853de` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.3) | 21263094 | `935d2314e3955cb8be03053654cf46e8192ad1438cc72a9d9b95289c55041f5e` |
+
+**Probado** en el emulador, leyendo en cada fotograma qué canción suena y si vuelve a empezar. Juega un programa que cambia los PS:
+
+- Menús a la ida y a la vuelta, con los créditos, en los dos idiomas.
+- Los 16 rivales en Combate, en los dos idiomas, ganando y perdiendo, más ocho combates dobles y múltiples.
+- Los 16 sitios del Arcade en los dos idiomas, del VS al combate.
+- Tres Ligas ganadas y dos perdidas, entre los tres formatos. Un Arcade entero ganado, y dos con derrotas y «¿Continuar?».
+- Estado del emulador guardado en mitad de un combate y cargado en otro proceso: sigue la misma canción.
+- Las 17 canciones: ninguna pista se queda muda, sin silencios ni saturación. Ocho de las antiguas suenan al mismo volumen que en la 0.1.2.
+- Gritos y efectos: los mismos en tres combates con la canción nueva y con la antigua, salvo dos efectos menos en uno.
+- **Velocidad:** con las canciones nuevas se pierden unos 5 fotogramas más de cada 1500, una décima de segundo cada 25.
+- Los cuatro dailies, recompilados en los dos idiomas, salen idénticos.
+
 ## Paso 1: que compile sin daily
 
 - Room `rooms/campeones/`, con `KIND=free` en `room.env`. Id de pack: `mundodecampeones`.
@@ -205,7 +242,7 @@ CI del commit `5b64db1` ([ejecución](https://github.com/elhortelanoo/hortelanos
 - Las luces de las paredes y de la fila de focos siguen animadas. Al ganar se apagan los focos y se abre la puerta, como en el original.
 - La sala del Campeón no tiene puerta de entrada: al entrar, el último tramo de escalera deja de poder pisarse.
 - Ganada la Liga, la puerta del Campeón se abre y se entra andando al Hall de la Fama. Antes el juego te llevaba solo.
-- Música y fondo de combate: los que tenía cada una de las cinco salas de Kanto.
+- Música y fondo de combate: los que tenía cada una de las cinco salas de Kanto. La música cambió en la [parte 7](#parte-7-músicas).
 - `ROOMS`, en `salas.py`, es la tabla de salas: mapa y casillas de rivales y Pokémon. El paso 3 sale de ella.
 - Las salas van en un grupo de mapas propio. En el de Kanto, la del Campeón era la número 127, que el motor reserva, y su puerta no llevaba a ella.
 - Seis Ligas ganadas de principio a fin, Hall de la Fama incluido: los tres formatos en los dos idiomas. Las juega un jugador automático con el rival a 1 PS.
@@ -359,7 +396,7 @@ En Blasco e Israel algunos Pokémon del rival quedan justo fuera de la zona, sob
 - Blasco: la zona se ha movido una o dos casillas para no chocar con las paredes.
 - Azul: a la derecha del gimnasio hay un muro y suelo del propio gimnasio donde antes se veía negro.
 - Giovanni: los huecos negros entre despachos son ahora suelo, y la pared del fondo va de lado a lado.
-- Música y fondo de combate: los del juego que más se parecen (gimnasios con el de gimnasio; Aura, Lilycove; Cintia, Fortree; Maya, Verdanturf; Israel, Littleroot).
+- Música y fondo de combate: los del juego que más se parecen (gimnasios con el de gimnasio; Aura, Lilycove; Cintia, Fortree; Maya, Verdanturf; Israel, Littleroot). La música cambió en la [parte 7](#parte-7-músicas).
 
 ## Parte 4: arreglos tras la revisión
 
