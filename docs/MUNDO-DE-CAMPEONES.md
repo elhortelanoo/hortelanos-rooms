@@ -40,7 +40,7 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | Paso | Estado |
 |---|---|
 | 1. Un escenario y un fondo de VS por campeón | Hecho. El Combate sortea ya entre 25 salas |
-| 2. Aviso al launcher | Pendiente |
+| 2. Aviso al launcher | Hecho: [protocolo](PROTOCOLO-MUNDO.md) |
 | 3. Pack de prueba y ROM definitivas | Pendiente |
 
 ## Paso 1: que compile sin daily
@@ -328,3 +328,15 @@ En Blasco e Israel algunos Pokémon del rival quedan justo fuera de la zona, sob
 - Aura y Blasco: la zona se ha movido una o dos casillas para que se vea el mar y no chocar con las paredes.
 - En el gimnasio de Azul se ve un borde negro a la derecha: es el borde del mapa original.
 - Música y fondo de combate: los del juego que más se parecen (gimnasios con el de gimnasio; Aura, Lilycove; Cintia, Fortree; Maya, Verdanturf; Israel, Littleroot).
+
+## Parte 4: el aviso al launcher
+
+- Bloque de 36 bytes en EWRAM con la firma `MUNDOCAMP-STATE1`. Detalle en [PROTOCOLO-MUNDO.md](PROTOCOLO-MUNDO.md). Código: `overlay/src/hall_of_legends_mundo.c` y `scripts/mundo.py`.
+- Jugado en el emulador tocando los PS y leyendo el bloque después de cada pulsación: Arcade ganado sin perder y continuando, perdido dos veces, derrota en el noveno, cuenta agotada, dejarlo en ¿CONTINUAR?, desde el mapa y desde la pausa; Combate ganado, perdido y dejado; Liga ganada, perdida y dejada; dos partidas seguidas; reinicio por botones.
+- Estado del emulador guardado en el mapa del Arcade y en la sala de la Liga, proceso cerrado, cargado en uno nuevo y partida acabada: el bloque sigue bien.
+
+Decisiones:
+
+- ¿CONTINUAR? y el VS cuentan como «1» (Arcade entre combates).
+- Continuar tras una derrota no pasa por el mapa, así que no suma punto de guardado.
+- Si se reinicia la consola los dos contadores vuelven a 0.

@@ -1137,6 +1137,7 @@ static void StartRun(u8 taskId)
         gHoLRun.opponents[1] = IsTag() ? sSelect->resolved[SLOT_OPPONENT_2] : HOL_CHAR_NONE;
     }
     gHoLRun.active = TRUE;
+    HoL_MundoStartRun();
 #if IS_FRLG
     // NewGameInitData keeps the rival's name, and expects one (normally set in the intro)
     StringCopy(gSaveBlock1Ptr->rivalName, gHoLCharacters[HOL_CHAR_BLUE].name);
@@ -1417,6 +1418,7 @@ void CB2_InitHallOfLegendsSelect(void)
         FreeAllSpritePalettes();
         ResetAllPicSprites();
         gHoLRun.active = FALSE;
+        HoL_MundoMenu();
         gMain.state++;
         break;
     case 1:

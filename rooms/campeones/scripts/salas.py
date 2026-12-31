@@ -187,6 +187,7 @@ SinnohLeague_{room}Room_EventScript_EnterRoom::
 	special DrawWholeMapView
 	setvar VAR_TEMP_1, 1
 	releaseall
+	special HoL_MundoRoomReady
 	end
 
 @ Both trainers (in tag battles) use this.

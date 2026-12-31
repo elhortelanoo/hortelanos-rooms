@@ -939,6 +939,9 @@ static void UpdateMap(u8 taskId)
         }
         break;
     case VIEW_SITE:
+        // The map is still and waiting for you: a save point
+        if (sArcade->timer == 21)
+            HoL_MundoSavePoint();
         if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 20)
         {
             PlaySE(SE_SELECT);
@@ -954,17 +957,20 @@ static void UpdateContinue(u8 taskId)
     {
         PlaySE(SE_SUCCESS);
         gHoLArcade.continued = TRUE;
+        HoL_MundoContinued();
         Leave(taskId, SCREEN_VS);
     }
     else if (JOY_NEW(B_BUTTON) && sArcade->timer > 30)
     {
         PlaySE(SE_SELECT);
+        HoL_MundoResult(MUNDO_RESULT_LOST);
         Leave(taskId, NEXT_MENU);
     }
     else if (sArcade->timer % 60 == 0)
     {
         if (sArcade->count == 0)
         {
+            HoL_MundoResult(MUNDO_RESULT_LOST);
             Leave(taskId, NEXT_MENU);
             return;
         }
@@ -1041,6 +1047,7 @@ void CB2_InitHoLArcade(void)
     FreeAllSpritePalettes();
 
     ResetAllPicSprites();
+    HoL_MundoWhere(sArcadeStage == SCREEN_SEAL ? MUNDO_AT_END : MUNDO_AT_ARCADE_MAP);
     sArcade = AllocZeroed(sizeof(*sArcade));
     sArcade->count = CONTINUE_SECONDS;
     ResetBgsAndClearDma3BusyFlags(0);
