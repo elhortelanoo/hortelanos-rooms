@@ -23,6 +23,18 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 | 5. Menús y textos | Hecho |
 | Pruebas de la parte 2 | Hechas |
 
+## Parte 3: el Arcade
+
+| Paso | Estado |
+|---|---|
+| 1. Partida entera de nueve combates | Hecho |
+| 2. Mapa entre combates | Hecho |
+| 3. VS, ¿CONTINUAR? y sellos | Hecho |
+| 4. Diálogos | Hecho: 224 cruces y 16 escenas, comprobados al compilar |
+| 5. Los cuatro primeros escenarios | Hecho. El Combate sortea ya entre catorce salas |
+| 6. Textos en los dos idiomas y créditos | Hecho. **Sigue faltando el autor del mapa** |
+| Pruebas de la parte 3 | Hechas |
+
 ## Paso 1: que compile sin daily
 
 - Room `rooms/campeones/`, con `KIND=free` en `room.env`. Id de pack: `mundodecampeones`.
@@ -225,3 +237,38 @@ ROM del commit `8cc8147`, compiladas desde cero en WSL con GCC 14.2.1. `check-ca
 | Inglés | `8808cd60e319ee2dc31df37488fe48984f004bbcc373b459bf8cfde11d996fa5` |
 
 **Los cuatro dailies, recompilados desde cero en los dos idiomas con ese commit, salen idénticos.** La frase de la Liga se ha cambiado después de esas ROM: entra en las de la parte 3.
+
+## Parte 3: cómo está hecho y qué se ha probado
+
+- Todo el estado de una partida de Arcade está en `gHoLArcade` (`overlay/src/hall_of_legends_arcade.c`): campeón, los nueve rivales, por cuál vas, ganados, si has continuado y el orden del equipo. La parte 4 tiene que leer de ahí.
+- Textos del Arcade: `overlay/data/arcade.json`, copiado sin tocar. `scripts/arcade.py` corta la compilación si falta una frase o una caja pasa de dos líneas.
+- Mapa, VS y sellos: `scripts/arcade_gfx.py` a partir de `overlay/graphics/campeones/arcade/`.
+- Escenarios: `scripts/escenarios.py` (a mano) deja un tileset propio por escenario. La rama que hace un primario propio, para los escenarios con muchas paletas, está escrita pero ninguno de estos tres la usa: **sin probar**.
+- Capturas: [mapa](img/campeones/parte3-mapa.png), [VS](img/campeones/parte3-vs.png), [continuar](img/campeones/parte3-continuar.png), [sellos](img/campeones/parte3-sellos.png) y [escenarios](img/campeones/parte3-escenarios.png).
+
+**Jugado tocando los PS:**
+
+- Partidas enteras de nueve combates en los dos idiomas: sin perder (sello de oro), perdiendo una vez y continuando (plata), dos derrotas, cuenta atrás agotada, dejarlo en ¿CONTINUAR? y derrota en el noveno.
+- El último combate con los 16 campeones, con su escena comparada con el fichero.
+- Cura: equipo envenenado, sin PP y con caídos, entero en el combate siguiente y al continuar.
+- Dejarlo desde el mapa y desde la pausa, en los dos idiomas, y empezar otra partida limpia.
+- Helio con Palkia en el Arcade (tuyo y rival) y con Dialga en el Combate y la Liga.
+- Un Combate acabado en cada una de las 14 salas y los tres formatos (42), y una Liga individual y otra múltiple enteras.
+
+**Ejecutando las funciones de la propia ROM:** 1.000 sorteos del Arcade por cada campeón (dos rivales por región, ninguno repetido, nunca tú ni el secreto), los 224 cruces y las 16 escenas en los dos idiomas comparados con el fichero, y los sorteos de sala (salen las 14).
+
+**Leído en el código:** antes de ganar el octavo ninguna pantalla nombra un noveno combate; todas dicen «8».
+
+## Decisiones de la noche (parte 3)
+
+- El equipo conserva el orden que le des entre combate y combate del Arcade.
+- El mundo entero sale solo antes del primer combate. Al llegar al sitio se sigue con A.
+- El VS pasa solo a los cuatro segundos o con A. Sus imágenes son las del escenario de cada región.
+- En el mapa se han borrado todos los rótulos en inglés, también los de las regiones. Los puntos de los sitios del fichero no se han movido.
+- Las imágenes del mapa van a 64 colores.
+- La confirmación del Arcade enseña «8 RIVALES». El aviso de los créditos se ha movido a la línea del nombre.
+- El sello lleva el retrato del campeón.
+- La pregunta de dejarlo desde el mapa empieza en NO.
+- La frase de derrota solo sale en la derrota definitiva.
+- Músicas: las de Rojo Fuego (Islas Sete para el mapa, encuentro con el rival para el VS, Torre Pokémon para continuar y Hall de la Fama para el sello).
+- En la Cueva Meteoro y en la Torre Hojalata algunos Pokémon del rival quedan sobre casillas que no se pisan; se ven bien.

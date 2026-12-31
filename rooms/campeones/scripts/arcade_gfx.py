@@ -150,7 +150,7 @@ def sprites(game: Path, out: Path) -> str:
         x0 = min(max(x - 24, 0), 64 - 48)
         y0 = min(max(y - 16, 0), 64 - 44)
         image = canvas(64, 64)
-        for r in range(44):
+        for r in range(43):     # la fila 44 taparía la de arriba del nombre
             for c in range(48):
                 image[r * 64 + c] = px[(y0 + r) * 64 + x0 + c]
         big += tiles4(image, 64, 64)
