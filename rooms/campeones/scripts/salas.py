@@ -63,11 +63,11 @@ ROOMS = [
     kanto("LORELEIS", 12, 6), kanto("BRUNOS", 12, 6), kanto("AGATHAS", 12, 6), kanto("LANCES", 18, 9), kanto("CHAMPIONS", 19, 8),
     Room("MAP_DAILY_RED_SUMMIT", (9, 19), ((9, 17), (10, 17)), [(7, 16), (7, 18), (9, 13), (11, 16), (11, 18), (9, 15)],
          "BATTLE_ENVIRONMENT_MOUNTAIN", SUMMIT),
-    scenario("johto", (10, 11), ((10, 9), (11, 9)), [(8, 8), (9, 7), (8, 10), (12, 8), (11, 7), (12, 10)],
+    scenario("johto", (10, 11), ((10, 9), (11, 9)), [(8, 8), (9, 7), (8, 10), (13, 8), (12, 7), (13, 10)],
              "BATTLE_ENVIRONMENT_PLAIN", "MUS_RG_POKE_TOWER", "MAP_TYPE_INDOOR", "MAPSEC_NAVEL_ROCK_FRLG"),
-    scenario("hoenn", (15, 24), ((15, 22), (16, 22)), [(13, 21), (14, 20), (13, 23), (17, 21), (16, 20), (17, 23)],
+    scenario("hoenn", (15, 24), ((15, 22), (16, 22)), [(13, 21), (14, 20), (13, 23), (18, 21), (17, 20), (18, 23)],
              "BATTLE_ENVIRONMENT_CAVE", "MUS_VICTORY_ROAD", "MAP_TYPE_UNDERGROUND", "MAPSEC_NAVEL_ROCK_FRLG"),
-    scenario("sinnoh", (14, 18), ((14, 16), (15, 16)), [(11, 14), (13, 14), (12, 15), (15, 14), (17, 14), (16, 15)],
+    scenario("sinnoh", (14, 23), ((14, 21), (15, 21)), [(11, 19), (13, 19), (12, 20), (15, 19), (17, 19), (16, 20)],
              "BATTLE_ENVIRONMENT_MOUNTAIN", "MUS_SEALED_CHAMBER", "MAP_TYPE_UNDERGROUND", "MAPSEC_NAVEL_ROCK_FRLG"),
 ]
 

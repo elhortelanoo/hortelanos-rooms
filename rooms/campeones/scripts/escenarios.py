@@ -31,7 +31,7 @@ OUT = Path(__file__).resolve().parent.parent / "overlay/data/salas"
 SCENES = {
     "johto": ("Arcade_TinTower", 23, 21, (640, 640, 7), [(8, 9, 12, 12), (9, 7, 11, 8)]),
     "hoenn": ("Arcade_MeteorCave", 30, 32, (512, 512, 6), [(14, 21, 19, 25)]),
-    "sinnoh": ("Arcade_SpearPillar", 29, 58, (512, 512, 6), [(8, 12, 20, 22)]),
+    "sinnoh": ("Arcade_SpearPillar", 29, 58, (512, 512, 6), [(10, 18, 18, 26)]),
 }
 PRIMARY_SIZE, SECONDARY_SIZE, SECONDARY_PALETTES = 640, 384, (7, 8, 9, 10, 11, 12)
 BLANK = bytes(64)

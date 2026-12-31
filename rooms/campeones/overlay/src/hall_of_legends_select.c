@@ -864,7 +864,8 @@ static void PrintItems(const struct MenuItem *items, u32 count)
         const u8 *desc = items[i].desc;
 
         Print(WIN_BODY, FONT_NORMAL, items[i].name, 8, y + 1, sColor_White);
-        Print(WIN_BODY, FONT_NORMAL, desc, 8, y + 15, sColor_Light);
+        // The longest one would touch the edge of its box
+        Print(WIN_BODY, GetStringWidth(FONT_NORMAL, desc, 0) <= 192 ? FONT_NORMAL : FONT_NARROW, desc, 8, y + 15, sColor_Light);
     }
 }
 
@@ -872,7 +873,7 @@ static void PrintMenu(void)
 {
     PrintItems(sMenuItems, ARRAY_COUNT(sMenuItems));
     // On the line of the ARCADE's name, at the right of its box
-    Print(WIN_BODY, FONT_SMALL, sText_CreditsHint, 206 - GetStringWidth(FONT_SMALL, sText_CreditsHint, 0), 106, sColor_White);
+    Print(WIN_BODY, FONT_SMALL, sText_CreditsHint, 200 - GetStringWidth(FONT_SMALL, sText_CreditsHint, 0), 106, sColor_White);
     CopyWindowToVram(WIN_BODY, COPYWIN_FULL);
 }
 

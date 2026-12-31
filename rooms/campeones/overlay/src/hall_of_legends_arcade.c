@@ -410,7 +410,8 @@ static void DrawMap(void)
         DrawHeader(sArcadeText_Arcade, sArcade->view == VIEW_ANNOUNCE ? COMPOUND_STRING("") : FightTitle());
         DrawPanel();
     }
-    if (sArcade->view == VIEW_SITE)
+    // The site's banner would stick out from under the quit box
+    if (sArcade->view == VIEW_SITE && !sArcade->askQuit)
     {
         u32 width;
 
@@ -470,14 +471,17 @@ static void DrawSeal(void)
 {
     const u8 *color = gHoLArcade.continued ? sGrey : sGold;
 
-    Frame(COLOR_BACKGROUND, gHoLArcade.continued ? COLOR_TEXT_GREY : COLOR_TEXT_GOLD, -1, 106, 242, 46);
+    // Only the rules above and below: the box runs from side to side
+    Fill(gHoLArcade.continued ? COLOR_TEXT_GREY : COLOR_TEXT_GOLD, 0, 106, 240, 46);
+    Fill(COLOR_BACKGROUND, 0, 107, 240, 44);
     PrintCentered(sArcadeText_Complete, 112, color);
     StringCopy(gStringVar1, ChampionName(gHoLArcade.champion));
     StringExpandPlaceholders(gStringVar4, sArcadeText_Seal);
     PrintCentered(gStringVar4, 130, sWhite);
 }
 
-static void Draw(void)
+// Draws the window in its buffer: nothing shows until it's copied
+static void Render(void)
 {
     FillWindowPixelBuffer(0, PIXEL_FILL(0));
     switch (sArcadeStage)
@@ -489,6 +493,11 @@ static void Draw(void)
     }
     if (sArcade->askQuit)
         DrawQuitBox();
+}
+
+static void Draw(void)
+{
+    Render();
     CopyWindowToVram(0, COPYWIN_FULL);
 }
 
@@ -533,6 +542,13 @@ static u32 AddSprite(const struct OamData *oam, u32 tileTag, u32 palTag, s32 x, 
     return id;
 }
 
+static void HighlightRival(void)
+{
+    s32 x = CELL_LEFT + (sArcade->to % 8) * CELL_SIZE + 16, y = CELL_TOP + (sArcade->to / 8) * CELL_ROW + 16;
+
+    AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x, y, 0, 0, 1);
+}
+
 static void CreatePanelSprites(void)
 {
     u32 you = gHoLArcade.champion, i;
@@ -557,7 +573,7 @@ static void CreatePanelSprites(void)
         if (beaten)
             AddSprite(&sOam32x32, TAG_CROSS, TAG_UI, x, y, 0, 0, 2);
         if (i == sArcade->to && !beaten)
-            AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x, y, 0, 0, 1);
+            HighlightRival();
         else if (i == you)
             AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x, y, 16, 0, 1);
     }
@@ -647,6 +663,8 @@ static void SetView(u32 view)
 {
     sArcade->view = view;
     sArcade->timer = 0;
+    // Drawing the window takes several frames: it's done while the old view is still up, so the cut is short
+    Render();
     HideBg(1);
     CpuFill16(0, MapScreenblock(), BG_SCREEN_SIZE);
     switch (view)
@@ -671,7 +689,7 @@ static void SetView(u32 view)
         MoveMarker(120, MAP_TOP + 44);
         break;
     }
-    Draw();
+    CopyWindowToVram(0, COPYWIN_FULL);
     ShowBg(1);
 }
 
@@ -682,7 +700,7 @@ static void LoadMapScreen(void)
     sArcade->from = fight == 0 ? gHoLArcade.champion : gHoLArcade.rivals[fight - 1];
     // Before the announcement the ninth rival isn't marked anywhere
     sArcade->to = fight == HOL_ARCADE_FIGHTS ? HOL_CHAR_NONE : gHoLArcade.rivals[fight];
-    LoadPalette(sMapPal, 0, 64 * sizeof(u16));
+    LoadPalette(sMapPal, 0, sizeof(sMapPal));
     CreateMarker();
     if (fight != 0)
         CreatePanelSprites();
@@ -697,18 +715,15 @@ static void LoadMapScreen(void)
     }
 }
 
-// Leaving the world view, or the announcement: the panel appears (or gets the new rival) and the journey starts
+// Leaving the world view, or the announcement: the panel appears (or gets the new rival) and the journey starts.
+// The sprites that are already there stay, so nothing blinks.
 static void StartTravel(void)
 {
-    u32 i;
-
-    ResetSpriteData();
-    FreeAllSpritePalettes();
     sArcade->to = gHoLArcade.rivals[gHoLArcade.fight];
-    CreateMarker();
-    CreatePanelSprites();
-    for (i = 0; i < 2; i++)
-        gSprites[sArcade->markerIds[i]].invisible = FALSE;
+    if (sArcade->view == VIEW_WORLD)
+        CreatePanelSprites();
+    else
+        HighlightRival();
     PlaySE(SE_M_FLY);
     SetView(VIEW_TRAVEL);
 }
@@ -770,12 +785,12 @@ static void CreateVersusSprites(void)
 
 static void LoadWorldBackground(void)
 {
-    u16 dark[64];
+    u16 dark[ARRAY_COUNT(sMapPal)];
     u32 i;
 
     CpuCopy16(sMapWorldTiles, (void *)BG_CHAR_ADDR(0), sizeof(sMapWorldTiles));
     CpuCopy16(sMapWorldMap, MapScreenblock(), sizeof(sMapWorldMap));
-    for (i = 0; i < 64; i++)
+    for (i = 0; i < ARRAY_COUNT(sMapPal); i++)
         dark[i] = RGB((sMapPal[i] & 31) * 2 / 5, ((sMapPal[i] >> 5) & 31) * 2 / 5, ((sMapPal[i] >> 10) & 31) * 2 / 5);
     LoadPalette(dark, 0, sizeof(dark));
 }
@@ -962,7 +977,9 @@ static void Task_Arcade(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
-    sArcade->timer++;
+    // With the quit box up the view waits where it was
+    if (!sArcade->askQuit)
+        sArcade->timer++;
     switch (sArcadeStage)
     {
     case SCREEN_MAP:

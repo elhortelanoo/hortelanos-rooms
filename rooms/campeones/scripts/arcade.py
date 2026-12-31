@@ -26,7 +26,8 @@ class Font:
     def __init__(self, game: Path):
         self.codes = {}
         for char, code in re.findall(r"^'(\\?.)'\s*=\s*([0-9A-F]{2})\s*(?:@.*)?$", (game / "charmap.txt").read_text(encoding="utf-8"), re.M):
-            self.codes[char[-1] if len(char) == 2 else char] = int(code, 16)
+            if char not in ("\\l", "\\n", "\\p"):   # son saltos de línea y de caja, no las letras
+                self.codes[char[-1] if len(char) == 2 else char] = int(code, 16)
         body = re.search(r"gFontNormalLatinGlyphWidths\[\] = \{(.*?)\};", (game / "src/fonts.c").read_text(encoding="utf-8"), re.S).group(1)
         self.widths = [int(v) for v in re.findall(r"\d+", body)]
 
@@ -179,8 +180,9 @@ extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];
                  "	goto_if_eq VAR_RESULT, HOL_ROOM_TYPE_ARCADE, HallOfLegends_EventScript_ArcadeQuit\n"
                  "	msgbox HallOfLegends_Text_QuitPrompt, MSGBOX_YESNO\n", "arcade quit prompt")
     replace_once(inc, "HallOfLegends_EventScript_QuitCancel::\n",
-                 "HallOfLegends_EventScript_ArcadeQuit::\n	msgbox HallOfLegends_Text_ArcadeQuit, MSGBOX_YESNO\n"
-                 "	goto_if_eq VAR_RESULT, NO, HallOfLegends_EventScript_QuitCancel\n	goto HallOfLegends_EventScript_BackToSelect\n\n"
+                 "HallOfLegends_EventScript_ArcadeQuit::\n	message HallOfLegends_Text_ArcadeQuit\n	waitmessage\n"
+                 "	multichoicedefault 20, 8, MULTI_YESNO, 1, FALSE\n"   # empieza en NO; 0 es SÍ
+                 "	goto_if_ne VAR_RESULT, 0, HallOfLegends_EventScript_QuitCancel\n	goto HallOfLegends_EventScript_BackToSelect\n\n"
                  f'HallOfLegends_Text_ArcadeQuit::\n	.string "{quit_lines[0]}\\n"\n	.string "{quit_lines[1]}$"\n\n'
                  "HallOfLegends_EventScript_QuitCancel::\n", "arcade quit text")
     replace_once(inc, "	setvar VAR_0x8005, HOL_TEXT_INTRO\n	call HallOfLegends_EventScript_TrainersSpeak\n",

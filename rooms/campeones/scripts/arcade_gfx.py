@@ -58,7 +58,12 @@ def map_image(path: Path, size: tuple, colors: int):
 
 
 def maps(src: Path, out: Path, sites: dict) -> str:
-    px, palette = map_image(src / "mundo.png", (240, 160), 64)
+    # El color 0 es el fondo que se ve mientras se cambia de distancia: se reserva en negro y las imágenes corren uno
+    def shifted(image: tuple) -> tuple:
+        px, palette = image
+        return bytes(v + 1 for v in px), [(0, 0, 0)] + palette
+
+    px, palette = shifted(map_image(src / "mundo.png", (240, 160), 64))
     unique, tilemap = [], []
     for i, data in enumerate(tiles8(px, 240, 160)):
         if data not in unique:
@@ -71,12 +76,12 @@ def maps(src: Path, out: Path, sites: dict) -> str:
     (out / "mundo.8bpp").write_bytes(b"".join(unique))
     (out / "mundo.map").write_bytes(pack(tilemap))
     (out / "mapa.pal").write_bytes(pack([rgb555(c) for c in palette]))
-    px, pal = map_image(src / "regiones.png", REGION_SIZE, 64)
+    px, pal = shifted(map_image(src / "regiones.png", REGION_SIZE, 64))
     assert pal == palette
     (out / "regiones.8bpp").write_bytes(b"".join(tiles8(px, *REGION_SIZE)))
     close = b""
     for key in CHAMPIONS:
-        px, pal = map_image(src / f"sitio_{key.lower()}.png", (240, 88), 64)
+        px, pal = shifted(map_image(src / f"sitio_{key.lower()}.png", (240, 88), 64))
         assert pal == palette
         close += b"".join(tiles8(px, 240, 88))
     (out / "sitios.8bpp").write_bytes(close)

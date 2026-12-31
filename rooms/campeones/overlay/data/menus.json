@@ -204,8 +204,9 @@
    "en": "sText_MenuQuit[] = _(\"QUIT\")"
   },
   "inc_quit": {
+   "original": ".string \"Leave the HALL OF LEGENDS and go\\n\"\n\t.string \"back to TRAINER select?$\"",
    "es": ".string \"¿Dejas la partida y vuelves al menú\\n\"\n\t.string \"de MUNDO DE CAMPEONES?$\"",
-   "en": ".string \"Leave the HALL OF LEGENDS and go\\n\"\n\t.string \"back to TRAINER select?$\""
+   "en": ".string \"Leave this run and go back to the\\n\"\n\t.string \"MUNDO DE CAMPEONES menu?$\""
   }
  },
  "credits": [
@@ -281,7 +282,7 @@
     "es": "Sus artistas de sprites:",
     "en": "Its sprite artists:"
    },
-   "Cesare_CBass, AveonTrainer,",
+   "Cesare{UNDERSCORE}CBass, AveonTrainer,",
    "PurpleZaffre, BatimaTheBat"
   ],
   [
@@ -383,6 +384,14 @@
    [
     "gText_TheField[] = _(\"the field\")",
     "gText_TheField[] = _(\"la sala\")"
+   ],
+   [
+    "gText_TheBattle[] = _(\"the battle\")",
+    "gText_TheBattle[] = _(\"la batalla\")"
+   ],
+   [
+    "gText_ThePokemonList[] = _(\"the POKéMON LIST\")",
+    "gText_ThePokemonList[] = _(\"la lista de POKéMON\")"
    ],
    [
     "[POCKET_ITEMS]      = COMPOUND_STRING(\"ITEMS\")",

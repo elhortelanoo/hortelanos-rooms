@@ -281,3 +281,15 @@ ROM del commit `58cd0f2`, compiladas desde cero. `check-campeones.py` pasa en la
 - La frase de derrota solo sale en la derrota definitiva.
 - Músicas: las de Rojo Fuego (Islas Sete para el mapa, encuentro con el rival para el VS, Torre Pokémon para continuar y Hall de la Fama para el sello).
 - En la Cueva Meteoro y en la Torre Hojalata algunos Pokémon del rival quedan sobre casillas que no se pisan; se ven bien.
+- La pregunta de dejar el Arcade empieza en NO también desde la pausa.
+- La Columna Lanza se juega más abajo, entre dos columnas.
+- «Volver a la batalla» en la mochila: con «el combate» quedaría «a el».
+
+### Arreglos tras la revisión de la parte 3
+
+- Diálogos cortados por la derecha: el compilador leía mal los anchos de la «l», la «n» y la «p». La compilación falla ya si una línea pasa de 208 px. Ninguna frase ha cambiado.
+- Mapa: sin fogonazo blanco al cambiar de distancia (queda como mucho un fotograma oscuro) y sin parpadeo de las caras tras el aviso.
+- Menú en español, pregunta de salir sobre el mapa, rótulo del sitio, filetes del sello, mochila en español, texto de salir en inglés y guion bajo de `Cesare_CBass`.
+- Torre Hojalata, cueva y Columna Lanza: Pokémon recolocados.
+- Comprobado jugando en los dos idiomas. Las 41 frases de la lista de la revisión, medidas en pantalla.
+- Las ROM de `build/campeones/` y los SHA-256 de arriba son anteriores a estos arreglos: se rehacen al cerrar la parte 4.
