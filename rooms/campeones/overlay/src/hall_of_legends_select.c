@@ -25,7 +25,7 @@
 #include "constants/trainers.h"
 #include "data/campeones.h"
 
-// Mundo de Campeones: main menu (BATTLE / LEAGUE), battle format, and the Hall of Legends character select
+// Mundo de Campeones: main menu (BATTLE / LEAGUE / ARCADE), battle format, and the Hall of Legends character select
 // (big portraits on each side, the team in between, a portrait grid below).
 // Texts, faces and backgrounds are prepared by rooms/campeones/scripts/pantallas.py.
 
@@ -65,6 +65,7 @@ enum
 #define CELL_RANDOM     HOL_CHAR_COUNT
 #define CELL_COUNT      (HOL_CHAR_COUNT + 1)
 #define CELL_LEAGUE     0xFE    // never in the grid: the League's side in the confirm stage
+#define CELL_ARCADE     0xFD    // the same, for the Arcade's rivals
 #define CELL_NONE       0xFF
 
 #define GRID_COLS       ((CELL_COUNT + 1) / 2)
@@ -199,11 +200,11 @@ static const struct BgTemplate sBgTemplates[] =
     { .bg = 3, .charBaseIndex = 1, .mapBaseIndex = 29, .priority = 2 },
 };
 
-// The third box, rows 16-19, is free for the ARCADE.
 static const struct MenuItem sMenuItems[] =
 {
     { sText_Combat, sText_CombatDesc, 5, 4, HOL_RUN_VERSUS },
     { sText_League, sText_LeagueDesc, 10, 6, HOL_RUN_ELITE_FOUR },
+    { sText_Arcade, sText_ArcadeDesc, 16, 4, HOL_RUN_ARCADE },
 };
 
 static const struct MenuItem sFormatItems[] =
@@ -310,9 +311,15 @@ static const struct SpriteTemplate sSpriteTemplate_Cursor =
 // ---------------------------------------------------------------------------
 // Helpers
 
+static bool32 IsArcade(void)
+{
+    return sMenuItems[sSelect->menuCursor].runType == HOL_RUN_ARCADE;
+}
+
+// The Arcade is singles only and keeps the format picked last for the other two
 static bool32 IsTag(void)
 {
-    return sSelect->formatCursor == HOL_FORMAT_TAG;
+    return !IsArcade() && sSelect->formatCursor == HOL_FORMAT_TAG;
 }
 
 static bool32 IsLeague(void)
@@ -325,7 +332,7 @@ static bool32 IsSlotUsed(u32 slot)
     switch (slot)
     {
     case SLOT_PLAYER_2:   return IsTag();
-    case SLOT_OPPONENT_1: return !IsLeague();
+    case SLOT_OPPONENT_1: return !IsLeague() && !IsArcade();
     case SLOT_OPPONENT_2: return IsTag() && !IsLeague(); // the League draws its own
     }
     return TRUE;
@@ -677,6 +684,8 @@ static u32 GetSlotDisplay(u32 slot)
     {
         if ((slot == SLOT_OPPONENT_1 || (slot == SLOT_OPPONENT_2 && IsTag())) && IsLeague())
             return CELL_LEAGUE;
+        if (slot == SLOT_OPPONENT_1 && IsArcade())
+            return CELL_ARCADE;
         return IsSlotUsed(slot) ? sSelect->resolved[slot] : CELL_NONE;
     }
     if (!IsSlotUsed(slot))
@@ -862,7 +871,8 @@ static void PrintItems(const struct MenuItem *items, u32 count)
 static void PrintMenu(void)
 {
     PrintItems(sMenuItems, ARRAY_COUNT(sMenuItems));
-    Print(WIN_BODY, FONT_SMALL, sText_CreditsHint, 206 - GetStringWidth(FONT_SMALL, sText_CreditsHint, 0), 122, sColor_White);
+    // On the line of the ARCADE's name, at the right of its box
+    Print(WIN_BODY, FONT_SMALL, sText_CreditsHint, 206 - GetStringWidth(FONT_SMALL, sText_CreditsHint, 0), 106, sColor_White);
     CopyWindowToVram(WIN_BODY, COPYWIN_FULL);
 }
 
@@ -892,13 +902,15 @@ static void PrintSelectHeader(void)
         StringAppend(gStringVar4, IsOpponentStage() ? sText_AlreadyPickedOpponent : sText_AlreadyPicked);
         str = gStringVar4;
     }
-    PrintHeader(str, sColor_White, sFormatItems[sSelect->formatCursor].name, sColor_Gold);
+    PrintHeader(str, sColor_White, IsArcade() ? sText_Arcade : sFormatItems[sSelect->formatCursor].name, sColor_Gold);
 }
 
 static const u8 *GetDisplayName(u32 display)
 {
     if (display == CELL_LEAGUE)
         return sText_EliteFour;
+    if (display == CELL_ARCADE)
+        return sText_ArcadeRivals;
     if (!IsCharacterCell(display))
         return sText_Random;
     return gHoLCharacters[display].name;
@@ -1099,11 +1111,12 @@ static void StartRun(u8 taskId)
 {
     sHasLast = TRUE;
     sLastMenu = sSelect->menuCursor;
-    sLastFormat = sSelect->formatCursor;
+    if (!IsArcade())
+        sLastFormat = sSelect->formatCursor;
     memcpy(sLastPicks, sSelect->remembered, sizeof(sLastPicks));
 
     memset(&gHoLRun, 0, sizeof(gHoLRun));
-    gHoLRun.format = sSelect->formatCursor;
+    gHoLRun.format = IsArcade() ? HOL_FORMAT_SINGLES : sSelect->formatCursor;
     gHoLRun.runType = sMenuItems[sSelect->menuCursor].runType;
     gHoLRun.players[0] = sSelect->resolved[SLOT_PLAYER_1];
     gHoLRun.players[1] = IsTag() ? sSelect->resolved[SLOT_PLAYER_2] : HOL_CHAR_NONE;
@@ -1111,6 +1124,11 @@ static void StartRun(u8 taskId)
     {
         gHoLRun.opponents[0] = gHoLRun.opponents[1] = HOL_CHAR_NONE;
         memcpy(gHoLRun.eliteFour, sSelect->eliteFour, sizeof(gHoLRun.eliteFour));
+    }
+    else if (IsArcade())
+    {
+        gHoLRun.opponents[0] = gHoLRun.opponents[1] = HOL_CHAR_NONE; // set before each battle
+        HoL_ArcadeStart(gHoLRun.players[0]);
     }
     else
     {
@@ -1195,7 +1213,7 @@ static void HandleGridInput(u8 taskId)
         case STAGE_PLAYER_1:
             if (IsTag())
                 SetStage(STAGE_PLAYER_2);
-            else if (IsLeague())
+            else if (IsLeague() || IsArcade())
                 ConfirmPicks();
             else
                 SetStage(STAGE_OPPONENT_1);
@@ -1223,7 +1241,7 @@ static void HandleGridInput(u8 taskId)
         switch (sSelect->stage)
         {
         case STAGE_PLAYER_1:
-            GoToStage(taskId, STAGE_FORMAT);
+            GoToStage(taskId, IsArcade() ? STAGE_MENU : STAGE_FORMAT);
             break;
         case STAGE_PLAYER_2:
             SetStage(STAGE_PLAYER_1);
@@ -1271,7 +1289,7 @@ static void Task_HoLSelect(u8 taskId)
         {
             PlaySE(SE_SELECT);
             gHoLRun.runType = sMenuItems[sSelect->menuCursor].runType; // HoL_GetTrainerId looks at it
-            GoToStage(taskId, STAGE_FORMAT);
+            GoToStage(taskId, IsArcade() ? STAGE_PLAYER_1 : STAGE_FORMAT); // the Arcade has no format
         }
         else if (JOY_NEW(SELECT_BUTTON))
         {
@@ -1323,7 +1341,7 @@ static void Task_HoLSelect(u8 taskId)
         else if (JOY_NEW(B_BUTTON))
         {
             PlaySE(SE_SELECT);
-            if (IsLeague())
+            if (IsLeague() || IsArcade())
                 SetStage(IsTag() ? STAGE_PLAYER_2 : STAGE_PLAYER_1);
             else
                 SetStage(IsTag() ? STAGE_OPPONENT_2 : STAGE_OPPONENT_1);
@@ -1362,7 +1380,7 @@ static void Task_HoLSelect_FadeOut(u8 taskId)
     SetVBlankCallback(NULL);
     SetGpuReg(REG_OFFSET_BLDCNT, 0);
     SetGpuReg(REG_OFFSET_BLDALPHA, 0);
-    SetMainCallback2(CB2_NewGame);
+    SetMainCallback2(gHoLRun.runType == HOL_RUN_ARCADE ? CB2_InitHoLArcade : CB2_NewGame);
 }
 
 // ---------------------------------------------------------------------------

@@ -15,6 +15,18 @@
   "es": "Derrota a un Alto Mando\ny su campeón aleatorio",
   "en": "Defeat an ELITE FOUR\nand its random CHAMPION"
  },
+ "Arcade": {
+  "es": "ARCADE",
+  "en": "ARCADE"
+ },
+ "ArcadeDesc": {
+  "es": "Ocho combates por las cuatro regiones",
+  "en": "Eight battles across four regions"
+ },
+ "ArcadeRivals": {
+  "es": "8 RIVALES",
+  "en": "8 RIVALS"
+ },
  "CreditsHint": {
   "es": "SELECT: Créditos",
   "en": "SELECT: Credits"
@@ -106,6 +118,64 @@
  "CreditsKeys": {
   "es": "A: Más   B: Volver",
   "en": "A: More   B: Back"
+ },
+ "_arcade": {
+  "Arcade": {
+   "es": "ARCADE",
+   "en": "ARCADE"
+  },
+  "Fight": {
+   "es": "COMBATE {STR_VAR_1} DE 8",
+   "en": "BATTLE {STR_VAR_1} OF 8"
+  },
+  "Final": {
+   "es": "COMBATE FINAL",
+   "en": "FINAL BATTLE"
+  },
+  "Versus": {
+   "es": "COMBATE {STR_VAR_1} · {STR_VAR_2}",
+   "en": "BATTLE {STR_VAR_1} · {STR_VAR_2}"
+  },
+  "VersusFinal": {
+   "es": "COMBATE FINAL · {STR_VAR_2}",
+   "en": "FINAL BATTLE · {STR_VAR_2}"
+  },
+  "Vs": {
+   "es": "VS",
+   "en": "VS"
+  },
+  "Wait": {
+   "es": "¡Un momento! Alguien más\nquiere pelear contigo.",
+   "en": "Hold on! Someone else\nwants to battle you."
+  },
+  "Quit": {
+   "es": "¿Dejar el Arcade?\nPerderás esta partida.",
+   "en": "Quit ARCADE?\nThis run will be lost."
+  },
+  "Yes": {
+   "es": "SÍ",
+   "en": "YES"
+  },
+  "No": {
+   "es": "NO",
+   "en": "NO"
+  },
+  "Continue": {
+   "es": "¿CONTINUAR?",
+   "en": "CONTINUE?"
+  },
+  "ContinueKeys": {
+   "es": "A: Seguir   B: Dejarlo",
+   "en": "A: Continue   B: Quit"
+  },
+  "Complete": {
+   "es": "¡VUELTA AL MUNDO COMPLETADA!",
+   "en": "WORLD TOUR COMPLETE!"
+  },
+  "Seal": {
+   "es": "Sello de {STR_VAR_1}",
+   "en": "{STR_VAR_1}'s seal"
+  }
  },
  "_fuera": {
   "won": {
