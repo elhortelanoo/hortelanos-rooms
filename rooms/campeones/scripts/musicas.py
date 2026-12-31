@@ -57,6 +57,11 @@ def voices(ctx: common.Ctx) -> None:
     """Estas canciones están hechas para hasta 14 pistas y más voces a la vez que las cinco del motor."""
     game = ctx.game
     replace_once(game / "sound/music_player_table.inc", ".equiv NUM_TRACKS_BGM, 10", ".equiv NUM_TRACKS_BGM, 14", "music tracks")
+    # En la memoria grande: en la rápida le quitarían sitio a la pila, que ya iba justa
+    replace_once(game / "sound/music_player_table.inc",
+                 "gMPlayTrack_BGM::\n	.space TRACK_SIZE * NUM_TRACKS_BGM\n	.size gMPlayTrack_BGM, .-gMPlayTrack_BGM\n",
+                 "	.section .sbss, \"aw\", %nobits\n	.align 2\ngMPlayTrack_BGM::\n	.space TRACK_SIZE * NUM_TRACKS_BGM\n"
+                 "	.size gMPlayTrack_BGM, .-gMPlayTrack_BGM\n	.bss\n	.align 2\n", "music tracks in EWRAM")
     source = game / "src/m4a.c"
     replace_once(source, "        if (songHeader->reverb & SOUND_MODE_REVERB_SET)\n            m4aSoundMode(songHeader->reverb);\n",
                  "        if (mplayInfo == &gMPlayInfo_BGM)\n            SetVoicesForSong(songHeader);\n\n"
