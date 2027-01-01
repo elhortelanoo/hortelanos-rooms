@@ -353,6 +353,21 @@
   "ITEM_BLACK_SLUDGE": {"en": "Black Sludge", "name": "LODO NEGRO", "description": "Cura PS al tipo\nVeneno; a los\ndemás, los daña.", "origin": "ajustada", "source": "bdsp"},
   "ITEM_HABAN_BERRY": {"en": "Haban Berry", "name": "BAYA ANJIRO", "description": "Debilita un golpe\nsupereficaz de\ntipo Dragón.", "origin": "ajustada", "source": "bdsp"},
   "ITEM_ADAMANT_CRYSTAL": {"en": "Adamant Crystal", "name": "GRAN DIAMANSFERA", "description": "Potencia Acero y\nDragón si lo\nlleva Dialga.", "origin": "propia", "source": "wikidex"},
-  "ITEM_LUSTROUS_GLOBE": {"en": "Lustrous Globe", "name": "GRAN LUSTRESFERA", "description": "Potencia Agua y\nDragón si lo\nlleva Palkia.", "origin": "propia", "source": "wikidex"}
+  "ITEM_LUSTROUS_GLOBE": {"en": "Lustrous Globe", "name": "GRAN LUSTRESFERA", "description": "Potencia Agua y\nDragón si lo\nlleva Palkia.", "origin": "propia", "source": "wikidex"},
+  "ITEM_FLAME_PLATE": {"en": "Flame Plate", "name": "TABLA LLAMA", "description": "Potencia los\nataques de tipo\nFuego.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_SPLASH_PLATE": {"en": "Splash Plate", "name": "TABLA LINFA", "description": "Potencia los\nataques de tipo\nAgua.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_ZAP_PLATE": {"en": "Zap Plate", "name": "TABLA TRUENO", "description": "Potencia los\nataques de tipo\nEléctrico.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_MEADOW_PLATE": {"en": "Meadow Plate", "name": "TABLA PRADAL", "description": "Potencia los\nataques de tipo\nPlanta.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_ICICLE_PLATE": {"en": "Icicle Plate", "name": "TABLA HELADA", "description": "Potencia los\nataques de tipo\nHielo.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_FIST_PLATE": {"en": "Fist Plate", "name": "TABLA FUERTE", "description": "Potencia los\nataques de tipo\nLucha.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_TOXIC_PLATE": {"en": "Toxic Plate", "name": "TABLA TÓXICA", "description": "Potencia los\nataques de tipo\nVeneno.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_EARTH_PLATE": {"en": "Earth Plate", "name": "TABLA TERRAX", "description": "Potencia los\nataques de tipo\nTierra.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_SKY_PLATE": {"en": "Sky Plate", "name": "TABLA CIELO", "description": "Potencia los\nataques de tipo\nVolador.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_MIND_PLATE": {"en": "Mind Plate", "name": "TABLA MENTAL", "description": "Potencia los\nataques de tipo\nPsíquico.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_INSECT_PLATE": {"en": "Insect Plate", "name": "TABLA BICHO", "description": "Potencia los\nataques de tipo\nBicho.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_STONE_PLATE": {"en": "Stone Plate", "name": "TABLA PÉTREA", "description": "Potencia los\nataques de tipo\nRoca.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_DRACO_PLATE": {"en": "Draco Plate", "name": "TABLA DRACO", "description": "Potencia los\nataques de tipo\nDragón.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_DREAD_PLATE": {"en": "Dread Plate", "name": "TABLA OSCURA", "description": "Potencia los\nataques de tipo\nSiniestro.", "origin": "ajustada", "source": "bdsp"},
+  "ITEM_IRON_PLATE": {"en": "Iron Plate", "name": "TABLA ACERO", "description": "Potencia los\nataques de tipo\nAcero.", "origin": "ajustada", "source": "bdsp"}
  }
 }

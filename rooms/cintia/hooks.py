@@ -202,6 +202,29 @@ def patch_special_event(ctx: common.Ctx) -> None:
                  "        if (trainerClass == TRAINER_CLASS_LEADER)", "special battle environment")
 
 
+def patch_arceus_plates(ctx: common.Ctx) -> None:
+    """Arceus con una tabla: su forma (tipo y color) en combate y en la ficha, sin cambiar la especie del equipo."""
+    game = ctx.game
+    pokemon = game / "src/pokemon.c"
+    replace_once(pokemon, '#include "pokemon.h"\n', '#include "pokemon.h"\n#include "dailymaximo.h"\n', "pokemon include")
+    replace_once(pokemon, "    dst->species = GetMonData(src, MON_DATA_SPECIES);\n",
+                 "    dst->species = DailyMax_GetBattleSpecies(src);\n", "battle species (PokemonToBattleMon)")
+    replace_once(pokemon,
+                 "const u16 *GetMonFrontSpritePal(struct Pokemon *mon)\n{\n    enum Species species = GetMonData(mon, MON_DATA_SPECIES);\n",
+                 "const u16 *GetMonFrontSpritePal(struct Pokemon *mon)\n{\n    enum Species species = DailyMax_GetBattleSpecies(mon);\n",
+                 "battle sprite palette")
+    controllers = game / "src/battle_controllers.c"
+    replace_once(controllers, '#include "battle_controllers.h"\n', '#include "battle_controllers.h"\n#include "dailymaximo.h"\n',
+                 "battle controllers include")
+    replace_once(controllers, "        battleMon.species = GetMonData(&party[monId], MON_DATA_SPECIES);\n",
+                 "        battleMon.species = DailyMax_GetBattleSpecies(&party[monId]);\n", "battle species (controllers)")
+    summary = game / "src/pokemon_summary_screen.c"
+    replace_once(summary, '#include "pokemon_summary_screen.h"\n', '#include "pokemon_summary_screen.h"\n#include "dailymaximo.h"\n',
+                 "summary include")
+    replace_once(summary, "        sum->species = GetMonData(mon, MON_DATA_SPECIES);\n",
+                 "        sum->species = DailyMax_GetBattleSpecies(mon);\n", "summary species")
+
+
 def main() -> None:
     ctx = common.make_ctx("Daily Cintia", __file__)
     game = ctx.game
@@ -250,6 +273,7 @@ def main() -> None:
     # ---- Los tres equipos de CINTIA (único sitio a editar: overlay/data/dailymax_rivals.party) -------------------
     patch_rival_teams(ctx)
     patch_special_event(ctx)
+    patch_arceus_plates(ctx)
 
     # ---- HORTE ---------------------------------------------------------------------------------------------------
     common.horte_character(ctx)

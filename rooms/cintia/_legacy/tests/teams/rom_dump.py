@@ -91,7 +91,9 @@ def seed_decisions(seeds: list[int], header: Path = SEED_HEADER) -> dict[int, di
                     'printf("%u %u %u\\n",s,(unsigned)DailyMax_SeedRivalTeam(s),(unsigned)DailyMax_SeedSpecialDay(s));}'
                     "return 0;}\n")
         exe = os.path.join(work, "d")
-        subprocess.check_call(["gcc", "-O1", "-o", exe, src])
+        # dailymax_seed.h incluye daily_seed.h, que está en el motor común.
+        engine = Path(__file__).resolve().parents[5] / "engine/overlay/include"
+        subprocess.check_call(["gcc", "-O1", "-I", str(engine), "-o", exe, src])
         out: dict[int, dict] = {}
         for i in range(0, len(seeds), 200):
             chunk = [str(s & 0xFFFFFFFF) for s in seeds[i:i + 200]]
