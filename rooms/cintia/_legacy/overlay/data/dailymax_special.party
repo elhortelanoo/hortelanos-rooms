@@ -2,7 +2,7 @@
  * ===========================================================================
  *  DAILY CINTIA: EQUIPO DEL EVENTO ESPECIAL
  * ===========================================================================
- *  Un día de cada DAILYMAX_SPECIAL_ODDS (include/dailymax_seed.h), elegido solo por la semilla, este entrenador
+ *  Un día de cada mes (include/dailymax_seed.h), elegido solo por la semilla, este entrenador
  *  sustituye a CINTIA (escena en data/maps/SpecialRoom y data/scripts/dailymax_agatha.inc).
  *
  *  Nivel 100, IV 31. ORDEN FIJO de salida: Spiritomb, Dialga Origen, Palkia Origen, Togekiss, Garchomp, Giratina

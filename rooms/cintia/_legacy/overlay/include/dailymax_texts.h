@@ -89,7 +89,7 @@
     "No todo termina aquí. Inténtalo de nuevo mañana."
 
 // =============================================================================
-//  EVENTO ESPECIAL: un día de cada DAILYMAX_SPECIAL_ODDS (include/dailymax_seed.h) CINTIA no es la rival.
+//  EVENTO ESPECIAL: un día de cada mes (include/dailymax_seed.h) CINTIA no es la rival.
 //  La escena es: saludo de CINTIA (se corta con un destello) -> sala oscura -> el otro entrenador habla dos veces
 //  (exclamación, luego mira alrededor y otra exclamación) -> combate -> frase de victoria o de derrota (la dice él
 //  en combate) -> titular + récord + frase final -> fundido. Sin premio.

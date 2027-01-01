@@ -120,6 +120,11 @@ jobs:
           python3 tests/teams/dump_teams.py --days 400 -o /tmp/equipos.txt
           python3 tests/teams/verify_teams.py /tmp/equipos.txt pokeemerald-expansion
 
+      - name: Reglas del equipo en los días de evento (sobre el banco dorado)
+        if: matrix.room == 'cintia'
+        working-directory: ${{ env.LEGACY }}
+        run: python3 tests/teams/check_event_days.py pokeemerald-expansion
+
       - name: ROM de pruebas (-Debug)
         run: scripts/build.sh --room "${{ matrix.room }}" --lang "${{ matrix.lang }}" --debug
 
