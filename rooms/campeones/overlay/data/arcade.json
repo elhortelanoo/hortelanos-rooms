@@ -1,0 +1,2900 @@
+{
+ "sitios": {
+  "RED": {
+   "region": "KANTO",
+   "es": "Monte Plateado",
+   "en": "Mt. Silver",
+   "mapa": [
+    1223,
+    561
+   ]
+  },
+  "BLUE": {
+   "region": "KANTO",
+   "es": "Ciudad Verde",
+   "en": "Viridian City",
+   "mapa": [
+    1279,
+    561
+   ]
+  },
+  "GIOVANNI": {
+   "region": "KANTO",
+   "es": "Silph S.A.",
+   "en": "Silph Co.",
+   "mapa": [
+    1354,
+    558
+   ]
+  },
+  "LANCE": {
+   "region": "KANTO",
+   "es": "Meseta Añil",
+   "en": "Indigo Plateau",
+   "mapa": [
+    1248,
+    547
+   ]
+  },
+  "ETHAN": {
+   "region": "JOHTO",
+   "es": "Torre Hojalata",
+   "en": "Tin Tower",
+   "mapa": [
+    1118,
+    534
+   ]
+  },
+  "SILVER": {
+   "region": "JOHTO",
+   "es": "Guarida Dragón",
+   "en": "Dragon's Den",
+   "mapa": [
+    1195,
+    530
+   ]
+  },
+  "WHITNEY": {
+   "region": "JOHTO",
+   "es": "Ciudad Trigal",
+   "en": "Goldenrod City",
+   "mapa": [
+    1102,
+    587
+   ]
+  },
+  "CLAIR": {
+   "region": "JOHTO",
+   "es": "Ciudad Endrino",
+   "en": "Blackthorn City",
+   "mapa": [
+    1184,
+    541
+   ]
+  },
+  "STEVEN": {
+   "region": "HOENN",
+   "es": "Cascada Meteoro",
+   "en": "Meteor Falls",
+   "mapa": [
+    1034,
+    702
+   ]
+  },
+  "WALLACE": {
+   "region": "HOENN",
+   "es": "Arrecípolis",
+   "en": "Sootopolis City",
+   "mapa": [
+    1199,
+    743
+   ]
+  },
+  "MAY": {
+   "region": "HOENN",
+   "es": "Ciudad Calagua",
+   "en": "Lilycove City",
+   "mapa": [
+    1178,
+    710
+   ]
+  },
+  "WALLY": {
+   "region": "HOENN",
+   "es": "Calle Victoria",
+   "en": "Victory Road",
+   "mapa": [
+    1248,
+    755
+   ]
+  },
+  "CYNTHIA": {
+   "region": "SINNOH",
+   "es": "Pueblo Caelestis",
+   "en": "Celestic Town",
+   "mapa": [
+    1146,
+    296
+   ]
+  },
+  "DAWN": {
+   "region": "SINNOH",
+   "es": "Lago Veraz",
+   "en": "Lake Verity",
+   "mapa": [
+    1055,
+    367
+   ]
+  },
+  "BARRY": {
+   "region": "SINNOH",
+   "es": "Pueblo Hojaverde",
+   "en": "Twinleaf Town",
+   "mapa": [
+    1066,
+    378
+   ]
+  },
+  "CYRUS": {
+   "region": "SINNOH",
+   "es": "Columna Lanza",
+   "en": "Spear Pillar",
+   "mapa": [
+    1144,
+    319
+   ]
+  }
+ },
+ "secretos": {
+  "RED": {
+   "rival": "BLUE",
+   "escena": [
+    {
+     "habla": "BLUE",
+     "es": "¡Eh, RED! ¿Das la vuelta al mundo y no pasas ni a saludar?",
+     "en": "Hey, RED! You go around the world and don't even stop by?"
+    },
+    {
+     "habla": "BLUE",
+     "es": "Ocho rivales, y seguro que ni una palabra. ¡No cambias!",
+     "en": "Eight rivals, and I bet you didn't say one word. Typical!"
+    },
+    {
+     "habla": "RED",
+     "es": "………………",
+     "en": "………………"
+    },
+    {
+     "habla": "BLUE",
+     "es": "Me lo tomaré como un sí.",
+     "en": "I'll take that as a yes."
+    }
+   ]
+  },
+  "BLUE": {
+   "rival": "RED",
+   "escena": [
+    {
+     "habla": "RED",
+     "es": "………………",
+     "en": "………………"
+    },
+    {
+     "habla": "BLUE",
+     "es": "Tenías que ser tú. Nadie más espera en una cima sin decir hola.",
+     "en": "It had to be you. Who else waits on a mountaintop in silence?"
+    },
+    {
+     "habla": "BLUE",
+     "es": "Fui Campeón hasta que entraste por la puerta. ¡Hoy me lo cobro!",
+     "en": "I was Champion until you walked in. Today, it's payback!"
+    },
+    {
+     "habla": "RED",
+     "es": "…!",
+     "en": "…!"
+    }
+   ]
+  },
+  "GIOVANNI": {
+   "rival": "SILVER",
+   "escena": [
+    {
+     "habla": "SILVER",
+     "es": "Decías que eras el mejor. Un niño te ganó y desapareciste.",
+     "en": "You said you were the best. Then a kid beat you, and you left."
+    },
+    {
+     "habla": "SILVER",
+     "es": "Yo no me escondo detrás de nadie. ¡Lucho con mis Pokémon!",
+     "en": "I don't hide behind anyone. I fight alongside my Pokémon!"
+    },
+    {
+     "habla": "GIOVANNI",
+     "es": "Has crecido, hijo. Pero sigues hablando como un niño.",
+     "en": "You've grown, son. But you still talk like a child."
+    },
+    {
+     "habla": "GIOVANNI",
+     "es": "Veamos si esa rabia te sirve de algo.",
+     "en": "Let's see if that anger is good for anything."
+    }
+   ]
+  },
+  "SILVER": {
+   "rival": "GIOVANNI",
+   "escena": [
+    {
+     "habla": "GIOVANNI",
+     "es": "Ocho victorias para llegar hasta mí. Sabía que vendrías.",
+     "en": "Eight victories to reach me. I knew you would come."
+    },
+    {
+     "habla": "GIOVANNI",
+     "es": "El Team Rocket necesita un heredero. Ese puesto es tuyo, hijo.",
+     "en": "Team Rocket needs an heir. The place is yours, son."
+    },
+    {
+     "habla": "SILVER",
+     "es": "No quiero nada tuyo. Todo lo que soy lo he ganado sin ti.",
+     "en": "I don't want anything of yours. I got this far without you."
+    },
+    {
+     "habla": "SILVER",
+     "es": "Solo he venido a que lo veas.",
+     "en": "I only came so you could see it."
+    }
+   ]
+  },
+  "CYNTHIA": {
+   "rival": "CYRUS",
+   "escena": [
+    {
+     "habla": "CYRUS",
+     "es": "Ira, miedo, esperanza… Cruzas un mundo enfermo de emociones.",
+     "en": "Rage, fear, hope… You've crossed a world sick with emotion."
+    },
+    {
+     "habla": "CYRUS",
+     "es": "Este Pokémon reina en un mundo al otro lado del nuestro.",
+     "en": "This Pokémon rules a world on the far side of ours."
+    },
+    {
+     "habla": "CYRUS",
+     "es": "Un mundo sin ira, sin miedo y sin esperanza. Será el mío.",
+     "en": "A world with no rage, no fear and no hope. It will be mine."
+    },
+    {
+     "habla": "CYNTHIA",
+     "es": "Quieres un mundo para ti solo. Yo quiero uno para todos.",
+     "en": "You want a world for yourself. I want one for everyone."
+    },
+    {
+     "habla": "CYNTHIA",
+     "es": "No dejaré que borres este. ¡Garchomp, vamos a enseñárselo!",
+     "en": "I won't let you erase this one. Garchomp, let's show him why!"
+    }
+   ]
+  },
+  "CYRUS": {
+   "rival": "CYNTHIA",
+   "escena": [
+    {
+     "habla": "CYNTHIA",
+     "es": "En este pueblo aprendí a amar las leyendas de Sinnoh.",
+     "en": "This town is where I learned to love the myths of Sinnoh."
+    },
+    {
+     "habla": "CYNTHIA",
+     "es": "Tú leíste las mismas, Helio. ¿Cómo entendiste lo contrario?",
+     "en": "You read them too, Cyrus. How did you get them so wrong?"
+    },
+    {
+     "habla": "CYRUS",
+     "es": "Las leyendas son recuerdos. Y los recuerdos solo traen dolor.",
+     "en": "Myths are memories. And memories bring nothing but pain."
+    },
+    {
+     "habla": "CYRUS",
+     "es": "En mi mundo no habrá pueblos así.",
+     "en": "My world will have no such towns."
+    },
+    {
+     "habla": "CYRUS",
+     "es": "Y tú eres el último obstáculo que me separa de él.",
+     "en": "And you are the last obstacle between me and that world."
+    }
+   ]
+  },
+  "DAWN": {
+   "rival": "BARRY",
+   "escena": [
+    {
+     "habla": "BARRY",
+     "es": "¡Llegas tarde! ¡A que te has parado a saludar en cada región!",
+     "en": "You're late! I bet you stopped to say hi in every region!"
+    },
+    {
+     "habla": "BARRY",
+     "es": "¡Con esta ya van doscientos millones de multa!",
+     "en": "That brings your fine up to two hundred million!"
+    },
+    {
+     "habla": "DAWN",
+     "es": "Israel, he dado la vuelta al mundo. ¡Eso lleva un ratito!",
+     "en": "Barry, I went all the way around the world. It takes a while!"
+    },
+    {
+     "habla": "DAWN",
+     "es": "Si gano yo, me perdonas la multa. ¡Y la anterior también!",
+     "en": "If I win, you drop the fine. And the last one, too!"
+    }
+   ]
+  },
+  "BARRY": {
+   "rival": "DAWN",
+   "escena": [
+    {
+     "habla": "DAWN",
+     "es": "¡Por fin te pillo! Allá donde iba, tú te acababas de ir.",
+     "en": "Caught you at last! Everywhere I went, you'd just left!"
+    },
+    {
+     "habla": "DAWN",
+     "es": "Aquí empezó todo, ¿recuerdas? ¡A ver quién ha crecido más!",
+     "en": "It all began here, remember? Let's see who's grown the most!"
+    },
+    {
+     "habla": "BARRY",
+     "es": "¡Claro que me acuerdo! ¡Venga, que ya llevamos retraso!",
+     "en": "Of course I remember! Come on, we're behind schedule!"
+    },
+    {
+     "habla": "BARRY",
+     "es": "Te doy diez segundos. Diez, nueve… ¡Bah, empezamos ya!",
+     "en": "You've got ten seconds! Ten, nine… Ah, forget it, let's go!"
+    }
+   ]
+  },
+  "LANCE": {
+   "rival": "CLAIR",
+   "escena": [
+    {
+     "habla": "CLAIR",
+     "es": "Dicen que solo pierdo contra ti. ¡Estoy harta de oírlo!",
+     "en": "They say I only ever lose to you. I'm sick of hearing it!"
+    },
+    {
+     "habla": "CLAIR",
+     "es": "¡Soy la mejor Domadragones, primo! ¡Y hoy lo vas a admitir!",
+     "en": "I'm the best dragon master, cousin! Today you'll admit it!"
+    },
+    {
+     "habla": "LANCE",
+     "es": "El abuelo me lo cuenta todo. Dice que has mejorado mucho.",
+     "en": "Grandfather tells me everything. He says you've improved."
+    },
+    {
+     "habla": "LANCE",
+     "es": "No necesitamos más palabras. ¡Que hablen nuestros dragones!",
+     "en": "There's no need for words now. Let our dragons do the talking!"
+    }
+   ]
+  },
+  "CLAIR": {
+   "rival": "LANCE",
+   "escena": [
+    {
+     "habla": "LANCE",
+     "es": "Te estaba esperando, Débora. Sabía que llegarías hasta aquí.",
+     "en": "I've been waiting for you, Clair. I knew you'd make it here."
+    },
+    {
+     "habla": "LANCE",
+     "es": "En esta sala no soy tu primo. ¡Soy Lance, el maestro dragón!",
+     "en": "Here, I'm not your cousin. I am Lance, the dragon master!"
+    },
+    {
+     "habla": "CLAIR",
+     "es": "¡Pues ni se te ocurra contenerte porque seamos familia!",
+     "en": "Then don't you dare hold back just because we're family!"
+    },
+    {
+     "habla": "CLAIR",
+     "es": "Y cuando gane, se lo cuentas tú al abuelo. ¡Palabra por palabra!",
+     "en": "And when I win, you're telling Grandfather. Word for word!"
+    }
+   ]
+  },
+  "STEVEN": {
+   "rival": "WALLACE",
+   "escena": [
+    {
+     "habla": "WALLACE",
+     "es": "¡Steven! ¿Sales de tu cueva por mí o por una de tus piedras?",
+     "en": "Steven! Did you leave your cave for me, or for some rock?"
+    },
+    {
+     "habla": "WALLACE",
+     "es": "Me dejaste el título de Campeón. ¡Y mira qué bien me sienta!",
+     "en": "You left me the Champion title. And see how it suits me!"
+    },
+    {
+     "habla": "STEVEN",
+     "es": "Te cedí el título porque sabía que lo harías brillar.",
+     "en": "I left you the title because I knew you'd make it shine."
+    },
+    {
+     "habla": "STEVEN",
+     "es": "Pero nunca dije que fueras más fuerte que yo. ¿Lo comprobamos?",
+     "en": "But I never said you were stronger than me. Shall we find out?"
+    }
+   ]
+  },
+  "WALLACE": {
+   "rival": "STEVEN",
+   "escena": [
+    {
+     "habla": "STEVEN",
+     "es": "Qué sorpresa, Plubio. Tú no sueles pisar sitios con tanto polvo.",
+     "en": "What a surprise, Wallace. You're not one for dusty caves."
+    },
+    {
+     "habla": "STEVEN",
+     "es": "Dejé el título para buscar piedras. Pero echaba de menos esto.",
+     "en": "I gave up the title to look for stones. But I've missed this."
+    },
+    {
+     "habla": "WALLACE",
+     "es": "¡Rocas, polvo y ni un espectador! Qué escenario tan triste.",
+     "en": "Rocks, dust and not one spectator! What a dreary stage."
+    },
+    {
+     "habla": "WALLACE",
+     "es": "No importa. ¡El agua hace brillar hasta la piedra más gris!",
+     "en": "No matter. Water can make even the dullest stone shine!"
+    }
+   ]
+  },
+  "MAY": {
+   "rival": "WALLY",
+   "escena": [
+    {
+     "habla": "WALLY",
+     "es": "¿Te sorprende verme aquí, Aura? ¡He llegado yo solo!",
+     "en": "Surprised to see me here, May? I made it all on my own!"
+    },
+    {
+     "habla": "WALLY",
+     "es": "Cuando empezamos, casi no salía de casa. ¡Y mira ahora!",
+     "en": "When we started, I hardly ever left my house. Look at me now!"
+    },
+    {
+     "habla": "MAY",
+     "es": "¡Qué bien te veo, Blasco! Casi me da pena tener que ganarte.",
+     "en": "You look great, Wally! I almost feel bad about beating you."
+    },
+    {
+     "habla": "MAY",
+     "es": "¡He dicho casi! ¿Tus Pokémon están listos? ¡Pues adelante!",
+     "en": "I did say almost! Are your Pokémon ready? Then let's go!"
+    }
+   ]
+  },
+  "WALLY": {
+   "rival": "MAY",
+   "escena": [
+    {
+     "habla": "MAY",
+     "es": "¡Blasco! ¿Dónde estabas? ¡Te he buscado por toda Calagua!",
+     "en": "Wally! Where were you? I looked all over Lilycove!"
+    },
+    {
+     "habla": "MAY",
+     "es": "Me preocupaba que no entrenaras. ¡Vamos a comprobarlo!",
+     "en": "I was worried you weren't training enough. Let me check!"
+    },
+    {
+     "habla": "WALLY",
+     "es": "¡He entrenado muchísimo para este momento, Aura!",
+     "en": "I've trained so hard for this moment, May!"
+    },
+    {
+     "habla": "WALLY",
+     "es": "Mis Pokémon me han dado valor. ¡Hoy no perderé! ¡Allá voy!",
+     "en": "My Pokémon gave me courage. I won't lose today! Here I come!"
+    }
+   ]
+  },
+  "ETHAN": {
+   "rival": "RED",
+   "escena": [
+    {
+     "habla": "RED",
+     "es": "………………",
+     "en": "………………"
+    },
+    {
+     "habla": "ETHAN",
+     "es": "¡Hala! ¿Llevas aquí arriba todo este tiempo? ¿Y no tienes frío?",
+     "en": "Whoa! You've been up here all this time? Aren't you cold?"
+    },
+    {
+     "habla": "RED",
+     "es": "…",
+     "en": "…"
+    },
+    {
+     "habla": "ETHAN",
+     "es": "¡Vale, lo pillo! ¡Menos hablar y más luchar! ¡Qué emoción!",
+     "en": "OK, got it! Less talking, more battling! I'm so excited!"
+    }
+   ]
+  },
+  "WHITNEY": {
+   "rival": "ETHAN",
+   "escena": [
+    {
+     "habla": "ETHAN",
+     "es": "¡Blanca! ¿Has subido la torre entera para verme? ¡Qué ilusión!",
+     "en": "Whitney! You climbed the whole tower to see me? Awesome!"
+    },
+    {
+     "habla": "ETHAN",
+     "es": "Oye, si gano, no llorarás como la otra vez, ¿verdad?",
+     "en": "Hey, if I win, you won't cry like last time, will you?"
+    },
+    {
+     "habla": "WHITNEY",
+     "es": "¡Aquel día no lloré! Bueno, un poquito. ¡Es que fuiste cruel!",
+     "en": "I didn't cry that day! OK, a little. You were such a meanie!"
+    },
+    {
+     "habla": "WHITNEY",
+     "es": "¡Pues hoy Miltank y yo te haremos llorar a ti! ¡Ya verás!",
+     "en": "Well, today Miltank and I will make you cry! Just you wait!"
+    }
+   ]
+  }
+ },
+ "cruces": {
+  "RED": {
+   "GIOVANNI": {
+    "rival": {
+     "es": "Tú otra vez… El niño que acabó con el Team Rocket.",
+     "en": "You again… The child who put an end to Team Rocket."
+    },
+    "tuyo": {
+     "es": "………………",
+     "en": "………………"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Recuerdo el día que cruzaste esa puerta. ¡Mis dragones también!",
+     "en": "I remember the day you came through that door. So do my dragons!"
+    },
+    "tuyo": {
+     "es": "…",
+     "en": "…"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡RED! ¡Has bajado del Monte Plateado! ¿Me estabas buscando?",
+     "en": "RED! You came down from Mt. Silver! Were you looking for me?"
+    },
+    "tuyo": {
+     "es": "…!",
+     "en": "…!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Fuimos compañeros, RED. Pero siempre quise tenerte enfrente.",
+     "en": "We were teammates, RED. But I always wanted to face you."
+    },
+    "tuyo": {
+     "es": "…!",
+     "en": "…!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Tú venciste a mi padre. Quiero saber cómo lo hiciste.",
+     "en": "You're the one who beat my father. I want to know how."
+    },
+    "tuyo": {
+     "es": "………………",
+     "en": "………………"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Así que tú eres RED. Hasta en Hoenn se habla de ti.",
+     "en": "So you're RED. They talk about you even in Hoenn."
+    },
+    "tuyo": {
+     "es": "…",
+     "en": "…"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡RED! ¡En el Árbol de Combate todos hablaban de ti!",
+     "en": "RED! Everyone at the Battle Tree was talking about you!"
+    },
+    "tuyo": {
+     "es": "…!",
+     "en": "…!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡El gran RED! Tu silencio es elegancia en estado puro.",
+     "en": "The great RED! Your silence is elegance in its purest form."
+    },
+    "tuyo": {
+     "es": "…",
+     "en": "…"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Di algo, hombre! ¡Miltank se está poniendo nerviosa!",
+     "en": "Say something already! You're making Miltank nervous!"
+    },
+    "tuyo": {
+     "es": "………………",
+     "en": "………………"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "Venciste a mi primo Lance. ¡Conmigo no tendrás esa suerte!",
+     "en": "You beat my cousin Lance. You won't be so lucky with me!"
+    },
+    "tuyo": {
+     "es": "…",
+     "en": "…"
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Eres RED! ¿Me firmas la mochila? ¡Bueno, tras el combate!",
+     "en": "You're RED! Will you sign my bag? OK, after the battle!"
+    },
+    "tuyo": {
+     "es": "…!",
+     "en": "…!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡RED! ¿Es verdad que completaste la Pokédex de Kanto?",
+     "en": "RED! Is it true you completed the Kanto Pokédex?"
+    },
+    "tuyo": {
+     "es": "…",
+     "en": "…"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¿No dices nada? ¡Genial, así acabamos antes! ¡A luchar!",
+     "en": "Not talking? Great, that saves time! Let's battle!"
+    },
+    "tuyo": {
+     "es": "………………",
+     "en": "………………"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "No muestras emoción alguna. Podrías vivir en mi mundo.",
+     "en": "You show no emotion at all. You could live in my world."
+    },
+    "tuyo": {
+     "es": "…!",
+     "en": "…!"
+    }
+   }
+  },
+  "BLUE": {
+   "GIOVANNI": {
+    "rival": {
+     "es": "El nuevo líder de Ciudad Verde. Mi gimnasio te queda grande.",
+     "en": "So you're Viridian's new Leader. My Gym is too big for you."
+    },
+    "tuyo": {
+     "es": "¿Tu gimnasio? ¡Lo dejaste tirado! Ahora es mío, y es mejor.",
+     "en": "Your Gym? You walked out on it! Now it's mine, and it's better."
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Te recuerdo bien, Azul. Fuiste Campeón muy poco tiempo.",
+     "en": "I remember you well, Blue. You weren't Champion for long."
+    },
+    "tuyo": {
+     "es": "¡Lo justo para ganarte a ti! ¿Quieres que te lo repita?",
+     "en": "Long enough to beat you! Want me to do it again?"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¿Sabes que encontré a RED en el Monte Plateado? ¡Y le gané!",
+     "en": "Guess what? I found RED on Mt. Silver! And I beat him, too!"
+    },
+    "tuyo": {
+     "es": "¿Que tú qué? ¡A RED solo le gano yo! ¡Ven aquí!",
+     "en": "You what?! I'm the only one who gets to beat RED! Come here!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Azul. Tú, RED y yo formábamos un gran equipo.",
+     "en": "Blue. You, RED and I made quite a team."
+    },
+    "tuyo": {
+     "es": "¡Normal, si estaba yo! ¡Ahora verás quién era el mejor!",
+     "en": "Sure, because I was on it! Now you'll see who was the best!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Entrené contigo una vez, Azul. Ya no me hace falta.",
+     "en": "I trained with you once, Blue. I don't need that anymore."
+    },
+    "tuyo": {
+     "es": "¡Ja! ¡Hablas igual que yo a tu edad! ¡Vamos allá!",
+     "en": "Ha! You sound just like I did at your age! Bring it on!"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¿Tú llamaste patéticos a los gimnasios de Johto? ¡Retíralo!",
+     "en": "You called Johto's Gyms pathetic? Take that back!"
+    },
+    "tuyo": {
+     "es": "¿Y si no quiero, qué? ¿Te vas a poner a llorar?",
+     "en": "And what if I don't? Are you going to cry about it?"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¿Patéticos, los gimnasios de Johto? ¡Repítelo en el mío!",
+     "en": "Johto's Gyms are pathetic? Say that again in mine!"
+    },
+    "tuyo": {
+     "es": "¡Vale! ¡Patéticos! ¿Empezamos ya o necesitas un rato?",
+     "en": "OK! Pathetic! Shall we start, or do you need a minute?"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Azul! ¡He entrenado mucho desde que nos vimos en Alola!",
+     "en": "Blue! I've trained a lot since we met in Alola!"
+    },
+    "tuyo": {
+     "es": "¡Así me gusta! ¡A ver si hoy consigues hacerme sudar!",
+     "en": "That's what I like to hear! Let's see if you make me sweat!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "Tienes fuerza, Azul, pero ninguna gracia. ¡Observa!",
+     "en": "You have strength, Blue, but no grace at all. Watch me!"
+    },
+    "tuyo": {
+     "es": "¿Gracia? ¡Gracia me va a hacer cuando te gane!",
+     "en": "Grace? Winning is all the grace I need!"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Los dos fuimos Campeones, Azul. ¿Lo echas de menos?",
+     "en": "We were both Champions once, Blue. Do you miss it?"
+    },
+    "tuyo": {
+     "es": "¿Yo? ¡Qué va! Bueno… ¡Ganarte me servirá de consuelo!",
+     "en": "Me? No way! Well… Beating you will make up for it!"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Azul! ¡He venido corriendo para ganarte el primero!",
+     "en": "Blue! I ran all the way here to be the first to beat you!"
+    },
+    "tuyo": {
+     "es": "¿El primero? ¡Llegas tarde! ¡RED se te adelantó hace años!",
+     "en": "The first? Too late! RED beat you to it years ago!"
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Azul! ¡Dicen que presumes mucho! ¡A ver si es verdad!",
+     "en": "Blue! They say you love to brag! Let's see you back it up!"
+    },
+    "tuyo": {
+     "es": "¿Presumir? ¡Yo solo digo la verdad! ¡Soy el mejor!",
+     "en": "Brag? I'm just telling the truth! I'm the best there is!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡El nieto de Oak! ¡El profesor Serbal habla mucho de él!",
+     "en": "Professor Oak's grandson! Professor Rowan talks about him!"
+    },
+    "tuyo": {
+     "es": "¿Del abuelo? ¡Pues ya verás cuando le hables de mí!",
+     "en": "About Gramps? Just wait till you tell him about me!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Tu orgullo es una emoción más. Y te hará caer.",
+     "en": "Your pride is just another emotion. It will be your downfall."
+    },
+    "tuyo": {
+     "es": "¿Caer yo? ¡Mi orgullo y yo te vamos a dar una paliza!",
+     "en": "My downfall? My pride and I are going to crush you!"
+    }
+   }
+  },
+  "GIOVANNI": {
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "Esa mirada… No la he olvidado ni un día. ¡Me las pagarás!",
+     "en": "That look… I haven't forgotten it for one day. You'll pay!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¡Anda, el antiguo líder! ¿Buscas tu gimnasio? ¡Llegas tarde!",
+     "en": "Well, the old Leader! Here for your Gym? You're too late!"
+    },
+    "tuyo": {
+     "es": "Disfrútalo mientras puedas. Lo que es mío siempre vuelve a mí.",
+     "en": "Enjoy it while you can. What is mine always returns to me."
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "El Team Rocket hizo sufrir a muchos Pokémon. ¡Lo pagarás!",
+     "en": "Team Rocket made so many Pokémon suffer. You'll answer for it!"
+    },
+    "tuyo": {
+     "es": "Un héroe con capa. Qué tierno. Apártate de mi camino.",
+     "en": "A hero in a cape. How sweet. Now get out of my way."
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Solo buscas dinero y poder. Qué ambición tan pequeña.",
+     "en": "You seek only money and power. Such a small ambition."
+    },
+    "tuyo": {
+     "es": "Y tú, un mundo vacío. ¿A quién piensas mandar allí?",
+     "en": "And you seek an empty world. Who will you rule there?"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Eh, tú eres el de la cueva! ¿Dónde has dejado la radio?",
+     "en": "Hey, you're the man from the cave! Where's your radio?"
+    },
+    "tuyo": {
+     "es": "Mis hombres me llamaron, y por tu culpa nunca respondí.",
+     "en": "My men called for me. Because of you, I never answered."
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Me venciste una vez, Giovanni. No volverá a pasar.",
+     "en": "You beat me once, Giovanni. It won't happen again."
+    },
+    "tuyo": {
+     "es": "El heredero de Devon. Tu empresa me interesa más que tú.",
+     "en": "The heir to Devon. It's your company I'm interested in."
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Usas a los Pokémon como armas. No lo voy a consentir.",
+     "en": "You use Pokémon as weapons. I will not stand for it."
+    },
+    "tuyo": {
+     "es": "Ya te vencí una vez, Campeona. Y no fue nada difícil.",
+     "en": "I beat you once already, Champion. It wasn't even hard."
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Tus hombres ocuparon la Torre Radio de mi ciudad!",
+     "en": "Your men took over the Radio Tower in my city!"
+    },
+    "tuyo": {
+     "es": "Ciudad Trigal… Un buen sitio. Quizá lo intente otra vez.",
+     "en": "Goldenrod City… A fine place. Perhaps I'll try again."
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Tus ejecutivos ya se llevaron su merecido! ¡Te toca a ti!",
+     "en": "Your Executives already got what they deserved! You're next!"
+    },
+    "tuyo": {
+     "es": "Ellos son reemplazables. Yo no me parezco en nada a ellos.",
+     "en": "They can be replaced. I am nothing like them."
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Tú te aprovechaste del lío de Groudon y Kyogre!",
+     "en": "You took advantage of the mess with Groudon and Kyogre!"
+    },
+    "tuyo": {
+     "es": "Otros despiertan a las bestias. Yo recojo los beneficios.",
+     "en": "Others wake the beasts. I simply collect the profits."
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Tú nos espiabas mientras luchábamos contra Helio!",
+     "en": "You were spying on us while we fought Cyrus!"
+    },
+    "tuyo": {
+     "es": "Y aprendí mucho. Por ejemplo, cómo ganarte.",
+     "en": "And I learned a lot. How to beat you, for example."
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡El jefe del Team Rocket! ¡Te gano y me voy, que tengo prisa!",
+     "en": "Team Rocket's boss! I'll beat you and go! I'm in a rush!"
+    },
+    "tuyo": {
+     "es": "Cuánta impaciencia. Perderás antes de darte cuenta.",
+     "en": "Such impatience. You will lose before you know it."
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "Tu Persian derrocha elegancia. ¡Lástima de Entrenador!",
+     "en": "Your Persian is so elegant! If only its Trainer were, too!"
+    },
+    "tuyo": {
+     "es": "La elegancia no da poder. Y el poder lo compra todo.",
+     "en": "Elegance brings no power. And power can buy anything."
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡N-no te tengo miedo! ¡Mis Pokémon están conmigo!",
+     "en": "I-I'm not afraid of you! My Pokémon are with me!"
+    },
+    "tuyo": {
+     "es": "Deberías tenerlo. El miedo evita muchos disgustos.",
+     "en": "You should be. Fear can spare you a great deal of pain."
+    }
+   }
+  },
+  "LANCE": {
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "Sigues sin decir nada. Tranquilo, tus Pokémon hablan por ti.",
+     "en": "Still not a word. No matter, your Pokémon speak for you."
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¡Lance! ¿Vienes a que te gane otra vez? ¡Ponte a la cola!",
+     "en": "Lance! Here to lose to me again? Get in line!"
+    },
+    "tuyo": {
+     "es": "Un Campeón sabe perder. Y también sabe volver más fuerte.",
+     "en": "A Champion knows how to lose, and how to come back stronger."
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "El Domadragones que arruinó los planes de mis hombres.",
+     "en": "The dragon master who ruined my men's plans."
+    },
+    "tuyo": {
+     "es": "Y hoy arruinaré los tuyos. ¡Dragonite, acabemos con esto!",
+     "en": "And today I'll ruin yours. Dragonite, let's end this!"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Lance! ¿Has subido hasta aquí volando en Dragonite? ¡Qué envidia!",
+     "en": "Lance! Did you fly up here on Dragonite? I'm so jealous!"
+    },
+    "tuyo": {
+     "es": "Siempre supe que llegarías alto. Demuéstrame que acerté.",
+     "en": "I always knew you'd reach the top. Prove me right."
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "¡El Domadragones de la capa! ¡Llevo tiempo esperando esto!",
+     "en": "The dragon master with the cape! I've waited a long time!"
+    },
+    "tuyo": {
+     "es": "Tu mirada ha cambiado. Veamos si también tu forma de luchar.",
+     "en": "Your eyes have changed. Let's see if your battling has, too."
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Tenemos un combate pendiente. ¿Dragonite ha descansado?",
+     "en": "We have unfinished business, Lance. Is Dragonite rested?"
+    },
+    "tuyo": {
+     "es": "Está impaciente. Y esta vez nadie nos va a interrumpir.",
+     "en": "Rested and eager. And this time, no one will interrupt us."
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Lance! ¡Casi no te conozco sin el disfraz del Equipo Magma!",
+     "en": "Lance! I hardly knew you without your Team Magma disguise!"
+    },
+    "tuyo": {
+     "es": "Hoy no me escondo. Vas a ver a mis dragones de verdad.",
+     "en": "No disguises today. You'll see what my dragons can really do."
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Lance! ¡Qué bien nos lo pasamos contra el Team Rocket!",
+     "en": "Lance! Wasn't it fun taking on Team Rocket together?"
+    },
+    "tuyo": {
+     "es": "No diría yo tanto. Pero tenerte de rival será interesante.",
+     "en": "I wouldn't call it fun. But facing you should be interesting."
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Siempre hemos estado en el mismo bando, Lance. Hoy no.",
+     "en": "We've always been on the same side, Lance. Not today."
+    },
+    "tuyo": {
+     "es": "Un Campeón contra otro. No se me ocurre mejor combate.",
+     "en": "One Champion against another. I can't think of a better battle."
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡Qué capa tan magnífica, Lance! ¡Casi tanto como la mía!",
+     "en": "What a splendid cape, Lance! Almost as splendid as mine!"
+    },
+    "tuyo": {
+     "es": "No he venido a hablar de capas. ¡Dragonite, adelante!",
+     "en": "I didn't come to talk about capes. Dragonite, go!"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Lance! ¡Mi Altaria también es un dragón! ¡Ponlo a prueba!",
+     "en": "Lance! My Altaria is a dragon, too! Put it to the test!"
+    },
+    "tuyo": {
+     "es": "Un dragón criado con cariño. Esos son los más temibles.",
+     "en": "A dragon raised with love. Those are the most fearsome."
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Tres Dragonite! ¡Necesito más páginas en la Pokédex!",
+     "en": "Three Dragonite! I'm going to need more Pokédex pages!"
+    },
+    "tuyo": {
+     "es": "Apunta esto también: ninguno de los tres sabe rendirse.",
+     "en": "Write this down, too: not one of them knows how to quit."
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Lance! ¡Hazme un hueco en el Alto Mando! ¡Hoy mismo!",
+     "en": "Lance! Save me a spot in the Elite Four! Today!"
+    },
+    "tuyo": {
+     "es": "Ese puesto no se pide. Se gana. Enséñame de qué eres capaz.",
+     "en": "You don't ask for that seat. You earn it. Show me your skill."
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Un héroe protege un mundo roto. Yo lo haré de nuevo.",
+     "en": "A hero protects a broken world. I will make it anew."
+    },
+    "tuyo": {
+     "es": "Este mundo tiene quien lo defienda. ¡Dragonite, conmigo!",
+     "en": "This world has its defenders. Dragonite, with me!"
+    }
+   }
+  },
+  "ETHAN": {
+   "SILVER": {
+    "rival": {
+     "es": "¿Tú? ¿Es que no puedo entrenar sin que aparezcas?",
+     "en": "You? Can't I train in peace without you showing up?"
+    },
+    "tuyo": {
+     "es": "¡Es que contigo siempre me lo paso genial! ¡Venga, a luchar!",
+     "en": "But battling you is always a blast! Come on, let's go!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Luchamos juntos contra el Team Rocket. Hoy lucharás contra mí.",
+     "en": "We fought Team Rocket side by side. Today you'll fight me."
+    },
+    "tuyo": {
+     "es": "¡Qué pasada! ¡Pues a por todas, Lance! ¡No pienso contenerme!",
+     "en": "Awesome! Let's go all out, Lance! I'm not holding back!"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Tú! ¡Que te diera la medalla no significa que ganaras!",
+     "en": "You! I gave you a Badge, but I never said you won!"
+    },
+    "tuyo": {
+     "es": "¿Ah, no? ¡Pues lo repetimos y ya está! ¡Qué ganas tengo!",
+     "en": "I didn't? Then let's just do it again! I can't wait!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¡Anda, si es el de los gimnasios patéticos de Johto!",
+     "en": "Hey, it's the kid from Johto, home of the pathetic Gyms!"
+    },
+    "tuyo": {
+     "es": "¡Pues salí de esos gimnasios y te gané! ¿Echamos otro?",
+     "en": "Those Gyms got me ready to beat you! Want to go again?"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Tú! ¡El que me hizo llorar! ¡Miltank, es él!",
+     "en": "You! You're the one who made me cry! Miltank, it's him!"
+    },
+    "tuyo": {
+     "es": "¡Perdón, perdón! ¡Pero un combate es un combate!",
+     "en": "Sorry, sorry! But a battle's a battle!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Esa mirada… Ya la he visto antes. Siempre en mocosos como tú.",
+     "en": "That look… I've seen it before. Always on brats like you."
+    },
+    "tuyo": {
+     "es": "¡El señor de la radio! ¡Hoy tampoco te dejaré pasar!",
+     "en": "The man with the radio! I'm not letting you by today, either!"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Nos vimos en Kanto, pero no te pregunté el nombre.",
+     "en": "We met in Kanto, but I never asked for your name."
+    },
+    "tuyo": {
+     "es": "¡Soy GOLD! ¡Y después de este combate no se te olvidará!",
+     "en": "I'm GOLD! And after this battle, you won't forget it!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Nos conocimos en las Ruinas de Sinjoh. Cuánto has crecido.",
+     "en": "We met at the Sinjoh Ruins. How much you've grown!"
+    },
+    "tuyo": {
+     "es": "¡Aquello fue alucinante! ¡Y luchar contra ti lo será más!",
+     "en": "That was amazing! And battling you will be even better!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡Qué energía, joven! ¡Pero te falta estilo! ¡Toma nota!",
+     "en": "Such energy, young man! But you lack style! Take notes!"
+    },
+    "tuyo": {
+     "es": "¿Que no tengo estilo? ¡Pero si llevo la gorra del revés!",
+     "en": "No style? Come on, I'm wearing my cap backward!"
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Tú también te apuntas a todo! ¡Me caes bien! ¡Luchemos!",
+     "en": "Hey, you're up for anything, too! I like you! Let's battle!"
+    },
+    "tuyo": {
+     "es": "¡Y tú a mí! ¡El que pierda invita a merendar!",
+     "en": "Same here! Loser buys the snacks!"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¿N-no te pones nervioso antes de luchar? ¿Cómo lo haces?",
+     "en": "D-don't you get nervous before a battle? How do you do it?"
+    },
+    "tuyo": {
+     "es": "¡Claro que me pongo! ¡Eso es que va a ser divertido!",
+     "en": "Of course I do! That's how I know it'll be fun!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¿Un Ho-Oh de verdad? ¡Quieto, que lo registro! ¡Quieto!",
+     "en": "Is that a real Ho-Oh? Hold still, I need to record it!"
+    },
+    "tuyo": {
+     "es": "¡Ni lo intentes! ¡Ho-Oh no se está quieto ni para dormir!",
+     "en": "Good luck! Ho-Oh never stays still, not even to nap!"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Tú también llevas a Heracross! ¡A ver cuál corre más!",
+     "en": "You've got a Heracross, too! Let's see whose is faster!"
+    },
+    "tuyo": {
+     "es": "¡El mío! ¡Bueno, eso creo! ¡Vamos a averiguarlo!",
+     "en": "Mine! Well, I think so! Let's find out!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Viste nacer a un ser legendario. ¿Y no usaste su poder?",
+     "en": "You saw a legend come into being. You never used its power?"
+    },
+    "tuyo": {
+     "es": "¿Usarlo? ¡Qué va! ¡Los Pokémon son compañeros, no cosas!",
+     "en": "Like use it? No way! Pokémon are partners, not things!"
+    }
+   }
+  },
+  "SILVER": {
+   "ETHAN": {
+    "rival": {
+     "es": "¡Silver! ¡Sabía que vendrías! ¿Cómo están tus Pokémon?",
+     "en": "Silver! I knew you'd come! How are your Pokémon doing?"
+    },
+    "tuyo": {
+     "es": "Mejor que los tuyos. Ahora confío en ellos, y lo vas a notar.",
+     "en": "Better than yours. I trust them now, and it's going to show."
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Nos vemos otra vez. ¿Ya sabes por qué perdiste contra mí?",
+     "en": "We meet again. Have you worked out why you lost to me?"
+    },
+    "tuyo": {
+     "es": "Me dijiste que no confiaba en mis Pokémon. Mírame ahora.",
+     "en": "You said I didn't trust my Pokémon. Well, look at me now."
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Tú! ¿Qué dijiste de mis pintas? ¡Repítelo si te atreves!",
+     "en": "You! What did you say about my outfit? I dare you to repeat it!"
+    },
+    "tuyo": {
+     "es": "Que con esa capa no das miedo. Tus dragones, un poco más.",
+     "en": "That the cape doesn't scare me. Your dragons might, a little."
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Qué cara tan seria! ¡Tu Crobat es más simpático que tú!",
+     "en": "Why so serious? Your Crobat's way friendlier than you are!"
+    },
+    "tuyo": {
+     "es": "Crobat no es simpático. Es fuerte. Ahora lo verás.",
+     "en": "Crobat isn't friendly. It's strong. You're about to find out."
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "Le ganaste a mi padre y se marchó. Debería odiarte… ¡Lucha!",
+     "en": "You beat my father, and he left. I should hate you… Fight me!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¡Mira quién viene al gimnasio! ¿Te repito la clase?",
+     "en": "Look who's back at the Gym! Need another lesson?"
+    },
+    "tuyo": {
+     "es": "No vengo a aprender. Vengo a ganarle al maestro.",
+     "en": "I'm not here to learn. I'm here to beat the teacher."
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Silver! ¡Aquel día viniste a ayudarnos! ¡Gracias!",
+     "en": "Silver! You came to help us that day! Thank you!"
+    },
+    "tuyo": {
+     "es": "Solo quería calentar. Ahórrate las gracias y lucha.",
+     "en": "I just wanted a warm-up. Save your thanks and battle."
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Silver! ¡Aquella vez llegué antes que tú! ¡Y hoy también!",
+     "en": "Silver! I got there before you last time! And today, too!"
+    },
+    "tuyo": {
+     "es": "Llegar antes no sirve de nada si luego pierdes.",
+     "en": "Getting there first means nothing if you lose."
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Ese Magnezone te aprecia mucho. Aunque tú no lo digas.",
+     "en": "That Magnezone is fond of you. Even if you won't say so."
+    },
+    "tuyo": {
+     "es": "¿Y a ti qué te importa? Preocúpate por tu Metagross.",
+     "en": "What's it to you? Worry about your Metagross."
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡Esa melena! ¡Esa mirada! ¡Naciste para el escenario!",
+     "en": "That hair! Those eyes! You were born for the stage!"
+    },
+    "tuyo": {
+     "es": "Di una palabra más sobre mi pelo y lo lamentarás.",
+     "en": "One more word about my hair and you'll regret it."
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Qué Feraligatr tan mono! ¿Le rascas la barriga?",
+     "en": "Your Feraligatr's so cute! Do you give it belly rubs?"
+    },
+    "tuyo": {
+     "es": "No. …Y como se lo cuentes a alguien, te enteras.",
+     "en": "No. …And if you tell anyone, you'll be sorry."
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Antes buscabas Pokémon fuertes. Ahora los haces fuertes.",
+     "en": "You used to look for strong Pokémon. Now you raise them."
+    },
+    "tuyo": {
+     "es": "Ahorra saliva, Campeona. Eso ya lo aprendí a golpes.",
+     "en": "Save your breath, Champion. I learned that the hard way."
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Qué Weavile tan chulo! ¿Me dejas apuntar cuánto mide?",
+     "en": "Your Weavile's so cool! Can I measure how tall it is?"
+    },
+    "tuyo": {
+     "es": "Acércate si quieres. Weavile muerde. Y yo también.",
+     "en": "Come closer if you like. Weavile bites. And so do I."
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "La rabia te trajo hasta aquí. Qué combustible tan pobre.",
+     "en": "Rage brought you here. Such a poor fuel."
+    },
+    "tuyo": {
+     "es": "Ya no lucho con rabia. Lucho con ellos. Y tú, ¿con quién?",
+     "en": "I don't fight with rage now. I fight with them. Who's with you?"
+    }
+   }
+  },
+  "WHITNEY": {
+   "CLAIR": {
+    "rival": {
+     "es": "Blanca. Espero que hoy no montes uno de tus numeritos.",
+     "en": "Whitney. I hope you won't be making a scene today."
+    },
+    "tuyo": {
+     "es": "¡Pero qué borde eres! ¡Miltank, vamos a bajarle los humos!",
+     "en": "You're so mean! Miltank, let's bring her down a peg!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Otra líder llorona. No tengo tiempo para tus tonterías.",
+     "en": "Another crybaby Gym Leader. I don't have time for this."
+    },
+    "tuyo": {
+     "es": "¿Llorona yo? ¡Miltank, Desenrollar! ¡A ver quién llora!",
+     "en": "Me, a crybaby?! Miltank, Rollout! Let's see who's crying now!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Plantaste cara al Team Rocket, Blanca. Enséñame ese valor.",
+     "en": "You stood up to Team Rocket, Whitney. Show me that courage."
+    },
+    "tuyo": {
+     "es": "¡Claro que sí! ¡Pero si gana Miltank, no llores!",
+     "en": "You bet! But if Miltank wins, no crying!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "Una líder de Johto. A ver si tu gimnasio vale algo.",
+     "en": "A Leader from Johto. Let's see if your Gym is any good."
+    },
+    "tuyo": {
+     "es": "¡Miltank, enséñale lo que vale un gimnasio de Johto!",
+     "en": "Miltank, show him just how good a Johto Gym can be!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "La líder de Ciudad Trigal. Mis hombres pasaron por allí.",
+     "en": "Goldenrod's Gym Leader. My men paid your city a visit."
+    },
+    "tuyo": {
+     "es": "¡Y me dejaron sin programas de radio! ¡Te vas a enterar!",
+     "en": "And I missed all my radio shows! You're going to get it!"
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "¡Qué chico más soso! ¡Pero tu Pikachu es monísimo!",
+     "en": "You're no fun at all! But your Pikachu is adorable!"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Un equipo lleno de encanto. Pero no me dejaré engañar.",
+     "en": "A charming team. But I won't be fooled by appearances."
+    },
+    "tuyo": {
+     "es": "¡Haces bien! ¡Miltank es monísima y pega como un camión!",
+     "en": "Good! Miltank's adorable, and she hits like a truck!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡Qué adorable, tu Lopunny! ¡Nació para los concursos!",
+     "en": "Your Lopunny is adorable! She was born for Contests!"
+    },
+    "tuyo": {
+     "es": "¡A que sí! ¡Pues espera a ver las patadas que da!",
+     "en": "I know, right? Just wait until you see her kick!"
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Mi padre también es líder y usa el tipo Normal, como tú!",
+     "en": "My dad's a Gym Leader, too, and he uses Normal types like you!"
+    },
+    "tuyo": {
+     "es": "¿En serio? ¡Qué buen gusto! ¡Tú y yo nos llevaremos genial!",
+     "en": "Really? What great taste! You and I will get along great!"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Blanca! ¡Mi Delcatty también es de tipo Normal!",
+     "en": "Whitney! My Delcatty is a Normal type, too!"
+    },
+    "tuyo": {
+     "es": "¡Ay, qué preciosidad! ¡No, no! ¡Concéntrate, Blanca!",
+     "en": "Oh, she's gorgeous! No, no! Focus, Whitney!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Dicen que tu Miltank no sabe parar. Garchomp tampoco.",
+     "en": "They say your Miltank never stops. Neither does Garchomp."
+    },
+    "tuyo": {
+     "es": "¡Pues a ver quién frena primero! ¡Rueda, Miltank!",
+     "en": "Then let's see who stops first! Roll, Miltank!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Qué mona es tu Miltank! ¡A Pachirisu le ha caído genial!",
+     "en": "Your Miltank's so cute! My Pachirisu likes her already!"
+    },
+    "tuyo": {
+     "es": "¡Un Pachirisu! ¡Qué ricura! ¡Bueno, primero luchamos!",
+     "en": "A Pachirisu! What a cutie! OK, but we battle first!"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Ni se te ocurra llorar, que no tengo tiempo!",
+     "en": "Don't you dare cry! I haven't got time for that!"
+    },
+    "tuyo": {
+     "es": "¿Llorar yo? ¡Miltank te va a pasar por encima, listillo!",
+     "en": "Me, cry? Miltank's going to roll right over you, wise guy!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Lloras por perder un combate. Por eso sobran las emociones.",
+     "en": "You cry over a lost battle. This is why emotions must go."
+    },
+    "tuyo": {
+     "es": "¡Llorar sienta bien! ¡Tú deberías probarlo algún día!",
+     "en": "A good cry feels great! You should try it sometime!"
+    }
+   }
+  },
+  "CLAIR": {
+   "ETHAN": {
+    "rival": {
+     "es": "¡Débora! ¿Has venido a darme otra medalla?",
+     "en": "Clair! Did you come to give me another Badge?"
+    },
+    "tuyo": {
+     "es": "¡He venido a que me devuelvas la que te di! ¡Prepárate!",
+     "en": "I came to take back the one I gave you! Get ready!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "¿Otra vez tú? Estoy entrenando. Búscate otra guarida.",
+     "en": "You again? I'm training here. Go find yourself another den."
+    },
+    "tuyo": {
+     "es": "¡Esta guarida es de mi familia, maleducado! ¡Ahora verás!",
+     "en": "This den belongs to my family, you brat! I'll show you!"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Débora! ¡Me encanta tu capa! Si gano, ¿me la dejas?",
+     "en": "Clair! I love your cape! If I win, can I borrow it?"
+    },
+    "tuyo": {
+     "es": "¿Mi capa? ¡Ni hablar! ¡Esto es un combate, no un desfile!",
+     "en": "My cape? No way! This is a battle, not a fashion show!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Débora. Hace tiempo que siento curiosidad por ti.",
+     "en": "Clair. I've been curious about you for quite some time."
+    },
+    "tuyo": {
+     "es": "¡Pues fíjate bien! ¡La mejor Domadragones soy yo!",
+     "en": "Then watch closely! The greatest dragon master is me!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "Tú eres la última líder de Johto. ¡El último de Kanto soy yo!",
+     "en": "You're Johto's last Leader. Well, I'm Kanto's last Leader!"
+    },
+    "tuyo": {
+     "es": "¡Pues hoy solo quedará uno en pie, y no serás tú!",
+     "en": "Then only one of us will be left standing, and it won't be you!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Dragones de Endrino. Se venderían a muy buen precio.",
+     "en": "Dragons from Blackthorn. They would sell for a fine price."
+    },
+    "tuyo": {
+     "es": "¡Los dragones de mi clan no están en venta, canalla!",
+     "en": "My clan's dragons are not for sale, you scoundrel!"
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "¡Contesta cuando te habla la mejor Domadragones del mundo!",
+     "en": "Answer when the world's best dragon master speaks to you!"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Dragones contra acero. Sobre el papel, la ventaja es mía.",
+     "en": "Dragons against steel. On paper, I have the advantage."
+    },
+    "tuyo": {
+     "es": "¡Pues rompe el papel! ¡A mis dragones no les asusta nada!",
+     "en": "Then tear up the paper! Nothing scares my dragons!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡Kingdra, un dragón del agua! ¡Qué buen gusto, Débora!",
+     "en": "Kingdra, a dragon of the water! What fine taste, Clair!"
+    },
+    "tuyo": {
+     "es": "¡No la elegí por bonita! ¡La elegí porque gana!",
+     "en": "I didn't pick her for her looks! I picked her to win!"
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Mi Salamence y el tuyo! ¡A ver cuál vuela más alto!",
+     "en": "My Salamence against yours! Let's see which flies higher!"
+    },
+    "tuyo": {
+     "es": "¡El mío! ¡Lo ha criado la mejor Domadragones del mundo!",
+     "en": "Mine! It was raised by the best dragon master in the world!"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Tú también tienes un Altaria! ¿Me das algún consejo?",
+     "en": "You have an Altaria, too! Do you have any advice for me?"
+    },
+    "tuyo": {
+     "es": "¡Uno! ¡No le pidas consejos a tu rival! ¡En guardia!",
+     "en": "Just one! Never ask your rival for advice! On guard!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Froslass y Mamoswine están listos! ¡Toca congelar dragones!",
+     "en": "Froslass and Mamoswine are ready! Time to freeze dragons!"
+    },
+    "tuyo": {
+     "es": "¿Hielo? ¡Bah! ¡Mis dragones desayunan hielo!",
+     "en": "Ice? Hah! My dragons eat ice for breakfast!"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¿Me das la medalla ya o tengo que ganarte primero?",
+     "en": "Can I have the Badge now, or do I have to beat you first?"
+    },
+    "tuyo": {
+     "es": "¡Qué descaro! ¡A mí hay que ganarme! ¡Y no podrás!",
+     "en": "The nerve! You have to beat me for it! And you can't!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Un dragón obedece a quien lo somete. Como el mío.",
+     "en": "A dragon obeys whoever subdues it. As mine does."
+    },
+    "tuyo": {
+     "es": "¡Tú no eres un Domadragones! ¡Eres un carcelero!",
+     "en": "You're no dragon master! You're a jailer!"
+    }
+   }
+  },
+  "STEVEN": {
+   "MAY": {
+    "rival": {
+     "es": "¡Steven! ¡Por fin vamos a luchar en serio tú y yo!",
+     "en": "Steven! At last, you and I get to have a serious battle!"
+    },
+    "tuyo": {
+     "es": "Sabía que llegaría este día. Mis predicciones no fallan.",
+     "en": "I knew this day would come, May. My predictions come true."
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "¡Steven! Siempre es un placer medirme con otro Campeón.",
+     "en": "Steven! It's always a pleasure to face another Champion."
+    },
+    "tuyo": {
+     "es": "El placer es mío, Cintia. Metagross estaba impaciente.",
+     "en": "The pleasure is mine, Cynthia. Metagross couldn't wait."
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Eres Steven! ¡Siempre he soñado con luchar contra ti!",
+     "en": "You're Steven! I've always dreamed of battling you!"
+    },
+    "tuyo": {
+     "es": "Pues ese día ha llegado. No te contengas: yo no lo haré.",
+     "en": "Then today is the day. Don't hold back. I certainly won't."
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Steven! ¡Dime el secreto de tu fuerza! ¡Rápido, rápido!",
+     "en": "Steven! Tell me the secret of your strength! Quick, quick!"
+    },
+    "tuyo": {
+     "es": "Haz lo que te apasiona y disfruta del camino. Sin correr.",
+     "en": "Do what you love, and enjoy the journey. Without running."
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Steven! ¡Aquel día me cediste el combate! ¡Hoy te toca!",
+     "en": "Steven! You let me take that battle! Today it's your turn!"
+    },
+    "tuyo": {
+     "es": "Sé que entonces no usaste toda tu fuerza. Quiero verla.",
+     "en": "I know you were holding back that day. Now, show me it all."
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "El acero de Hoenn contra mis dragones. ¡Veamos cuál cede!",
+     "en": "The steel of Hoenn against my dragons. Let's see which breaks!"
+    },
+    "tuyo": {
+     "es": "El acero no cede, Lance. Metagross te lo va a demostrar.",
+     "en": "Steel doesn't break, Lance. Metagross will prove it to you."
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Devon S.A. estaría mucho mejor en mis manos, muchacho.",
+     "en": "Devon would be far better off in my hands, boy."
+    },
+    "tuyo": {
+     "es": "Devon ayuda a los Pokémon. Tú solo sabes aprovecharte.",
+     "en": "Devon helps Pokémon. All you know is how to exploit them."
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "Subir hasta aquí ha valido la pena. Enséñame tu fuerza, RED.",
+     "en": "The climb was worth it. Show me your strength, RED."
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¡Steven! ¡Dicen que eras el mejor de Hoenn! ¡Demuéstralo!",
+     "en": "Steven! They say you were the best in Hoenn! Prove it!"
+    },
+    "tuyo": {
+     "es": "Lo mismo dicen de ti en Kanto. Será un placer comprobarlo.",
+     "en": "They say the same of you in Kanto. I'd love to find out."
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Un Campeón que dejó el título. ¿Quién tira algo así?",
+     "en": "A Champion who gave up the title. Who throws that away?"
+    },
+    "tuyo": {
+     "es": "Alguien que no lo necesita para saber quién es.",
+     "en": "Someone who doesn't need it to know who he is."
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Qué traje tan elegante! ¿Vienes de una boda?",
+     "en": "What a fancy suit! Did you just come from a wedding?"
+    },
+    "tuyo": {
+     "es": "No. Es que un buen combate merece ir bien vestido.",
+     "en": "No. I simply feel a good battle deserves a good suit."
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Ni el acero de Metagross detendrá a mis dragones!",
+     "en": "Not even Metagross's steel can stop my dragons!"
+    },
+    "tuyo": {
+     "es": "Me gusta tu seguridad. Este va a ser de los buenos.",
+     "en": "I like your confidence. This is going to be a good one."
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Steven! ¿Tu Metagross siempre ha brillado así?",
+     "en": "Steven! Has your Metagross always shone like that?"
+    },
+    "tuyo": {
+     "es": "Siempre. Es único, y lucha como tal. Ahora lo verás.",
+     "en": "Always. It's one of a kind, and it battles like it, too."
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Eras Campeón y renunciaste. No logro entenderlo.",
+     "en": "You were Champion, and you gave it up. I fail to see why."
+    },
+    "tuyo": {
+     "es": "Hay cosas mejores que el poder. Ojalá las descubras.",
+     "en": "There are better things than power. I hope you find them."
+    }
+   }
+  },
+  "WALLACE": {
+   "MAY": {
+    "rival": {
+     "es": "¡Plubio! ¡Mis Pokémon ya están listos! ¿Y los tuyos?",
+     "en": "Wallace! My Pokémon are all ready! How about yours?"
+    },
+    "tuyo": {
+     "es": "Siempre. Arrecípolis te debe mucho, pero no te lo pondré fácil.",
+     "en": "Always. Sootopolis owes you much, but I won't go easy on you."
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "Dicen que tus combates son una danza… ¡Yo solo sé luchar!",
+     "en": "They say your battles are a dance… I only know how to fight!"
+    },
+    "tuyo": {
+     "es": "Luchar con el corazón ya es un arte. ¡Muéstrame el tuyo!",
+     "en": "Fighting with all your heart is an art. Show me yours!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Plubio! ¡Te hice caso y ahora juego más con mis Pokémon!",
+     "en": "Wallace! I took your advice and play with my Pokémon more!"
+    },
+    "tuyo": {
+     "es": "¡Y cómo se nota! Nada ensayado, todo natural. ¡Magnífico!",
+     "en": "And it shows! Nothing rehearsed, all natural. Magnificent!"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Eh, tú eres el amigo de Steven! ¿También eres fuerte?",
+     "en": "Hey, you're that friend of Steven's! Are you strong, too?"
+    },
+    "tuyo": {
+     "es": "¿El amigo de Steven? ¡Qué ofensa! ¡Soy el gran Plubio!",
+     "en": "That friend of Steven's? How rude! I am the great Wallace!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Los dos llevamos a Milotic, Plubio. ¿Cuál brillará más?",
+     "en": "We both have a Milotic, Wallace. Whose will shine brighter?"
+    },
+    "tuyo": {
+     "es": "¡Qué duelo tan exquisito! ¡Que empiece la función!",
+     "en": "What an exquisite duel! Let the show begin!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Tú buscas la belleza. Yo, la fuerza. Veamos quién acierta.",
+     "en": "You seek beauty. I seek strength. Let's see who is right."
+    },
+    "tuyo": {
+     "es": "¡Querido Lance, la belleza también es fuerza! ¡Contempla!",
+     "en": "My dear Lance, beauty is a kind of strength! Behold!"
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "¡El silencio antes de la función! ¡Qué dominio del escenario!",
+     "en": "The silence before the show! What stage presence!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¿Y ese traje? ¿Vienes a luchar o a un desfile?",
+     "en": "What's with the outfit? Are you here to battle or to model?"
+    },
+    "tuyo": {
+     "es": "¡A las dos cosas! ¡La elegancia nunca descansa!",
+     "en": "Why not both? Elegance never takes a day off!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Espectáculos, aplausos… Qué forma de malgastar la fuerza.",
+     "en": "Shows, applause… What a way to waste your strength."
+    },
+    "tuyo": {
+     "es": "¡Y tú la malgastas en maldades! ¡Eso sí que es feo!",
+     "en": "You waste yours on wicked deeds! Now that is truly ugly!"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Hala, cuánta agua! ¡Mi Ampharos se lo va a pasar bomba!",
+     "en": "Whoa, so much water! My Ampharos is going to love this!"
+    },
+    "tuyo": {
+     "es": "¿Electricidad? ¡Perfecto! ¡Todo escenario necesita luz!",
+     "en": "Electricity? Perfect! Every stage needs lighting!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Guárdate los aplausos. Yo lucho para ganar, no para gustar.",
+     "en": "Keep your applause. I battle to win, not to be liked."
+    },
+    "tuyo": {
+     "es": "¡Qué villano tan perfecto! ¡El público te va a adorar!",
+     "en": "What a perfect villain! The audience will adore you!"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Si gano yo, el público me tiene que aplaudir a mí!",
+     "en": "If I win, the crowd has to cheer for me instead!"
+    },
+    "tuyo": {
+     "es": "¡Trato hecho! ¡Pero los aplausos hay que ganárselos!",
+     "en": "It's a deal! But applause must be earned!"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Lo tuyo es teatro! ¡Lo mío son dragones de verdad!",
+     "en": "You put on a show! I've got real dragons!"
+    },
+    "tuyo": {
+     "es": "¿Dragones en mi escenario? ¡Qué final tan grandioso!",
+     "en": "Dragons on my stage? What a magnificent finale!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "El arte solo agita las emociones. En mi mundo no existirá.",
+     "en": "Art only stirs emotion. It will not exist in my world."
+    },
+    "tuyo": {
+     "es": "¿Un mundo sin arte? ¡Qué horror! ¡No lo permitiré!",
+     "en": "A world without art? The horror! I won't allow it!"
+    }
+   }
+  },
+  "MAY": {
+   "STEVEN": {
+    "rival": {
+     "es": "Has mejorado mucho desde que nos conocimos en aquella cueva.",
+     "en": "You've come a long way since we met in that cave, May."
+    },
+    "tuyo": {
+     "es": "¡Y todo para llegar hasta aquí! ¡No te contengas, Steven!",
+     "en": "And it was all to get here! Don't hold back on me, Steven!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "Salvaste Arrecípolis, Aura. Ahora muéstrame tu elegancia.",
+     "en": "You saved Sootopolis, May. Now, show me your elegance."
+    },
+    "tuyo": {
+     "es": "¿Elegancia? ¡Yo traigo a Blaziken y muchas ganas de ganar!",
+     "en": "Elegance? I've got Blaziken, and I really want to win!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Te gané la Copa Plubio por medio punto, Aura! ¿Recuerdas?",
+     "en": "May! I won the Wallace Cup by half a point! Remember?"
+    },
+    "tuyo": {
+     "es": "¡Como para olvidarlo! ¡Pero esta vez voy a ganar yo!",
+     "en": "How could I forget? But this time, I'm the one who'll win!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Plantaste cara a Kyogre, Aura. No lo he olvidado.",
+     "en": "You stood up to Kyogre, May. I haven't forgotten that."
+    },
+    "tuyo": {
+     "es": "¡Aquel día estábamos en el mismo bando! ¡Hoy voy a por ti!",
+     "en": "We were on the same side that day! Today I'm after you!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "En Hoenn me echaste a perder un buen negocio, niña.",
+     "en": "You ruined a good business deal of mine in Hoenn, girl."
+    },
+    "tuyo": {
+     "es": "¡Y lo volvería a hacer! ¡Blaziken, a por él!",
+     "en": "And I'd do it all over again! Blaziken, get him!"
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "¿No hablas? ¡Vale! ¡Pues que hablen Blaziken y Charizard!",
+     "en": "Not a talker? Fine! Blaziken and Charizard can chat instead!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¿Tú detuviste a Groudon y Kyogre? ¡Yo habría tardado menos!",
+     "en": "You stopped Groudon and Kyogre? I'd have done it faster!"
+    },
+    "tuyo": {
+     "es": "¡Menudo fanfarrón! ¡Blaziken, que se trague sus palabras!",
+     "en": "What a show-off! Blaziken, make him eat his words!"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¿De Hoenn? ¡Qué pasada! ¿Me enseñas a tu Blaziken?",
+     "en": "You're from Hoenn? Awesome! Can I see your Blaziken?"
+    },
+    "tuyo": {
+     "es": "¡Claro! ¡Pero míralo rápido, que enseguida se calienta!",
+     "en": "Sure! But look fast, because it heats up quickly!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Salvar el mundo no te hace fuerte. Ganarme a mí, sí.",
+     "en": "Saving the world doesn't make you strong. Beating me would."
+    },
+    "tuyo": {
+     "es": "¡Pues hoy me voy a poner fortísima! ¡Vamos, Blaziken!",
+     "en": "Then I'm about to get super strong! Let's go, Blaziken!"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Uy, qué Raichu tan mono! ¡Cámbiamelo! ¡Porfa, porfa!",
+     "en": "Aww, what a cute Raichu! Trade it to me! Pretty please!"
+    },
+    "tuyo": {
+     "es": "¡Ni hablar! ¡Pero lo verás de cerca mientras te gana!",
+     "en": "No way! But you can see it up close while it beats you!"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¿Quién te ha dado permiso para llevar un Salamence?",
+     "en": "Who gave you permission to have a Salamence?"
+    },
+    "tuyo": {
+     "es": "¡Él mismo! ¡Somos amigos desde que era un Bagon!",
+     "en": "Salamence did! We've been friends since it was a Bagon!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Salvaste Hoenn siendo tan joven. Me habría gustado verlo.",
+     "en": "You saved Hoenn, and so young. I wish I'd been there."
+    },
+    "tuyo": {
+     "es": "¡Pues hoy estás en primera fila! ¡Vamos, Blaziken!",
+     "en": "Well, today you've got a front-row seat! Go, Blaziken!"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Te echo una carrera! ¡Ya he ganado! ¡Ahora, el combate!",
+     "en": "I'll race you! I already won! Now, let's battle!"
+    },
+    "tuyo": {
+     "es": "¡Eh, eso es trampa! ¡Breloom, que no se escape!",
+     "en": "Hey, that's cheating! Breloom, don't let him get away!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Detuviste a quienes querían cambiar el mundo. Qué error.",
+     "en": "You stopped those who would change the world. A mistake."
+    },
+    "tuyo": {
+     "es": "¡Casi inundan Hoenn! ¡Y a ti también te voy a parar!",
+     "en": "They nearly flooded Hoenn! And I'll stop you, too!"
+    }
+   }
+  },
+  "WALLY": {
+   "STEVEN": {
+    "rival": {
+     "es": "Blasco, ¿verdad? Tienes la mirada de quien no se rinde.",
+     "en": "Wally, isn't it? You have the look of someone who won't quit."
+    },
+    "tuyo": {
+     "es": "¡Mis Pokémon me dieron esa fuerza! ¡Quiero que la veas!",
+     "en": "My Pokémon gave me that strength! I want you to see it!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "Te tiemblan las manos, pero tus Pokémon no dudan. ¡Qué belleza!",
+     "en": "Your hands tremble, yet your Pokémon never waver. Beautiful!"
+    },
+    "tuyo": {
+     "es": "¡Es que confío en ellos! ¡Y ellos confían en mí!",
+     "en": "That's because I trust them! And they trust me!"
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "¡E-eres RED! ¡El de verdad! ¡Qué nervios! ¡Allá voy!",
+     "en": "Y-you're RED! The real one! I'm so nervous! Here I come!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¡Hombre, el del Árbol de Combate! ¡Ya no tiemblas tanto!",
+     "en": "Hey, it's you from the Battle Tree! You're not shaking as much!"
+    },
+    "tuyo": {
+     "es": "¡Un poquito sí! ¡Pero mis Pokémon no, ya lo verás!",
+     "en": "Maybe a little! But my Pokémon aren't, you'll see!"
+    }
+   },
+   "CYNTHIA": {
+    "rival": {
+     "es": "Blasco. En Alola vi cuánto te quieren tus Pokémon.",
+     "en": "Wally. In Alola, I saw how much your Pokémon love you."
+    },
+    "tuyo": {
+     "es": "¡Y yo a ellos! ¡Por eso hoy lucharemos hasta el final!",
+     "en": "And I love them! That's why we'll fight to the very end!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Luchamos en el mismo bando una vez. No te confíes por eso.",
+     "en": "We fought on the same side once. Don't get comfortable."
+    },
+    "tuyo": {
+     "es": "¡No me confío! ¡Te vi luchar y sé lo fuerte que eres!",
+     "en": "I won't! I've seen you battle, and I know you're strong!"
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Blasco! ¿Ya se llevan bien los de tu equipo? ¡Venga, rápido!",
+     "en": "Wally! Is your team getting along yet? Come on, hurry!"
+    },
+    "tuyo": {
+     "es": "¡Sí, por fin! ¡Espera, Israel, que aún no estoy listo!",
+     "en": "Yes, finally! Wait, Barry, I'm not ready yet!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "¿Esto es lo que me envían? ¿Un crío con un Gardevoir?",
+     "en": "Is this who they send me? A boy and his Gardevoir?"
+    },
+    "tuyo": {
+     "es": "¡No me envía nadie! ¡He venido yo, y voy a ganarte!",
+     "en": "Nobody sent me! I came on my own, and I'm going to win!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Domar un dragón exige valor. Veo que tu Altaria te respeta.",
+     "en": "Taming a dragon takes courage. Your Altaria respects you."
+    },
+    "tuyo": {
+     "es": "¡No lo domé! ¡Nos hicimos amigos! ¡Mira cómo vuela!",
+     "en": "I didn't tame it! We became friends! Just watch it fly!"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Qué bien cuidas a tus Pokémon! ¡Se les nota en la cara!",
+     "en": "You take great care of your Pokémon! It shows on their faces!"
+    },
+    "tuyo": {
+     "es": "¡Gracias! ¡A los tuyos también! ¡Que gane el mejor!",
+     "en": "Thanks! So do you! May the best Trainer win!"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Ay, si estás nervioso! ¡Tranquilo, que Miltank no muerde!",
+     "en": "Aww, you're nervous! Relax, Miltank doesn't bite!"
+    },
+    "tuyo": {
+     "es": "¡No m-muerde, pero rueda! ¡Ya me han avisado!",
+     "en": "M-maybe not, but she rolls! People warned me!"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡A un dragón no se le mima! ¡Se le exige! ¿Queda claro?",
+     "en": "You don't pamper a dragon! You push it! Is that clear?"
+    },
+    "tuyo": {
+     "es": "¡P-pues Altaria canta mejor cuando está contento!",
+     "en": "W-well, Altaria sings better when it's happy!"
+    }
+   },
+   "DAWN": {
+    "rival": {
+     "es": "¡Tu Gardevoir brilla! ¡Nunca había visto uno así!",
+     "en": "Your Gardevoir sparkles! I've never seen one like that!"
+    },
+    "tuyo": {
+     "es": "¡Es muy especial para mí! ¡Y muy fuerte, ya verás!",
+     "en": "It's very special to me! And very strong, you'll see!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Tienes miedo. Yo puedo librarte de él para siempre.",
+     "en": "You are afraid. I can rid you of that fear forever."
+    },
+    "tuyo": {
+     "es": "¡No, gracias! ¡Sin miedo no sabría lo que es el valor!",
+     "en": "No, thanks! Without fear, I'd never know what courage is!"
+    }
+   }
+  },
+  "CYNTHIA": {
+   "DAWN": {
+    "rival": {
+     "es": "¡La Campeona! ¿Puedo registrar a tu Garchomp en la Pokédex?",
+     "en": "The Champion! Can I record your Garchomp in my Pokédex?"
+    },
+    "tuyo": {
+     "es": "Claro que sí. Pero para verlo, tendrás que llegar hasta él.",
+     "en": "Of course. But to see it, you'll have to get that far."
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Voy a ser el mejor Entrenador! ¡Y empiezo por ti!",
+     "en": "I'm going to be the greatest Trainer ever! Starting with you!"
+    },
+    "tuyo": {
+     "es": "Me gusta esa energía. ¡Garchomp también quiere luchar!",
+     "en": "I like that energy. Garchomp is eager to battle, too!"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Cruzas medio mundo por un combate. Me halagas, Cintia.",
+     "en": "Halfway around the world for one battle. I'm flattered, Cynthia."
+    },
+    "tuyo": {
+     "es": "Contigo vale la pena. ¡Enséñame todo lo que tienes!",
+     "en": "You're worth the trip. Show me everything you've got!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Te prometí un combate, Cintia. Y yo cumplo mis promesas.",
+     "en": "I promised you a battle, Cynthia. And I keep my promises."
+    },
+    "tuyo": {
+     "es": "Garchomp no pensaba en otra cosa. ¡Hoy no lo aplazamos!",
+     "en": "Garchomp has thought of nothing else. No rain checks today!"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Cintia! ¡Solo una puede ser la mejor con los dragones!",
+     "en": "Cynthia! Only one of us can be the greatest dragon master!"
+    },
+    "tuyo": {
+     "es": "Yo no me comparo con nadie. Pero Garchomp acepta el reto.",
+     "en": "I don't compare myself to others. But Garchomp gladly accepts."
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Cintia! ¡La de las ruinas! ¿Hoy también toca clase de mitos?",
+     "en": "Cynthia! From the ruins! Is it myth class again today?"
+    },
+    "tuyo": {
+     "es": "Hoy la lección es de combate. Atiende bien, GOLD.",
+     "en": "Today's lesson is on battling. Pay close attention, GOLD."
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "Tan hablador como siempre. Tranquilo, Garchomp te entiende.",
+     "en": "Chatty as ever. Don't worry, Garchomp understands you."
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¡Hombre, la Campeona! ¿Echas de menos tenerme en tu equipo?",
+     "en": "Hey, it's the Champion! Miss having me on your team?"
+    },
+    "tuyo": {
+     "es": "Un poco. Pero tenerte de rival va a ser más divertido.",
+     "en": "A little. But having you as a rival will be more fun."
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Tu Garchomp sería un arma magnífica en mis manos.",
+     "en": "Your Garchomp would make a magnificent weapon in my hands."
+    },
+    "tuyo": {
+     "es": "Garchomp no es un arma. Lucha a mi lado porque confía en mí.",
+     "en": "Garchomp is no weapon. We fight together out of trust."
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Cintia! ¡Gallade y yo hemos venido a superarnos!",
+     "en": "Cynthia! Gallade and I came here to go beyond our limits!"
+    },
+    "tuyo": {
+     "es": "Entonces no me guardaré nada. Te lo has ganado.",
+     "en": "Then I won't hold anything back. You've earned it."
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡Cintia! ¡Dos Milotic en un mismo escenario! ¡Qué lujo!",
+     "en": "Cynthia! Two Milotic on one stage! What a treat!"
+    },
+    "tuyo": {
+     "es": "El mío no baila, Plubio. Pero pega muy fuerte.",
+     "en": "Mine doesn't dance, Wallace. But it hits very hard."
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Otra Campeona con discursos. ¿También sabes luchar?",
+     "en": "Another Champion who loves speeches. Can you battle, too?"
+    },
+    "tuyo": {
+     "es": "Juzga tú mismo. Garchomp es de pocas palabras.",
+     "en": "See for yourself. Garchomp is a Pokémon of few words."
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Qué guapa eres! ¡Y qué miedo da tu Garchomp!",
+     "en": "You're so pretty! And your Garchomp is so scary!"
+    },
+    "tuyo": {
+     "es": "Gracias. Garchomp dice que Miltank también da miedo.",
+     "en": "Thank you. Garchomp says Miltank is scary, too."
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Cintia! ¡De mayor quiero molar tanto como tú!",
+     "en": "Cynthia! When I grow up, I want to be as cool as you!"
+    },
+    "tuyo": {
+     "es": "Ya vas por buen camino. ¡Demuéstramelo luchando!",
+     "en": "You're already on your way. Show me in battle!"
+    }
+   }
+  },
+  "DAWN": {
+   "CYNTHIA": {
+    "rival": {
+     "es": "Has recorrido todo Sinnoh con tu Pokédex. ¿Qué has aprendido?",
+     "en": "You've been all over Sinnoh, Dawn. What have you learned?"
+    },
+    "tuyo": {
+     "es": "¡Que mis Pokémon y yo podemos con todo! ¡Incluso contigo!",
+     "en": "That my Pokémon and I can take on anyone! Even you!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "La ayudante del profesor. Anotas datos de un mundo incompleto.",
+     "en": "The professor's assistant. You take notes on a flawed world."
+    },
+    "tuyo": {
+     "es": "¡A mí me gusta como es! ¡No te saldrás con la tuya!",
+     "en": "I like it just the way it is! You won't get away with this!"
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Medio punto, Maya! ¡Solo medio punto! ¡Quiero la revancha!",
+     "en": "Half a point, Dawn! Just half a point! I want a rematch!"
+    },
+    "tuyo": {
+     "es": "¡Medio punto también cuenta! ¡Empoleon, vamos a repetirlo!",
+     "en": "Half a point still counts! Empoleon, let's do it again!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "La última vez lo tenías todo demasiado ensayado. ¿Y hoy?",
+     "en": "Dawn, last time your moves were too rehearsed. And today?"
+    },
+    "tuyo": {
+     "es": "¡Hoy vengo a divertirme con mis Pokémon! ¡No hay plan!",
+     "en": "Today I'm here to have fun with my Pokémon! No script!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Te vi frenar a Helio. Tienes talento. Trabaja para mí.",
+     "en": "I watched you stop Cyrus. You have talent. Work for me."
+    },
+    "tuyo": {
+     "es": "¿Con el Team Rocket? ¡Antes regalo mi Pokédex!",
+     "en": "For Team Rocket? I'd sooner give away my Pokédex!"
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "Dato para la Pokédex: el Entrenador RED no habla. ¡Nunca!",
+     "en": "Pokédex note: the Trainer called RED doesn't talk. Ever!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¿Ayudas a un profesor? ¡Mi abuelo inventó la Pokédex!",
+     "en": "You help a professor? My grandpa invented the Pokédex!"
+    },
+    "tuyo": {
+     "es": "¡Pues dale las gracias! ¡Ya tengo apuntado cómo ganarte!",
+     "en": "Then thank him for me! I've got notes on how to beat you!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Observas bien a los Pokémon. ¿Aguantas la mirada a un dragón?",
+     "en": "You study Pokémon well. But can you stare down a dragon?"
+    },
+    "tuyo": {
+     "es": "¡Y sin pestañear! ¡Mamoswine, el hielo es cosa tuya!",
+     "en": "Without blinking! Mamoswine, the ice is up to you!"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¿De Sinnoh? ¡Yo vi unas ruinas que hablaban de tu región!",
+     "en": "From Sinnoh? I saw some ruins that told of your region!"
+    },
+    "tuyo": {
+     "es": "¿En serio? ¡Cuéntamelo todo! ¡Pero después de ganarte!",
+     "en": "Really? Tell me everything! After I beat you, though!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Rellenas fichas de Pokémon. ¿Y cuándo piensas entrenar?",
+     "en": "You fill in Pokémon data. So when do you actually train?"
+    },
+    "tuyo": {
+     "es": "¡Conocerlos también es entrenar! ¡Ahora te lo demuestro!",
+     "en": "Knowing them is training, too! I'll show you right now!"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¿Cuál es el más mono de tu Pokédex? ¡Rápido, dilo!",
+     "en": "Who's the cutest one in your Pokédex? Quick, tell me!"
+    },
+    "tuyo": {
+     "es": "¡Uf, hay muchísimos! ¡Pero Togekiss está muy arriba!",
+     "en": "Oh, there are so many! But Togekiss is way up there!"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Deja esa Pokédex y mírame cuando te hablo!",
+     "en": "Put that Pokédex away and look at me when I'm talking!"
+    },
+    "tuyo": {
+     "es": "¡Un segundo, que ya acabo! ¡Listo! ¿Decías algo?",
+     "en": "One second, almost done! There! Were you saying something?"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Viajar, observar, aprender… Tú y yo nos parecemos, Maya.",
+     "en": "Traveling, observing, learning… We're alike, Dawn."
+    },
+    "tuyo": {
+     "es": "¡Pues aprendamos algo más! ¡Empoleon, te toca!",
+     "en": "Then let's learn something new! Empoleon, you're up!"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Qué viaje tan largo! ¿Tú no echas de menos tu casa?",
+     "en": "It's such a long trip! Don't you ever miss home?"
+    },
+    "tuyo": {
+     "es": "¡A veces! ¡Pero con Empoleon al lado se me pasa!",
+     "en": "Sometimes! But not with Empoleon by my side!"
+    }
+   }
+  },
+  "BARRY": {
+   "CYNTHIA": {
+    "rival": {
+     "es": "Has venido corriendo todo el camino, ¿verdad? Toma aliento.",
+     "en": "You ran the whole way here, didn't you? Catch your breath."
+    },
+    "tuyo": {
+     "es": "¡No hay tiempo! ¡Quiero ser Campeón antes de la cena!",
+     "en": "There's no time! I want to be Champion before dinner!"
+    }
+   },
+   "CYRUS": {
+    "rival": {
+     "es": "Tu prisa no es más que miedo. Miedo a no ser suficiente.",
+     "en": "Your haste is nothing but fear. Fear of not being enough."
+    },
+    "tuyo": {
+     "es": "¡Cállate! ¡Yo no tengo miedo de nada! ¡Y menos de ti!",
+     "en": "Shut up! I'm not afraid of anything! Least of all you!"
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Dime, Israel. ¿Has encontrado ya lo que te apasiona?",
+     "en": "Tell me, Barry. Have you found what you're passionate about?"
+    },
+    "tuyo": {
+     "es": "¡Sí! ¡Ganar a gente como tú! ¡Venga, que es para hoy!",
+     "en": "Yeah! Beating people like you! Come on, I don't have all day!"
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "Siempre con prisas, Israel. El arte exige paciencia.",
+     "en": "Always in a hurry, Barry. Art demands patience."
+    },
+    "tuyo": {
+     "es": "¡Pues mi arte es ganar deprisa! ¡Venga, empezamos ya!",
+     "en": "Well, my art is winning fast! Come on, let's start already!"
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Los niños con prisa cometen errores. Y yo los aprovecho.",
+     "en": "Children in a hurry make mistakes. And I exploit them."
+    },
+    "tuyo": {
+     "es": "¡Pues te pongo una multa por malvado! ¡La más cara de todas!",
+     "en": "Then I'm fining you for being evil! The biggest fine ever!"
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Israel! ¡Tú nunca dudas! ¡Yo también quiero ser así!",
+     "en": "Barry! You never hesitate! I want to be like that, too!"
+    },
+    "tuyo": {
+     "es": "¡Primera lección: el que duda paga una multa! ¡Vamos!",
+     "en": "Lesson one: if you hesitate, I'm fining you! Let's go!"
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¿Tanta prisa tienes por perder? ¡Respira un poco, hombre!",
+     "en": "In that much of a rush to lose? Take a breath, man!"
+    },
+    "tuyo": {
+     "es": "¡Respirar es perder el tiempo! ¡Ganarte, no! ¡Vamos!",
+     "en": "Breathing's a waste of time! Beating you isn't! Let's go!"
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Hablas demasiado. Corres demasiado. Y piensas poco.",
+     "en": "You talk too much. You run too much. You think too little."
+    },
+    "tuyo": {
+     "es": "¡Y gano mucho! ¡Esa se te ha olvidado! ¡Venga, venga!",
+     "en": "And I win a lot! You forgot that one! Come on, come on!"
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "¡Venga, di algo! ¿Nada? ¡Pues empiezo yo! ¡Torterra, ya!",
+     "en": "Come on, say something! No? Then I'll start! Torterra, go!"
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "La prisa no doma dragones, muchacho. La paciencia, sí.",
+     "en": "Haste won't tame a dragon, my boy. Patience will."
+    },
+    "tuyo": {
+     "es": "¡No quiero domarlos! ¡Quiero ganarles! ¡Es más rápido!",
+     "en": "I don't want to tame them! I want to beat them! It's faster!"
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Para un momento, hombre! ¡Si acabas de llegar!",
+     "en": "Slow down, man! You only just got here!"
+    },
+    "tuyo": {
+     "es": "¡Y ya me quiero ir! ¡Con la victoria, claro! ¡Vamos!",
+     "en": "And I'm ready to leave! With a win, of course! Let's go!"
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¿Por qué corres tanto? ¡Quédate a ver a mis Pokémon!",
+     "en": "Why the big rush? Stay and see my cute Pokémon!"
+    },
+    "tuyo": {
+     "es": "¡Vale, los miro! ¡Ya! ¡Muy monos! ¡A luchar!",
+     "en": "OK, I'm looking! Done! Very cute! Let's battle!"
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Quieto! ¡Aquí se empieza cuando yo lo digo!",
+     "en": "Stop right there! We start when I say so!"
+    },
+    "tuyo": {
+     "es": "¡Pues dilo ya! ¡Dilo, dilo! ¡Vale, lo digo yo: ya!",
+     "en": "Then say it! Say it! Fine, I'll say it: go!"
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Israel, llevas los cordones desatados!",
+     "en": "Barry, your shoelaces are untied!"
+    },
+    "tuyo": {
+     "es": "¡No cuela! ¡No pienso parar ni para mirarlo!",
+     "en": "Nice try! I'm not stopping, not even to look!"
+    }
+   }
+  },
+  "CYRUS": {
+   "DAWN": {
+    "rival": {
+     "es": "¡Hiciste sufrir a los Pokémon de los lagos! ¡No lo olvido!",
+     "en": "The lake Pokémon suffered because of you! I won't forget it!"
+    },
+    "tuyo": {
+     "es": "La ira es una emoción inútil. En mi mundo te librarás de ella.",
+     "en": "Rage is a useless emotion. My new world will rid you of it."
+    }
+   },
+   "BARRY": {
+    "rival": {
+     "es": "¡Tu equipo me venció una vez! ¡Pero ahora soy más fuerte!",
+     "en": "Your team beat me once! But I'm way stronger now!"
+    },
+    "tuyo": {
+     "es": "Siempre corriendo. Y nunca llegarás a ninguna parte.",
+     "en": "Always running. And you will never get anywhere."
+    }
+   },
+   "GIOVANNI": {
+    "rival": {
+     "es": "Un Pokémon con un mundo propio… ¿Cuánto pides por él?",
+     "en": "A Pokémon with its own world… How much do you want for it?"
+    },
+    "tuyo": {
+     "es": "No está en venta. En mi mundo no habrá dinero ni ladrones.",
+     "en": "It is not for sale. My world will have no money, and no thieves."
+    }
+   },
+   "RED": {
+    "rival": {
+     "es": "………………",
+     "en": "………………"
+    },
+    "tuyo": {
+     "es": "Ni rabia ni miedo. Y aun así, tus Pokémon te quieren. Absurdo.",
+     "en": "No rage, no fear. And yet your Pokémon love you. Absurd."
+    }
+   },
+   "BLUE": {
+    "rival": {
+     "es": "¿Un mundo nuevo? ¿Y quién sería allí el mejor? ¡Qué rollo!",
+     "en": "A new world? Who'd be the best there? Sounds boring!"
+    },
+    "tuyo": {
+     "es": "Nadie sería mejor que nadie. Justo lo que tú no soportas.",
+     "en": "No one would be better than anyone. You couldn't bear it."
+    }
+   },
+   "LANCE": {
+    "rival": {
+     "es": "Ya acabé con el Team Rocket. Tu equipo será el siguiente.",
+     "en": "I dealt with Team Rocket. Your team will be next."
+    },
+    "tuyo": {
+     "es": "Mi equipo da igual. El nuevo mundo no necesita a nadie más.",
+     "en": "My team is irrelevant. The new world needs no one but me."
+    }
+   },
+   "ETHAN": {
+    "rival": {
+     "es": "¡Siempre estás serio! ¿Nunca te lo pasas bien luchando?",
+     "en": "You're always so serious! Don't you ever have fun battling?"
+    },
+    "tuyo": {
+     "es": "La diversión es un engaño. Dura poco y no deja nada.",
+     "en": "Fun is a deception. It ends quickly and leaves nothing."
+    }
+   },
+   "SILVER": {
+    "rival": {
+     "es": "Un Crobat solo evoluciona si te quiere. El tuyo también.",
+     "en": "A Crobat only evolves if it loves you. Yours did, too."
+    },
+    "tuyo": {
+     "es": "…Un error de la naturaleza. En mi mundo no ocurrirá.",
+     "en": "…A flaw of nature. It will not happen in my world."
+    }
+   },
+   "WHITNEY": {
+    "rival": {
+     "es": "¡Qué cara de amargado! ¿Quieres un abrazo de Blissey?",
+     "en": "What a sourpuss! Do you want a hug from Blissey?"
+    },
+    "tuyo": {
+     "es": "…No. Aparta a esa criatura y empecemos.",
+     "en": "…No. Keep that creature away from me, and let us begin."
+    }
+   },
+   "CLAIR": {
+    "rival": {
+     "es": "¡Ese Giratina no es tuyo! ¡Un dragón así no tiene dueño!",
+     "en": "That Giratina isn't yours! No one owns a dragon like that!"
+    },
+    "tuyo": {
+     "es": "No me interesa poseerlo. Solo necesito su poder.",
+     "en": "I have no interest in owning it. I only need its power."
+    }
+   },
+   "STEVEN": {
+    "rival": {
+     "es": "Un mundo sin emociones sería frío como el acero, Helio.",
+     "en": "A world without emotion would be as cold as steel, Cyrus."
+    },
+    "tuyo": {
+     "es": "El acero ni sufre ni se equivoca. Has elegido bien.",
+     "en": "Steel neither suffers nor errs. You have chosen well."
+    }
+   },
+   "WALLACE": {
+    "rival": {
+     "es": "¡Qué mirada tan vacía! ¡Déjame llenarla de belleza!",
+     "en": "Such empty eyes! Allow me to fill them with beauty!"
+    },
+    "tuyo": {
+     "es": "La belleza no es más que una distracción. Acabemos.",
+     "en": "Beauty is nothing but a distraction. Let us finish this."
+    }
+   },
+   "MAY": {
+    "rival": {
+     "es": "¡Otro que quiere cambiar el mundo! ¿Os ponéis de acuerdo?",
+     "en": "Another one out to change the world! Do you guys take turns?"
+    },
+    "tuyo": {
+     "es": "Ellos querían más tierra y más mar. Yo lo quiero todo nuevo.",
+     "en": "They wanted more land and sea. I want it all made new."
+    }
+   },
+   "WALLY": {
+    "rival": {
+     "es": "¡Tus Pokémon están tristes! ¿Es que no lo ves?",
+     "en": "Your Pokémon look sad! Can't you see it?"
+    },
+    "tuyo": {
+     "es": "Veo lo que importa. Y la tristeza no importa.",
+     "en": "I see what matters. Sadness does not matter."
+    }
+   }
+  }
+ },
+ "generales": {
+  "RED": {
+   "es": "………………",
+   "en": "………………"
+  },
+  "BLUE": {
+   "es": "¿Buscas al mejor? ¡Pues lo tienes delante! ¡Intenta seguirme!",
+   "en": "Looking for the best? You've found him! Try to keep up!"
+  },
+  "GIOVANNI": {
+   "es": "Llegar tan lejos para acabar perdiendo… Qué desperdicio.",
+   "en": "You've come so far, only to lose here. What a waste."
+  },
+  "LANCE": {
+   "es": "Solo los fuertes llegan hasta mis dragones. ¿Es tu caso?",
+   "en": "Only the strong get to face my dragons. Are you one of them?"
+  },
+  "ETHAN": {
+   "es": "¡Qué ganas tenía de luchar con alguien nuevo! ¡Empecemos!",
+   "en": "I've been dying to battle someone new! Let's get started!"
+  },
+  "SILVER": {
+   "es": "No sé quién eres y me da igual. O luchas o te apartas.",
+   "en": "I don't know who you are, and I don't care. Battle or move."
+  },
+  "WHITNEY": {
+   "es": "¡Qué monos son tus Pokémon! ¡Qué pena tener que ganarles!",
+   "en": "Aww, your Pokémon are so cute! Too bad I have to beat them!"
+  },
+  "CLAIR": {
+   "es": "¿Te atreves a desafiar a mis dragones? ¡Luego no te quejes!",
+   "en": "You dare challenge my dragons? Don't come crying to me!"
+  },
+  "STEVEN": {
+   "es": "Tus Pokémon dicen mucho de ti. Ahora quiero verlos luchar.",
+   "en": "Your Pokémon say a lot about you. Now let me see them battle."
+  },
+  "WALLACE": {
+   "es": "Todo gran combate es un espectáculo. ¡Que suba el telón!",
+   "en": "Every great battle is a performance. Let the curtain rise!"
+  },
+  "MAY": {
+   "es": "¡Hola! ¿De dónde vienes? ¡Luego me lo cuentas! ¡A luchar!",
+   "en": "Hi! Where are you from? Well, tell me later! Let's battle!"
+  },
+  "WALLY": {
+   "es": "Me tiemblan un poco las piernas… ¡Pero no me echaré atrás!",
+   "en": "My legs are shaking a little… But I'm not backing down!"
+  },
+  "CYNTHIA": {
+   "es": "Todo combate cuenta una historia. Veamos cómo acaba esta.",
+   "en": "Every battle tells a story. Let's see how this one ends."
+  },
+  "DAWN": {
+   "es": "¡Seguro que tus Pokémon me enseñan algo nuevo! ¿Empezamos?",
+   "en": "I bet your Pokémon can teach me something new! Ready?"
+  },
+  "BARRY": {
+   "es": "¡Rápido, rápido! ¡Saca ya a tu Pokémon, que tengo prisa!",
+   "en": "Hurry, hurry! Send out your Pokémon already! I'm in a rush!"
+  },
+  "CYRUS": {
+   "es": "Te dejas llevar por tus emociones. Por eso vas a perder.",
+   "en": "You let your emotions guide you. That is why you will lose."
+  }
+ }
+}

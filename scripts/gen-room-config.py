@@ -27,6 +27,9 @@ opponentParties, accent, rivalVariants (opcional: sin ella el pack no lleva «ri
 rival.variants; una variante reservada lleva hideOnCard y achievement, siempre los dos a la vez) y titleAsset (opcional:
 ruta del retrato dentro del pack; por defecto, assets/maximo.png). Con rooms/<id>/locale/en/, el manifiesto lleva además
 "locales" con la ROM inglesa.
+
+Un juego libre ("kind": "free" en room.json) solo lleva id y name en "pack": su manifiesto (docs/pack-v2-free.schema.json) no
+tiene modos, protocolo, semilla, claves de estadísticas ni historial.
 """
 from __future__ import annotations
 
@@ -209,6 +212,27 @@ def manifest(room: str, data: dict, version: str, rooms_commit: str | None) -> d
     }
 
 
+def free_manifest(room: str, data: dict, version: str, rooms_commit: str | None) -> dict:
+    """game.manifest.json de un juego libre (kind: free)."""
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        fail(f"--version: «{version}» no es x.y.z")
+    env, pid = key_values(ROOT / "rooms" / room / "room.env"), data["pack"]["id"]
+    if env.get("KIND") != "free":
+        fail(f"{room}: room.json dice «free» y room.env no")
+    base = key_values(ROOT / "engine/base.lock")["EXPANSION_COMMIT"]
+    return {
+        "manifestVersion": 2,
+        "kind": "free",
+        "id": pid,
+        "name": data["pack"]["name"],
+        "contentVersion": version,
+        "rom": {"path": f"rom/{pid}.gba.gz"},
+        "engine": {"family": "hol-expansion", "gen": int(env["GEN"]), "base": base[:8],
+                   **({"rooms": rooms_commit} if rooms_commit else {})},
+        "locales": {"en": {"rom": f"rom/{pid}-en.gba.gz"}},
+    }
+
+
 def main() -> None:
     args = sys.argv[1:]
     options: dict[str, str] = {}
@@ -235,7 +259,7 @@ def main() -> None:
             fail("--manifest necesita --version")
         target = Path(options["--manifest"])
         target.parent.mkdir(parents=True, exist_ok=True)
-        built = manifest(room, data, options["--version"], options.get("--rooms-commit"))
+        built = (free_manifest if data.get("kind") == "free" else manifest)(room, data, options["--version"], options.get("--rooms-commit"))
         target.write_text(json.dumps(built, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
         print(f"gen-room-config: manifiesto v2 de {built['id']} {built['contentVersion']} -> {target}")
         return

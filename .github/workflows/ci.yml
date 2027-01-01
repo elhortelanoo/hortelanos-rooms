@@ -162,3 +162,30 @@ jobs:
         run: |
           echo "::error title=SHA-256 distinto::La ROM de ${{ matrix.room }} no coincide con la de su release de origen. El resto de pruebas se ha ejecutado igualmente; mira el paso del SHA." >&2
           exit 1
+
+  # Juegos libres (KIND=free): no son dailies, así que no hay ROM de pruebas ni banco dorado. Al compilar, check-campeones.py
+  # compara la ROM con equipos.party.
+  libre:
+    name: juego campeones${{ matrix.lang == 'en' && ' (en)' || '' }}
+    if: ${{ !inputs.room }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        lang: [es, en]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilador y dependencias
+        uses: ./.github/actions/toolchain
+
+      - name: Compilar la ROM desde cero
+        run: scripts/build.sh --room campeones --lang "${{ matrix.lang }}" --clean
+
+      - name: ROM como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: rom-campeones${{ matrix.lang == 'en' && '-en' || '' }}
+          path: build/campeones/rom${{ matrix.lang == 'en' && '-en' || '' }}.gba
+          retention-days: 7

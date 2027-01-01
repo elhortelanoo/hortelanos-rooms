@@ -1,0 +1,959 @@
+/*
+ * MUNDO DE CAMPEONES: LOS EQUIPOS. ESTE ES EL ÚNICO SITIO QUE HAY QUE EDITAR PARA CAMBIAR UNO.
+ *
+ * - El primero de cada bloque abre el combate. «Múltiple» son los tres que lleva cuando pelean dos contra dos (si una
+ *   especie está repetida, se añade su objeto: «Dragonite @ Lum Berry»).
+ * - Los nombres van en inglés, como en Smogon; en pantalla salen en el idioma de la ROM.
+ * - Todos salen a nivel 100, con IV 31 (salvo los escritos) y amistad máxima: lo pone scripts/equipos.py al compilar.
+ * - El tipo de Poder Oculto va entre corchetes. Lo deciden los IV: si no coinciden, no se compila.
+ * - «Como: OTRO, 5» copia los cinco primeros Pokémon de otro equipo.
+ */
+
+/* Red */
+=== TRAINER_HOL_RED ===
+Múltiple: Pikachu, Charizard, Venusaur
+
+Espeon (M) @ Life Orb
+Ability: Synchronize
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 31 Spe
+EVs: 40 HP / 252 SpA / 216 Spe
+- Calm Mind
+- Psychic
+- Hidden Power [Ground]
+- Shadow Ball
+
+Snorlax (M) @ Lum Berry
+Ability: Thick Fat
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 SpD
+- Body Slam
+- Earthquake
+- Crunch
+- Self-Destruct
+
+Venusaur (M) @ Black Sludge
+Ability: Overgrow
+Calm Nature
+EVs: 248 HP / 20 Def / 216 SpD / 24 Spe
+- Leaf Storm
+- Sludge Bomb
+- Sleep Powder
+- Synthesis
+
+Charizard (M) @ Choice Specs
+Ability: Blaze
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 4 Def / 252 SpA / 252 Spe
+- Fire Blast
+- Air Slash
+- Hidden Power [Grass]
+- Focus Blast
+
+Blastoise (M) @ Leftovers
+Ability: Torrent
+Bold Nature
+EVs: 252 HP / 252 Def / 4 SpA
+- Surf
+- Ice Beam
+- Rapid Spin
+- Roar
+
+Pikachu (M) @ Light Ball
+Ability: Static
+Timid Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 Def / 252 SpA / 252 Spe
+- Substitute
+- Thunderbolt
+- Hidden Power [Ice]
+- Encore
+
+/* Azul */
+=== TRAINER_HOL_BLUE ===
+Múltiple: Pidgeot, Alakazam, Blastoise
+
+Pidgeot (M) @ Choice Band
+Ability: Tangled Feet
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Brave Bird
+- Return
+- U-turn
+- Pursuit
+
+Alakazam (M) @ Life Orb
+Ability: Synchronize
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Substitute
+- Psychic
+- Focus Blast
+- Shadow Ball
+
+Machamp (M) @ Focus Sash
+Ability: No Guard
+Adamant Nature
+EVs: 204 HP / 252 Atk / 52 Spe
+- Dynamic Punch
+- Payback
+- Bullet Punch
+- Stone Edge
+
+Arcanine (M) @ Flame Plate
+Ability: Intimidate
+Adamant Nature
+EVs: 120 HP / 152 Atk / 236 Spe
+- Flare Blitz
+- Extreme Speed
+- Morning Sun
+- Toxic
+
+Exeggutor (M) @ Colbur Berry
+Ability: Chlorophyll
+Timid Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Psychic
+- Leaf Storm
+- Stun Spore
+- Leech Seed
+
+Blastoise (M) @ Leftovers
+Ability: Torrent
+Bold Nature
+EVs: 252 HP / 252 Def / 4 SpA
+- Surf
+- Ice Beam
+- Rapid Spin
+- Roar
+
+/* Giovanni */
+=== TRAINER_HOL_GIOVANNI ===
+Múltiple: Persian, Nidoking, Rhyperior
+
+Persian (M) @ Life Orb
+Ability: Technician
+Naive Nature
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 30 SpD / 31 Spe
+EVs: 252 Atk / 4 SpA / 252 Spe
+- Fake Out
+- Return
+- U-turn
+- Hidden Power [Ground]
+
+Dugtrio (M) @ Choice Band
+Ability: Arena Trap
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Earthquake
+- Stone Edge
+- Sucker Punch
+- Pursuit
+
+Kangaskhan (F) @ Silk Scarf
+Ability: Scrappy
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Fake Out
+- Double-Edge
+- Sucker Punch
+- Earthquake
+
+Nidoqueen (F) @ Black Sludge
+Ability: Poison Point
+Relaxed Nature
+EVs: 252 HP / 252 Def / 4 SpA
+- Toxic Spikes
+- Protect
+- Earthquake
+- Ice Beam
+
+Nidoking (M) @ Focus Sash
+Ability: Poison Point
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Stealth Rock
+- Taunt
+- Earth Power
+- Ice Beam
+
+Rhyperior (M) @ Leftovers
+Ability: Solid Rock
+Adamant Nature
+EVs: 136 HP / 208 Atk / 164 Spe
+- Substitute
+- Earthquake
+- Stone Edge
+- Ice Punch
+
+/* Lance */
+=== TRAINER_HOL_LANCE ===
+Múltiple: Dragonite @ Lum Berry, Aerodactyl, Gyarados
+
+Aerodactyl (M) @ Focus Sash
+Ability: Pressure
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Stealth Rock
+- Taunt
+- Earthquake
+- Stone Edge
+
+Dragonite (M) @ Choice Band
+Ability: Inner Focus
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Outrage
+- Extreme Speed
+- Superpower
+- Fire Punch
+
+Dragonite (M) @ Life Orb
+Ability: Inner Focus
+Rash Nature
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Draco Meteor
+- Fire Blast
+- Superpower
+- Extreme Speed
+
+Gyarados (M) @ Leftovers
+Ability: Intimidate
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Charizard (M) @ Choice Specs
+Ability: Blaze
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 4 Def / 252 SpA / 252 Spe
+- Fire Blast
+- Air Slash
+- Hidden Power [Grass]
+- Focus Blast
+
+Dragonite (M) @ Lum Berry
+Ability: Inner Focus
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Dragon Dance
+- Outrage
+- Extreme Speed
+- Fire Punch
+
+/* Gold */
+=== TRAINER_HOL_ETHAN ===
+Múltiple: Typhlosion, Ho-Oh, Gyarados
+
+Gyarados @ Wacan Berry
+Ability: Intimidate
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+Shiny: Yes
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Ampharos @ Shuca Berry
+Ability: Static
+Modest Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 132 HP / 252 SpA / 124 Spe
+- Thunderbolt
+- Focus Blast
+- Hidden Power [Ice]
+- Thunder Wave
+
+Heracross @ Choice Scarf
+Ability: Guts
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Close Combat
+- Megahorn
+- Stone Edge
+- Night Slash
+
+Umbreon @ Leftovers
+Ability: Synchronize
+Careful Nature
+EVs: 252 HP / 4 Def / 252 SpD
+- Wish
+- Protect
+- Curse
+- Payback
+
+Ho-Oh @ Lum Berry
+Ability: Pressure
+Adamant Nature
+EVs: 216 HP / 180 Atk / 112 Spe
+- Brave Bird
+- Sacred Fire
+- Roost
+- Earthquake
+
+Typhlosion @ Choice Specs
+Ability: Blaze
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Eruption
+- Fire Blast
+- Focus Blast
+- Hidden Power [Grass]
+
+/* Silver */
+=== TRAINER_HOL_SILVER ===
+Múltiple: Feraligatr, Crobat, Weavile
+
+Weavile (M) @ Expert Belt
+Ability: Pressure
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Pursuit
+- Ice Shard
+- Low Kick
+- Night Slash
+
+Magnezone @ Leftovers
+Ability: Magnet Pull
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Magnet Rise
+- Thunderbolt
+- Hidden Power [Fire]
+- Thunder Wave
+
+Gengar (M) @ Life Orb
+Ability: Levitate
+Timid Nature
+EVs: 4 Def / 252 SpA / 252 Spe
+- Shadow Ball
+- Focus Blast
+- Thunderbolt
+- Taunt
+
+Crobat (M) @ Black Sludge
+Ability: Inner Focus
+Jolly Nature
+EVs: 248 HP / 116 Def / 144 Spe
+- Taunt
+- Roost
+- Brave Bird
+- U-turn
+
+Alakazam (M) @ Choice Specs
+Ability: Synchronize
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Psychic
+- Signal Beam
+- Focus Blast
+- Shadow Ball
+
+Feraligatr (M) @ Lum Berry
+Ability: Torrent
+Adamant Nature
+EVs: 148 HP / 252 Atk / 108 Spe
+- Swords Dance
+- Waterfall
+- Return
+- Aqua Jet
+
+/* Blanca */
+=== TRAINER_HOL_WHITNEY ===
+Múltiple: Miltank, Tauros, Blissey
+
+Miltank (F) @ Life Orb
+Ability: Scrappy
+Jolly Nature
+EVs: 40 HP / 252 Atk / 216 Spe
+- Return
+- Earthquake
+- Rollout
+- Milk Drink
+
+Blissey (F) @ Leftovers
+Ability: Natural Cure
+Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Soft-Boiled
+- Seismic Toss
+- Thunder Wave
+- Stealth Rock
+
+Tauros (M) @ Choice Band
+Ability: Intimidate
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Double-Edge
+- Earthquake
+- Pursuit
+- Stone Edge
+
+Ambipom (F) @ Silk Scarf
+Ability: Technician
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Fake Out
+- Return
+- Low Kick
+- Pursuit
+
+Ursaring (M) @ Toxic Orb
+Ability: Quick Feet
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Facade
+- Close Combat
+- Crunch
+
+Lopunny (F) @ Choice Scarf
+Ability: Cute Charm
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Return
+- Jump Kick
+- Ice Punch
+- Iron Tail
+
+/* Débora */
+=== TRAINER_HOL_CLAIR ===
+Múltiple: Kingdra, Dragonite, Flygon
+
+Garchomp (F) @ Haban Berry
+Ability: Sand Veil
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Swords Dance
+- Dragon Claw
+- Earthquake
+- Fire Fang
+
+Altaria (F) @ Leftovers
+Ability: Natural Cure
+Careful Nature
+EVs: 252 HP / 16 Atk / 176 SpD / 64 Spe
+- Dragon Dance
+- Dragon Claw
+- Roost
+- Heal Bell
+
+Flygon (M) @ Choice Scarf
+Ability: Levitate
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Earthquake
+- Outrage
+- U-turn
+- Thunder Punch
+
+Salamence (M) @ Life Orb
+Ability: Intimidate
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Dragon Dance
+- Outrage
+- Earthquake
+- Fire Blast
+
+Dragonite (M) @ Lum Berry
+Ability: Inner Focus
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Dragon Dance
+- Outrage
+- Extreme Speed
+- Fire Punch
+
+Kingdra (F) @ Choice Specs
+Ability: Swift Swim
+Modest Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Hydro Pump
+- Surf
+- Draco Meteor
+- Dragon Pulse
+
+/* Steven */
+=== TRAINER_HOL_STEVEN ===
+Múltiple: Skarmory, Metagross, Cradily
+
+Skarmory (M) @ Shed Shell
+Ability: Keen Eye
+Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Spikes
+- Roost
+- Whirlwind
+- Brave Bird
+
+Claydol @ Chesto Berry
+Ability: Levitate
+Modest Nature
+EVs: 160 HP / 252 SpA / 96 Spe
+- Calm Mind
+- Earth Power
+- Psychic
+- Rest
+
+Aggron (M) @ Life Orb
+Ability: Rock Head
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Rock Polish
+- Head Smash
+- Aqua Tail
+- Low Kick
+
+Cradily (M) @ Leftovers
+Ability: Suction Cups
+Careful Nature
+EVs: 252 HP / 4 Atk / 252 SpD
+- Curse
+- Rock Slide
+- Recover
+- Earthquake
+
+Armaldo (M) @ Lum Berry
+Ability: Battle Armor
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Swords Dance
+- Stone Edge
+- X-Scissor
+- Earthquake
+
+Metagross @ Shuca Berry
+Ability: Clear Body
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 SpD
+Shiny: Yes
+- Meteor Mash
+- Earthquake
+- Explosion
+- Stealth Rock
+
+/* Plubio */
+=== TRAINER_HOL_WALLACE ===
+Múltiple: Milotic, Ludicolo, Swampert
+
+Wailord (M) @ Choice Scarf
+Ability: Water Veil
+Naive Nature
+EVs: 28 Atk / 252 SpA / 228 Spe
+- Water Spout
+- Hydro Pump
+- Ice Beam
+- Self-Destruct
+
+Tentacruel (M) @ Black Sludge
+Ability: Liquid Ooze
+Calm Nature
+EVs: 244 HP / 100 Def / 164 SpD
+- Rapid Spin
+- Surf
+- Toxic Spikes
+- Sludge Bomb
+
+Ludicolo (M) @ Life Orb
+Ability: Swift Swim
+Modest Nature
+EVs: 60 HP / 252 SpA / 196 Spe
+- Rain Dance
+- Surf
+- Grass Knot
+- Ice Beam
+
+Swampert (M) @ Rindo Berry
+Ability: Torrent
+Adamant Nature
+EVs: 240 HP / 252 Atk / 16 Spe
+- Stealth Rock
+- Earthquake
+- Waterfall
+- Ice Punch
+
+Sharpedo (M) @ Focus Sash
+Ability: Rough Skin
+Hasty Nature
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Hydro Pump
+- Dark Pulse
+- Ice Beam
+- Aqua Jet
+
+Milotic (M) @ Leftovers
+Ability: Marvel Scale
+Bold Nature
+EVs: 248 HP / 252 Def / 8 SpD
+- Surf
+- Ice Beam
+- Haze
+- Recover
+
+/* Aura */
+=== TRAINER_HOL_MAY ===
+Múltiple: Blaziken, Salamence, Pelipper
+
+Salamence @ Lum Berry
+Ability: Intimidate
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Dragon Dance
+- Outrage
+- Earthquake
+- Fire Blast
+
+Pelipper @ Leftovers
+Ability: Keen Eye
+Calm Nature
+EVs: 252 HP / 4 Def / 252 SpD
+- Surf
+- Air Slash
+- Roost
+- Toxic
+
+Raichu @ Life Orb
+Ability: Static
+Timid Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Nasty Plot
+- Thunderbolt
+- Hidden Power [Ice]
+- Focus Blast
+
+Swellow @ Flame Orb
+Ability: Guts
+Jolly Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Facade
+- Brave Bird
+- U-turn
+- Quick Attack
+
+Breloom @ Toxic Orb
+Ability: Poison Heal
+Adamant Nature
+EVs: 76 HP / 248 Atk / 184 Spe
+- Spore
+- Superpower
+- Seed Bomb
+- Mach Punch
+
+Blaziken @ Choice Scarf
+Ability: Blaze
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Flare Blitz
+- Superpower
+- Thunder Punch
+- Blaze Kick
+
+/* Blasco */
+=== TRAINER_HOL_WALLY ===
+Múltiple: Gardevoir, Gallade, Altaria
+
+Altaria (M) @ Life Orb
+Ability: Natural Cure
+Adamant Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Dragon Dance
+- Outrage
+- Earthquake
+- Roost
+
+Delcatty (F) @ Leftovers
+Ability: Normalize
+Adamant Nature
+EVs: 172 HP / 176 Atk / 160 Spe
+- Thunder Wave
+- Sing
+- Heal Bell
+- Return
+
+Dusclops (M) @ Eviolite
+Ability: Pressure
+Impish Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Seismic Toss
+- Will-O-Wisp
+- Rest
+- Sleep Talk
+
+Azumarill (M) @ Choice Band
+Ability: Huge Power
+Adamant Nature
+EVs: 152 HP / 252 Atk / 104 Spe
+- Waterfall
+- Aqua Jet
+- Return
+- Ice Punch
+
+Gallade (M) @ Focus Sash
+Ability: Steadfast
+Adamant Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Close Combat
+- Ice Punch
+- Shadow Sneak
+- Leaf Blade
+
+Gardevoir (M) @ Colbur Berry
+Ability: Trace
+Timid Nature
+EVs: 4 Def / 252 SpA / 252 Spe
+Shiny: Yes
+- Calm Mind
+- Psychic
+- Thunderbolt
+- Focus Blast
+
+/* Cintia */
+=== TRAINER_HOL_CYNTHIA ===
+Múltiple: Garchomp, Spiritomb, Lucario
+
+Spiritomb (F) @ Spooky Plate
+Ability: Pressure
+Quiet Nature
+IVs: 31 HP / 31 Atk / 30 Def / 30 SpA / 30 SpD / 30 Spe
+EVs: 244 HP / 48 Atk / 0 Def / 204 SpA / 0 SpD / 12 Spe
+Shiny: Yes
+- Shadow Ball
+- Hidden Power [Fighting]
+- Shadow Sneak
+- Sucker Punch
+
+Roserade (F) @ Focus Sash
+Ability: Poison Point
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 30 Spe
+EVs: 0 HP / 0 Atk / 4 Def / 252 SpA / 0 SpD / 252 Spe
+- Toxic Spikes
+- Sleep Powder
+- Leaf Storm
+- Hidden Power [Fire]
+
+Gastrodon (F) @ Leftovers
+Ability: Sticky Hold
+Careful Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 0 Atk / 16 Def / 0 SpA / 240 SpD / 0 Spe
+- Curse
+- Waterfall
+- Earthquake
+- Recover
+
+Lucario (M) @ Life Orb
+Ability: Inner Focus
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 0 HP / 252 Atk / 0 Def / 0 SpA / 4 SpD / 252 Spe
+- Swords Dance
+- Close Combat
+- Extreme Speed
+- Ice Punch
+
+Milotic (F) @ Choice Specs
+Ability: Marvel Scale
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 0 Atk / 0 Def / 252 SpA / 0 SpD / 252 Spe
+- Hydro Pump
+- Surf
+- Ice Beam
+- Hidden Power [Grass]
+
+Garchomp (F) @ Lum Berry
+Ability: Sand Veil
+Jolly Nature
+IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 Atk / 0 Def / 0 SpA / 0 SpD / 252 Spe
+- Swords Dance
+- Dragon Claw
+- Earthquake
+- Fire Fang
+
+/* Maya */
+=== TRAINER_HOL_DAWN ===
+Múltiple: Empoleon, Mamoswine, Froslass
+
+Pachirisu @ Light Clay
+Ability: Pickup
+Calm Nature
+EVs: 252 HP / 4 SpA / 252 SpD
+- Light Screen
+- Discharge
+- Super Fang
+- Toxic
+
+Tangrowth @ Leftovers
+Ability: Chlorophyll
+Relaxed Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 HP / 252 Def / 4 SpD
+- Power Whip
+- Synthesis
+- Hidden Power [Ice]
+- Earthquake
+
+Froslass (F) @ Focus Sash
+Ability: Snow Cloak
+Timid Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Spikes
+- Icy Wind
+- Shadow Ball
+- Taunt
+
+Mamoswine @ Expert Belt
+Ability: Oblivious
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Earthquake
+- Ice Shard
+- Ice Fang
+- Superpower
+
+Togekiss @ Life Orb
+Ability: Serene Grace
+Timid Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Air Slash
+- Aura Sphere
+- Fire Blast
+- Thunder Wave
+
+Empoleon @ Petaya Berry
+Ability: Torrent
+Modest Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Agility
+- Hydro Pump
+- Ice Beam
+- Grass Knot
+
+/* Israel */
+=== TRAINER_HOL_BARRY ===
+Múltiple: Torterra, Staraptor, Heracross
+
+Staraptor (M) @ Choice Band
+Ability: Intimidate
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Brave Bird
+- Return
+- Close Combat
+- U-turn
+
+Rapidash (M) @ Flame Plate
+Ability: Flash Fire
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Flare Blitz
+- Megahorn
+- Will-O-Wisp
+- Morning Sun
+
+Floatzel (M) @ Life Orb
+Ability: Swift Swim
+Naive Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Waterfall
+- Aqua Jet
+- Ice Beam
+- Crunch
+
+Heracross (M) @ Choice Scarf
+Ability: Guts
+Adamant Nature
+EVs: 4 HP / 252 Atk / 252 Spe
+- Close Combat
+- Megahorn
+- Stone Edge
+- Night Slash
+
+Snorlax (M) @ Lum Berry
+Ability: Thick Fat
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 SpD
+- Body Slam
+- Earthquake
+- Crunch
+- Self-Destruct
+
+Torterra (M) @ Leftovers
+Ability: Overgrow
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Wood Hammer
+- Earthquake
+- Stone Edge
+- Synthesis
+
+/* Helio */
+=== TRAINER_HOL_CYRUS ===
+Múltiple: Giratina-Origin, Honchkrow, Houndoom
+
+Crobat (M) @ Black Sludge
+Ability: Inner Focus
+Jolly Nature
+EVs: 248 HP / 116 Def / 144 Spe
+- Taunt
+- Roost
+- Brave Bird
+- U-turn
+
+Houndoom (M) @ Choice Scarf
+Ability: Flash Fire
+Hasty Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 84 Atk / 196 SpA / 228 Spe
+- Overheat
+- Dark Pulse
+- Pursuit
+- Hidden Power [Grass]
+
+Gyarados (M) @ Leftovers
+Ability: Intimidate
+Adamant Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Dragon Dance
+- Waterfall
+- Earthquake
+- Ice Fang
+
+Honchkrow (M) @ Life Orb
+Ability: Super Luck
+Naughty Nature
+EVs: 252 Atk / 4 SpA / 252 Spe
+- Brave Bird
+- Sucker Punch
+- Superpower
+- Heat Wave
+
+Weavile (M) @ Expert Belt
+Ability: Pressure
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Pursuit
+- Ice Shard
+- Low Kick
+- Night Slash
+
+Giratina-Origin @ Griseous Orb
+Ability: Levitate
+Naive Nature
+EVs: 4 Atk / 252 SpA / 252 Spe
+- Draco Meteor
+- Shadow Sneak
+- Thunder
+- Outrage

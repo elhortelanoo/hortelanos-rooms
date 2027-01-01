@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/elhortelanoo/hortelanos-rooms/docs/pack-v2-free.schema.json",
+  "title": "game.manifest.json de un pack v2 de un juego libre (kind: free)",
+  "description": "Un juego libre no es un daily: no declara modos, protocolo, semilla, claves de estadísticas, historial ni sello. Los dailies siguen con docs/pack-v2.schema.json, que es el del lanzador y no cambia. Mismo subconjunto de JSON Schema (scripts/json-schema-lite.mjs del lanzador).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifestVersion", "kind", "id", "name", "contentVersion", "rom", "engine", "locales"],
+  "properties": {
+    "manifestVersion": { "const": 2 },
+    "kind": { "const": "free" },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]{2,31}$" },
+    "name": { "type": "string", "minLength": 1 },
+    "contentVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "rom": { "$ref": "#/$defs/rom" },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["family", "gen", "base"],
+      "properties": {
+        "family": { "const": "hol-expansion" },
+        "gen": { "enum": [3, 4] },
+        "base": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        "rooms": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" }
+      }
+    },
+    "locales": {
+      "description": "rom.path es siempre la ROM española.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en"],
+      "properties": {
+        "en": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["rom"],
+          "properties": { "rom": { "$ref": "#/$defs/packPath" } }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "packPath": { "type": "string", "pattern": "^(?!/)(?!.*\\.\\.)(?!.*\\\\)[A-Za-z0-9._/-]+$" },
+    "rom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path"],
+      "properties": { "path": { "$ref": "#/$defs/packPath" } }
+    }
+  }
+}
