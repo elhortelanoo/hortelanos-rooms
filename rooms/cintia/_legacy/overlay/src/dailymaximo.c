@@ -38,7 +38,7 @@
 static const u16 sRivalTeams[] = {TRAINER_HOL_CYNTHIA, TRAINER_HOL_CYNTHIA_2, TRAINER_HOL_CYNTHIA_3};
 STATIC_ASSERT(ARRAY_COUNT(sRivalTeams) == DAILYMAX_RIVAL_TEAM_COUNT, DailyMaxRivalTeams);
 
-// ¿Hoy es día de evento especial? Solo depende de la semilla (include/dailymax_seed.h). En la ROM de pruebas, dos
+// ¿Hoy es día de evento especial? Uno al mes; solo depende de la semilla (include/dailymax_seed.h). En la ROM de pruebas, dos
 // semillas fuerzan el evento (con victoria y con derrota).
 static bool32 IsSpecialDay(void)
 {
@@ -57,6 +57,38 @@ static bool32 IsSpecialDay(void)
 u16 DailyMax_IsSpecialDay(void)
 {
     return IsSpecialDay();
+}
+
+// ¿Lleva hoy Arceus el jugador? Todos los días de evento menos el primero (include/dailymax_seed.h).
+bool32 DailyMax_IsArceusDay(void)
+{
+    u32 seed;
+
+    if (!DailyMax_IsActive())
+        return FALSE;
+    seed = DailyCore_GetDaySeed();
+#if DAILYMAX_DEBUG
+    if (seed == DAILYMAX_DEBUG_SEED_SPECIAL_WIN)
+        return TRUE;
+#endif
+    return DailyMax_SeedArceusDay(seed);
+}
+
+// Especie con la que un Pokémon se ve y combate: Arceus con una tabla toma su forma (tipo y color). En el equipo sigue siendo
+// SPECIES_ARCEUS, porque el lanzador lee de ahí el historial y solo conoce las especies 1-493.
+enum Species DailyMax_GetBattleSpecies(struct Pokemon *mon)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+
+    if (species != SPECIES_ARCEUS)
+        return species;
+    return GetFormChangeTargetSpecies_Internal((struct FormChangeContext)
+    {
+        .method = FORM_CHANGE_ITEM_HOLD,
+        .currentSpecies = species,
+        .heldItem = GetMonData(mon, MON_DATA_HELD_ITEM),
+        .ability = GetMonAbility(mon),
+    });
 }
 
 // Identificador de entrenador (= equipo) de un personaje del Hall of Legends. En el reto diario, el de CINTIA

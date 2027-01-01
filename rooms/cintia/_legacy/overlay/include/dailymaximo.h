@@ -38,8 +38,10 @@ const u8 *DailyMax_GetClassName(u16 trainerId);        // NULL si no es la rival
 const u8 *DailyMax_GetNameWithClass(u16 trainerId);    // NULL si no es la rival diaria
 void DailyMax_BufferResult(void);
 
-// Evento especial (un día de cada DAILYMAX_SPECIAL_ODDS): ver data/scripts/dailymax_agatha.inc y data/maps/SpecialRoom.
+// Evento especial (un día de cada mes): ver data/scripts/dailymax_agatha.inc y data/maps/SpecialRoom.
 u16 DailyMax_IsSpecialDay(void);
+bool32 DailyMax_IsArceusDay(void);
+enum Species DailyMax_GetBattleSpecies(struct Pokemon *mon);
 void DailyMax_SetSpecialOpponent(void);
 void DailyMax_SetupSpecialRoom(void);
 void DailyMax_BufferSpecialGreeting(void);

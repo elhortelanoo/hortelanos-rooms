@@ -52,6 +52,9 @@ ITEMS = ["life-orb", "choice-specs", "choice-scarf", "focus-sash", "expert-belt"
          "spooky-plate", "black-sludge", "haban-berry",
          # Objetos de forma del equipo especial (Gran Diamansfera y Gran Lustresfera son de 8.ª gen).
          "adamant-crystal", "lustrous-globe"]
+# Las demás tablas (Arceus de los días de evento): su texto es como el de la Tabla Terror; basta PokeAPI, sin ficha de WikiDex.
+PLATES = [f"{n}-plate" for n in ("flame", "splash", "zap", "meadow", "icicle", "fist", "toxic", "earth", "sky", "mind", "insect",
+                                 "stone", "draco", "dread", "iron")]
 
 
 # ---------------------------------------------------------------- descargas
@@ -97,7 +100,7 @@ def pokeapi() -> dict:
     moves = names("move_names", "move_id", set(MOVES))
     flavors("move_flavor_text", "move_id", moves)
     item_ids = {r["identifier"]: int(r["id"]) for r in table("items")}
-    items = names("item_names", "item_id", {item_ids[i] for i in ITEMS})
+    items = names("item_names", "item_id", {item_ids[i] for i in ITEMS + PLATES})
     flavors("item_flavor_text", "item_id", items)
     return {
         "source": {"name": "PokeAPI", "repository": POKEAPI_REPO, "commit": POKEAPI_COMMIT,
@@ -107,7 +110,7 @@ def pokeapi() -> dict:
         "species": species,
         "abilities": abilities,
         "moves": moves,
-        "items": {ident: items[item_ids[ident]] for ident in ITEMS},
+        "items": {ident: items[item_ids[ident]] for ident in ITEMS + PLATES},
     }
 
 

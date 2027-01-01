@@ -4163,6 +4163,321 @@
     "scarlet-violet": "Gema brillante de gran tamaño que, cuando la lleva Palkia, lo imbuye de poder y le permite cambiar de forma.",
     "legends-za": "Gema brillante de gran tamaño que, cuando la lleva Palkia, lo imbuye de poder y le permite cambiar de forma."
    }
+  },
+  "flame-plate": {
+   "name_es": "Tabla Llama",
+   "name_en": "Flame Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.",
+    "x-y": "Incienso de exótico aroma que fortalece los\nmovimientos de tipo Roca. Debe llevarlo un\nPokémon.",
+    "omega-ruby-alpha-sapphire": "Incienso de exótico aroma que fortalece los movimientos de tipo Roca. Debe llevarlo un Pokémon.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Fuego. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Fuego. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Fuego. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nFuego. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Fuego. Permite a cierto Pokémon obtener el poder del tipo Fuego.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Fuego. Debe llevarla un Pokémon."
+   }
+  },
+  "splash-plate": {
+   "name_es": "Tabla Linfa",
+   "name_en": "Splash Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.",
+    "x-y": "Incienso de exótico aroma que hace que el\nPokémon que lo lleve esté aturdido y se mueva\nmás despacio.",
+    "omega-ruby-alpha-sapphire": "Incienso de exótico aroma que hace que el Pokémon que lo lleve esté aturdido y se mueva más despacio.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Agua. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Agua. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Agua. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nAgua. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Agua. Permite a cierto Pokémon obtener el poder del tipo Agua.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Agua. Debe llevarla un Pokémon."
+   }
+  },
+  "zap-plate": {
+   "name_es": "Tabla Trueno",
+   "name_en": "Zap Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.",
+    "x-y": "Tiene un curioso aroma que potencia los\nmovimientos de tipo Agua. Debe llevarlo un\nPokémon.",
+    "omega-ruby-alpha-sapphire": "Tiene un curioso aroma que potencia los movimientos de tipo Agua. Debe llevarlo un Pokémon.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Eléctrico. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Eléctrico. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Eléctrico. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nEléctrico. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Eléctrico. Permite a cierto Pokémon obtener el poder del tipo Eléctrico.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Eléctrico. Debe llevarla un Pokémon."
+   }
+  },
+  "meadow-plate": {
+   "name_es": "Tabla Pradal",
+   "name_en": "Meadow Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.",
+    "x-y": "Incienso de exótico aroma que fortalece los\nmovimientos de tipo Planta. Debe llevarlo un\nPokémon.",
+    "omega-ruby-alpha-sapphire": "Incienso de exótico aroma que fortalece los movimientos de tipo Planta. Debe llevarlo un Pokémon.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Planta. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Planta. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Planta. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nPlanta. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Planta. Permite a cierto Pokémon obtener el poder del tipo Planta.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Planta. Debe llevarla un Pokémon."
+   }
+  },
+  "icicle-plate": {
+   "name_es": "Tabla Helada",
+   "name_en": "Icicle Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.",
+    "x-y": "Si el Pokémon que lo lleva lucha en un combate,\nduplica las ganancias.",
+    "omega-ruby-alpha-sapphire": "Si el Pokémon que lo lleva lucha en un combate, duplica las ganancias.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Hielo. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Hielo. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Hielo. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nHielo. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Hielo. Permite a cierto Pokémon obtener el poder del tipo Hielo.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Hielo. Debe llevarla un Pokémon."
+   }
+  },
+  "fist-plate": {
+   "name_es": "Tabla Fuerte",
+   "name_en": "Fist Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.",
+    "x-y": "Si lo lleva el primer Pokémon del equipo, se\nreduce la probabilidad de que se acerquen\nPokémon salvajes.",
+    "omega-ruby-alpha-sapphire": "Si lo lleva el primer Pokémon del equipo, se reduce la probabilidad de que se acerquen Pokémon salvajes.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Lucha. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Lucha. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Lucha. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nLucha. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Lucha. Permite a cierto Pokémon obtener el poder del tipo Lucha.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Lucha. Debe llevarla un Pokémon."
+   }
+  },
+  "toxic-plate": {
+   "name_es": "Tabla Tóxica",
+   "name_en": "Toxic Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.",
+    "x-y": "Dispositivo de protección muy pesado. Cierto\nPokémon lo adora.",
+    "omega-ruby-alpha-sapphire": "Dispositivo de protección muy pesado. Cierto Pokémon lo adora.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Veneno. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Veneno. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Veneno. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nVeneno. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Veneno. Permite a cierto Pokémon obtener el poder del tipo Veneno.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Veneno. Debe llevarla un Pokémon."
+   }
+  },
+  "earth-plate": {
+   "name_es": "Tabla Terrax",
+   "name_en": "Earth Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.",
+    "x-y": "Este dispositivo contiene una gran cantidad de\nenergía eléctrica. Cierto Pokémon lo adora.",
+    "omega-ruby-alpha-sapphire": "Este dispositivo contiene una gran cantidad de energía eléctrica. Cierto Pokémon lo adora.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Tierra. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Tierra. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Tierra. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nTierra. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Tierra. Permite a cierto Pokémon obtener el poder del tipo Tierra.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Tierra. Debe llevarla un Pokémon."
+   }
+  },
+  "sky-plate": {
+   "name_es": "Tabla Cielo",
+   "name_en": "Sky Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.",
+    "x-y": "Esta caja contiene una enorme cantidad de\nenergía magmática. Cierto Pokémon lo adora.",
+    "omega-ruby-alpha-sapphire": "Esta caja contiene una enorme cantidad de energía magmática. Cierto Pokémon lo adora.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Volador. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Volador. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Volador. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nVolador. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Volador. Permite a cierto Pokémon obtener el poder del tipo Volador.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Volador. Debe llevarla un Pokémon."
+   }
+  },
+  "mind-plate": {
+   "name_es": "Tabla Mental",
+   "name_en": "Mind Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.",
+    "x-y": "Dispositivo transparente que contiene datos\nmisteriosos. Es de fabricante desconocido.",
+    "omega-ruby-alpha-sapphire": "Dispositivo transparente que contiene datos misteriosos. Es de fabricante desconocido.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Psíquico. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Psíquico. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Psíquico. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nPsíquico. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Psíquico. Permite a cierto Pokémon obtener el poder del tipo Psíquico.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Psíquico. Debe llevarla un Pokémon."
+   }
+  },
+  "insect-plate": {
+   "name_es": "Tabla Bicho",
+   "name_en": "Insect Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.",
+    "x-y": "Tela imbuida de una energía espiritual muy\npotente. Cierto Pokémon la adora.",
+    "omega-ruby-alpha-sapphire": "Tela imbuida de una energía espiritual muy potente. Cierto Pokémon la adora.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Bicho. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Bicho. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Bicho. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nBicho. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Bicho. Permite a cierto Pokémon obtener el poder del tipo Bicho.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Bicho. Debe llevarla un Pokémon."
+   }
+  },
+  "stone-plate": {
+   "name_es": "Tabla Pétrea",
+   "name_en": "Stone Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.",
+    "x-y": "Aumenta la probabilidad de que el Pokémon que\nla lleve consiga un golpe crítico.",
+    "omega-ruby-alpha-sapphire": "Aumenta la probabilidad de que el Pokémon que la lleve consiga un golpe crítico.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Roca. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Roca. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Roca. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nRoca. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Roca. Permite a cierto Pokémon obtener el poder del tipo Roca.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Roca. Debe llevarla un Pokémon."
+   }
+  },
+  "draco-plate": {
+   "name_es": "Tabla Draco",
+   "name_en": "Draco Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.",
+    "x-y": "Lima y afila las garras. Aumenta el Ataque y la\nPrecisión.",
+    "omega-ruby-alpha-sapphire": "Lima y afila las garras. Aumenta el Ataque y la Precisión.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Dragón. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Dragón. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Dragón. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nDragón. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Dragón. Permite a cierto Pokémon obtener el poder del tipo Dragón.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Dragón. Debe llevarla un Pokémon."
+   }
+  },
+  "dread-plate": {
+   "name_es": "Tabla Oscura",
+   "name_en": "Dread Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.",
+    "x-y": "Engancha y araña al objetivo con unas potentes\ny enormes garras afiladas.",
+    "omega-ruby-alpha-sapphire": "Engancha y araña al objetivo con unas potentes y enormes garras afiladas.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Siniestro. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Siniestro. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Siniestro. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nSiniestro. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Siniestro. Permite a cierto Pokémon obtener el poder del tipo Siniestro.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Siniestro. Debe llevarla un Pokémon."
+   }
+  },
+  "iron-plate": {
+   "name_es": "Tabla Acero",
+   "name_en": "Iron Plate",
+   "flavor_es": {
+    "diamond-pearl": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.",
+    "platinum": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.",
+    "heartgold-soulsilver": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.",
+    "black-white": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.",
+    "black-2-white-2": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.",
+    "x-y": "Crea una onda psíquica que causa daño físico al\nobjetivo.",
+    "omega-ruby-alpha-sapphire": "Crea una onda psíquica que causa daño físico al objetivo.",
+    "sun-moon": "Tabla de piedra que potencia los movimientos de\ntipo Acero. Debe llevarla un Pokémon.",
+    "ultra-sun-ultra-moon": "Tabla de piedra que potencia los movimientos de\ntipo Acero. Debe llevarla un Pokémon.",
+    "lets-go-pikachu-lets-go-eevee": "Tabla de piedra que potencia los movimientos de\ntipo Acero. Debe llevarla un Pokémon.",
+    "sword-shield": "Tabla de piedra que potencia los movimientos de tipo\nAcero. Debe llevarla un Pokémon.",
+    "brilliant-diamond-shining-pearl": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.",
+    "legends-arceus": "Tabla de piedra imbuida de la energía del tipo Acero. Permite a cierto Pokémon obtener el poder del tipo Acero.",
+    "scarlet-violet": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon.",
+    "legends-za": "Tabla de piedra que potencia los movimientos de tipo Acero. Debe llevarla un Pokémon."
+   }
   }
  }
 }

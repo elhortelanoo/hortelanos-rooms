@@ -43,4 +43,12 @@ u8 DailyRoom_GetLearnableMoves(u16 species, u16 *moves);
 // Para que lo use: añade `move` a `moves` si es de la generación, no está y caben `maxCount`.
 void DailyTeam_AddCandidateMove(u16 *moves, u8 *count, u16 move, u8 maxCount);
 
+// Opcional: la room puede retocar el equipo ya generado (por defecto no hace nada). `teamSeed` es la semilla con la que
+// empezó el generador; para que el resto del equipo no cambie, lo que sortee usa su propio RNG derivado de ella.
+void DailyRoom_AdjustTeam(struct Pokemon *party, u32 teamSeed);
+// Para que lo use: crea un Pokémon del equipo con las reglas del modo (movimientos, IV, EV y objeto al azar).
+void DailyTeam_CreateMon(struct Pokemon *mon, u16 species, u32 *rng);
+u16 DailyTeam_Random(u32 *rng);
+u16 DailyTeam_GetBaseStatTotal(u16 species);
+
 #endif // GUARD_DAILY_TEAM_H
