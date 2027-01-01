@@ -22,7 +22,6 @@ MOMENTS = ("intro", "defeat", "victory", "post")   # el orden de HOL_TEXT
 # clave: (sexo, color de la presentación, centro de la cara y línea de los ojos en el retrato)
 NEW = {"WHITNEY": ("Female", "Pink", 31, 17), "CLAIR": ("Female", "Blue", 36, 12), "CYRUS": ("Male", "Purple", 34, 10)}
 FIRST_ID = 637   # el primero libre detrás de TRAINER_HOL_BARRY
-TRAINERS = [*NEW, "CYRUS_ARCADE"]
 
 
 def text(ctx: common.Ctx, phrase: dict) -> str:
@@ -37,14 +36,14 @@ def constants(game) -> None:
     src, n = re.subn(r"(?:#define HOL_CHAR_\w+ +\d+\n)+", table + f"#define HOL_CHAR_COUNT       {len(CHAMPIONS):>3}\n", src, count=1)
     if n != 1:
         raise SystemExit("patch failed: HOL_CHAR_*")
-    src = src.replace("#define HOL_RUN_ELITE_FOUR  1", "#define HOL_RUN_ARCADE      2   // not in the menu yet; CYRUS brings Palkia\n#define HOL_RUN_ELITE_FOUR  1", 1)
+    src = src.replace("#define HOL_RUN_ELITE_FOUR  1", "#define HOL_RUN_ARCADE      2   // not in the menu yet\n#define HOL_RUN_ELITE_FOUR  1", 1)
     ids.write_text(src, encoding="utf-8")
 
     opp = game / "include/constants/opponents_frlg.h"
     last = f"#define TRAINER_HOL_BARRY                          {FIRST_ID - 1}\n"
-    replace_once(opp, last, last + "".join(f"#define TRAINER_HOL_{key:<31}{FIRST_ID + i}\n" for i, key in enumerate(TRAINERS)), "new trainer ids")
+    replace_once(opp, last, last + "".join(f"#define TRAINER_HOL_{key:<31}{FIRST_ID + i}\n" for i, key in enumerate(NEW)), "new trainer ids")
     replace_once(opp, f"#define TRAINERS_COUNT_FRLG                      {FIRST_ID}\n",
-                 f"#define TRAINERS_COUNT_FRLG                      {FIRST_ID + len(TRAINERS)}\n", "trainer count")
+                 f"#define TRAINERS_COUNT_FRLG                      {FIRST_ID + len(NEW)}\n", "trainer count")
 
 
 def graphics(game) -> None:
@@ -85,13 +84,11 @@ def trainers(ctx: common.Ctx) -> None:
     """Nombres en el idioma de la ROM y la ficha de los nuevos. El equipo lo pone teams() desde equipos.party."""
     party = ctx.game / "src/data/trainers_frlg.party"
     src = party.read_text(encoding="utf-8").rstrip("\n") + "\n"
-    for key in TRAINERS:
-        champion = key.removesuffix("_ARCADE")
-        gender, color, *_ = NEW[champion]
-        src += (f"\n=== TRAINER_HOL_{key} ===\nName: {champion}\nClass: Champion Frlg\nPic: Hol {champion.capitalize()}\nGender: {gender}\n"
+    for key, (gender, color, *_) in NEW.items():
+        src += (f"\n=== TRAINER_HOL_{key} ===\nName: {key}\nClass: Champion Frlg\nPic: Hol {key.capitalize()}\nGender: {gender}\n"
                 f"Music: {gender}\nDouble Battle: No\nAI: Basic Trainer\nMugshot: {color}\n\nMew\n")
-    for key in [*CHAMPIONS, "CYRUS_ARCADE"]:
-        name = CHAMPIONS[key.removesuffix("_ARCADE")][ctx.lang == "es"]
+    for key, names in CHAMPIONS.items():
+        name = names[ctx.lang == "es"]
         src, n = re.subn(rf"(=== TRAINER_HOL_{key} ===\nName: )[^\n]*", rf"\g<1>{name}", src)
         if n != 1:
             raise SystemExit(f"patch failed: nombre de TRAINER_HOL_{key}")
@@ -110,7 +107,6 @@ def table(ctx: common.Ctx) -> None:
         fields[key] = (f"        .trainerId = TRAINER_HOL_{key},\n        .objGfx = OBJ_EVENT_GFX_HOL_{key},\n        .frontPic = TRAINER_PIC_HOL_{key},\n"
                        f"        .backPic = TRAINER_PIC_NONE,\n        .gender = {gender.upper()},\n        .iconic = {{0, 1, 2}},\n"
                        f"        .faceX = {x},\n        .faceY = {y},\n        .enabled = TRUE,\n")
-    fields["CYRUS"] += "        .arcadeTrainerId = TRAINER_HOL_CYRUS_ARCADE,\n"
     entries = ""
     for key, names in CHAMPIONS.items():
         quotes = ",\n                 ".join(f'"{text(ctx, phrases[key][m])}"' for m in MOMENTS)
@@ -120,31 +116,9 @@ def table(ctx: common.Ctx) -> None:
     path.write_text(head + entries + tail, encoding="utf-8")
 
 
-def arcade(game) -> None:
-    """Un campeón puede llevar otro equipo en Arcade: el juego pregunta siempre por HoL_GetTrainerId()."""
-    header = game / "include/hall_of_legends.h"
-    replace_once(header, "    u16 objGfx;             // overworld sprite\n",
-                 "    u16 arcadeTrainerId;    // their team in HOL_RUN_ARCADE, or TRAINER_NONE for the usual one\n"
-                 "    u16 objGfx;             // overworld sprite\n", "arcade trainer field")
-    replace_once(header, "// Tag battles: your second trainer stands on the right",
-                 "static inline u32 HoL_GetTrainerId(u32 character)\n{\n"
-                 "    if (gHoLRun.runType == HOL_RUN_ARCADE && gHoLCharacters[character].arcadeTrainerId != 0)\n"
-                 "        return gHoLCharacters[character].arcadeTrainerId;\n"
-                 "    return gHoLCharacters[character].trainerId;\n}\n\n"
-                 "// Tag battles: your second trainer stands on the right", "HoL_GetTrainerId")
-    hol = game / "src/hall_of_legends.c"
-    src = hol.read_text(encoding="utf-8")
-    src, a = re.subn(r"gHoLCharacters\[(\w+)\]\.trainerId", r"HoL_GetTrainerId(\1)", src)
-    src, b = re.subn(r"GetTrainerStructFromId\(info->trainerId\)", "GetTrainerStructFromId(HoL_GetTrainerId(character))", src)
-    if (a, b) != (6, 1) or ".trainerId" in src or "->trainerId" in src:
-        raise SystemExit(f"patch failed: HoL_GetTrainerId ({a}, {b})")
-    hol.write_text(src, encoding="utf-8")
-
-
 def apply(ctx: common.Ctx) -> None:
     constants(ctx.game)
     graphics(ctx.game)
     trainers(ctx)
     table(ctx)
-    arcade(ctx.game)
     print(f"  patched {len(CHAMPIONS)} campeones")

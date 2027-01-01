@@ -901,7 +901,7 @@ EVs: 252 Atk / 4 Def / 252 Spe
 
 /* Helio */
 === TRAINER_HOL_CYRUS ===
-Múltiple: Dialga, Honchkrow, Houndoom
+Múltiple: Giratina-Origin, Honchkrow, Houndoom
 
 Crobat (M) @ Black Sludge
 Ability: Inner Focus
@@ -949,25 +949,11 @@ EVs: 252 Atk / 4 SpD / 252 Spe
 - Low Kick
 - Night Slash
 
-Dialga @ Adamant Orb
-Ability: Pressure
-Mild Nature
-EVs: 144 HP / 252 SpA / 112 Spe
-- Draco Meteor
-- Outrage
-- Fire Blast
-- Thunder
-
-/* Helio, solo en el Arcade */
-=== TRAINER_HOL_CYRUS_ARCADE ===
-Múltiple: Palkia, Honchkrow, Houndoom
-Como: TRAINER_HOL_CYRUS, 5
-
-Palkia @ Lustrous Orb
-Ability: Pressure
-Timid Nature
+Giratina-Origin @ Griseous Orb
+Ability: Levitate
+Naive Nature
 EVs: 4 Atk / 252 SpA / 252 Spe
-- Spacial Rend
-- Surf
+- Draco Meteor
+- Shadow Sneak
 - Thunder
-- Fire Blast
+- Outrage

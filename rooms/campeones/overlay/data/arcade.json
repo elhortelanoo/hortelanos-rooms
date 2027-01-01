@@ -256,13 +256,13 @@
     },
     {
      "habla": "CYRUS",
-     "es": "Gracias a este Pokémon, podré crear un espacio nuevo.",
-     "en": "Thanks to this Pokémon, I can create a new space."
+     "es": "Este Pokémon reina en un mundo al otro lado del nuestro.",
+     "en": "This Pokémon rules a world on the far side of ours."
     },
     {
      "habla": "CYRUS",
-     "es": "Un espacio en el que no exista ninguna.",
-     "en": "A space where none of it exists."
+     "es": "Un mundo sin ira, sin miedo y sin esperanza. Será el mío.",
+     "en": "A world with no rage, no fear and no hope. It will be mine."
     },
     {
      "habla": "CYNTHIA",
@@ -2711,8 +2711,8 @@
    },
    "GIOVANNI": {
     "rival": {
-     "es": "Un Pokémon capaz de crear mundos… ¿Cuánto pides por él?",
-     "en": "A Pokémon that can create worlds… How much do you want for it?"
+     "es": "Un Pokémon con un mundo propio… ¿Cuánto pides por él?",
+     "en": "A Pokémon with its own world… How much do you want for it?"
     },
     "tuyo": {
      "es": "No está en venta. En mi mundo no habrá dinero ni ladrones.",
@@ -2781,8 +2781,8 @@
    },
    "CLAIR": {
     "rival": {
-     "es": "¡Ese Palkia no es tuyo! ¡Un dragón así no tiene dueño!",
-     "en": "That Palkia isn't yours! No one owns a dragon like that!"
+     "es": "¡Ese Giratina no es tuyo! ¡Un dragón así no tiene dueño!",
+     "en": "That Giratina isn't yours! No one owns a dragon like that!"
     },
     "tuyo": {
      "es": "No me interesa poseerlo. Solo necesito su poder.",

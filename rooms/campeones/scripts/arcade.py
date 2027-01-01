@@ -138,7 +138,7 @@ def header(ctx: common.Ctx) -> None:
 def patch(ctx: common.Ctx) -> None:
     game = ctx.game
     constants = game / "include/constants/hall_of_legends.h"
-    replace_once(constants, "// not in the menu yet; CYRUS brings Palkia", "// eight rivals and a secret one; CYRUS brings Palkia", "arcade run type")
+    replace_once(constants, "// not in the menu yet", "// eight rivals and a secret one", "arcade run type")
     replace_once(constants, "// Overworld objects every league room uses",
                  "#define HOL_ROOM_TYPE_ARCADE      3\n\n#define HOL_ARCADE_FIGHTS   8   // plus the secret one\n\n"
                  "// Overworld objects every league room uses", "arcade constants")

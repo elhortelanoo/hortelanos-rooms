@@ -141,7 +141,8 @@ def main() -> None:
                 kind = equipos.hidden_power_type(dict(zip(STAT_ORDER, got["IV"])))
                 if kind != mon.hidden_power:
                     errors.append(f"{name} {mon.species}: Poder Oculto {kind} y debe ser {mon.hidden_power}")
-            if ability not in refs["species"].get(str(species), {"abilities": []})["abilities"]:
+            ref = refs["forms"].get(const("SPECIES_", mon.species)) or refs["species"].get(str(species), {"abilities": []})
+            if ability not in ref["abilities"]:
                 errors.append(f"{name} {mon.species}: {mon.ability} no es una habilidad suya en Platino")
     if errors:
         print("\n".join(errors))

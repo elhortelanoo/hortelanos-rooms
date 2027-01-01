@@ -86,7 +86,7 @@ def teams(ctx: common.Ctx) -> None:
         text, n = re.subn(rf"(=== {name} ===\n(?:[^\n]+\n)+)\n.*?(?=\n=== |\Z)", block, text, count=1, flags=re.S)
         chars, k = re.subn(rf"(\.trainerId = {name},.*?\.iconic = )\{{[^}}]*\}}",
                            lambda m, t=team: m.group(1) + "{" + ", ".join(map(str, t.multiple)) + "}", chars, count=1, flags=re.S)
-        if n != 1 or (k != 1 and not name.endswith("_ARCADE")):
+        if n != 1 or k != 1:
             raise SystemExit(f"patch failed: {name}: no encuentro su bloque o su personaje")
     party.write_text(text, encoding="utf-8")
     characters.write_text(chars, encoding="utf-8")

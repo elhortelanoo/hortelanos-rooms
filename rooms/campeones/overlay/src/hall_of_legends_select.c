@@ -847,7 +847,7 @@ static void UpdateTeamIcons(void)
     if (character == CELL_NONE)
         return;
 
-    trainer = GetTrainerStructFromId(HoL_GetTrainerId(character));
+    trainer = GetTrainerStructFromId(gHoLCharacters[character].trainerId);
     if (IsTag())
     {
         // Only the three iconic Pokémon come along in tag battles
@@ -1264,7 +1264,7 @@ static void HandleGridInput(u8 taskId)
         sSelect->picks[slot] = sSelect->remembered[slot] = cell;
         PlaySE(SE_SUCCESS);
         if (IsCharacterCell(cell))
-            PlayCry_Normal(GetTrainerStructFromId(HoL_GetTrainerId(cell))->party[0].species, 0);
+            PlayCry_Normal(GetTrainerStructFromId(gHoLCharacters[cell].trainerId)->party[0].species, 0);
         switch (sSelect->stage)
         {
         case STAGE_PLAYER_1:
@@ -1345,7 +1345,7 @@ static void Task_HoLSelect(u8 taskId)
         if (JOY_NEW(A_BUTTON | START_BUTTON))
         {
             PlaySE(SE_SELECT);
-            gHoLRun.runType = sMenuItems[sSelect->menuCursor].runType; // HoL_GetTrainerId looks at it
+            gHoLRun.runType = sMenuItems[sSelect->menuCursor].runType;
             GoToStage(taskId, IsArcade() ? STAGE_PLAYER_1 : STAGE_FORMAT); // the Arcade has no format
         }
         else if (JOY_NEW(SELECT_BUTTON))
