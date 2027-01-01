@@ -81,7 +81,8 @@ ROM y pack del commit `cf4e153`, compilados desde cero. Sustituyen a los de la p
 | 1. Menús | Hecho |
 | 2. Liga, Combate y Arcade | Hecho |
 | 3. Música de combate en el Arcade | Hecho |
-| 4. ROM y pack 0.1.4 | Hecho, sin publicar |
+| 4. Helio con Giratina Origen | Hecho |
+| 5. ROM y pack 0.1.5 | Hecho, sin publicar |
 | Pruebas | Hechas |
 
 - **Dónde se cambian:** menús, `MUSIC_MENU` y `MUSIC_SELECT`, al principio de `overlay/src/hall_of_legends_select.c`. Combates, `overlay/src/hall_of_legends_musica.c`. Salas y sitios del Arcade, la tabla de `scripts/salas.py`.
@@ -92,13 +93,13 @@ ROM y pack del commit `cf4e153`, compilados desde cero. Sustituyen a los de la p
 - **Arcade:** en la sala y en el diálogo suena la del sitio; en el combate, la del rival en el modo Combate, salvo Azul y Lance (`MUS_RG_VS_GYM_LEADER`) y Plubio (`MUS_VS_GYM_LEADER`). Al acabar vuelve la del sitio. Hasta la 0.1.3, la del sitio seguía durante el combate.
 - Pueblo Caelestis: en `pret/pokeplatinum` comparte canción con Ciudad Vetusta, como se suponía.
 
-ROM y pack del commit `18fb02d`, compilados desde cero. Sustituyen a los de la parte 6. `check-campeones.py` y `verify-pack.sh` pasan.
+ROM y pack del commit `d43878f`, compilados desde cero. Sustituyen a los de la parte 6. `check-campeones.py` y `verify-pack.sh` pasan.
 
 | Archivo | Bytes | SHA-256 |
 |---|---|---|
-| `build/campeones/rom.gba` | 33554432 | `ef13579e6aa31ec732acc6285ea65fae460a07a8b703414b4cdd0758ce972404` |
-| `build/campeones/rom-en.gba` | 33554432 | `e4cee182de29ecfafcda23d3eb7657bf4ff7f4cb89f35dace5c2ca7fb1e0dfee` |
-| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.4) | 21263013 | `72bcf47457b163e5fafdbb34b5fe98e10013a4ade6ca8a95f493b8fb5a806ce1` |
+| `build/campeones/rom.gba` | 33554432 | `b2ca34674cfd1244c9392cbb6ebbf085f9cede3989f377d43534f6dc47e7f526` |
+| `build/campeones/rom-en.gba` | 33554432 | `36585ec0b6542bc10dbed4fb524c728cbb2573ea4d940283db6fcf0d7865f562` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.5) | 21263937 | `7404e992ca4009196956c7a76335cabcc12b150f8c34ea34dbc8eba20c800c5b` |
 
 **Probado** en el emulador, leyendo en cada fotograma qué canción suena y si vuelve a empezar. Juega un programa que cambia los PS:
 
@@ -116,6 +117,13 @@ ROM y pack del commit `18fb02d`, compilados desde cero. Sustituyen a los de la p
 - Los 16 rivales en los dos idiomas, ganando y perdiendo con «¿Continuar?» (64 recorridos): sala, diálogo, combate y después.
 - Tres partidas recuperadas en la sala y tres en mitad del combate: suena la que toca.
 - Una Liga entera, tres Combates y los menús: sin cambios.
+- Los cuatro dailies, recompilados en los dos idiomas, salen idénticos.
+
+**Helio con Giratina Origen (0.1.5).** Sustituye a Dialga y a Palkia en Combate, Liga y Arcade, así que ya no tiene un segundo entrenador. La build es la «Mixed» de Smogon (Ubers, 4.ª generación), con los cuatro ataques y el reparto de EV más usados. Cambian cuatro cajas de texto: dos de la escena secreta de Cintia y los cruces de Helio con Giovanni y con Débora. Probado tocando los PS:
+
+- Helio como jugador y como rival en Combate (tres formatos), Liga y Arcade. Como jugador, un Arcade entero en cada idioma.
+- Giratina conserva la forma Origen y la Griseosfera al atacar, al salir y volver, en el menú de equipo, en la ficha y al recuperar una partida. Ni Desarme ni Truco se la quitan. Sombra Vil pega un 20 % más con ella.
+- Las cuatro cajas, en los dos idiomas: caben en dos líneas.
 - Los cuatro dailies, recompilados en los dos idiomas, salen idénticos.
 
 ## Paso 1: que compile sin daily
@@ -161,7 +169,7 @@ CI de este paso ([ejecución](https://github.com/elhortelanoo/hortelanos-rooms/a
 - `check-campeones.py` se ejecuta en cada compilación. Lee la ROM ya hecha y la compara con ese archivo dato a dato: especie, sexo, objeto, habilidad, naturaleza, EV, IV, ataques, tipo de Poder Oculto y dificultad. Compara también las habilidades y la Roca del Rey con las de Platino. No limita los ataques a los de Platino.
 - **Añadido que no estaba en el encargo:** amistad 255 para todos. Sin ella, Retribución pega con potencia 1.
 
-Resultado: los 16 equipos, más el de Helio para el Arcade, salen idénticos en las dos ROM.
+Resultado: los 16 equipos salen idénticos en las dos ROM.
 
 ![Paso 2, inglés arriba y español abajo](img/campeones/paso2.png)
 
@@ -178,7 +186,7 @@ El archivo `equipos.party` se saca con un script del documento de Javier (versi�
 
 - Orden por región: Red, Azul, Giovanni, Lance · Gold, Silver, Blanca, Débora · Steven, Plubio, Aura, Blasco · Cintia, Maya, Israel, Helio.
 - Blanca, Débora y Helio son nuevos: retrato, sprite, cara, equipo y frases.
-- Helio tiene dos entrenadores: con Dialga en Combate y Liga, y con Palkia en el Arcade. El Arcade no existe todavía. Forzándolo en el emulador, Palkia se carga bien como jugador (los tres formatos) y como rival (individual y múltiple).
+- Helio lleva a Giratina Origen en todos los modos desde la 0.1.5.
 
 ## Paso 4: menús
 
@@ -334,7 +342,7 @@ ROM del commit `8cc8147`, compiladas desde cero en WSL con GCC 14.2.1. `check-ca
 - El último combate con los 16 campeones, con su escena comparada con el fichero.
 - Cura: equipo envenenado, sin PP y con caídos, entero en el combate siguiente y al continuar.
 - Dejarlo desde el mapa y desde la pausa, en los dos idiomas, y empezar otra partida limpia.
-- Helio con Palkia en el Arcade (tuyo y rival) y con Dialga en el Combate y la Liga.
+- Helio en el Arcade (tuyo y rival), en el Combate y en la Liga, con su equipo anterior a la 0.1.5.
 - Un Combate acabado en cada una de las 14 salas y los tres formatos (42), y una Liga individual y otra múltiple enteras.
 
 **Ejecutando las funciones de la propia ROM:** 1.000 sorteos del Arcade por cada campeón (dos rivales por región, ninguno repetido, nunca tú ni el secreto), los 224 cruces y las 16 escenas en los dos idiomas comparados con el fichero, y los sorteos de sala (salen las 14).
