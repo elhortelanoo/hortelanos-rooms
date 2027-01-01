@@ -4,7 +4,7 @@ Rama `mundo-parte-2` (juego) y `mundo-parte-2-web` (web). Nada publicado ni fusi
 
 | Parte | Estado |
 |---|---|
-| A. Puente y medallas | en curso |
+| A. Puente y medallas | lado del juego hecho (pack 0.2.0 en local); web en su rama |
 | B, C, D, E | sin empezar |
 
 ## Contrato de la parte A entre juego y web
@@ -47,3 +47,12 @@ Bytes 0–24 y 28–35 como en la versión 1. Byte 25: derrota. 26: último anun
 - La marca se escribe de forma síncrona en localStorage y también en IndexedDB, y se arrastra en todos los guardados siguientes. Vale la más grave de las dos.
 - `lost`: byte 25 a 1, o combate ya jugado (elegida la primera acción) que no se puede retomar. Da sello plateado, o ninguna medalla.
 - `reopened`: se cerró después de empezar un combate y antes del siguiente punto de guardado. Puede dar sello, nunca récord.
+
+## Lado del juego de la parte A (hecho)
+
+- `MUNDOCAMP-CONF01`, estado versión 2, desbloqueos en RAM y `symbols/` según el contrato de arriba; detalle en `docs/PROTOCOLO-MUNDO.md`.
+- Sin cambios en `engine/`: los ganchos están en `rooms/campeones/scripts/mundo.py`.
+- Con cero dorados, 46 pantallas comparadas píxel a píxel con la 0.1.5 en cada idioma (con la misma semilla): iguales.
+- En este juego no se puede huir ni rendirse contra un entrenador: el gancho de rendición está puesto pero no se puede probar.
+- Últimos a la vez: Explosión, retroceso y Vidasfera dan empate (derrota); veneno y arena los resuelve el más rápido, y si cae antes el rival la victoria es tuya y el byte 25 se queda a 0.
+- Las pruebas en emulador se han hecho con un arnés de libmgba sin ventanas, fuera del repositorio.
