@@ -113,15 +113,12 @@ def battles(ctx: common.Ctx) -> None:
         (ctx.root / "overlay/src/hall_of_legends_musica.c").read_bytes().replace(b"\r\n", b"\n"))
     replace_once(game / "include/hall_of_legends.h", "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n",
                  "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n\n// Battle music (hall_of_legends_musica.c)\n"
-                 "u32 HoL_GetBattleMusic(void);\nbool32 HoL_KeepsMapMusic(void);\n", "battle music functions")
+                 "u32 HoL_GetBattleMusic(void);\n", "battle music functions")
     source = game / "src/pokemon.c"
     if '#include "hall_of_legends.h"' not in source.read_text(encoding="utf-8"):
         replace_once(source, '#include "global.h"\n', '#include "global.h"\n#include "hall_of_legends.h"\n', "pokemon.c include")
     replace_once(source, "u16 GetBattleBGM(void)\n{\n",
                  "u16 GetBattleBGM(void)\n{\n    if (HoL_IsActive())\n        return HoL_GetBattleMusic();\n", "battle music")
-    replace_once(source, "void PlayMapChosenOrBattleBGM(u16 songId)\n{\n    ResetMapMusic();\n",
-                 "void PlayMapChosenOrBattleBGM(u16 songId)\n{\n    ResetMapMusic();\n"
-                 "    if (HoL_KeepsMapMusic())\n        return; // the Arcade: the music of the place just goes on\n", "arcade battle music")
 
 
 def apply(ctx: common.Ctx) -> None:

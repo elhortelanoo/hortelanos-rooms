@@ -1,6 +1,5 @@
 #include "global.h"
 #include "hall_of_legends.h"
-#include "overworld.h"
 #include "constants/songs.h"
 
 // Mundo de Campeones: which song plays in battle. The one of each room is in its map (rooms/campeones/scripts/salas.py).
@@ -28,19 +27,24 @@ static const u16 sRivalMusic[HOL_CHAR_COUNT] =
 
 u32 HoL_GetBattleMusic(void)
 {
+    u32 rival = HoL_GetLeagueRoomOpponent(0); // in a tag battle, the first opponent
+
     switch (gHoLRun.runType)
     {
     case HOL_RUN_ELITE_FOUR: // the room decides, whoever is in it
         return gHoLRun.room == HOL_ROOM_CHAMPION ? MUS_DP_VS_CHAMPION : MUS_DP_VS_ELITE_FOUR;
     case HOL_RUN_ARCADE:
-        return GetCurrLocationDefaultMusic();
-    default: // in a tag battle, the first opponent
-        return sRivalMusic[HoL_GetLeagueRoomOpponent(0)];
+        // As in Versus, but for these three: in the Arcade they fight as Gym Leaders
+        switch (rival)
+        {
+        case HOL_CHAR_BLUE:
+        case HOL_CHAR_LANCE:
+            return MUS_RG_VS_GYM_LEADER;
+        case HOL_CHAR_WALLACE:
+            return MUS_VS_GYM_LEADER;
+        }
+        return sRivalMusic[rival];
+    default:
+        return sRivalMusic[rival];
     }
-}
-
-// The Arcade plays the music of the place, also during the battle: it goes on without starting again.
-bool32 HoL_KeepsMapMusic(void)
-{
-    return HoL_IsActive() && gHoLRun.runType == HOL_RUN_ARCADE;
 }
