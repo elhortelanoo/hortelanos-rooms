@@ -80,7 +80,8 @@ ROM y pack del commit `cf4e153`, compilados desde cero. Sustituyen a los de la p
 |---|---|
 | 1. Menús | Hecho |
 | 2. Liga, Combate y Arcade | Hecho |
-| 3. ROM y pack 0.1.3 | Hecho, sin publicar |
+| 3. Música de combate en el Arcade | Hecho |
+| 4. ROM y pack 0.1.4 | Hecho, sin publicar |
 | Pruebas | Hechas |
 
 - **Dónde se cambian:** menús, `MUSIC_MENU` y `MUSIC_SELECT`, al principio de `overlay/src/hall_of_legends_select.c`. Combates, `overlay/src/hall_of_legends_musica.c`. Salas y sitios del Arcade, la tabla de `scripts/salas.py`.
@@ -88,27 +89,33 @@ ROM y pack del commit `cf4e153`, compilados desde cero. Sustituyen a los de la p
 - Van al final de la lista de canciones, así que las demás conservan su número y sus instrumentos.
 - **Más voces:** estas canciones necesitan hasta 12 voces y 14 pistas; el motor usa 5 y 10. Las 12 voces solo se ponen mientras suena una de ellas, y se cortan las que ya no se oyen. Las pistas están en EWRAM para no quitarle sitio a la pila.
 - **Volumen:** con el de Heart & Soul casi todas saturaban aquí. Están bajadas al nivel de las de combate del motor.
-- **Arcade:** la música del sitio sigue sonando al entrar en combate, sin volver a empezar. Tras perder, empieza otra vez al volver a la sala.
+- **Arcade:** en la sala y en el diálogo suena la del sitio; en el combate, la del rival en el modo Combate, salvo Azul y Lance (`MUS_RG_VS_GYM_LEADER`) y Plubio (`MUS_VS_GYM_LEADER`). Al acabar vuelve la del sitio. Hasta la 0.1.3, la del sitio seguía durante el combate.
 - Pueblo Caelestis: en `pret/pokeplatinum` comparte canción con Ciudad Vetusta, como se suponía.
 
-ROM y pack del commit `caede77`, compilados desde cero. Sustituyen a los de la parte 6. `check-campeones.py` y `verify-pack.sh` pasan.
+ROM y pack del commit `18fb02d`, compilados desde cero. Sustituyen a los de la parte 6. `check-campeones.py` y `verify-pack.sh` pasan.
 
 | Archivo | Bytes | SHA-256 |
 |---|---|---|
-| `build/campeones/rom.gba` | 33554432 | `f481c07508885d1711d3cc88d726a5d856ed1c46bcc09aae17cdb9e8a8fa01af` |
-| `build/campeones/rom-en.gba` | 33554432 | `034f006213f448cc8d70b258da0d50639da254609c212253604b9e26e0a853de` |
-| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.3) | 21263094 | `935d2314e3955cb8be03053654cf46e8192ad1438cc72a9d9b95289c55041f5e` |
+| `build/campeones/rom.gba` | 33554432 | `ef13579e6aa31ec732acc6285ea65fae460a07a8b703414b4cdd0758ce972404` |
+| `build/campeones/rom-en.gba` | 33554432 | `e4cee182de29ecfafcda23d3eb7657bf4ff7f4cb89f35dace5c2ca7fb1e0dfee` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` (0.1.4) | 21263013 | `72bcf47457b163e5fafdbb34b5fe98e10013a4ade6ca8a95f493b8fb5a806ce1` |
 
 **Probado** en el emulador, leyendo en cada fotograma qué canción suena y si vuelve a empezar. Juega un programa que cambia los PS:
 
 - Menús a la ida y a la vuelta, con los créditos, en los dos idiomas.
 - Los 16 rivales en Combate, en los dos idiomas, ganando y perdiendo, más ocho combates dobles y múltiples.
-- Los 16 sitios del Arcade en los dos idiomas, del VS al combate.
 - Tres Ligas ganadas y dos perdidas, entre los tres formatos. Un Arcade entero ganado, y dos con derrotas y «¿Continuar?».
 - Estado del emulador guardado en mitad de un combate y cargado en otro proceso: sigue la misma canción.
 - Las 17 canciones: ninguna pista se queda muda, sin silencios ni saturación. Ocho de las antiguas suenan al mismo volumen que en la 0.1.2.
 - Gritos y efectos: los mismos en tres combates con la canción nueva y con la antigua, salvo dos efectos menos en uno.
 - **Velocidad:** con las canciones nuevas se pierden unos 5 fotogramas más de cada 1500, una décima de segundo cada 25.
+- Los cuatro dailies, recompilados en los dos idiomas, salen idénticos.
+
+**Probado con la 0.1.4**, lo que cambia en el Arcade. Lo anterior se jugó con la 0.1.3:
+
+- Los 16 rivales en los dos idiomas, ganando y perdiendo con «¿Continuar?» (64 recorridos): sala, diálogo, combate y después.
+- Tres partidas recuperadas en la sala y tres en mitad del combate: suena la que toca.
+- Una Liga entera, tres Combates y los menús: sin cambios.
 - Los cuatro dailies, recompilados en los dos idiomas, salen idénticos.
 
 ## Paso 1: que compile sin daily
