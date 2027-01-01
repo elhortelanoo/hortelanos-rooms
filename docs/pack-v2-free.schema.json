@@ -5,7 +5,7 @@
   "description": "Un juego libre no es un daily: no declara modos, protocolo, semilla, claves de estadísticas, historial ni sello. Los dailies siguen con docs/pack-v2.schema.json, que es el del lanzador y no cambia. Mismo subconjunto de JSON Schema (scripts/json-schema-lite.mjs del lanzador).",
   "type": "object",
   "additionalProperties": false,
-  "required": ["manifestVersion", "kind", "id", "name", "contentVersion", "rom", "engine", "locales"],
+  "required": ["manifestVersion", "kind", "id", "name", "contentVersion", "rom", "symbols", "engine", "locales"],
   "properties": {
     "manifestVersion": { "const": 2 },
     "kind": { "const": "free" },
@@ -13,6 +13,7 @@
     "name": { "type": "string", "minLength": 1 },
     "contentVersion": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
     "rom": { "$ref": "#/$defs/rom" },
+    "symbols": { "$ref": "#/$defs/packPath" },
     "engine": {
       "type": "object",
       "additionalProperties": false,
@@ -25,7 +26,7 @@
       }
     },
     "locales": {
-      "description": "rom.path es siempre la ROM española.",
+      "description": "rom.path es siempre la ROM española. symbols: las direcciones de cada ROM (docs/PROTOCOLO-MUNDO.md).",
       "type": "object",
       "additionalProperties": false,
       "required": ["en"],
@@ -33,8 +34,8 @@
         "en": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["rom"],
-          "properties": { "rom": { "$ref": "#/$defs/packPath" } }
+          "required": ["rom", "symbols"],
+          "properties": { "rom": { "$ref": "#/$defs/packPath" }, "symbols": { "$ref": "#/$defs/packPath" } }
         }
       }
     }

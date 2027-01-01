@@ -8,6 +8,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { mundoPackErrors } from './mundo-pack-checks.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const [launcherArg, zip, version, id] = process.argv.slice(2);
@@ -40,6 +41,7 @@ try {
     }
   });
   if (roms[0].equals(roms[1])) errors.push('La ROM española y la inglesa son la misma.');
+  errors.push(...mundoPackErrors(manifest, (p) => readFileSync(join(root, p)), roms));
 } finally {
   rmSync(work, { recursive: true, force: true });
 }

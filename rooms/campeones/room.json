@@ -3,6 +3,7 @@
   "kind": "free",
   "pack": {
     "id": "mundodecampeones",
-    "name": "Mundo de Campeones"
+    "name": "Mundo de Campeones",
+    "symbols": "mundo-v1"
   }
 }

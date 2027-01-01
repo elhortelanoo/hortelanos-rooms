@@ -40,6 +40,7 @@ jobs:
         with:
           node-version: 22
       - run: python3 tests/test_seed.py
+      - run: node tests/test_mundo_pack.mjs
       - name: Manifiesto v2 de cada room frente al lanzador (rama web)
         run: LAUNCHER_DIR="$(scripts/get-launcher.sh)" node tests/test_pack_manifest.mjs
 
