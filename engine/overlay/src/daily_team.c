@@ -60,6 +60,11 @@ static u16 TeamRandom(u32 *rng)
     return *rng >> 16;
 }
 
+u16 DailyTeam_Random(u32 *rng)
+{
+    return TeamRandom(rng);
+}
+
 static u32 TeamRandom32(u32 *rng)
 {
     u32 lo = TeamRandom(rng);
@@ -81,7 +86,7 @@ static bool32 IsEligibleSpecies(u16 species)
     return TRUE;
 }
 
-static u16 GetBaseStatTotal(u16 species)
+u16 DailyTeam_GetBaseStatTotal(u16 species)
 {
     const struct SpeciesInfo *info = &gSpeciesInfo[species];
 
@@ -153,7 +158,7 @@ static void PickTeamSpecies(u16 *species, u32 *rng)
         {
             if (i >= first)
                 species[i] = PickSpecies(rng, species, i);
-            total += GetBaseStatTotal(species[i]);
+            total += DailyTeam_GetBaseStatTotal(species[i]);
         }
         if (total >= minTotal)
             break;
@@ -816,10 +821,36 @@ static bool32 TryBuildLoseTeam(struct Pokemon *party, u32 seed)
 }
 #endif
 
+void DailyTeam_CreateMon(struct Pokemon *mon, u16 species, u32 *rng)
+{
+    u8 attempt;
+
+    for (attempt = 0; attempt < MAX_MON_ATTEMPTS; attempt++)
+    {
+        CreateDailyTeamMon(mon, species, rng);
+        if (IsValidTeamMon(mon))
+            return;
+    }
+
+    // No debería pasar nunca, pero jamás se entrega un Pokémon roto: se usa el conjunto de movimientos
+    // por defecto del juego para su nivel.
+    CreateTeamMon(mon, species, rng);
+    GiveMonInitialMoveset(mon);
+    FinishTeamMon(mon, rng);
+}
+
+// Por defecto, el equipo se queda como sale del generador.
+__attribute__((weak)) void DailyRoom_AdjustTeam(struct Pokemon *party, u32 teamSeed)
+{
+    (void)party;
+    (void)teamSeed;
+}
+
 void DailyMax_GenerateTeam(struct Pokemon *party, u32 *rngState)
 {
     u16 species[PARTY_SIZE];
-    u8 i, attempt;
+    u32 teamSeed = *rngState;
+    u8 i;
 
     for (i = 0; i < PARTY_SIZE; i++)
         ZeroMonData(&party[i]);
@@ -835,23 +866,8 @@ void DailyMax_GenerateTeam(struct Pokemon *party, u32 *rngState)
 
     PickTeamSpecies(species, rngState);
     for (i = 0; i < PARTY_SIZE; i++)
-    {
-        for (attempt = 0; attempt < MAX_MON_ATTEMPTS; attempt++)
-        {
-            CreateDailyTeamMon(&party[i], species[i], rngState);
-            if (IsValidTeamMon(&party[i]))
-                break;
-        }
-
-        // No debería pasar nunca, pero jamás se entrega un Pokémon roto: se usa el conjunto de movimientos
-        // por defecto del juego para su nivel.
-        if (attempt == MAX_MON_ATTEMPTS)
-        {
-            CreateTeamMon(&party[i], species[i], rngState);
-            GiveMonInitialMoveset(&party[i]);
-            FinishTeamMon(&party[i], rngState);
-        }
-    }
+        DailyTeam_CreateMon(&party[i], species[i], rngState);
+    DailyRoom_AdjustTeam(party, teamSeed);
 #if DAILYMAX_DEBUG
     DumpTeam(party);
 #endif

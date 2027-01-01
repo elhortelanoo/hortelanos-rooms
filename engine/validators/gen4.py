@@ -53,6 +53,8 @@ CHOICE_SCARF FOCUS_SASH EXPERT_BELT WIDE_LENS RAZOR_CLAW CUSTAP_BERRY""".split()
 TYPE_ITEMS = """SILK_SCARF BLACK_BELT SHARP_BEAK POISON_BARB SOFT_SAND HARD_STONE SILVER_POWDER SPELL_TAG METAL_COAT
 CHARCOAL MYSTIC_WATER MIRACLE_SEED MAGNET TWISTED_SPOON NEVER_MELT_ICE DRAGON_FANG BLACK_GLASSES""".split()
 CONDITIONAL_ITEMS = ["MUSCLE_BAND", "WISE_GLASSES"]
+# Las 16 tablas de 4.ª gen: solo las lleva el Arceus de los días de evento (sArceusPlates de dailymaximo_team.c).
+PLATES = [f"{n}_PLATE" for n in "FLAME SPLASH ZAP MEADOW ICICLE FIST TOXIC EARTH SKY MIND INSECT STONE SPOOKY DRACO DREAD IRON".split()]
 RIVALS = ("TRAINER_HOL_CYNTHIA", "TRAINER_HOL_CYNTHIA_2", "TRAINER_HOL_CYNTHIA_3")
 # Evento especial: entrenador propio, con el orden fijo de su equipo y las formas Origen (excepción acotada de 8.ª gen).
 SPECIAL = "TRAINER_DAILYMAX_SPECIAL"
@@ -542,7 +544,10 @@ def check_generator() -> None:
     boost = [i for i in listed("sTypeBoostItems", "ITEM_") if i != "ITEM_NONE"]
     if sorted(boost) != sorted(f"ITEM_{n}" for n in TYPE_ITEMS):
         fail("GENERADOR: sTypeBoostItems no son los 17 potenciadores de tipo")
-    named = set(re.findall(r"\bITEM_[A-Z0-9_]+\b", src_nc)) - allowed
+    plates = listed("sArceusPlates", "ITEM_")
+    if sorted(plates) != sorted(f"ITEM_{n}" for n in PLATES) or len(re.findall(r"\bITEM_\w+_PLATE\b", src_nc)) != len(PLATES):
+        fail("GENERADOR: las 16 tablas de 4.ª gen van en sArceusPlates, una vez cada una y en ningún otro sitio")
+    named = set(re.findall(r"\bITEM_[A-Z0-9_]+\b", src_nc)) - allowed - set(plates)
     expected = {f"ITEM_{n}" for n in FIXED_ITEMS + TYPE_ITEMS + CONDITIONAL_ITEMS}
     for i in sorted(named - expected):
         fail(f"GENERADOR: {i} no puede salir en el sorteo")

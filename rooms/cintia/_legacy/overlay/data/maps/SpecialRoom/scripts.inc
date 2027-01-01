@@ -1,6 +1,6 @@
 @ Daily Cintia: sala del evento especial (copia oscura de la sala de Agatha, mismo diseño y mismos gráficos).
 @ No tiene entradas ni salidas ni encuentros ni eventos propios: solo se llega con el teletransporte de
-@ DailyMax_Special_EventScript_Start (data/scripts/dailymax_agatha.inc), un día de cada DAILYMAX_SPECIAL_ODDS.
+@ DailyMax_Special_EventScript_Start (data/scripts/dailymax_agatha.inc), un día de cada mes.
 @ Todo va por script: el jugador no anda libremente en ningún momento.
 @
 @ Escena (continúa aquí lo que empezó en la sala de Agatha):

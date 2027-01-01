@@ -1,5 +1,5 @@
 """Ejercita la elección del día que hace la ROM con un siglo de semillas diarias (FNV-1a): primero si es día de evento
-especial (1 de cada DAILYMAX_SPECIAL_ODDS) y, si no lo es, cuál de los 3 equipos de CINTIA.
+especial (un día de cada mes) y, si no lo es, cuál de los 3 equipos de CINTIA.
 
   python3 tests/rival_distribution.py
 
@@ -15,12 +15,12 @@ import subprocess
 import tempfile
 
 TEAMS = 3
-SPECIAL_ODDS = 80   # DAILYMAX_SPECIAL_ODDS de overlay/include/dailymax_seed.h (se comprueba más abajo)
+EVENT_YEARS = range(2027, 2051)   # DAILYMAX_EVENT_FIRST_YEAR / LAST_YEAR de overlay/include/dailymax_seed.h
+# Días de 2027 que ya salían con la regla anterior y se conservan (el 5 de mayo se quitó: mayo tenía dos).
+KEPT_2027 = [date(2027, m, d) for m, d in ((1, 1), (3, 19), (4, 25), (5, 12), (8, 17), (10, 14))]
 # Semillas fáciles de escribir para probar cada equipo: ?seed=N (partida de práctica). Siguen dando el mismo equipo
 # que antes de existir el evento (ninguna es día de evento).
 SAMPLE_SEEDS = {1: 9, 2: 1, 3: 4}
-# Semillas fáciles de escribir que SÍ son día de evento especial (se buscan entre los números pequeños).
-SPECIAL_SAMPLE_COUNT = 3
 
 
 def daily_seed(day):
@@ -53,9 +53,10 @@ def main():
             '        // Entre medias se pide otra decisión: no debe influir en el equipo.\n'
             '        uint32_t other = DailyMax_SeedChoice(seed, 2, 3);\n'
             '        uint32_t team = DailyMax_SeedRivalTeam(seed);\n'
-            '        printf("%u %u %u %u %u\\n", (unsigned)team, (unsigned)other,\n'
+            '        printf("%u %u %u %u %u %u\\n", (unsigned)team, (unsigned)other,\n'
             '               (unsigned)DailyMax_SeedRivalTeam(seed), (unsigned)(DailyMax_MixSeed(seed) % 3),\n'
-            '               (unsigned)DailyMax_SeedSpecialDay(seed));\n'
+            '               (unsigned)DailyMax_SeedSpecialDay(seed),\n'
+            '               (unsigned)DailyMax_SeedArceusDay(seed));\n'
             '    }\n'
             '    return 0;\n'
             '}\n',
@@ -74,24 +75,27 @@ def main():
         ).stdout.splitlines()]
 
     assert len(output) == len(inputs)
-    assert all(team == again == mixed and 0 <= team < TEAMS for team, _, again, mixed, _ in output), \
+    assert all(team == again == mixed and 0 <= team < TEAMS for team, _, again, mixed, _, _ in output), \
         "El equipo no es estable o no es el mezclador % 3"
     special = [bool(row[4]) for row in output[:days]]
     assert [bool(row[4]) for row in output[days:2 * days]] == special[::-1], "El evento depende del orden de llamadas"
     assert all(row[4] in (0, 1) for row in output)
 
-    # Evento especial: 1 de cada SPECIAL_ODDS fechas, repartido sin patrón raro.
-    assert f"DAILYMAX_SPECIAL_ODDS  {SPECIAL_ODDS}u" in (include / "dailymax_seed.h").read_text(encoding="utf-8"), \
-        "SPECIAL_ODDS de esta prueba no coincide con dailymax_seed.h"
-    events = sum(special)
-    expected = days / SPECIAL_ODDS
-    sigma = (days / SPECIAL_ODDS * (1 - 1 / SPECIAL_ODDS)) ** 0.5
-    assert abs(events - expected) <= 4 * sigma, (events, expected)
-    print(f"{days} fechas: evento especial {events} días ({events / days:.2%}; esperado {1 / SPECIAL_ODDS:.2%}, 1 de cada {days / events:.1f})")
-    gaps = [b - a for a, b in zip([i for i, s in enumerate(special) if s], [i for i, s in enumerate(special) if s][1:])]
-    print(f"  días entre eventos: mínimo {min(gaps)}, máximo {max(gaps)}, media {sum(gaps) / len(gaps):.1f}")
-    month_events = Counter((first_day + timedelta(days=i)).month for i in range(days) if special[i])
-    print("  por mes (ene-dic): " + " ".join(str(month_events[m]) for m in range(1, 13)))
+    # Evento especial: exactamente un día de cada mes de EVENT_YEARS y ninguno fuera.
+    event_days = [first_day + timedelta(days=i) for i in range(days) if special[i]]
+    events = len(event_days)
+    months = Counter((d.year, d.month) for d in event_days)
+    assert months == {(y, m): 1 for y in EVENT_YEARS for m in range(1, 13)}, "no hay exactamente un evento al mes"
+    assert set(KEPT_2027) <= set(event_days), "ha cambiado un día de evento de 2027 que ya estaba fijado"
+    assert all(5 <= d.day <= 24 for d in event_days if d not in KEPT_2027)
+    spread = Counter(d.day for d in event_days)
+    assert len(spread) >= 20 and max(spread.values()) <= 30, spread   # sin día fijo del mes
+    # Arceus: todos los días de evento menos el primero, que ya se había jugado sin él.
+    arceus = [first_day + timedelta(days=i) for i, row in enumerate(output[:days]) if row[5]]
+    assert arceus == [d for d in event_days if d != date(2027, 1, 1)]
+    gaps = [(b - a).days for a, b in zip(event_days, event_days[1:])]
+    assert min(gaps) >= 9, gaps
+    print(f"{events} días de evento, uno al mes de {EVENT_YEARS[0]} a {EVENT_YEARS[-1]}; entre dos seguidos, de {min(gaps)} a {max(gaps)} días")
 
     # El reparto de los 3 equipos en días normales no cambia (sigue siendo el mezclador % 3 de la semilla, sin mirar el
     # evento): se comprueba con el mismo criterio de siempre sobre los días que NO son de evento y, además, que los
@@ -138,7 +142,7 @@ def main():
     print("  semillas de práctica: " + ", ".join(f"?seed={s} -> equipo {t}" for t, s in SAMPLE_SEEDS.items()))
     start = 2 * days + len(extremes)
     small = [n for n, row in zip(small_seeds, output[start:start + len(small_seeds)]) if row[4]]
-    print(f"  semillas pequeñas que cargan el evento: {small[:SPECIAL_SAMPLE_COUNT]}")
+    assert not small, f"semillas pequeñas que cargan el evento: {small}"
 
 
 if __name__ == "__main__":

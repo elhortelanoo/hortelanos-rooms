@@ -9,7 +9,7 @@
 @  4. Combate individual (aquí se gasta el intento)     -> special DailyMax_OnBattleStart
 @  5. Resultado guardado, mensaje final y fundido
 @
-@ Un día de cada DAILYMAX_SPECIAL_ODDS (evento especial, include/dailymax_seed.h) el paso 3 se desvía a
+@ Un día de cada mes (evento especial, include/dailymax_seed.h) el paso 3 se desvía a
 @ DailyMax_Special_EventScript_Start: el saludo de CINTIA, un destello y un teletransporte a data/maps/SpecialRoom,
 @ donde sigue la escena (el script de entrada de ese mapa). El día normal no pasa por ahí.
 

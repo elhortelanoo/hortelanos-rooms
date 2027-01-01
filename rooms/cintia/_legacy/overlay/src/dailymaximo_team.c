@@ -1,7 +1,11 @@
 #include "global.h"
+#include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/species.h"
+#include "daily_seed.h"
 #include "daily_team.h"
+#include "dailymaximo.h"
+#include "pokemon.h"
 #include "dailymax_platinum.h"
 
 // Datos de aprendizaje del generador de Daily Cintia: los de POKÉMON PLATINO (pret/pokeplatinum,
@@ -42,4 +46,50 @@ u8 DailyRoom_GetLearnableMoves(u16 species, u16 *moves)
             DailyTeam_AddCandidateMove(moves, &count, sPlatinumMachines[i], MAX_CANDIDATE_MOVES);
     }
     return count;
+}
+
+// Días de evento: el Pokémon con más suma de estadísticas base pasa a ser Arceus, en su mismo hueco; los otros cinco no
+// cambian. Lleva movimientos al azar de los que aprende en Platino, con las reglas del modo, y siempre una tabla al azar.
+#define ARCEUS_RNG_SALT  0x41524345u
+
+static const u16 sArceusPlates[] =
+{
+    ITEM_FLAME_PLATE,
+    ITEM_SPLASH_PLATE,
+    ITEM_ZAP_PLATE,
+    ITEM_MEADOW_PLATE,
+    ITEM_ICICLE_PLATE,
+    ITEM_FIST_PLATE,
+    ITEM_TOXIC_PLATE,
+    ITEM_EARTH_PLATE,
+    ITEM_SKY_PLATE,
+    ITEM_MIND_PLATE,
+    ITEM_INSECT_PLATE,
+    ITEM_STONE_PLATE,
+    ITEM_SPOOKY_PLATE,
+    ITEM_DRACO_PLATE,
+    ITEM_DREAD_PLATE,
+    ITEM_IRON_PLATE,
+};
+
+void DailyRoom_AdjustTeam(struct Pokemon *party, u32 teamSeed)
+{
+    u32 rng = DailyMax_MixSeed(teamSeed ^ ARCEUS_RNG_SALT);
+    u32 i, total, best = 0, bestTotal = 0;
+    u16 plate;
+
+    if (!DailyMax_IsArceusDay())
+        return;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        total = DailyTeam_GetBaseStatTotal(GetMonData(&party[i], MON_DATA_SPECIES));
+        if (total > bestTotal)   // si empatan, el primero
+        {
+            best = i;
+            bestTotal = total;
+        }
+    }
+    DailyTeam_CreateMon(&party[best], SPECIES_ARCEUS, &rng);
+    plate = sArceusPlates[DailyTeam_Random(&rng) % ARRAY_COUNT(sArceusPlates)];
+    SetMonData(&party[best], MON_DATA_HELD_ITEM, &plate);
 }

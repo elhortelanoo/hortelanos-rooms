@@ -27,7 +27,7 @@ Juego aparte de los dailies: eliges campeón y peleas contra otros. Parte de Hal
 
 | Paso | Estado |
 |---|---|
-| 1. Partida entera de nueve combates | Hecho |
+| 1. Partida entera | Hecho |
 | 2. Mapa entre combates | Hecho |
 | 3. VS, ¿CONTINUAR? y sellos | Hecho |
 | 4. Diálogos | Hecho: 224 cruces y 16 escenas, comprobados al compilar |
@@ -82,7 +82,7 @@ ROM y pack del commit `cf4e153`, compilados desde cero. Sustituyen a los de la p
 | 2. Liga, Combate y Arcade | Hecho |
 | 3. Música de combate en el Arcade | Hecho |
 | 4. Helio con Giratina Origen | Hecho |
-| 5. ROM y pack 0.1.5 | Hecho, sin publicar |
+| 5. ROM y pack 0.1.5 | Publicado en la web |
 | Pruebas | Hechas |
 
 - **Dónde se cambian:** menús, `MUSIC_MENU` y `MUSIC_SELECT`, al principio de `overlay/src/hall_of_legends_select.c`. Combates, `overlay/src/hall_of_legends_musica.c`. Salas y sitios del Arcade, la tabla de `scripts/salas.py`.
@@ -93,7 +93,9 @@ ROM y pack del commit `cf4e153`, compilados desde cero. Sustituyen a los de la p
 - **Arcade:** en la sala y en el diálogo suena la del sitio; en el combate, la del rival en el modo Combate, salvo Azul y Lance (`MUS_RG_VS_GYM_LEADER`) y Plubio (`MUS_VS_GYM_LEADER`). Al acabar vuelve la del sitio. Hasta la 0.1.3, la del sitio seguía durante el combate.
 - Pueblo Caelestis: en `pret/pokeplatinum` comparte canción con Ciudad Vetusta, como se suponía.
 
-ROM y pack del commit `d43878f`, compilados desde cero. Sustituyen a los de la parte 6. `check-campeones.py` y `verify-pack.sh` pasan.
+**Lo publicado (0.1.5) se compiló desde `d71c210`**, que respecto a `d43878f` solo cambia este documento. Desde `main`, la ROM inglesa sale idéntica y la española cambia (`e344d2dff11e2abe22692dd26ea3620acb9719c42fdb079807d034a028b10ebc`) solo por los nombres y descripciones en castellano de 15 objetos. Comprobado: sin esos textos sale la publicada.
+
+ROM y pack compilados desde cero. Sustituyen a los de la parte 6. `check-campeones.py` y `verify-pack.sh` pasan.
 
 | Archivo | Bytes | SHA-256 |
 |---|---|---|
@@ -119,7 +121,7 @@ ROM y pack del commit `d43878f`, compilados desde cero. Sustituyen a los de la p
 - Una Liga entera, tres Combates y los menús: sin cambios.
 - Los cuatro dailies, recompilados en los dos idiomas, salen idénticos.
 
-**Helio con Giratina Origen (0.1.5).** Sustituye a Dialga y a Palkia en Combate, Liga y Arcade, así que ya no tiene un segundo entrenador. La build es la «Mixed» de Smogon (Ubers, 4.ª generación), con los cuatro ataques y el reparto de EV más usados. Cambian cuatro cajas de texto: dos de la escena secreta de Cintia y los cruces de Helio con Giovanni y con Débora. Probado tocando los PS:
+**Helio con Giratina Origen (0.1.5).** Sustituye a Dialga y a Palkia en Combate, Liga y Arcade, así que ya no tiene un segundo entrenador. La build es la «Mixed» de Smogon (Ubers, 4.ª generación), con los cuatro ataques y el reparto de EV más usados. Cambian cuatro cajas de texto: dos de una escena de Cintia y los cruces de Helio con Giovanni y con Débora. Probado tocando los PS:
 
 - Helio como jugador y como rival en Combate (tres formatos), Liga y Arcade. Como jugador, un Arcade entero en cada idioma.
 - Giratina conserva la forma Origen y la Griseosfera al atacar, al salir y volver, en el menú de equipo, en la ficha y al recuperar una partida. Ni Desarme ni Truco se la quitan. Sombra Vil pega un 20 % más con ella.
@@ -330,7 +332,7 @@ ROM del commit `8cc8147`, compiladas desde cero en WSL con GCC 14.2.1. `check-ca
 
 ## Parte 3: cómo está hecho y qué se ha probado
 
-- Todo el estado de una partida de Arcade está en `gHoLArcade` (`overlay/src/hall_of_legends_arcade.c`): campeón, los nueve rivales, por cuál vas, ganados, si has continuado y el orden del equipo. La parte 4 tiene que leer de ahí.
+- Todo el estado de una partida de Arcade está en `gHoLArcade` (`overlay/src/hall_of_legends_arcade.c`): campeón, los rivales, por cuál vas, ganados, si has continuado y el orden del equipo. La parte 4 tiene que leer de ahí.
 - Textos del Arcade: `overlay/data/arcade.json`, copiado sin tocar. `scripts/arcade.py` corta la compilación si falta una frase o una caja pasa de dos líneas.
 - Mapa, VS y sellos: `scripts/arcade_gfx.py` a partir de `overlay/graphics/campeones/arcade/`.
 - Escenarios: `scripts/escenarios.py` (a mano) deja un tileset propio por escenario. La rama que hace un primario propio, para los escenarios con muchas paletas, está escrita pero ninguno de estos tres la usa: **sin probar**.
@@ -338,16 +340,16 @@ ROM del commit `8cc8147`, compiladas desde cero en WSL con GCC 14.2.1. `check-ca
 
 **Jugado tocando los PS:**
 
-- Partidas enteras de nueve combates en los dos idiomas: sin perder (sello de oro), perdiendo una vez y continuando (plata), dos derrotas, cuenta atrás agotada, dejarlo en ¿CONTINUAR? y derrota en el noveno.
+- Partidas enteras en los dos idiomas: sin perder (sello de oro), perdiendo una vez y continuando (plata), dos derrotas, cuenta atrás agotada, dejarlo en ¿CONTINUAR? y derrota en el último combate.
 - El último combate con los 16 campeones, con su escena comparada con el fichero.
 - Cura: equipo envenenado, sin PP y con caídos, entero en el combate siguiente y al continuar.
 - Dejarlo desde el mapa y desde la pausa, en los dos idiomas, y empezar otra partida limpia.
 - Helio en el Arcade (tuyo y rival), en el Combate y en la Liga, con su equipo anterior a la 0.1.5.
 - Un Combate acabado en cada una de las 14 salas y los tres formatos (42), y una Liga individual y otra múltiple enteras.
 
-**Ejecutando las funciones de la propia ROM:** 1.000 sorteos del Arcade por cada campeón (dos rivales por región, ninguno repetido, nunca tú ni el secreto), los 224 cruces y las 16 escenas en los dos idiomas comparados con el fichero, y los sorteos de sala (salen las 14).
+**Ejecutando las funciones de la propia ROM:** 1.000 sorteos del Arcade por cada campeón (dos rivales por región, ninguno repetido y nunca tú), los 224 cruces y las 16 escenas en los dos idiomas comparados con el fichero, y los sorteos de sala (salen las 14).
 
-**Leído en el código:** antes de ganar el octavo ninguna pantalla nombra un noveno combate; todas dicen «8».
+**Leído en el código:** todas las pantallas dicen «8» combates.
 
 ROM del commit `58cd0f2`, compiladas desde cero. `check-campeones.py` pasa en las dos y el pack de prueba es válido.
 
@@ -396,7 +398,7 @@ ROM del commit `58cd0f2`, compiladas desde cero. `check-campeones.py` pasa en la
 
 **Jugado en el emulador:**
 
-- Las 16 salas, llegando por el Arcade como primer rival (español) y como noveno (inglés): mapa correcto, se habla con el rival y empieza el combate.
+- Las 16 salas, llegando por el Arcade como primer rival (español) y como último (inglés): mapa correcto, se habla con el rival y empieza el combate.
 - Las 11 salas nuevas en el Combate en los tres formatos (en el múltiple, hablando con cada uno de los dos rivales). Un combate acabado en cada sala y formato, tocando los PS.
 - En las 16 salas del Arcade se ha andado casilla a casilla: se llega a todas las de la zona y a ninguna de fuera.
 
@@ -428,7 +430,7 @@ Jugado en el emulador: en las salas de Azul, Giovanni, Plubio y Aura, los tres f
 ## Parte 4: el aviso al launcher
 
 - Bloque de 36 bytes en EWRAM con la firma `MUNDOCAMP-STATE1`. Detalle en [PROTOCOLO-MUNDO.md](PROTOCOLO-MUNDO.md). Código: `overlay/src/hall_of_legends_mundo.c` y `scripts/mundo.py`.
-- Jugado en el emulador tocando los PS y leyendo el bloque después de cada pulsación: Arcade ganado sin perder y continuando, perdido dos veces, derrota en el noveno, cuenta agotada, dejarlo en ¿CONTINUAR?, desde el mapa y desde la pausa; Combate ganado, perdido y dejado; Liga ganada, perdida y dejada; dos partidas seguidas; reinicio por botones.
+- Jugado en el emulador tocando los PS y leyendo el bloque después de cada pulsación: Arcade ganado sin perder y continuando, perdido dos veces, derrota en el último combate, cuenta agotada, dejarlo en ¿CONTINUAR?, desde el mapa y desde la pausa; Combate ganado, perdido y dejado; Liga ganada, perdida y dejada; dos partidas seguidas; reinicio por botones.
 - Estado del emulador guardado en el mapa del Arcade y en la sala de la Liga, proceso cerrado, cargado en uno nuevo y partida acabada: el bloque sigue bien.
 
 Decisiones:
@@ -449,7 +451,7 @@ Commit `85a91bd` (con los arreglos de la revisión), compiladas desde cero en WS
 
 - El pack pasa `verify-pack.sh`. No está publicado ni en el repo (`dist/` está ignorado).
 - **Los cuatro dailies, recompilados desde cero en los dos idiomas con ese commit, salen idénticos.** El banco dorado por muestra lo pasa la CI.
-- Con estas ROM se han vuelto a jugar las 16 salas del Arcade en los dos idiomas (en español como primer rival, en inglés como noveno), hasta el inicio del combate. Las capturas de los 16 escenarios se han hecho con ellas, con el reloj del emulador puesto de día.
+- Con estas ROM se han vuelto a jugar las 16 salas del Arcade en los dos idiomas (en español como primer rival, en inglés como último), hasta el inicio del combate. Las capturas de los 16 escenarios se han hecho con ellas, con el reloj del emulador puesto de día.
 - El Arcade entero y la Liga se jugaron con las ROM anteriores a los arreglos (`f70e831`).
 
 Sin comprobar: consola real, la dificultad jugando de verdad y el launcher.
