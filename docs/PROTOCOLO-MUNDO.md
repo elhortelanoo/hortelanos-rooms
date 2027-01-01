@@ -52,7 +52,7 @@ Los campos de una partida acabada **se quedan en el bloque** hasta que empieza l
 
 Solo se escribe una vez, cuando ya es definitivo.
 
-- **1 ganada:** al ganar el combate (Combate), al ganar al Campeón (Liga) o al ganar el noveno (Arcade).
+- **1 ganada:** al ganar el combate (Combate), al ganar al Campeón (Liga) o al ganar el último combate (Arcade).
 - **2 perdida:** al perder en Combate o Liga. En el Arcade, al perder por segunda vez, o si tras la primera derrota no continúas (B o se acaba la cuenta).
 - **3 dejada:** «AL MENÚ» desde la pausa, o salir desde el mapa del Arcade. Se escribe al llegar al menú.
 
