@@ -56,3 +56,21 @@ Bytes 0–24 y 28–35 como en la versión 1. Byte 25: derrota. 26: último anun
 - En este juego no se puede huir ni rendirse contra un entrenador: el gancho de rendición está puesto pero no se puede probar.
 - Últimos a la vez: Explosión, retroceso y Vidasfera dan empate (derrota); veneno y arena los resuelve el más rápido, y si cae antes el rival la victoria es tuya y el byte 25 se queda a 0.
 - Las pruebas en emulador se han hecho con un arnés de libmgba sin ventanas, fuera del repositorio.
+
+### Con `main` traído (0.1.5 publicada, `d05715e`)
+
+Fusión `e063ef4`. Pack 0.2.0 solo en local.
+
+| Archivo | SHA-256 |
+|---|---|
+| `build/campeones/rom.gba` | `89414fc5d63bdd59ecdd31b2aaa90fcc26df6b7f126b0fb16e83ae1d59e5dfa1` |
+| `build/campeones/rom-en.gba` | `4ad608ed30e19429532341186f94f94dfd98c92e87efeab48b5f9914aed6e28c` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` | `5a5626083d9fea87c67a16a2f362559c85ec6b262098fad90da1afe0f5a8d108` |
+
+- Libre: ROM 12.984.208 bytes (es) y 13.015.760 (en); EWRAM 33.248; IWRAM 4.920.
+- Referencia compilada desde `origin/main`: la inglesa es la publicada (`36585ec0…`); la castellana (`e344d2df…`) no es la publicada (`b2ca3467…`), como ya explica `MUNDO-DE-CAMPEONES.md` (nombres de objetos).
+- Contra esa referencia, con cero dorados y la misma semilla: 46 pantallas iguales en cada idioma.
+- Los cuatro daily, en los dos idiomas, dan la misma ROM desde `origin/main` que desde esta rama.
+- Una derrota de Liga en inglés: byte 25 a 0 hasta la sexta caída y a 1 en ese fotograma.
+- Una pasada de prueba en inglés perdió el séptimo combate con los rivales a 1 PS: sin causa confirmada (18 combates repetidos, todos ganados).
+
