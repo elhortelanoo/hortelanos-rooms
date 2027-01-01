@@ -225,14 +225,19 @@ void HoL_ArcadeWon(void)
     gHoLArcade.beaten |= 1 << gHoLArcade.fight;
     gHoLArcade.fight++;
     sArcadeStage = gHoLArcade.fight > HOL_ARCADE_FIGHTS ? SCREEN_SEAL : SCREEN_MAP;
+    if (sArcadeStage == SCREEN_SEAL)
+        HoL_MundoArcadeDone(TRUE);
 }
 
 // VAR_RESULT: TRUE if this run still has its continue.
 void HoL_ArcadeLost(void)
 {
     SavePartyOrder();
+    HoL_MundoApplyResumedLoss();
     gSpecialVar_Result = !gHoLArcade.continued;
     sArcadeStage = SCREEN_CONTINUE;
+    if (gHoLArcade.continued)
+        HoL_MundoArcadeDone(FALSE);
 }
 
 void HoL_ArcadeLeaveRoom(void)
@@ -958,7 +963,13 @@ static void UpdateMap(u8 taskId)
 
 static void UpdateContinue(u8 taskId)
 {
-    if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 30)
+    // Only with a state loaded on this very screen: there's nothing to offer
+    if (HoL_MundoResumedLoss())
+    {
+        HoL_MundoResult(MUNDO_RESULT_LOST);
+        Leave(taskId, NEXT_MENU);
+    }
+    else if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 30)
     {
         PlaySE(SE_SUCCESS);
         gHoLArcade.continued = TRUE;
@@ -989,6 +1000,7 @@ static void Task_Arcade(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
+    HoL_MundoApplyResumedLoss();
     // With the quit box up the view waits where it was
     if (!sArcade->askQuit)
         sArcade->timer++;

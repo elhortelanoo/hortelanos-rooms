@@ -1,4 +1,5 @@
-"""El aviso al launcher: un bloque fijo en RAM que se escribe desde unos pocos sitios. Ver docs/PROTOCOLO-MUNDO.md."""
+"""El puente con el launcher: un bloque en RAM que se escribe desde unos pocos sitios y otro en ROM que él rellena.
+Ver docs/PROTOCOLO-MUNDO.md."""
 from __future__ import annotations
 
 from hooks import common
@@ -13,7 +14,7 @@ def apply(ctx: common.Ctx) -> None:
                  """#define HOL_ENVIRONMENT_FROM_MAP 0xFF
 
 // What the launcher reads (hall_of_legends_mundo.c, docs/PROTOCOLO-MUNDO.md). These numbers never change.
-#define MUNDO_VERSION           1
+#define MUNDO_VERSION           2
 #define MUNDO_NO_CHAMPION       255
 enum { MUNDO_AT_MENUS, MUNDO_AT_ARCADE_MAP, MUNDO_AT_STAGE, MUNDO_AT_BATTLE, MUNDO_AT_END };
 enum { MUNDO_MODE_VERSUS, MUNDO_MODE_LEAGUE, MUNDO_MODE_ARCADE };
@@ -27,7 +28,31 @@ void HoL_MundoContinued(void);
 void HoL_MundoSavePoint(void);
 void HoL_MundoRoomReady(void);
 void HoL_MundoAfterBattle(void);
+void HoL_MundoLost(void);
+void HoL_MundoPlayerFainted(void);
+bool32 HoL_MundoResumedLoss(void);
+void HoL_MundoApplyResumedLoss(void);
+void HoL_MundoArcadeDone(bool32 sealed);
+bool32 HoL_MundoUnlocked(u32 champion);
+bool32 HoL_MundoAnnounced(u32 champion);
+void HoL_MundoAnnounce(u32 champion);
 """, "launcher block functions")
+
+    # La derrota, en el mismo fotograma en que cae el último: al debilitarse, al rendirse y en cualquier combate perdido.
+    # NoAliveMonsForPlayer está en battle_script_commands.c.
+    replace_once(game / "include/hall_of_legends.h", "void HoL_MundoMenu(void);\n",
+                 "bool32 NoAliveMonsForPlayer(void);\nvoid HoL_MundoMenu(void);\n", "block: alive mons")
+    util = game / "src/battle_util.c"
+    replace_once(util, "        AdjustFriendshipOnBattleFaint(battler);\n        gSideTimers[B_SIDE_PLAYER].retaliateTimer = 2;\n",
+                 "        AdjustFriendshipOnBattleFaint(battler);\n        gSideTimers[B_SIDE_PLAYER].retaliateTimer = 2;\n"
+                 "        HoL_MundoPlayerFainted();\n", "block: last one down")
+    main_c = game / "src/battle_main.c"
+    replace_once(main_c, "static void HandleEndTurn_BattleLost(void)\n{\n    gCurrentActionFuncId = 0;\n",
+                 "static void HandleEndTurn_BattleLost(void)\n{\n    gCurrentActionFuncId = 0;\n    HoL_MundoLost();\n",
+                 "block: battle lost")
+    replace_once(main_c, "        gBattleOutcome = B_OUTCOME_FORFEITED;\n    }\n    else\n    {\n        switch",
+                 "        gBattleOutcome = B_OUTCOME_FORFEITED;\n        HoL_MundoLost();\n    }\n    else\n    {\n        switch",
+                 "block: forfeit")
 
     source = game / "src/hall_of_legends.c"
     replace_once(source, "    u32 row = GetCurrentRoomRow();\n    const struct HoLRoomLayout *layout = &sRoomLayouts[row];\n"
