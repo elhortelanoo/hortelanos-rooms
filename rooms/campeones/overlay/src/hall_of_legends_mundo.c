@@ -107,6 +107,16 @@ bool32 HoL_MundoUnlocked(u32 champion)
     return (sGolden & needed) == needed;
 }
 
+// How many champions there are for the player: they open in order, so it's numbers 0 to this one, less one.
+u32 HoL_UnlockedChampions(void)
+{
+    u32 count = FIRST_LOCKED;
+
+    while (count < HOL_CHAR_COUNT && HoL_MundoUnlocked(count))
+        count++;
+    return count;
+}
+
 bool32 HoL_MundoAnnounced(u32 champion)
 {
     return (sAnnounced >> champion) & 1;

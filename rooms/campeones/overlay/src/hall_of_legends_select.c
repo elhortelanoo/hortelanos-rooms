@@ -66,8 +66,10 @@ enum
     SLOT_COUNT,
 };
 
-#define CELL_RANDOM     HOL_CHAR_COUNT
-#define CELL_COUNT      (HOL_CHAR_COUNT + 1)
+// A cell value is a champion number, or CELL_RANDOM
+#define PAGE_CHAMPIONS  16      // the ones on the first page of the grid, with RANDOM after them
+#define CELL_RANDOM     0xFC
+#define CELL_COUNT      (PAGE_CHAMPIONS + 1)    // cells of the first page
 #define CELL_LEAGUE     0xFE    // never in the grid: the League's side in the confirm stage
 #define CELL_ARCADE     0xFD    // the same, for the Arcade's rivals
 #define CELL_NONE       0xFF
@@ -196,6 +198,9 @@ static void Task_ChangeScreen(u8 taskId);
 static void Task_HoLSelect_FadeOut(u8 taskId);
 static void Refresh(void);
 static void PrintCentered(u32 windowId, const u8 *str, u32 y, const u8 *color);
+// Not static: the tests call them in the ROM
+u32 HoL_PickRandomCharacter(const u8 *exclude, u32 numExclude);
+void HoL_DrawLeague(u32 player1, u32 player2, u8 (*eliteFour)[2]);
 
 // BG0 text, BG1 faces, BG2 picture, BG3 boxes and panels (blended with the picture)
 static const struct BgTemplate sBgTemplates[] =
@@ -391,25 +396,37 @@ static u32 GetScreen(u32 stage)
     }
 }
 
+// Where a cell is in the grid, counting by rows, and back
+static u32 GetCellPosition(u32 cell)
+{
+    return cell == CELL_RANDOM ? PAGE_CHAMPIONS : cell;
+}
+
+static u32 GetCellAt(u32 position)
+{
+    return position == PAGE_CHAMPIONS ? CELL_RANDOM : position;
+}
+
 static u32 GetCellX(u32 cell)
 {
-    u32 rowCount = cell < GRID_COLS ? GRID_COLS : CELL_COUNT - GRID_COLS;
+    u32 position = GetCellPosition(cell);
+    u32 rowCount = position < GRID_COLS ? GRID_COLS : CELL_COUNT - GRID_COLS;
     // The second row is centered to the tile
-    return (DISPLAY_TILE_WIDTH - rowCount * CELL_WIDTH) / 2 + (cell % GRID_COLS) * CELL_WIDTH;
+    return (DISPLAY_TILE_WIDTH - rowCount * CELL_WIDTH) / 2 + (position % GRID_COLS) * CELL_WIDTH;
 }
 
 static u32 GetCellY(u32 cell)
 {
-    return GRID_TOP + (cell / GRID_COLS) * CELL_HEIGHT;
+    return GRID_TOP + (GetCellPosition(cell) / GRID_COLS) * CELL_HEIGHT;
 }
 
-// A random enabled character that isn't in the exclude list.
-static u32 PickRandomCharacter(const u8 *exclude, u32 numExclude)
+// A random enabled and unlocked character that isn't in the exclude list.
+u32 HoL_PickRandomCharacter(const u8 *exclude, u32 numExclude)
 {
     u8 candidates[HOL_CHAR_COUNT];
-    u32 count = 0, i, j;
+    u32 count = 0, i, j, total = HoL_UnlockedChampions();
 
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
     {
         if (!gHoLCharacters[i].enabled)
             continue;
@@ -570,14 +587,14 @@ static void LoadFace(u32 character, bool32 black)
 
 static void DrawGrid(void)
 {
-    u32 cell;
+    u32 position;
 
-    for (cell = 0; cell < CELL_COUNT; cell++)
+    for (position = 0; position < CELL_COUNT; position++)
     {
-        u32 x = GetCellX(cell), y = GetCellY(cell);
+        u32 cell = GetCellAt(position), x = GetCellX(cell), y = GetCellY(cell);
 
         // Four trainers per region, in order
-        DrawFrame(cell == CELL_RANDOM ? FRAME_RANDOM : FRAME_KANTO + cell / 4, x, y, CELL_WIDTH, CELL_HEIGHT);
+        DrawFrame(cell == CELL_RANDOM ? FRAME_RANDOM : FRAME_KANTO + gHoLRegions[cell], x, y, CELL_WIDTH, CELL_HEIGHT);
         if (IsCharacterCell(cell))
         {
             LoadFace(cell, FALSE);
@@ -768,7 +785,7 @@ static void SetPortrait(u32 slot, u32 display)
         u32 character = sSelect->rouletteChar;
 
         if (slot == SLOT_OPPONENT_2) // never the same one twice
-            character = (character + HOL_CHAR_COUNT / 2) % HOL_CHAR_COUNT;
+            character = (character + HoL_UnlockedChampions() / 2) % HoL_UnlockedChampions();
         pic = gHoLCharacters[character].frontPic;
         silhouette = TRUE;
     }
@@ -803,11 +820,11 @@ static void UpdatePortraits(void)
 
 static void AdvanceRoulette(void)
 {
-    u32 i;
+    u32 i, total = HoL_UnlockedChampions();
 
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
     {
-        sSelect->rouletteChar = (sSelect->rouletteChar + 1) % HOL_CHAR_COUNT;
+        sSelect->rouletteChar = (sSelect->rouletteChar + 1) % total;
         if (gHoLCharacters[sSelect->rouletteChar].enabled)
             return;
     }
@@ -1013,7 +1030,7 @@ static void UpdateBlackedFaces(void)
 {
     u32 i;
 
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < PAGE_CHAMPIONS; i++)
     {
         bool32 black = !IsCellSelectable(i);
 
@@ -1115,10 +1132,32 @@ static void Task_ChangeScreen(u8 taskId)
     gTasks[taskId].func = Task_HoLSelect;
 }
 
+// The League's rooms, one champion each, or two if you bring a partner; never you and never one twice.
+void HoL_DrawLeague(u32 player1, u32 player2, u8 (*eliteFour)[2])
+{
+    u8 exclude[SLOT_COUNT + HOL_E4_ROOM_COUNT * 2];
+    u32 numExclude = 0, i, j;
+
+    exclude[numExclude++] = player1;
+    if (player2 != HOL_CHAR_NONE)
+        exclude[numExclude++] = player2;
+    for (i = 0; i < HOL_E4_ROOM_COUNT; i++)
+    {
+        for (j = 0; j < 2; j++)
+        {
+            eliteFour[i][j] = HOL_CHAR_NONE;
+            if (j == 1 && player2 == HOL_CHAR_NONE)
+                break;
+            eliteFour[i][j] = HoL_PickRandomCharacter(exclude, numExclude);
+            exclude[numExclude++] = eliteFour[i][j];
+        }
+    }
+}
+
 static void ResolvePicks(void)
 {
     u8 taken[SLOT_COUNT];
-    u32 numTaken = 0, slot, i;
+    u32 numTaken = 0, slot;
 
     // Random never lands on a trainer that's already in the matchup
     for (slot = 0; slot < SLOT_COUNT; slot++)
@@ -1134,7 +1173,7 @@ static void ResolvePicks(void)
             sSelect->resolved[slot] = CELL_NONE;
         else if (pick == CELL_RANDOM)
         {
-            sSelect->resolved[slot] = PickRandomCharacter(taken, numTaken);
+            sSelect->resolved[slot] = HoL_PickRandomCharacter(taken, numTaken);
             taken[numTaken++] = sSelect->resolved[slot];
         }
         else
@@ -1142,25 +1181,7 @@ static void ResolvePicks(void)
     }
 
     if (IsLeague())
-    {
-        u8 exclude[SLOT_COUNT + HOL_E4_ROOM_COUNT * 2];
-        u32 numExclude = 0, j;
-
-        exclude[numExclude++] = sSelect->resolved[SLOT_PLAYER_1];
-        if (IsTag())
-            exclude[numExclude++] = sSelect->resolved[SLOT_PLAYER_2];
-        for (i = 0; i < HOL_E4_ROOM_COUNT; i++)
-        {
-            for (j = 0; j < 2; j++)
-            {
-                sSelect->eliteFour[i][j] = HOL_CHAR_NONE;
-                if (j == 1 && !IsTag())
-                    break;
-                sSelect->eliteFour[i][j] = PickRandomCharacter(exclude, numExclude);
-                exclude[numExclude++] = sSelect->eliteFour[i][j];
-            }
-        }
-    }
+        HoL_DrawLeague(sSelect->resolved[SLOT_PLAYER_1], IsTag() ? sSelect->resolved[SLOT_PLAYER_2] : HOL_CHAR_NONE, sSelect->eliteFour);
 }
 
 static void StartRun(u8 taskId)
@@ -1207,7 +1228,8 @@ static void StartRun(u8 taskId)
 
 static void MoveCursor(s32 dx, s32 dy)
 {
-    s32 row = sSelect->cursor / GRID_COLS, col = sSelect->cursor % GRID_COLS;
+    s32 position = GetCellPosition(sSelect->cursor);
+    s32 row = position / GRID_COLS, col = position % GRID_COLS;
     s32 rowCount = row == 0 ? GRID_COLS : CELL_COUNT - GRID_COLS;
 
     if (dy != 0)
@@ -1219,7 +1241,7 @@ static void MoveCursor(s32 dx, s32 dy)
         rowCount = row == 0 ? GRID_COLS : CELL_COUNT - GRID_COLS;
         for (i = 0; i < rowCount; i++)
         {
-            s32 dist = abs((s32)GetCellX(row * GRID_COLS + i) - x);
+            s32 dist = abs((s32)GetCellX(GetCellAt(row * GRID_COLS + i)) - x);
             if (dist < bestDist)
             {
                 bestDist = dist;
@@ -1232,7 +1254,7 @@ static void MoveCursor(s32 dx, s32 dy)
     {
         col = (col + dx + rowCount) % rowCount;
     }
-    sSelect->cursor = row * GRID_COLS + col;
+    sSelect->cursor = GetCellAt(row * GRID_COLS + col);
     PlaySE(SE_SELECT);
     Refresh();
 }

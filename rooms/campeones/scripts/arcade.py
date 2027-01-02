@@ -13,10 +13,9 @@ import arcade_gfx
 import salas
 from hooks import common
 from hooks.common import replace_once
-from personajes import CHAMPIONS
+from personajes import CHAMPIONS, REGIONS, region
 
 BOX_WIDTH, BOX_LINES = 208, 2   # el cuadro de texto del mapa
-REGIONS = ("KANTO", "JOHTO", "HOENN", "SINNOH")   # el orden de CHAMPIONS, de cuatro en cuatro
 LANGS = ("es", "en")
 
 
@@ -74,10 +73,10 @@ def load(data: dict, font: Font, lang: str) -> dict:
             raise SystemExit(f"arcade: en «{section}» faltan {', '.join(missing)}")
 
     out = {"secret": {}, "scene": {}, "cross": {}, "general": {}, "sites": {}}
-    for i, key in enumerate(CHAMPIONS):
+    for key in CHAMPIONS:
         site = data["sitios"][key]
-        if site["region"] != REGIONS[i // 4]:
-            raise SystemExit(f"arcade: {key} está en {site['region']} y por orden es de {REGIONS[i // 4]}")
+        if site["region"] != REGIONS[region(key)]:
+            raise SystemExit(f"arcade: {key} está en {site['region']} y es de {REGIONS[region(key)]}")
         out["sites"][key] = (site[lang], site["mapa"])
         secret = data["secretos"][key]
         rival = champion(secret["rival"], f"secretos.{key}")

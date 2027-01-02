@@ -34,6 +34,7 @@ bool32 HoL_MundoResumedLoss(void);
 void HoL_MundoApplyResumedLoss(void);
 void HoL_MundoArcadeDone(bool32 sealed);
 bool32 HoL_MundoUnlocked(u32 champion);
+u32 HoL_UnlockedChampions(void);
 bool32 HoL_MundoAnnounced(u32 champion);
 void HoL_MundoAnnounce(u32 champion);
 """, "launcher block functions")

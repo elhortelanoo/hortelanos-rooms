@@ -19,6 +19,14 @@ CHAMPIONS = {
     "CYNTHIA": ("CYNTHIA", "CINTIA"), "DAWN": ("DAWN", "MAYA"), "BARRY": ("BARRY", "ISRAEL"), "CYRUS": ("CYRUS", "HELIO"),
 }
 MOMENTS = ("intro", "defeat", "victory", "post")   # el orden de HOL_TEXT
+REGIONS = ("KANTO", "JOHTO", "HOENN", "SINNOH")
+# Los 16 primeros van de cuatro en cuatro por región; los que vengan detrás la dicen en REGION_EXTRA.
+REGION_EXTRA = {}
+
+
+def region(key: str) -> int:
+    i = list(CHAMPIONS).index(key)
+    return REGIONS.index(REGION_EXTRA[key]) if key in REGION_EXTRA else i // 4
 # clave: (sexo, color de la presentación, centro de la cara y línea de los ojos en el retrato)
 NEW = {"WHITNEY": ("Female", "Pink", 31, 17), "CLAIR": ("Female", "Blue", 36, 12), "CYRUS": ("Male", "Purple", 34, 10)}
 FIRST_ID = 637   # el primero libre detrás de TRAINER_HOL_BARRY
@@ -113,7 +121,12 @@ def table(ctx: common.Ctx) -> None:
         entries += (f"    [HOL_CHAR_{key}] =\n    {{\n        .name = COMPOUND_STRING(\"{names[ctx.lang == 'es']}\"),\n"
                     f"        HOL_TEXT({quotes}),\n{fields[key]}    }},\n")
     head, tail = src[:src.index("    [HOL_CHAR_RED] =\n")], "};\n\n#undef HOL_TEXT\n"
+    tail += ("\n// Each champion's region: Kanto, Johto, Hoenn, Sinnoh\nconst u8 gHoLRegions[HOL_CHAR_COUNT] = {"
+             + ", ".join(str(region(key)) for key in CHAMPIONS) + "};\n")
     path.write_text(head + entries + tail, encoding="utf-8")
+    header = ctx.game / "include/hall_of_legends.h"
+    line = "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];\n"
+    replace_once(header, line, line + "extern const u8 gHoLRegions[HOL_CHAR_COUNT];\n", "regions")
 
 
 def apply(ctx: common.Ctx) -> None:

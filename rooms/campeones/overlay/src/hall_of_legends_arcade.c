@@ -121,8 +121,8 @@ static void Task_ArcadeLeave(u8 taskId);
 // Two rivals from each region, never you nor your secret rival, in random order; the secret one goes last.
 void HoL_ArcadeStart(u32 champion)
 {
-    u32 region, i, j, count, secret = sArcadeSecrets[champion];
-    u8 candidates[HOL_CHAR_COUNT / 4];
+    u32 region, i, j, count, total = HoL_UnlockedChampions(), secret = sArcadeSecrets[champion];
+    u8 candidates[HOL_CHAR_COUNT];
     u8 swap;
 
     memset(&gHoLArcade, 0, sizeof(gHoLArcade));
@@ -130,9 +130,9 @@ void HoL_ArcadeStart(u32 champion)
     for (region = 0; region < HOL_ARCADE_FIGHTS / 2; region++)
     {
         count = 0;
-        for (i = region * 4; i < region * 4 + 4; i++)
+        for (i = 0; i < total; i++)
         {
-            if (i != champion && i != secret)
+            if (gHoLRegions[i] == region && i != champion && i != secret)
                 candidates[count++] = i;
         }
         for (i = 0; i < 2; i++)
@@ -374,17 +374,17 @@ static void DrawPanel(void)
 
     Fill(COLOR_BACKGROUND, 0, PANEL_TOP, 240, 160 - PANEL_TOP);
     Fill(COLOR_TEXT_GOLD, 0, PANEL_TOP, 240, 1);
-    Frame(COLOR_REGION + you / 4, COLOR_TEXT_GOLD, 1, PANEL_TOP + 2, 46, 53);
+    Frame(COLOR_REGION + gHoLRegions[you], COLOR_TEXT_GOLD, 1, PANEL_TOP + 2, 46, 53);
     Fill(COLOR_BACKGROUND, 2, 148, 44, 10);
     PrintAt(GetStringWidth(FONT_SMALL, ChampionName(you), 0) <= 44 ? FONT_SMALL : FONT_SMALL_NARROW, ChampionName(you), 24, 146, sGold);
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < HoL_UnlockedChampions(); i++)
     {
         u32 x = CELL_LEFT + (i % 8) * CELL_SIZE, y = CELL_TOP + (i / 8) * CELL_ROW;
 
         if (IsBeaten(i))
             Frame(COLOR_TEXT_SHADOW, COLOR_TEXT_GREY, x, y, CELL_SIZE, CELL_SIZE);
         else
-            Frame(COLOR_REGION + i / 4, COLOR_REGION_EDGE + i / 4, x, y, CELL_SIZE, CELL_SIZE);
+            Frame(COLOR_REGION + gHoLRegions[i], COLOR_REGION_EDGE + gHoLRegions[i], x, y, CELL_SIZE, CELL_SIZE);
     }
 }
 
@@ -423,7 +423,7 @@ static void DrawMap(void)
 
         StringCopy(gStringVar4, sArcadeSiteNames[sArcade->to]);
         StringAppend(gStringVar4, COMPOUND_STRING(" · "));
-        StringAppend(gStringVar4, sArcadeRegionNames[sArcade->to / 4]);
+        StringAppend(gStringVar4, sArcadeRegionNames[gHoLRegions[sArcade->to]]);
         width = GetStringWidth(FONT_NORMAL, gStringVar4, 0) + 16;
         Frame(COLOR_BACKGROUND, COLOR_TEXT_GOLD, (240 - width) / 2, MAP_TOP + 3, width, 17);
         PrintCentered(gStringVar4, MAP_TOP + 3, sWhite);
@@ -443,7 +443,7 @@ static void DrawVersus(void)
     Fill(COLOR_BACKGROUND, 0, 0, 240, 15);
     Fill(COLOR_TEXT_GOLD, 0, 15, 240, 1);
     ConvertIntToDecimalStringN(gStringVar1, gHoLArcade.fight + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
-    StringCopy(gStringVar2, sArcadeRegionNames[rival / 4]);
+    StringCopy(gStringVar2, sArcadeRegionNames[gHoLRegions[rival]]);
     StringExpandPlaceholders(gStringVar4, gHoLArcade.fight < HOL_ARCADE_FIGHTS ? sArcadeText_Versus : sArcadeText_VersusFinal);
     PrintCentered(gStringVar4, 0, sWhite);
     Fill(COLOR_TEXT_GOLD, 0, 128, 240, 1);
@@ -557,20 +557,21 @@ static void HighlightRival(void)
 
 static void CreatePanelSprites(void)
 {
-    u32 you = gHoLArcade.champion, i;
+    u32 you = gHoLArcade.champion, i, total = HoL_UnlockedChampions();
 
-    LoadArt(TAG_CELLS, sArtCeldas, HOL_CHAR_COUNT * 16 * TILE_SIZE_4BPP);
+    // Only the champions there are: nothing of a locked one is even loaded
+    LoadArt(TAG_CELLS, sArtCeldas, total * 16 * TILE_SIZE_4BPP);
     LoadArt(TAG_CROSS, sArtAspa, 16 * TILE_SIZE_4BPP);
     LoadArt(TAG_FRAMES, sArtMarcos, 32 * TILE_SIZE_4BPP);
     LoadArt(TAG_PORTRAIT, &sArtRetratos[you * 64 * TILE_SIZE_4BPP / 2], 64 * TILE_SIZE_4BPP);
     LoadArtPalette(TAG_UI, sArtUiPal);
     LoadArtPalette(TAG_GREY, sArtGrisPal);
     LoadArtPalette(TAG_PIC_LEFT, &sArtRetratosPal[you * 16]);
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
         LoadArtPalette(TAG_FACES + sArtFacePalette[i], &sArtFacePals[sArtFacePalette[i] * 16]);
 
     AddSprite(&sOam64x64, TAG_PORTRAIT, TAG_PIC_LEFT, 32, PANEL_TOP + 3 + 32, 0, 0, 2);
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
     {
         s32 x = CELL_LEFT + (i % 8) * CELL_SIZE + 16, y = CELL_TOP + (i / 8) * CELL_ROW + 16;
         bool32 beaten = IsBeaten(i);

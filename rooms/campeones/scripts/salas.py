@@ -507,15 +507,16 @@ static u32 GetCurrentRoomRow(void)
 static EWRAM_DATA u8 sLastVersusRoom = 0; // row + 1; 0 before the first run
 u32 HoL_PickVersusRoom(void)
 {
-    u32 row;
+    // The rooms of the champions still locked are the last ones of the table: they aren't drawn
+    u32 row, rows = ARRAY_COUNT(sRoomLayouts) - (HOL_CHAR_COUNT - HoL_UnlockedChampions());
 
     if (sLastVersusRoom == 0)
     {
-        row = Random() % ARRAY_COUNT(sRoomLayouts);
+        row = Random() % rows;
     }
     else
     {
-        row = Random() % (ARRAY_COUNT(sRoomLayouts) - 1);
+        row = Random() % (rows - 1);
         if (row >= sLastVersusRoom - 1)
             row++;
     }
