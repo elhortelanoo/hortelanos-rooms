@@ -24,6 +24,8 @@ SCENES = {
     "may": ("Arcade_LilycoveBeach", (18, 9)), "wally": ("Arcade_VictoryRoad", (10, 7)),
     "cynthia": ("Arcade_Celestic", (14.5, 9.8)), "dawn": ("Arcade_LakeVerity", (7, 7)),
     "barry": ("Arcade_Twinleaf", (10, 5)), "cyrus": ("Arcade_SpearPillar", (12, 24)),
+    "leaf": ("Arcade_Pallet", (12, 5)), "kris": ("Arcade_NewBark", (14, 4)),
+    "brendan": ("Arcade_Littleroot", (10, 5)), "lucas": ("Arcade_Sandgem", (14, 4)),
 }
 
 
