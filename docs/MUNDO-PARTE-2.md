@@ -4,8 +4,9 @@ Rama `mundo-parte-2` (juego) y `mundo-parte-2-web` (web). Nada publicado ni fusi
 
 | Parte | Estado |
 |---|---|
-| A. Puente y medallas | lado del juego hecho (pack 0.2.0 en local); web en su rama |
-| B, C, D, E | sin empezar |
+| A. Puente y medallas | lado del juego hecho; web en su rama |
+| B. Campeones 16 a 19 | lado del juego hecho y probado (pack 0.2.0 en local) |
+| C, D, E | sin empezar |
 
 ## Contrato de la parte A entre juego y web
 
@@ -74,3 +75,51 @@ Fusión `e063ef4`. Pack 0.2.0 solo en local.
 - Una derrota de Liga en inglés: byte 25 a 0 hasta la sexta caída y a 1 en ese fotograma.
 - Una pasada de prueba en inglés perdió el séptimo combate con los rivales a 1 PS: sin causa confirmada (18 combates repetidos, todos ganados).
 
+## Lado del juego de la parte B (hecho)
+
+Campeones 16 a 19 en los tres modos, con sus escenarios, músicas, dibujos, segunda página de selección, mapa del Arcade, pantalla de quien se une, créditos y licencias. Sin cambios en `engine/` ni en los dailies. Con 16 desbloqueados no cambia ninguna pantalla.
+
+### Lo que tiene que saber la web
+
+- El byte 26 se escribe ya: al cerrar cada pantalla de quien se une, de uno en uno (detalle en `docs/PROTOCOLO-MUNDO.md`). La web no lo ha visto llegar nunca: hay que probarlo con este pack.
+- Los anunciados que la web ponga en la configuración no vuelven a salir.
+
+### Decisiones
+
+- El Rocío Bondad sigue las reglas de 4.ª generación, solo en esta sala.
+- «?» solo en la página 1; sortea entre todos los desbloqueados.
+- Mapa del Arcade con 17 o más: diez por fila a 19 px, la segunda centrada.
+- La página nueva de créditos solo sale con más de 16 desbloqueados.
+
+### Cómo se ha probado
+
+Arnés de libmgba sin ventanas, fuera del repositorio. Los desbloqueos se ponen por la configuración de la ROM, como la web.
+
+- **Sorteos:** con 0, 15, 16, 17, 18, 19 y 20 dorados y en los dos idiomas, 1.000 llamadas a cada función de sorteo de la ROM (Arcade, sala, «?» y Liga): ningún bloqueado ni su sala, y todos los desbloqueados salen.
+- **Píxeles:** 57 pantallas iguales a las de la 0.1.5 con 0 y con 15 dorados, en los dos idiomas, con la misma semilla.
+- **Cadena:** jugada entera en una sesión en cada idioma (del sello que abre el 16 al 19 ganado), y una partida guardada antes y retomada en otro proceso. Los combates se ganan dejando a los rivales con 1 PS.
+- **Plateado, salir en «¿CONTINUAR?» y retomada marcada** con 17: no desbloquean.
+- **Frases:** 82 cajas de escenas, 360 cruces y 20 generales de cada ROM, iguales a sus datos.
+- **Modos y formatos:** los cuatro nuevos como jugador y rival en Combate y Liga (tres formatos) y en el Arcade, hasta el primer turno. Como rivales del Arcade, forzando el primer rival en memoria.
+- **Escenarios:** pisadas todas las casillas alcanzables de los cuatro y comparadas con `map.bin` (la sala, forzada).
+- **Música:** picos sin saturar; el mismo turno tarda como mucho 3 fotogramas más de 670 que con las músicas de antes.
+
+### Sin probar o pendiente
+
+- El pack dentro del launcher o en un navegador, y en consola real.
+- El efecto del Rocío Bondad dentro de un combate (solo está leída la opción compilada).
+- Los cruces no se han visto en pantalla uno a uno; están comparados en la ROM.
+- Ya pasaba en la 0.1.5: en la ROM castellana, en un múltiple, el aviso de que salen los dos rivales sigue en inglés («sent out»).
+
+### Pack de la parte B
+
+0.2.0, solo en local, desde `87eff6c` con compilación limpia.
+
+| Archivo | SHA-256 |
+|---|---|
+| `build/campeones/rom.gba` | `6bf828bf8ea8f7af1e57373fa877b294569b069e8d587a0590d60001909b4379` |
+| `build/campeones/rom-en.gba` | `92bb32744da7626928eebea0e7f6b32ee9b97d9dfc67d2fd353b83510eb7b8c5` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` | `b87b3b274ed3466aac46b05ba2c03ee4d29e4aaf6e96609769ab98c89a995169` |
+
+- Libre: ROM 12.629.224 bytes (es) y 12.660.248 (en); EWRAM 33.248; IWRAM 4.920.
+- `verify-pack.sh`, `verify-free-pack.mjs`, `test_mundo_pack.mjs`, `test_pack_manifest.mjs` y `check-campeones.py` (20 equipos) pasan.
