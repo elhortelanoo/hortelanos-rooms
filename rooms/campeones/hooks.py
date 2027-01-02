@@ -74,10 +74,9 @@ def teams(ctx: common.Ctx) -> None:
     ids = set(re.findall(r"^=== (TRAINER_HOL_\w+) ===$", text, re.M))
     for name in sorted(ids - set(loaded)):
         raise SystemExit(f"patch failed: {name} no tiene equipo en equipos.party")
+    for name in sorted(set(loaded) - ids):
+        raise SystemExit(f"patch failed: {name} tiene equipo en equipos.party y su entrenador no existe")
     for name, team in loaded.items():
-        if name not in ids:
-            print(f"  {name}: su entrenador todavía no existe; equipo sin poner")
-            continue
         # La cabecera (nombre, clase, retrato...) se queda; cambian la dificultad y los seis Pokémon.
         def block(m: re.Match, team=team) -> str:
             header = re.sub(r"(?m)^AI: .*$", "AI: " + AI, m.group(1), count=1)

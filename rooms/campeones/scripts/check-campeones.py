@@ -78,7 +78,8 @@ def main() -> None:
     teams = equipos.load((ROOT / "overlay/data/equipos.party").read_text(encoding="utf-8"))
     declared = (game / "include/constants/opponents_frlg.h").read_text(encoding="utf-8")
     skipped = [n for n in teams if not re.search(rf"#define\s+{n}\s", declared)]
-    teams = {n: t for n, t in teams.items() if n not in skipped}
+    if skipped:
+        raise SystemExit(f"check-campeones: equipos.party tiene equipos sin entrenador declarado: {', '.join(skipped)}")
     errors, checked = abil.compare(game, elf)
 
     # Los nombres del archivo, convertidos a número por el propio compilador.
@@ -148,7 +149,7 @@ def main() -> None:
         print("\n".join(errors))
         raise SystemExit(f"check-campeones: {len(errors)} diferencias")
     print(f"check-campeones: {len(teams)} equipos ({mons} Pokémon) idénticos a equipos.party; {checked} especies con sus "
-          f"habilidades de 4.ª gen" + (f"; sin poner todavía: {', '.join(skipped)}" if skipped else ""))
+          f"habilidades de 4.ª gen")
     subprocess.check_call([sys.executable, str(HERE / "check-kings-rock.py"), str(game)])
 
 
