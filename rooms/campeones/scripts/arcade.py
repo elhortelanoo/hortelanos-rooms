@@ -1,6 +1,6 @@
 """El Arcade: textos de overlay/data/arcade.json (aprobados, no se tocan) y lo que hay que parchear en el juego.
 
-arcade.json -> src/data/campeones_arcade.h. La compilación falla si falta un combate con texto (16 escenas y 224
+arcade.json -> src/data/campeones_arcade.h. La compilación falla si falta un combate con texto (20 escenas y 360
 cruces), si un campeón no existe o si una caja pasa de dos líneas en cualquiera de los dos idiomas.
 """
 from __future__ import annotations

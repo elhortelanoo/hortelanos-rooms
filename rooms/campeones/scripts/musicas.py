@@ -10,6 +10,7 @@ import shutil
 
 from hooks import common
 from hooks.common import replace_once
+from personajes import CHAMPIONS
 
 # canción: (sus instrumentos, su volumen). El de Heart & Soul, bajado hasta que el pico de la canción entera sea como el de
 # las de batalla del motor: allí mezclan de otra manera, y aquí con el suyo casi todas saturaban.
@@ -112,6 +113,10 @@ void MPlayStart(struct MusicPlayerInfo *mplayInfo, struct SongHeader *songHeader
 
 def battles(ctx: common.Ctx) -> None:
     game = ctx.game
+    # Un campeón sin fila sonaría en silencio (MUS_DUMMY): que no se compile
+    table = (ctx.root / "overlay/src/hall_of_legends_musica.c").read_text(encoding="utf-8")
+    if missing := [key for key in CHAMPIONS if f"[HOL_CHAR_{key}]" not in table]:
+        raise SystemExit(f"patch failed: sin música de combate en hall_of_legends_musica.c: {', '.join(missing)}")
     (game / "src/hall_of_legends_musica.c").write_bytes(
         (ctx.root / "overlay/src/hall_of_legends_musica.c").read_bytes().replace(b"\r\n", b"\n"))
     replace_once(game / "include/hall_of_legends.h", "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n",

@@ -660,7 +660,7 @@ static void LoadScreen(u32 screen)
     case SCREEN_SELECT:
         DrawHeaderBand();
         DrawSelectPanels();
-        LoadPalette(sFacePals, BG_PLTT_ID(PAL_FACES), sizeof(sFacePals));
+        LoadPalette(sFacePals, BG_PLTT_ID(PAL_FACES), PAGE_CHAMPIONS / 2 * PLTT_SIZE_4BPP);
         DrawGrid();
         PutWindowTilemap(WIN_NAME_LEFT);
         PutWindowTilemap(WIN_NAME_RIGHT);

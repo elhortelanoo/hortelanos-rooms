@@ -63,6 +63,12 @@ def battle_style(ctx: common.Ctx) -> None:
     )
 
 
+def soul_dew(ctx: common.Ctx) -> None:
+    """Rocío Bondad como en 4.ª generación: +50 % de At. Esp. y Def. Esp. a Latios y Latias."""
+    replace_once(ctx.game / "include/config/battle.h", "#define B_SOUL_DEW_BOOST            GEN_LATEST",
+                 "#define B_SOUL_DEW_BOOST            GEN_4     ", "soul dew")
+
+
 def teams(ctx: common.Ctx) -> None:
     """Los equipos de overlay/data/equipos.party: sustituyen a los del Hall of Legends y fijan los tres del múltiple."""
     game = ctx.game
@@ -98,6 +104,7 @@ def main() -> None:
     boot(ctx)
     common.engine_defaults(ctx)
     battle_style(ctx)
+    soul_dew(ctx)
     personajes.apply(ctx)
     pantallas.apply(ctx)
     teams(ctx)

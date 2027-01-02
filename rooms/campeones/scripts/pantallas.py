@@ -11,6 +11,8 @@ from hooks import common
 from hooks.common import replace_once
 from personajes import CHAMPIONS
 
+FIRST_PAGE = 16     # las caras de la primera página: sus paletas no dependen de las que vengan detrás
+
 FACE_W, FACE_H, EYE_ROW = 24, 32, 12   # la cara de la casilla: 3 x 4 cuadros, con los ojos siempre en la misma fila
 REGION = ("KANTO", "JOHTO", "HOENN", "SINNOH")
 
@@ -116,8 +118,29 @@ def portraits(game: Path) -> list:
     return out
 
 
+def pairing(group: list, merged: dict) -> tuple:
+    """El reparto en parejas que menos colores cambia: (error, parejas). Si son impares, una cara va sola."""
+    n = len(group)
+    best = {0: (0, ())}
+    for mask in range(1 << n):
+        if mask in best and mask != (1 << n) - 1:
+            i = next(k for k in range(n) if not mask >> k & 1)
+            left = n - bin(mask).count("1")
+            options = [(mask | 1 << i | 1 << j, (group[i], group[j])) for j in range(i + 1, n) if not mask >> j & 1]
+            if left % 2:
+                # sola: cualquiera de las que quedan, no solo la primera
+                options += [(mask | 1 << k, (group[k],)) for k in range(i, n) if not mask >> k & 1]
+            for new, pair in options:
+                cand = (best[mask][0] + (merged[pair][0] if len(pair) == 2 else 0), best[mask][1] + (pair,))
+                best[new] = min(best.get(new, cand), cand)
+    return best[(1 << n) - 1]
+
+
 def faces(game: Path, out: Path) -> list:
-    """Las 16 caras recortadas de los retratos, con una paleta de 15 colores para cada dos. Devuelve la de cada una."""
+    """Las caras recortadas de los retratos, con una paleta de 15 colores para cada dos. Devuelve la de cada una.
+
+    Cada página de la selección se empareja por su lado: las dos caben en las mismas ocho paletas.
+    """
     crops = []
     for px, colors, x, y in portraits(game):
         x0 = min(max(x - FACE_W // 2, 0), 64 - FACE_W)
@@ -127,17 +150,14 @@ def faces(game: Path, out: Path) -> list:
     counts = [{c: crop.count(c) for c in set(crop) - {None}} for crop in crops]
     n = len(crops)
     merged = {(i, j): merge(counts[i], counts[j]) for i in range(n) for j in range(i + 1, n)}
-    best = {0: (0, ())}   # el reparto en parejas que menos colores cambia
-    for mask in range(1 << n):
-        if mask in best and mask != (1 << n) - 1:
-            i = next(k for k in range(n) if not mask >> k & 1)
-            for j in range(i + 1, n):
-                if not mask >> j & 1:
-                    new, cand = mask | 1 << i | 1 << j, (best[mask][0] + merged[i, j][0], best[mask][1] + ((i, j),))
-                    best[new] = min(best.get(new, cand), cand)
+    pairs, error = [], 0
+    for group in (range(min(n, FIRST_PAGE)), range(FIRST_PAGE, n)):
+        cost, found = pairing(list(group), merged)
+        pairs += found
+        error += cost
     slot, palettes, tiles = [0] * n, [], [b""] * n
-    for p, pair in enumerate(best[(1 << n) - 1][1]):
-        final = merged[pair][1]
+    for p, pair in enumerate(pairs):
+        final = (merged[pair] if len(pair) == 2 else merge(counts[pair[0]], {}))[1]
         # El color 1 es el más oscuro: con él se dibuja la silueta de quien ya está elegido.
         colors = sorted(set(final.values()), key=lambda c: (sum((c >> s) & 31 for s in (0, 5, 10)), c))
         palettes += [0, *colors, *[0] * (15 - len(colors))]
@@ -148,7 +168,7 @@ def faces(game: Path, out: Path) -> list:
                                 for ty in range(FACE_H // 8) for tx in range(FACE_W // 8))
     (out / "caras.4bpp").write_bytes(b"".join(tiles))
     (out / "caras.pal").write_bytes(pack(palettes))
-    print(f"  patched caras: parejas {best[(1 << n) - 1][1]}, error {best[(1 << n) - 1][0]}")
+    print(f"  patched caras: parejas {tuple(pairs)}, error {error}")
     return slot
 
 
@@ -182,8 +202,8 @@ def outside_menus(ctx: common.Ctx) -> None:
         if original != text:
             replace_once(ctx.game / path if path else hol, original, text, f"texto {key}")
     if ctx.lang == "es":
-        # «Has vencido a CAMPEONA CINTIA»: la clase es la misma para los 16 y solo tiene la forma masculina.
-        women = " || ".join(f"trainerId == TRAINER_HOL_{key}" for key in ("WHITNEY", "CLAIR", "MAY", "CYNTHIA", "DAWN"))
+        # «Has vencido a CAMPEONA CINTIA»: la clase es la misma para todos y solo tiene la forma masculina.
+        women = " || ".join(f"trainerId == TRAINER_HOL_{key}" for key in ("WHITNEY", "CLAIR", "MAY", "CYNTHIA", "DAWN", "LEAF", "KRIS"))
         message = ctx.game / "src/battle_message.c"
         replace_once(message, "    else\n        toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;\n\n    return toCpy;",
                      f'    else if ({women})\n        toCpy = COMPOUND_STRING("CAMPEONA");\n'

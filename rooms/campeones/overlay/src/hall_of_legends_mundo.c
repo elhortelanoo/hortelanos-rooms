@@ -35,6 +35,7 @@ struct HoLMundo
 STATIC_ASSERT(sizeof(struct HoLMundo) == 44, HoLMundoSize);
 STATIC_ASSERT(HOL_FORMAT_SINGLES == 0 && HOL_FORMAT_DOUBLES == 1 && HOL_FORMAT_TAG == 2, HoLMundoFormats);
 STATIC_ASSERT(HOL_CHAR_RED == 0 && HOL_CHAR_CYRUS == 15, HoLMundoChampions);
+STATIC_ASSERT(HOL_CHAR_LEAF == 16 && HOL_CHAR_LUCAS == 19, HoLMundoUnlockableChampions);
 
 EWRAM_DATA __attribute__((used, aligned(4))) volatile struct HoLMundo gHoLMundo = {0};
 

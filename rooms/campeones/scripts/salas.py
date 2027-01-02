@@ -121,7 +121,8 @@ def arena(name: str) -> str:
 ARCADE_ARENAS = ["MAP_DAILY_RED_SUMMIT", arena("blue"), arena("giovanni"), "MAP_POKEMON_LEAGUE_LANCES_ROOM",
                  arena("johto"), arena("silver"), arena("whitney"), arena("clair"),
                  arena("hoenn"), arena("wallace"), arena("may"), arena("wally"),
-                 arena("cynthia"), arena("dawn"), arena("barry"), arena("sinnoh")]
+                 arena("cynthia"), arena("dawn"), arena("barry"), arena("sinnoh"),
+                 arena("pallet"), arena("newbark"), arena("littleroot"), arena("sandgem")]
 
 LABELS = {"EntryDoor_ClosedTop": 0x206, "EntryDoor_ClosedBottom": 0x20E, "LeftSpotlightOff": 0x2DD, "RightSpotlightOff": 0x2DE,
           "OpenDoor_Frame": 0x344, "OpenDoor_Opening": 0x345, "OpenDoorChampion_Frame": 0x346, "OpenDoorChampion_Opening": 0x347}
