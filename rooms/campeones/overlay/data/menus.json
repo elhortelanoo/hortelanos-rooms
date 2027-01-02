@@ -148,6 +148,10 @@
    "es": "¿Dejar el Arcade?\nPerderás esta partida.",
    "en": "Quit ARCADE?\nThis run will be lost."
   },
+  "Joins": {
+   "es": "¡{STR_VAR_1} se une a MUNDO DE CAMPEONES!",
+   "en": "{STR_VAR_1} joins MUNDO DE CAMPEONES!"
+  },
   "Yes": {
    "es": "SÍ",
    "en": "YES"

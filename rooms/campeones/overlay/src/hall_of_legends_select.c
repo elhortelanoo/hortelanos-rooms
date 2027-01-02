@@ -197,6 +197,17 @@ static EWRAM_DATA u8 sLastPicks[SLOT_COUNT] = {0};
 static EWRAM_DATA bool8 sOptionsSet = FALSE;
 
 static void Task_HoLSelect(u8 taskId);
+
+// Next time, the cursor starts on this champion when you choose yours
+void HoL_SelectRemember(u32 champion)
+{
+    if (!sHasLast)
+    {
+        memset(sLastPicks, CELL_NONE, sizeof(sLastPicks));
+        sHasLast = TRUE;
+    }
+    sLastPicks[SLOT_PLAYER_1] = champion;
+}
 static void Task_ChangeScreen(u8 taskId);
 static void Task_HoLSelect_FadeOut(u8 taskId);
 static void Refresh(void);
@@ -1571,6 +1582,11 @@ void CB2_InitHallOfLegendsSelect(void)
         ResetAllPicSprites();
         gHoLRun.active = FALSE;
         HoL_MundoMenu();
+        if (HoL_MundoPendingChampion() != HOL_CHAR_NONE)
+        {
+            HoL_ShowSurprise(); // it comes back here when there is nobody left to tell about
+            return;
+        }
         gMain.state++;
         break;
     case 1:

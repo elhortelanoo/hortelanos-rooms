@@ -123,6 +123,19 @@ bool32 HoL_MundoAnnounced(u32 champion)
     return (sAnnounced >> champion) & 1;
 }
 
+// The first champion already open that you haven't been told about yet, or HOL_CHAR_NONE
+u32 HoL_MundoPendingChampion(void)
+{
+    u32 champion;
+
+    for (champion = FIRST_LOCKED; champion < HOL_CHAR_COUNT; champion++)
+    {
+        if (HoL_MundoUnlocked(champion) && !HoL_MundoAnnounced(champion))
+            return champion;
+    }
+    return HOL_CHAR_NONE;
+}
+
 void HoL_MundoAnnounce(u32 champion)
 {
     sAnnounced |= 1u << champion;

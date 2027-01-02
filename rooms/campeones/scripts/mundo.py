@@ -36,7 +36,11 @@ void HoL_MundoArcadeDone(bool32 sealed);
 bool32 HoL_MundoUnlocked(u32 champion);
 u32 HoL_UnlockedChampions(void);
 bool32 HoL_MundoAnnounced(u32 champion);
+u32 HoL_MundoPendingChampion(void);
 void HoL_MundoAnnounce(u32 champion);
+// The screen that tells you (hall_of_legends_arcade.c), and the selection screen remembering the newcomer
+void HoL_ShowSurprise(void);
+void HoL_SelectRemember(u32 champion);
 """, "launcher block functions")
 
     # La derrota, en el mismo fotograma en que cae el último: al debilitarse, al rendirse y en cualquier combate perdido.

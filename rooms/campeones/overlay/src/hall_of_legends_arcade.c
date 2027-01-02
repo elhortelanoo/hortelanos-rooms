@@ -38,6 +38,7 @@ enum
     SCREEN_VS,
     SCREEN_CONTINUE,
     SCREEN_SEAL,
+    SCREEN_SURPRISE,    // a champion has just joined; it isn't part of a run
 };
 
 #define CONTINUE_SECONDS    10
@@ -106,6 +107,8 @@ struct ArcadeScreen
     u8 rowIn[RING_ROWS];    // which picture row each row of tiles holds
     u8 markerIds[2];
     u8 digitIds[2];
+    u8 newcomer;        // of the surprise screen
+    u8 newcomerId;      // its sprite
 };
 
 enum { NEXT_BATTLE = 0x40, NEXT_MENU };
@@ -116,6 +119,14 @@ static EWRAM_DATA struct ArcadeScreen *sArcade = NULL;
 
 static void Task_Arcade(u8 taskId);
 static void Task_ArcadeLeave(u8 taskId);
+static void Leave(u8 taskId, u32 next);
+
+// The selection screen comes here when somebody has joined and you don't know yet
+void HoL_ShowSurprise(void)
+{
+    sArcadeStage = SCREEN_SURPRISE;
+    SetMainCallback2(CB2_InitHoLArcade);
+}
 
 // ---------------------------------------------------------------------------
 // The run
@@ -511,6 +522,15 @@ static void DrawSeal(void)
     PrintCentered(gStringVar4, 130, sWhite);
 }
 
+static void DrawSurprise(void)
+{
+    Fill(COLOR_TEXT_GOLD, 0, 122, 240, 30);
+    Fill(COLOR_BACKGROUND, 0, 123, 240, 28);
+    StringCopy(gStringVar1, ChampionName(sArcade->newcomer));
+    StringExpandPlaceholders(gStringVar4, sArcadeText_Joins);
+    PrintCentered(gStringVar4, 129, sWhite);
+}
+
 // Draws the window in its buffer: nothing shows until it's copied
 static void Render(void)
 {
@@ -521,6 +541,7 @@ static void Render(void)
     case SCREEN_VS:       DrawVersus(); break;
     case SCREEN_CONTINUE: DrawContinue(); break;
     case SCREEN_SEAL:     DrawSeal(); break;
+    case SCREEN_SURPRISE: DrawSurprise(); break;
     }
     if (sArcade->askQuit)
         DrawQuitBox();
@@ -846,6 +867,51 @@ static void CreateSealSprites(void)
     AddSprite(&sOam64x64, TAG_PORTRAIT, TAG_PIC_LEFT, 128, 64, 0, 1, 0);
 }
 
+static void CreateNewcomerSprite(void)
+{
+    u32 id = CreateTrainerPicSprite(gHoLCharacters[sArcade->newcomer].frontPic, TRUE, 120, 54,
+                                    IndexOfSpritePaletteTag(TAG_PIC_LEFT), TAG_NONE);
+
+    gSprites[id].oam.priority = 1;
+    gSprites[id].subpriority = 0;
+    sArcade->newcomerId = id;
+}
+
+// The portrait on the star of the seal
+static void CreateSurpriseSprites(void)
+{
+    u32 i;
+
+    LoadArt(TAG_SEAL, sArtSello, 4 * 64 * TILE_SIZE_4BPP);
+    LoadArtPalette(TAG_UI, sArtUiPal);
+    for (i = 0; i < 4; i++)
+        AddSprite(&sOam64x64, TAG_SEAL, TAG_UI, 88 + (i % 2) * 64, 22 + (i / 2) * 64, i * 64, 1, 2);
+    AllocSpritePalette(TAG_PIC_LEFT);
+    CreateNewcomerSprite();
+}
+
+// Tells the launcher about this one, and on to the next or to the menu
+static void CloseSurprise(u8 taskId)
+{
+    u32 next;
+
+    HoL_MundoAnnounce(sArcade->newcomer);
+    HoL_SelectRemember(sArcade->newcomer);
+    PlaySE(SE_SELECT);
+    next = HoL_MundoPendingChampion();
+    if (next == HOL_CHAR_NONE)
+    {
+        Leave(taskId, NEXT_MENU);
+        return;
+    }
+    sArcade->newcomer = next;
+    sArcade->timer = 0;
+    FreeAndDestroyTrainerPicSprite(sArcade->newcomerId);    // its palette slot stays, for the next one
+    CreateNewcomerSprite();
+    PlayBGM(MUS_OBTAIN_BADGE); // the fanfare again
+    Draw();
+}
+
 static void DrawCount(void)
 {
     u32 i, count = sArcade->count, digits = count >= 10 ? 2 : 1;
@@ -1027,6 +1093,12 @@ static void UpdateContinue(u8 taskId)
     }
 }
 
+static void UpdateSurprise(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 60)
+        CloseSurprise(taskId);
+}
+
 static void Task_Arcade(u8 taskId)
 {
     if (gPaletteFade.active)
@@ -1050,6 +1122,9 @@ static void Task_Arcade(u8 taskId)
     case SCREEN_SEAL:
         if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 90)
             Leave(taskId, NEXT_MENU);
+        break;
+    case SCREEN_SURPRISE:
+        UpdateSurprise(taskId);
         break;
     }
 }
@@ -1079,6 +1154,7 @@ void CB2_InitHoLArcade(void)
         [SCREEN_VS]       = MUS_RG_ENCOUNTER_RIVAL,
         [SCREEN_CONTINUE] = MUS_RG_POKE_TOWER,
         [SCREEN_SEAL]     = MUS_RG_HALL_OF_FAME,
+        [SCREEN_SURPRISE] = MUS_OBTAIN_BADGE,
     };
     u32 i;
 
@@ -1095,8 +1171,10 @@ void CB2_InitHoLArcade(void)
     FreeAllSpritePalettes();
 
     ResetAllPicSprites();
-    HoL_MundoWhere(sArcadeStage == SCREEN_SEAL ? MUNDO_AT_END : MUNDO_AT_ARCADE_MAP);
+    if (sArcadeStage != SCREEN_SURPRISE) // for the launcher, that one is still the menu
+        HoL_MundoWhere(sArcadeStage == SCREEN_SEAL ? MUNDO_AT_END : MUNDO_AT_ARCADE_MAP);
     sArcade = AllocZeroed(sizeof(*sArcade));
+    sArcade->newcomer = HoL_MundoPendingChampion();
     sArcade->count = CONTINUE_SECONDS;
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sArcadeBgTemplates, ARRAY_COUNT(sArcadeBgTemplates));
@@ -1136,6 +1214,12 @@ void CB2_InitHoLArcade(void)
     case SCREEN_SEAL:
         LoadWorldBackground();
         CreateSealSprites();
+        Draw();
+        ShowBg(1);
+        break;
+    case SCREEN_SURPRISE:
+        LoadWorldBackground();
+        CreateSurpriseSprites();
         Draw();
         ShowBg(1);
         break;
