@@ -52,6 +52,8 @@ enum
 #define CELL_TOP            106
 #define CELL_SIZE           24
 #define CELL_ROW            26
+#define CELL_COUNT_WIDE     16      // up to here the faces are 24 wide, eight to a row
+#define CELL_NARROW         19      // past it, 19 wide and ten to a row, so they stay in two rows
 
 #define REGION_ROWS         36      // of the 240 x 288 picture of the four regions, streamed a row at a time
 #define RING_ROWS           13
@@ -75,7 +77,7 @@ enum
 enum
 {
     TAG_CELLS = 0x4D00, TAG_CROSS, TAG_FRAMES, TAG_RING, TAG_HEAD, TAG_PORTRAIT, TAG_DIGITS, TAG_SEAL,
-    TAG_UI, TAG_GREY, TAG_PIC_LEFT, TAG_PIC_RIGHT, TAG_FACES,       // and the seven after it
+    TAG_UI, TAG_GREY, TAG_PIC_LEFT, TAG_PIC_RIGHT, TAG_FACES,       // and the ones after it, a tag per face palette
 };
 
 // Text palette; the last eight are the region colors and their edges
@@ -368,6 +370,28 @@ static void DrawHeader(const u8 *left, const u8 *right)
     Print(FONT_NORMAL, right, 234 - GetStringWidth(FONT_NORMAL, right, 0), 0, sWhite);
 }
 
+static bool32 IsPanelNarrow(void)
+{
+    return HoL_UnlockedChampions() > CELL_COUNT_WIDE;
+}
+
+static u32 PanelCellWidth(void)
+{
+    return IsPanelNarrow() ? CELL_NARROW : CELL_SIZE;
+}
+
+// Top left corner of a champion's face below the map
+static void PanelCell(u32 character, u32 *x, u32 *y)
+{
+    u32 total = HoL_UnlockedChampions(), width = PanelCellWidth(), columns = IsPanelNarrow() ? 10 : 8;
+
+    *x = CELL_LEFT + (character % columns) * width;
+    *y = CELL_TOP + (character / columns) * CELL_ROW;
+    // With 17 or more the second row is short: it's centered
+    if (IsPanelNarrow() && character >= columns)
+        *x += (2 * columns - total) * width / 2;
+}
+
 static void DrawPanel(void)
 {
     u32 you = gHoLArcade.champion, i;
@@ -379,12 +403,13 @@ static void DrawPanel(void)
     PrintAt(GetStringWidth(FONT_SMALL, ChampionName(you), 0) <= 44 ? FONT_SMALL : FONT_SMALL_NARROW, ChampionName(you), 24, 146, sGold);
     for (i = 0; i < HoL_UnlockedChampions(); i++)
     {
-        u32 x = CELL_LEFT + (i % 8) * CELL_SIZE, y = CELL_TOP + (i / 8) * CELL_ROW;
+        u32 x, y, width = PanelCellWidth();
 
+        PanelCell(i, &x, &y);
         if (IsBeaten(i))
-            Frame(COLOR_TEXT_SHADOW, COLOR_TEXT_GREY, x, y, CELL_SIZE, CELL_SIZE);
+            Frame(COLOR_TEXT_SHADOW, COLOR_TEXT_GREY, x, y, width, CELL_SIZE);
         else
-            Frame(COLOR_REGION + gHoLRegions[i], COLOR_REGION_EDGE + gHoLRegions[i], x, y, CELL_SIZE, CELL_SIZE);
+            Frame(COLOR_REGION + gHoLRegions[i], COLOR_REGION_EDGE + gHoLRegions[i], x, y, width, CELL_SIZE);
     }
 }
 
@@ -550,9 +575,10 @@ static u32 AddSprite(const struct OamData *oam, u32 tileTag, u32 palTag, s32 x, 
 
 static void HighlightRival(void)
 {
-    s32 x = CELL_LEFT + (sArcade->to % 8) * CELL_SIZE + 16, y = CELL_TOP + (sArcade->to / 8) * CELL_ROW + 16;
+    u32 x, y;
 
-    AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x, y, 0, 0, 1);
+    PanelCell(sArcade->to, &x, &y);
+    AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x + 16, y + 16, 0, 0, 1);
 }
 
 static void CreatePanelSprites(void)
@@ -560,9 +586,9 @@ static void CreatePanelSprites(void)
     u32 you = gHoLArcade.champion, i, total = HoL_UnlockedChampions();
 
     // Only the champions there are: nothing of a locked one is even loaded
-    LoadArt(TAG_CELLS, sArtCeldas, total * 16 * TILE_SIZE_4BPP);
-    LoadArt(TAG_CROSS, sArtAspa, 16 * TILE_SIZE_4BPP);
-    LoadArt(TAG_FRAMES, sArtMarcos, 32 * TILE_SIZE_4BPP);
+    LoadArt(TAG_CELLS, IsPanelNarrow() ? sArtCeldas2 : sArtCeldas, total * 16 * TILE_SIZE_4BPP);
+    LoadArt(TAG_CROSS, IsPanelNarrow() ? sArtAspa2 : sArtAspa, 16 * TILE_SIZE_4BPP);
+    LoadArt(TAG_FRAMES, IsPanelNarrow() ? sArtMarcos2 : sArtMarcos, 32 * TILE_SIZE_4BPP);
     LoadArt(TAG_PORTRAIT, &sArtRetratos[you * 64 * TILE_SIZE_4BPP / 2], 64 * TILE_SIZE_4BPP);
     LoadArtPalette(TAG_UI, sArtUiPal);
     LoadArtPalette(TAG_GREY, sArtGrisPal);
@@ -573,8 +599,12 @@ static void CreatePanelSprites(void)
     AddSprite(&sOam64x64, TAG_PORTRAIT, TAG_PIC_LEFT, 32, PANEL_TOP + 3 + 32, 0, 0, 2);
     for (i = 0; i < total; i++)
     {
-        s32 x = CELL_LEFT + (i % 8) * CELL_SIZE + 16, y = CELL_TOP + (i / 8) * CELL_ROW + 16;
+        u32 x, y;
         bool32 beaten = IsBeaten(i);
+
+        PanelCell(i, &x, &y);
+        x += 16;    // the center of a 32 x 32 sprite
+        y += 16;
 
         AddSprite(&sOam32x32, TAG_CELLS, beaten ? TAG_GREY : TAG_FACES + sArtFacePalette[i], x, y, i * 16, 0, 3);
         if (beaten)
