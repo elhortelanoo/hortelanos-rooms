@@ -179,7 +179,7 @@ def c_string(value: str) -> str:
 def texts(ctx: common.Ctx, slots: list, sizes: dict) -> None:
     """src/data/campeones.h: los textos de overlay/data/menus.json en el idioma de la ROM y la paleta de cada cara."""
     table = json.loads((ctx.root / "overlay/data/menus.json").read_text(encoding="utf-8"))
-    credits = table.pop("credits")
+    credits = table.pop("credits") + [table.pop("credits_unlocked")]
     head = "// Lo genera rooms/campeones/scripts/pantallas.py. No se edita a mano.\n\n"
     head += "".join(f"static const u8 sText_{key}[] = _({c_string(value[ctx.lang])});\n" for key, value in table.items() if key[0] != "_")
     pages = ["\n".join(line[ctx.lang] if isinstance(line, dict) else line for line in page) for page in credits]

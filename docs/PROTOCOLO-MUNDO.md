@@ -54,7 +54,7 @@ Posiciones desde el primer byte de la firma. Los `u32` van en little-endian.
 
 Turnos y debilitados se suman al acabar cada combate, antes del siguiente punto de guardado, tal como los deja el motor: el turno en el que acaba el combate no cuenta, y en un combate múltiple los debilitados incluyen los de tu compañero.
 
-El byte 26 se queda como está de una partida a otra; en esta versión todavía no se anuncia ninguno.
+El byte 26 se queda como está de una partida a otra. Se escribe al cerrar la pantalla que anuncia a cada campeón nuevo, que sale al cerrar el sello que lo abre o, si queda alguno abierto sin anunciar, al entrar al menú. Van de uno en uno, por orden de número, con al menos un segundo (60 fotogramas) entre escritura y escritura, y con «dónde» a 0 en las que salen al entrar al menú y a 4 mientras sigue el sello. Para el juego un campeón está anunciado si su bit está en el byte 24 de la configuración o si ya lo ha anunciado desde que se encendió: el launcher tiene que recordar cada byte 26 que vea. En esta versión hay del 16 al 19.
 
 Campeones, fijos para siempre: 0 Red, 1 Azul, 2 Giovanni, 3 Lance, 4 Gold, 5 Silver, 6 Blanca, 7 Débora, 8 Steven, 9 Plubio, 10 Aura, 11 Blasco, 12 Cintia, 13 Maya, 14 Israel, 15 Helio; del 16 al 20, los que se desbloquean.
 
@@ -153,6 +153,6 @@ El reinicio por botones (A + B + START + SELECT) y apagar y encender borran la R
 
 ## Cambios
 
-Versión 2 (pack 0.2.0): bytes 25, 26 y 36–43, los campeones 16–20 y `MUNDOCAMP-CONF01`. Los bytes 0–24 y 28–35 son los de la versión 1.
+Versión 2 (pack 0.2.0): bytes 25, 26 y 36–43, los números de campeón 16–20 y `MUNDOCAMP-CONF01`. Los bytes 0–24 y 28–35 son los de la versión 1.
 
 Un cambio incompatible sube la versión del byte 16. Lo que ya significa cada número no se reutiliza.

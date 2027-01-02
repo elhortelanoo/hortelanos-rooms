@@ -209,6 +209,33 @@
    "en": ".string \"Leave this run and go back to the\\n\"\n\t.string \"MUNDO DE CAMPEONES menu?$\""
   }
  },
+ "credits_unlocked": [
+  {
+   "es": "Más sprites:",
+   "en": "More sprites:"
+  },
+  {
+   "es": "Pokémon Heart & Soul, de Lil Dill",
+   "en": "Pokémon Heart & Soul, by Lil Dill"
+  },
+  {
+   "es": "y su equipo, y LiderMorti00",
+   "en": "and team, and LiderMorti00"
+  },
+  {
+   "es": "y Jaizu.",
+   "en": "and Jaizu."
+  },
+  "",
+  {
+   "es": "Más músicas:",
+   "en": "More music:"
+  },
+  {
+   "es": "Pokémon Heart & Soul.",
+   "en": "Pokémon Heart & Soul."
+  }
+ ],
  "credits": [
   [
    "Mundo de Campeones",

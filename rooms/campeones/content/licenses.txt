@@ -40,6 +40,9 @@ Sprites añadidos
 - Cyrus (Helio): LiderMorti00 y Jaizu.
   https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion
 
+- Otros sprites de entrenadores: Pokémon Heart & Soul, de Lil Dill y su equipo, y
+  LiderMorti00 y Jaizu, en los repositorios de arriba. Los demás vienen con el motor.
+
 Salas de la Liga de Sinnoh
 --------------------------
 - LiderMorti00, adaptadas de:
@@ -51,6 +54,7 @@ Escenarios del Arcade y del Combate
   de Lil Dill y su equipo: https://github.com/PokemonHnS-Development/pokemonHnS
 - Columna Lanza, Pueblo Caelestis, Lago Veraz y Pueblo Hojaverde: LiderMorti00:
   https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion
+- Algún escenario más: Pokémon Heart & Soul y sinnoh-pokeemerald-expansion.
 - Los demás salen de las decompilaciones de pret.
 
 Músicas

@@ -1466,7 +1466,9 @@ static void Task_HoLSelect(u8 taskId)
             HandleListInput(&sSelect->menuCursor, ARRAY_COUNT(sMenuItems));
         break;
     case STAGE_CREDITS:
-        if (JOY_NEW(A_BUTTON | SELECT_BUTTON) && sSelect->creditsPage < ARRAY_COUNT(sCreditPages) - 1)
+        // The last page is about what comes with the champions that open later: only once there is one
+        if (JOY_NEW(A_BUTTON | SELECT_BUTTON)
+         && sSelect->creditsPage < ARRAY_COUNT(sCreditPages) - (HoL_UnlockedChampions() > PAGE_CHAMPIONS ? 1 : 2))
         {
             PlaySE(SE_SELECT);
             sSelect->creditsPage++;
