@@ -57,7 +57,8 @@ print(line)
 PY
 }
 
-# Un juego libre solo lleva las dos ROM, sus créditos y el manifiesto: ni símbolos, ni nombres, ni retrato, ni novedades.
+# Un juego libre solo lleva las dos ROM, sus créditos y el manifiesto: ni nombres, ni retrato, ni novedades. Si tiene puente
+# con el launcher (pack.symbols en room.json), además las direcciones de cada ROM, sacadas de su ELF.
 if [ "$KIND" = free ]; then
   for f in "$BUILD/rom.gba" "$BUILD/rom-en.gba" "$ROOT/rooms/$ROOM/content/licenses.txt"; do
     [ -f "$f" ] || { echo "Falta $f (compila antes en los dos idiomas: scripts/build.sh --room $ROOM [--lang en])" >&2; exit 1; }
@@ -66,6 +67,11 @@ if [ "$KIND" = free ]; then
   gzip -9 -n -c "$BUILD/rom.gba" > "$STAGING/rom/$ID.gba.gz"
   gzip -9 -n -c "$BUILD/rom-en.gba" > "$STAGING/rom/$ID-en.gba.gz"
   cp "$ROOT/rooms/$ROOM/content/licenses.txt" "$STAGING/licenses.txt"
+  if python3 -c 'import json,sys; sys.exit(not json.load(open(sys.argv[1], encoding="utf-8"))["pack"].get("symbols"))' "$ROOT/rooms/$ROOM/room.json"; then
+    for f in "$BUILD/rom.elf" "$BUILD/rom-en.elf"; do [ -f "$f" ] || { echo "Falta $f" >&2; exit 1; }; done
+    python3 "$ROOT/scripts/pack-mundo-symbols.py" "$BUILD/rom.gba" "$BUILD/rom.elf" "$STAGING/symbols/mundo.json"
+    python3 "$ROOT/scripts/pack-mundo-symbols.py" "$BUILD/rom-en.gba" "$BUILD/rom-en.elf" "$STAGING/symbols/mundo-en.json"
+  fi
   COMMIT="$(git -C "$ROOT" rev-parse --short=12 HEAD 2>/dev/null || true)"
   python3 "$ROOT/scripts/gen-room-config.py" "$ROOM" --manifest "$STAGING/game.manifest.json" --version "$VERSION" \
     ${COMMIT:+--rooms-commit "$COMMIT"}

@@ -12,9 +12,11 @@ que lo tenga; los que no estén en ninguno no se tocan. Todos son datos: aquí n
                    johto (TinTower_RoofDay), silver (DragonsDen_Cavern), whitney (GoldenrodCity_Gym),
                    clair (BlackthornCity_Gym)
     Sinnoh         https://github.com/LiderMorti00/sinnoh-pokeemerald-expansion (762efac5)
-                   sinnoh (SpearPillar), cynthia (CelesticTown), dawn (LakeVerity), barry (TwinleafTown)
+                   sinnoh (SpearPillar), cynthia (CelesticTown), dawn (LakeVerity), barry (TwinleafTown),
+                   sandgem (SandgemTown); y newbark (NewBarkTown) es de Heart & Soul
     nuestro motor  hoenn (MeteorFalls_StevensCave), blue (ViridianCity_Gym_Frlg), giovanni (SilphCo_11F_Frlg),
-                   wallace (SootopolisCity_Gym_1F), may (LilycoveCity), wally (VictoryRoad_1F)
+                   wallace (SootopolisCity_Gym_1F), may (LilycoveCity), wally (VictoryRoad_1F),
+                   pallet (PalletTown_Frlg), littleroot (LittlerootTown)
 
 Solo se puede pisar la zona del combate (zones), donde el mapa original ya dejaba, y nunca el agua. No se copian
 puertas, salidas, encuentros, personajes ni comportamientos: de cada metatile quedan sus dos capas y nada más. Los
@@ -48,6 +50,12 @@ SOOTOPOLIS = [(512 + 496, 12, frames("secondary/anim/side_waterfall", 0, 1, 2), 
               (512 + 464, 20, frames("secondary/anim/front_waterfall", 0, 1, 2), 8)]
 LAVA = [(961, 4, [f"lava{i}.png" for i in range(4)], 16)]
 JOHTO_SHORE = [(416, 18, [f"sand{i}.png" for i in range(8)], 8)]
+
+KANTO_GENERAL = [(416, 48, frames("primary/anim/water_current_landwatersedge", *range(8)), 16),
+                 (464, 18, frames("primary/anim/sandwatersedge", *range(8)), 8),
+                 (508, 4, frames("primary/anim/flower", 0, 1, 2, 3, 4), 16)]
+JOHTO_GENERAL = [(416, 18, frames("primary/anim/sandwatersedge", *range(8)), 8),
+                 (508, 4, frames("primary/anim/flower", 0, 1, 2, 3, 4), 16)]
 
 # Formato del origen: (metatiles, cuadros, paletas) de su primario
 FRLG, EMERALD = (640, 640, 7), (512, 512, 6)
@@ -96,6 +104,12 @@ SCENES = {
     "cynthia": Scene("Arcade_Celestic", EMERALD, [(12, 17, 24, 23)], (38, 35), anim=tuple(GENERAL)),
     "dawn": Scene("Arcade_LakeVerity", EMERALD, [(35, 35, 41, 42)], (48, 46), anim=tuple(GENERAL)),
     "barry": Scene("Arcade_Twinleaf", EMERALD, [(9, 9, 18, 14)], (24, 30), anim=tuple(GENERAL)),
+    "pallet": Scene("Arcade_Pallet", FRLG, [(3, 8, 12, 13)], (24, 20), anim=tuple(KANTO_GENERAL),
+                    paint=(((4, 11, 10, 15), (3, 9)),)),                                # fuera la valla y las flores
+    "newbark": Scene("Arcade_NewBark", FRLG, [(11, 12, 20, 16)], (30, 39), anim=tuple(JOHTO_GENERAL)),
+    "littleroot": Scene("Arcade_Littleroot", EMERALD, [(6, 9, 15, 11), (10, 12, 15, 15)], (20, 20), anim=tuple(GENERAL),
+                        paint=(((15, 13, 15, 13), (13, 13)),)),                         # fuera el cartel
+    "sandgem": Scene("Arcade_Sandgem", EMERALD, [(9, 9, 18, 14)], (34, 32), anim=tuple(GENERAL)),
 }
 PRIMARY_SIZE, SECONDARY_SIZE, SECONDARY_PALETTES = 640, 384, (7, 8, 9, 10, 11, 12)
 BLANK = bytes(64)

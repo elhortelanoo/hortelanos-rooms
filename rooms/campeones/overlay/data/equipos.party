@@ -957,3 +957,241 @@ EVs: 4 Atk / 252 SpA / 252 Spe
 - Shadow Sneak
 - Thunder
 - Outrage
+
+/* Hoja */
+=== TRAINER_HOL_LEAF ===
+Múltiple: Zapdos, Clefable, Vaporeon
+
+Victreebel (F) @ Black Sludge
+Ability: Chlorophyll
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Swords Dance
+- Leaf Blade
+- Sucker Punch
+- Sleep Powder
+
+Ninetales (F) @ Lum Berry
+Ability: Flash Fire
+Timid Nature
+IVs: 31 HP / 31 Atk / 30 Def / 31 SpA / 30 SpD / 30 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Nasty Plot
+- Fire Blast
+- Energy Ball
+- Hidden Power [Rock]
+
+Clefable (F) @ Life Orb
+Ability: Magic Guard
+Modest Nature
+EVs: 160 HP / 252 SpA / 96 Spe
+- Calm Mind
+- Thunderbolt
+- Ice Beam
+- Soft-Boiled
+
+Vaporeon (F) @ Leftovers
+Ability: Water Absorb
+Bold Nature
+EVs: 252 HP / 252 Def / 4 SpD
+- Surf
+- Ice Beam
+- Wish
+- Protect
+
+Lapras (F) @ Expert Belt
+Ability: Water Absorb
+Modest Nature
+EVs: 248 HP / 220 SpA / 40 SpD
+- Hydro Pump
+- Ice Beam
+- Thunderbolt
+- Toxic
+
+Zapdos @ Magnet
+Ability: Pressure
+Modest Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 4 HP / 252 SpA / 252 Spe
+- Thunderbolt
+- Hidden Power [Ice]
+- Heat Wave
+- Roost
+
+/* Kris */
+=== TRAINER_HOL_KRIS ===
+Múltiple: Suicune, Meganium, Scizor
+
+Donphan (F) @ Soft Sand
+Ability: Sturdy
+Adamant Nature
+EVs: 252 HP / 252 Atk / 4 Spe
+- Rapid Spin
+- Earthquake
+- Head Smash
+- Stealth Rock
+
+Xatu (F) @ Choice Scarf
+Ability: Synchronize
+Timid Nature
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Psychic
+- Heat Wave
+- U-turn
+- Giga Drain
+
+Meganium (F) @ Leftovers
+Ability: Overgrow
+Adamant Nature
+EVs: 252 HP / 80 Atk / 176 Spe
+- Swords Dance
+- Seed Bomb
+- Earthquake
+- Synthesis
+
+Scizor (F) @ Choice Band
+Ability: Technician
+Adamant Nature
+EVs: 248 HP / 252 Atk / 8 SpD
+- U-turn
+- Bullet Punch
+- Superpower
+- Pursuit
+
+Jolteon (F) @ Choice Specs
+Ability: Volt Absorb
+Timid Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Thunderbolt
+- Shadow Ball
+- Signal Beam
+- Hidden Power [Ice]
+
+Suicune @ Lum Berry
+Ability: Pressure
+Timid Nature
+IVs: 31 HP / 31 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 252 SpA / 4 SpD / 252 Spe
+- Calm Mind
+- Hydro Pump
+- Ice Beam
+- Hidden Power [Electric]
+
+/* Bruno */
+=== TRAINER_HOL_BRENDAN ===
+Múltiple: Sceptile, Latios, Crawdaunt
+
+Camerupt (M) @ Leftovers
+Ability: Solid Rock
+Calm Nature
+EVs: 248 HP / 8 SpA / 252 SpD
+- Earth Power
+- Lava Plume
+- Stealth Rock
+- Protect
+
+Absol (M) @ Lum Berry
+Ability: Super Luck
+Adamant Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Swords Dance
+- Night Slash
+- Sucker Punch
+- Superpower
+
+Manectric (M) @ Choice Scarf
+Ability: Static
+Timid Nature
+IVs: 31 HP / 30 Atk / 31 Def / 30 SpA / 31 SpD / 31 Spe
+EVs: 4 Def / 252 SpA / 252 Spe
+- Thunderbolt
+- Flamethrower
+- Hidden Power [Grass]
+- Overheat
+
+Crawdaunt (M) @ Expert Belt
+Ability: Hyper Cutter
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Dragon Dance
+- Waterfall
+- Crunch
+- Superpower
+
+Latios (M) @ Soul Dew
+Ability: Levitate
+Timid Nature
+EVs: 4 HP / 252 SpA / 252 Spe
+- Calm Mind
+- Draco Meteor
+- Thunder
+- Recover
+
+Sceptile (M) @ Life Orb
+Ability: Overgrow
+Timid Nature
+IVs: 31 HP / 30 Atk / 30 Def / 31 SpA / 31 SpD / 31 Spe
+EVs: 112 HP / 4 Def / 252 SpA / 140 Spe
+- Leaf Storm
+- Focus Blast
+- Hidden Power [Ice]
+- Synthesis
+
+/* León */
+=== TRAINER_HOL_LUCAS ===
+Múltiple: Infernape, Luxray, Dialga
+
+Bronzong @ Leftovers
+Ability: Levitate
+Careful Nature
+EVs: 252 HP / 8 Def / 248 SpD
+- Stealth Rock
+- Payback
+- Earthquake
+- Explosion
+
+Luxray (M) @ Choice Band
+Ability: Intimidate
+Adamant Nature
+EVs: 40 HP / 252 Atk / 216 Spe
+- Spark
+- Ice Fang
+- Superpower
+- Crunch
+
+Gliscor (M) @ Yache Berry
+Ability: Hyper Cutter
+Jolly Nature
+EVs: 252 Atk / 4 Def / 252 Spe
+- Swords Dance
+- Earthquake
+- Ice Fang
+- Roost
+
+Rampardos (M) @ Choice Scarf
+Ability: Mold Breaker
+Jolly Nature
+EVs: 252 Atk / 4 SpD / 252 Spe
+- Head Smash
+- Earthquake
+- Superpower
+- Zen Headbutt
+
+Infernape (M) @ Life Orb
+Ability: Blaze
+Naive Nature
+EVs: 64 Atk / 252 SpA / 192 Spe
+- Fire Blast
+- Close Combat
+- Mach Punch
+- U-turn
+
+Dialga @ Adamant Orb
+Ability: Pressure
+Mild Nature
+EVs: 144 HP / 252 SpA / 112 Spe
+- Draco Meteor
+- Outrage
+- Fire Blast
+- Thunder

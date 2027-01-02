@@ -1,6 +1,6 @@
 """El Arcade: textos de overlay/data/arcade.json (aprobados, no se tocan) y lo que hay que parchear en el juego.
 
-arcade.json -> src/data/campeones_arcade.h. La compilación falla si falta un combate con texto (16 escenas y 224
+arcade.json -> src/data/campeones_arcade.h. La compilación falla si falta un combate con texto (20 escenas y 360
 cruces), si un campeón no existe o si una caja pasa de dos líneas en cualquiera de los dos idiomas.
 """
 from __future__ import annotations
@@ -13,10 +13,9 @@ import arcade_gfx
 import salas
 from hooks import common
 from hooks.common import replace_once
-from personajes import CHAMPIONS
+from personajes import CHAMPIONS, REGIONS, region
 
 BOX_WIDTH, BOX_LINES = 208, 2   # el cuadro de texto del mapa
-REGIONS = ("KANTO", "JOHTO", "HOENN", "SINNOH")   # el orden de CHAMPIONS, de cuatro en cuatro
 LANGS = ("es", "en")
 
 
@@ -74,10 +73,10 @@ def load(data: dict, font: Font, lang: str) -> dict:
             raise SystemExit(f"arcade: en «{section}» faltan {', '.join(missing)}")
 
     out = {"secret": {}, "scene": {}, "cross": {}, "general": {}, "sites": {}}
-    for i, key in enumerate(CHAMPIONS):
+    for key in CHAMPIONS:
         site = data["sitios"][key]
-        if site["region"] != REGIONS[i // 4]:
-            raise SystemExit(f"arcade: {key} está en {site['region']} y por orden es de {REGIONS[i // 4]}")
+        if site["region"] != REGIONS[region(key)]:
+            raise SystemExit(f"arcade: {key} está en {site['region']} y es de {REGIONS[region(key)]}")
         out["sites"][key] = (site[lang], site["mapa"])
         secret = data["secretos"][key]
         rival = champion(secret["rival"], f"secretos.{key}")
@@ -91,6 +90,16 @@ def load(data: dict, font: Font, lang: str) -> dict:
             lines.append((line["habla"], box(line, f"secretos.{key}[{n}]")))
         out["scene"][key] = lines
         out["general"][key] = box(data["generales"][key], f"generales.{key}")
+    # El último combate del 20: las claves son los rivales entre los que se sortea. Añadir otro es añadir una clave.
+    out["extra"] = {}
+    for rival, scene in data["horte"].items():
+        champion(rival, "horte")
+        lines = []
+        for n, line in enumerate(scene):
+            if line["habla"] not in ("HORTE", rival):
+                raise SystemExit(f"arcade: horte.{rival}: en la escena habla «{line['habla']}», que no está")
+            lines.append((line["habla"], box(line, f"horte.{rival}[{n}]")))
+        out["extra"][rival] = lines
     for key in CHAMPIONS:
         cross = data["cruces"][key]
         for other in cross:
@@ -122,11 +131,18 @@ def header(ctx: common.Ctx) -> None:
     text += "static const u8 *const sArcadeCross[HOL_CHAR_COUNT][HOL_CHAR_COUNT][2] =\n{\n" + "".join(
         f"    [{ch(a)}][{ch(b)}] = {{COMPOUND_STRING({c_string(v[0])}), COMPOUND_STRING({c_string(v[1])})}},\n"
         for (a, b), v in out["cross"].items()) + "};\n"
-    count = max(map(len, out["scene"].values())) + 1
+    count = max(map(len, [*out["scene"].values(), *out["extra"].values()])) + 1
     text += "\nstruct HoLArcadeLine\n{\n    u8 speaker;\n    const u8 *text;\n};\n"
     text += f"\n// The ninth battle, by your champion; a NULL text ends it\nstatic const struct HoLArcadeLine sArcadeScene[HOL_CHAR_COUNT][{count}] =\n{{\n"
     for key, lines in out["scene"].items():
         text += f"    [{ch(key)}] =\n    {{\n" + "".join(
+            f"        {{{ch(who)}, COMPOUND_STRING({c_string(line)})}},\n" for who, line in lines) + "    },\n"
+    text += "};\n"
+    text += f"\n// The 20's ninth battle: who it can be against, and what is said with each\n"
+    text += f"static const u8 sArcadeExtraRivals[] = {{{', '.join(map(ch, out['extra']))}}};\n"
+    text += f"static const struct HoLArcadeLine sArcadeExtraScene[{len(out['extra'])}][{count}] =\n{{\n"
+    for lines in out["extra"].values():
+        text += "    {\n" + "".join(
             f"        {{{ch(who)}, COMPOUND_STRING({c_string(line)})}},\n" for who, line in lines) + "    },\n"
     text += "};\n"
     maps = [room.map for room in salas.ROOMS]
@@ -142,7 +158,7 @@ def patch(ctx: common.Ctx) -> None:
     replace_once(constants, "// Overworld objects every league room uses",
                  "#define HOL_ROOM_TYPE_ARCADE      3\n\n#define HOL_ARCADE_FIGHTS   8   // plus the secret one\n\n"
                  "// Overworld objects every league room uses", "arcade constants")
-    replace_once(game / "include/hall_of_legends.h", "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];\n",
+    replace_once(game / "include/hall_of_legends.h", "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];\n",
                  """// Everything about the current Arcade run. It's all here: a later part tells the launcher from it.
 struct HoLArcade
 {
@@ -152,10 +168,12 @@ struct HoLArcade
     u16 beaten;                         // bit per battle won
     bool8 continued;                    // the one continue has been used
     u16 partyOrder[PARTY_SIZE];         // species, as you left your team after the last battle
+    u8 team[PARTY_SIZE][2];             // only for the 20: champion and slot of each of your Pokemon
 };
 
 extern struct HoLArcade gHoLArcade;
-extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];
+extern u8 gHoLExtraTeam[PARTY_SIZE][2]; // the 20's team, as chosen (hall_of_legends_select.c)
+extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];
 """, "arcade struct")
     replace_once(game / "include/hall_of_legends.h", "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n",
                  "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n\n// Arcade (hall_of_legends_arcade.c)\n"
@@ -163,6 +181,23 @@ extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];
                  "void HoL_ArcadeSortParty(void);\n", "arcade functions")
 
     source = game / "src/hall_of_legends.c"
+    # El equipo del 20: cada Pokémon sale del entrenador de su campeón, como cuando juega él; solo cambia el original
+    replace_once(source, "static void BuildPlayerParty(void)\n{",
+                 "// Not static: the tests call it in the ROM\n"
+                 "void HoL_CreateExtraMon(struct Pokemon *mon, u32 champion, u32 slot)\n{\n"
+                 "    u8 teamSlot = slot, gender = gHoLCharacters[HOL_CHAR_HORTE].gender;\n"
+                 "    u8 name[PLAYER_NAME_LENGTH + 1] = {0};\n\n"
+                 "    CreateCharacterMons(mon, champion, &teamSlot, 1, TRUE);\n"
+                 "    StringCopyN(name, gHoLCharacters[HOL_CHAR_HORTE].name, PLAYER_NAME_LENGTH + 1);\n"
+                 "    SetMonData(mon, MON_DATA_OT_NAME, name);\n"
+                 "    SetMonData(mon, MON_DATA_OT_GENDER, &gender);\n}\n\n"
+                 "static void BuildPlayerParty(void)\n{", "extra mon")
+    replace_once(source, "        CreateFullTeam(gParties[B_TRAINER_PLAYER], gHoLRun.players[0], TRUE);\n",
+                 "        if (gHoLRun.players[0] == HOL_CHAR_HORTE)\n        {\n            u32 i;\n\n"
+                 "            for (i = 0; i < PARTY_SIZE; i++)\n"
+                 "                HoL_CreateExtraMon(&gParties[B_TRAINER_PLAYER][i], gHoLArcade.team[i][0], gHoLArcade.team[i][1]);\n"
+                 "        }\n        else\n        {\n"
+                 "            CreateFullTeam(gParties[B_TRAINER_PLAYER], gHoLRun.players[0], TRUE);\n        }\n", "extra party")
     replace_once(source, "    BuildPlayerParty();\n\n",
                  "    BuildPlayerParty();\n    if (gHoLRun.runType == HOL_RUN_ARCADE)\n        HoL_ArcadeSortParty();\n\n", "arcade party order")
     replace_once(source, "&sRoomLayouts[gHoLRun.runType == HOL_RUN_ELITE_FOUR ? 0 : HoL_PickVersusRoom()];",

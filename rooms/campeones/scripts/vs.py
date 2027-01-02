@@ -2,6 +2,7 @@
 """Dibuja los fondos del VS, uno por campeón, a partir de su escenario. Solo se usa a mano; pide Pillow.
 
     vs.py JUEGO     (JUEGO: un árbol ya generado, _legacy/pokeemerald-expansion, con los escenarios puestos)
+    vs.py campamento
 
 Deja overlay/graphics/campeones/arcade/vs_<campeón>.png (240 x 112, 96 colores). De cada imagen se ve la franja central
 (unos 150 px) y el entrenador tapa la parte de abajo del centro.
@@ -24,6 +25,8 @@ SCENES = {
     "may": ("Arcade_LilycoveBeach", (18, 9)), "wally": ("Arcade_VictoryRoad", (10, 7)),
     "cynthia": ("Arcade_Celestic", (14.5, 9.8)), "dawn": ("Arcade_LakeVerity", (7, 7)),
     "barry": ("Arcade_Twinleaf", (10, 5)), "cyrus": ("Arcade_SpearPillar", (12, 24)),
+    "leaf": ("Arcade_Pallet", (12, 5)), "kris": ("Arcade_NewBark", (14, 4)),
+    "brendan": ("Arcade_Littleroot", (10, 5)), "lucas": ("Arcade_Sandgem", (14, 4)),
 }
 
 
@@ -81,7 +84,17 @@ def render(game: Path, name: str) -> Image.Image:
     return image
 
 
+def camp() -> None:
+    """El 20 no tiene escenario: el suyo es un recorte de la imagen del campamento (la de la selección)."""
+    image = Image.open(OUT.parent / "campamento.png").convert("RGB").crop((0, 40, 240, 152))
+    image.quantize(colors=96, method=Image.MEDIANCUT, dither=Image.NONE).save(OUT / "vs_horte.png")
+    print("vs_horte.png")
+
+
 def main() -> None:
+    if sys.argv[1] == "campamento":   # solo el del 20, sin repintar los demás
+        camp()
+        return
     game = Path(sys.argv[1])
     for champion, (name, (cx, cy)) in SCENES.items():
         image = render(game, name)

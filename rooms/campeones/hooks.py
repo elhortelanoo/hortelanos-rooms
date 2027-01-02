@@ -63,6 +63,12 @@ def battle_style(ctx: common.Ctx) -> None:
     )
 
 
+def soul_dew(ctx: common.Ctx) -> None:
+    """Rocío Bondad como en 4.ª generación: +50 % de At. Esp. y Def. Esp. a Latios y Latias."""
+    replace_once(ctx.game / "include/config/battle.h", "#define B_SOUL_DEW_BOOST            GEN_LATEST",
+                 "#define B_SOUL_DEW_BOOST            GEN_4     ", "soul dew")
+
+
 def teams(ctx: common.Ctx) -> None:
     """Los equipos de overlay/data/equipos.party: sustituyen a los del Hall of Legends y fijan los tres del múltiple."""
     game = ctx.game
@@ -74,10 +80,9 @@ def teams(ctx: common.Ctx) -> None:
     ids = set(re.findall(r"^=== (TRAINER_HOL_\w+) ===$", text, re.M))
     for name in sorted(ids - set(loaded)):
         raise SystemExit(f"patch failed: {name} no tiene equipo en equipos.party")
+    for name in sorted(set(loaded) - ids):
+        raise SystemExit(f"patch failed: {name} tiene equipo en equipos.party y su entrenador no existe")
     for name, team in loaded.items():
-        if name not in ids:
-            print(f"  {name}: su entrenador todavía no existe; equipo sin poner")
-            continue
         # La cabecera (nombre, clase, retrato...) se queda; cambian la dificultad y los seis Pokémon.
         def block(m: re.Match, team=team) -> str:
             header = re.sub(r"(?m)^AI: .*$", "AI: " + AI, m.group(1), count=1)
@@ -99,6 +104,7 @@ def main() -> None:
     boot(ctx)
     common.engine_defaults(ctx)
     battle_style(ctx)
+    soul_dew(ctx)
     personajes.apply(ctx)
     pantallas.apply(ctx)
     teams(ctx)

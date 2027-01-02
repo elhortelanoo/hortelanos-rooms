@@ -38,6 +38,7 @@ enum
     SCREEN_VS,
     SCREEN_CONTINUE,
     SCREEN_SEAL,
+    SCREEN_SURPRISE,    // a champion has just joined; it isn't part of a run
 };
 
 #define CONTINUE_SECONDS    10
@@ -52,6 +53,8 @@ enum
 #define CELL_TOP            106
 #define CELL_SIZE           24
 #define CELL_ROW            26
+#define CELL_COUNT_WIDE     16      // up to here the faces are 24 wide, eight to a row
+#define CELL_NARROW         19      // past it, 19 wide and ten to a row, so they stay in two rows
 
 #define REGION_ROWS         36      // of the 240 x 288 picture of the four regions, streamed a row at a time
 #define RING_ROWS           13
@@ -75,7 +78,7 @@ enum
 enum
 {
     TAG_CELLS = 0x4D00, TAG_CROSS, TAG_FRAMES, TAG_RING, TAG_HEAD, TAG_PORTRAIT, TAG_DIGITS, TAG_SEAL,
-    TAG_UI, TAG_GREY, TAG_PIC_LEFT, TAG_PIC_RIGHT, TAG_FACES,       // and the seven after it
+    TAG_UI, TAG_GREY, TAG_PIC_LEFT, TAG_PIC_RIGHT, TAG_FACES,       // and the ones after it, a tag per face palette
 };
 
 // Text palette; the last eight are the region colors and their edges
@@ -104,6 +107,8 @@ struct ArcadeScreen
     u8 rowIn[RING_ROWS];    // which picture row each row of tiles holds
     u8 markerIds[2];
     u8 digitIds[2];
+    u8 newcomer;        // of the surprise screen
+    u8 newcomerId;      // its sprite
 };
 
 enum { NEXT_BATTLE = 0x40, NEXT_MENU };
@@ -114,25 +119,38 @@ static EWRAM_DATA struct ArcadeScreen *sArcade = NULL;
 
 static void Task_Arcade(u8 taskId);
 static void Task_ArcadeLeave(u8 taskId);
+static void Leave(u8 taskId, u32 next);
+
+// The selection screen comes here when somebody has joined and you don't know yet
+void HoL_ShowSurprise(void)
+{
+    sArcadeStage = SCREEN_SURPRISE;
+    SetMainCallback2(CB2_InitHoLArcade);
+}
 
 // ---------------------------------------------------------------------------
 // The run
 
 // Two rivals from each region, never you nor your secret rival, in random order; the secret one goes last.
+// The 20's last rival isn't fixed: it's drawn here among the ones it has a scene with (arcade.json, "horte").
 void HoL_ArcadeStart(u32 champion)
 {
-    u32 region, i, j, count, secret = sArcadeSecrets[champion];
-    u8 candidates[HOL_CHAR_COUNT / 4];
+    u32 region, i, j, count, total = HoL_UnlockedChampions();
+    u32 secret = champion == HOL_CHAR_HORTE ? sArcadeExtraRivals[Random() % ARRAY_COUNT(sArcadeExtraRivals)]
+                                            : sArcadeSecrets[champion];
+    u8 candidates[HOL_CHAR_COUNT];
     u8 swap;
 
     memset(&gHoLArcade, 0, sizeof(gHoLArcade));
     gHoLArcade.champion = champion;
+    if (champion == HOL_CHAR_HORTE)
+        memcpy(gHoLArcade.team, gHoLExtraTeam, sizeof(gHoLArcade.team));
     for (region = 0; region < HOL_ARCADE_FIGHTS / 2; region++)
     {
         count = 0;
-        for (i = region * 4; i < region * 4 + 4; i++)
+        for (i = 0; i < total; i++)
         {
-            if (i != champion && i != secret)
+            if (gHoLRegions[i] == region && i != champion && i != secret)
                 candidates[count++] = i;
         }
         for (i = 0; i < 2; i++)
@@ -194,7 +212,29 @@ void HoL_ArcadeBufferLine(void)
     u32 rival = gHoLArcade.rivals[min(gHoLArcade.fight, HOL_ARCADE_FIGHTS)];
     const u8 *line = NULL;
 
-    if (gHoLArcade.fight < HOL_ARCADE_FIGHTS)
+    if (you == HOL_CHAR_HORTE) // nobody has words for it: the rival's general line, and its own scene at the end
+    {
+        if (gHoLArcade.fight < HOL_ARCADE_FIGHTS)
+        {
+            speaker = rival;
+            if (n == 0)
+                line = sArcadeGeneral[rival];
+        }
+        else
+        {
+            u32 i;
+
+            for (i = 0; i < ARRAY_COUNT(sArcadeExtraRivals); i++)
+            {
+                if (sArcadeExtraRivals[i] == rival && n < ARRAY_COUNT(sArcadeExtraScene[i]))
+                {
+                    speaker = sArcadeExtraScene[i][n].speaker;
+                    line = sArcadeExtraScene[i][n].text;
+                }
+            }
+        }
+    }
+    else if (gHoLArcade.fight < HOL_ARCADE_FIGHTS)
     {
         if (n == 0)
         {
@@ -225,14 +265,19 @@ void HoL_ArcadeWon(void)
     gHoLArcade.beaten |= 1 << gHoLArcade.fight;
     gHoLArcade.fight++;
     sArcadeStage = gHoLArcade.fight > HOL_ARCADE_FIGHTS ? SCREEN_SEAL : SCREEN_MAP;
+    if (sArcadeStage == SCREEN_SEAL)
+        HoL_MundoArcadeDone(TRUE);
 }
 
 // VAR_RESULT: TRUE if this run still has its continue.
 void HoL_ArcadeLost(void)
 {
     SavePartyOrder();
+    HoL_MundoApplyResumedLoss();
     gSpecialVar_Result = !gHoLArcade.continued;
     sArcadeStage = SCREEN_CONTINUE;
+    if (gHoLArcade.continued)
+        HoL_MundoArcadeDone(FALSE);
 }
 
 void HoL_ArcadeLeaveRoom(void)
@@ -363,23 +408,47 @@ static void DrawHeader(const u8 *left, const u8 *right)
     Print(FONT_NORMAL, right, 234 - GetStringWidth(FONT_NORMAL, right, 0), 0, sWhite);
 }
 
+static bool32 IsPanelNarrow(void)
+{
+    return HoL_UnlockedChampions() > CELL_COUNT_WIDE;
+}
+
+static u32 PanelCellWidth(void)
+{
+    return IsPanelNarrow() ? CELL_NARROW : CELL_SIZE;
+}
+
+// Top left corner of a champion's face below the map
+static void PanelCell(u32 character, u32 *x, u32 *y)
+{
+    u32 total = HoL_UnlockedChampions(), width = PanelCellWidth(), columns = IsPanelNarrow() ? 10 : 8;
+
+    *x = CELL_LEFT + (character % columns) * width;
+    *y = CELL_TOP + (character / columns) * CELL_ROW;
+    // With 17 or more the second row is short: it's centered
+    if (IsPanelNarrow() && character >= columns)
+        *x += (2 * columns - total) * width / 2;
+}
+
 static void DrawPanel(void)
 {
     u32 you = gHoLArcade.champion, i;
 
     Fill(COLOR_BACKGROUND, 0, PANEL_TOP, 240, 160 - PANEL_TOP);
     Fill(COLOR_TEXT_GOLD, 0, PANEL_TOP, 240, 1);
-    Frame(COLOR_REGION + you / 4, COLOR_TEXT_GOLD, 1, PANEL_TOP + 2, 46, 53);
+    // The 20 has no region
+    Frame(you == HOL_CHAR_HORTE ? COLOR_TEXT_SHADOW : COLOR_REGION + gHoLRegions[you], COLOR_TEXT_GOLD, 1, PANEL_TOP + 2, 46, 53);
     Fill(COLOR_BACKGROUND, 2, 148, 44, 10);
     PrintAt(GetStringWidth(FONT_SMALL, ChampionName(you), 0) <= 44 ? FONT_SMALL : FONT_SMALL_NARROW, ChampionName(you), 24, 146, sGold);
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < HoL_UnlockedChampions(); i++)
     {
-        u32 x = CELL_LEFT + (i % 8) * CELL_SIZE, y = CELL_TOP + (i / 8) * CELL_ROW;
+        u32 x, y, width = PanelCellWidth();
 
+        PanelCell(i, &x, &y);
         if (IsBeaten(i))
-            Frame(COLOR_TEXT_SHADOW, COLOR_TEXT_GREY, x, y, CELL_SIZE, CELL_SIZE);
+            Frame(COLOR_TEXT_SHADOW, COLOR_TEXT_GREY, x, y, width, CELL_SIZE);
         else
-            Frame(COLOR_REGION + i / 4, COLOR_REGION_EDGE + i / 4, x, y, CELL_SIZE, CELL_SIZE);
+            Frame(COLOR_REGION + gHoLRegions[i], COLOR_REGION_EDGE + gHoLRegions[i], x, y, width, CELL_SIZE);
     }
 }
 
@@ -418,7 +487,7 @@ static void DrawMap(void)
 
         StringCopy(gStringVar4, sArcadeSiteNames[sArcade->to]);
         StringAppend(gStringVar4, COMPOUND_STRING(" · "));
-        StringAppend(gStringVar4, sArcadeRegionNames[sArcade->to / 4]);
+        StringAppend(gStringVar4, sArcadeRegionNames[gHoLRegions[sArcade->to]]);
         width = GetStringWidth(FONT_NORMAL, gStringVar4, 0) + 16;
         Frame(COLOR_BACKGROUND, COLOR_TEXT_GOLD, (240 - width) / 2, MAP_TOP + 3, width, 17);
         PrintCentered(gStringVar4, MAP_TOP + 3, sWhite);
@@ -438,7 +507,7 @@ static void DrawVersus(void)
     Fill(COLOR_BACKGROUND, 0, 0, 240, 15);
     Fill(COLOR_TEXT_GOLD, 0, 15, 240, 1);
     ConvertIntToDecimalStringN(gStringVar1, gHoLArcade.fight + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
-    StringCopy(gStringVar2, sArcadeRegionNames[rival / 4]);
+    StringCopy(gStringVar2, sArcadeRegionNames[gHoLRegions[rival]]);
     StringExpandPlaceholders(gStringVar4, gHoLArcade.fight < HOL_ARCADE_FIGHTS ? sArcadeText_Versus : sArcadeText_VersusFinal);
     PrintCentered(gStringVar4, 0, sWhite);
     Fill(COLOR_TEXT_GOLD, 0, 128, 240, 1);
@@ -481,6 +550,15 @@ static void DrawSeal(void)
     PrintCentered(gStringVar4, 130, sWhite);
 }
 
+static void DrawSurprise(void)
+{
+    Fill(COLOR_TEXT_GOLD, 0, 122, 240, 30);
+    Fill(COLOR_BACKGROUND, 0, 123, 240, 28);
+    StringCopy(gStringVar1, ChampionName(sArcade->newcomer));
+    StringExpandPlaceholders(gStringVar4, sArcadeText_Joins);
+    PrintCentered(gStringVar4, 129, sWhite);
+}
+
 // Draws the window in its buffer: nothing shows until it's copied
 static void Render(void)
 {
@@ -491,6 +569,7 @@ static void Render(void)
     case SCREEN_VS:       DrawVersus(); break;
     case SCREEN_CONTINUE: DrawContinue(); break;
     case SCREEN_SEAL:     DrawSeal(); break;
+    case SCREEN_SURPRISE: DrawSurprise(); break;
     }
     if (sArcade->askQuit)
         DrawQuitBox();
@@ -545,30 +624,36 @@ static u32 AddSprite(const struct OamData *oam, u32 tileTag, u32 palTag, s32 x, 
 
 static void HighlightRival(void)
 {
-    s32 x = CELL_LEFT + (sArcade->to % 8) * CELL_SIZE + 16, y = CELL_TOP + (sArcade->to / 8) * CELL_ROW + 16;
+    u32 x, y;
 
-    AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x, y, 0, 0, 1);
+    PanelCell(sArcade->to, &x, &y);
+    AddSprite(&sOam32x32, TAG_FRAMES, TAG_UI, x + 16, y + 16, 0, 0, 1);
 }
 
 static void CreatePanelSprites(void)
 {
-    u32 you = gHoLArcade.champion, i;
+    u32 you = gHoLArcade.champion, i, total = HoL_UnlockedChampions();
 
-    LoadArt(TAG_CELLS, sArtCeldas, HOL_CHAR_COUNT * 16 * TILE_SIZE_4BPP);
-    LoadArt(TAG_CROSS, sArtAspa, 16 * TILE_SIZE_4BPP);
-    LoadArt(TAG_FRAMES, sArtMarcos, 32 * TILE_SIZE_4BPP);
+    // Only the champions there are: nothing of a locked one is even loaded
+    LoadArt(TAG_CELLS, IsPanelNarrow() ? sArtCeldas2 : sArtCeldas, total * 16 * TILE_SIZE_4BPP);
+    LoadArt(TAG_CROSS, IsPanelNarrow() ? sArtAspa2 : sArtAspa, 16 * TILE_SIZE_4BPP);
+    LoadArt(TAG_FRAMES, IsPanelNarrow() ? sArtMarcos2 : sArtMarcos, 32 * TILE_SIZE_4BPP);
     LoadArt(TAG_PORTRAIT, &sArtRetratos[you * 64 * TILE_SIZE_4BPP / 2], 64 * TILE_SIZE_4BPP);
     LoadArtPalette(TAG_UI, sArtUiPal);
     LoadArtPalette(TAG_GREY, sArtGrisPal);
     LoadArtPalette(TAG_PIC_LEFT, &sArtRetratosPal[you * 16]);
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
         LoadArtPalette(TAG_FACES + sArtFacePalette[i], &sArtFacePals[sArtFacePalette[i] * 16]);
 
     AddSprite(&sOam64x64, TAG_PORTRAIT, TAG_PIC_LEFT, 32, PANEL_TOP + 3 + 32, 0, 0, 2);
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
     {
-        s32 x = CELL_LEFT + (i % 8) * CELL_SIZE + 16, y = CELL_TOP + (i / 8) * CELL_ROW + 16;
+        u32 x, y;
         bool32 beaten = IsBeaten(i);
+
+        PanelCell(i, &x, &y);
+        x += 16;    // the center of a 32 x 32 sprite
+        y += 16;
 
         AddSprite(&sOam32x32, TAG_CELLS, beaten ? TAG_GREY : TAG_FACES + sArtFacePalette[i], x, y, i * 16, 0, 3);
         if (beaten)
@@ -698,7 +783,9 @@ static void LoadMapScreen(void)
 {
     u32 fight = gHoLArcade.fight;
 
-    sArcade->from = fight == 0 ? gHoLArcade.champion : gHoLArcade.rivals[fight - 1];
+    // The 20 has no site of its own: its journey starts where the first rival is
+    sArcade->from = fight != 0 ? gHoLArcade.rivals[fight - 1]
+                  : gHoLArcade.champion == HOL_CHAR_HORTE ? gHoLArcade.rivals[0] : gHoLArcade.champion;
     // Before the announcement the ninth rival isn't marked anywhere
     sArcade->to = fight == HOL_ARCADE_FIGHTS ? HOL_CHAR_NONE : gHoLArcade.rivals[fight];
     LoadPalette(sMapPal, 0, sizeof(sMapPal));
@@ -808,6 +895,51 @@ static void CreateSealSprites(void)
     for (i = 0; i < 4; i++)
         AddSprite(&sOam64x64, TAG_SEAL, TAG_UI, 88 + (i % 2) * 64, 22 + (i / 2) * 64, i * 64, 1, 2);
     AddSprite(&sOam64x64, TAG_PORTRAIT, TAG_PIC_LEFT, 128, 64, 0, 1, 0);
+}
+
+static void CreateNewcomerSprite(void)
+{
+    u32 id = CreateTrainerPicSprite(gHoLCharacters[sArcade->newcomer].frontPic, TRUE, 120, 54,
+                                    IndexOfSpritePaletteTag(TAG_PIC_LEFT), TAG_NONE);
+
+    gSprites[id].oam.priority = 1;
+    gSprites[id].subpriority = 0;
+    sArcade->newcomerId = id;
+}
+
+// The portrait on the star of the seal
+static void CreateSurpriseSprites(void)
+{
+    u32 i;
+
+    LoadArt(TAG_SEAL, sArtSello, 4 * 64 * TILE_SIZE_4BPP);
+    LoadArtPalette(TAG_UI, sArtUiPal);
+    for (i = 0; i < 4; i++)
+        AddSprite(&sOam64x64, TAG_SEAL, TAG_UI, 88 + (i % 2) * 64, 22 + (i / 2) * 64, i * 64, 1, 2);
+    AllocSpritePalette(TAG_PIC_LEFT);
+    CreateNewcomerSprite();
+}
+
+// Tells the launcher about this one, and on to the next or to the menu
+static void CloseSurprise(u8 taskId)
+{
+    u32 next;
+
+    HoL_MundoAnnounce(sArcade->newcomer);
+    HoL_SelectRemember(sArcade->newcomer);
+    PlaySE(SE_SELECT);
+    next = HoL_MundoPendingChampion();
+    if (next == HOL_CHAR_NONE)
+    {
+        Leave(taskId, NEXT_MENU);
+        return;
+    }
+    sArcade->newcomer = next;
+    sArcade->timer = 0;
+    FreeAndDestroyTrainerPicSprite(sArcade->newcomerId);    // its palette slot stays, for the next one
+    CreateNewcomerSprite();
+    PlayBGM(MUS_OBTAIN_BADGE); // the fanfare again
+    Draw();
 }
 
 static void DrawCount(void)
@@ -958,7 +1090,13 @@ static void UpdateMap(u8 taskId)
 
 static void UpdateContinue(u8 taskId)
 {
-    if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 30)
+    // Only with a state loaded on this very screen: there's nothing to offer
+    if (HoL_MundoResumedLoss())
+    {
+        HoL_MundoResult(MUNDO_RESULT_LOST);
+        Leave(taskId, NEXT_MENU);
+    }
+    else if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 30)
     {
         PlaySE(SE_SUCCESS);
         gHoLArcade.continued = TRUE;
@@ -985,10 +1123,17 @@ static void UpdateContinue(u8 taskId)
     }
 }
 
+static void UpdateSurprise(u8 taskId)
+{
+    if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 60)
+        CloseSurprise(taskId);
+}
+
 static void Task_Arcade(u8 taskId)
 {
     if (gPaletteFade.active)
         return;
+    HoL_MundoApplyResumedLoss();
     // With the quit box up the view waits where it was
     if (!sArcade->askQuit)
         sArcade->timer++;
@@ -1007,6 +1152,9 @@ static void Task_Arcade(u8 taskId)
     case SCREEN_SEAL:
         if (JOY_NEW(A_BUTTON | START_BUTTON) && sArcade->timer > 90)
             Leave(taskId, NEXT_MENU);
+        break;
+    case SCREEN_SURPRISE:
+        UpdateSurprise(taskId);
         break;
     }
 }
@@ -1036,6 +1184,7 @@ void CB2_InitHoLArcade(void)
         [SCREEN_VS]       = MUS_RG_ENCOUNTER_RIVAL,
         [SCREEN_CONTINUE] = MUS_RG_POKE_TOWER,
         [SCREEN_SEAL]     = MUS_RG_HALL_OF_FAME,
+        [SCREEN_SURPRISE] = MUS_OBTAIN_BADGE,
     };
     u32 i;
 
@@ -1052,8 +1201,10 @@ void CB2_InitHoLArcade(void)
     FreeAllSpritePalettes();
 
     ResetAllPicSprites();
-    HoL_MundoWhere(sArcadeStage == SCREEN_SEAL ? MUNDO_AT_END : MUNDO_AT_ARCADE_MAP);
+    if (sArcadeStage != SCREEN_SURPRISE) // for the launcher, that one is still the menu
+        HoL_MundoWhere(sArcadeStage == SCREEN_SEAL ? MUNDO_AT_END : MUNDO_AT_ARCADE_MAP);
     sArcade = AllocZeroed(sizeof(*sArcade));
+    sArcade->newcomer = HoL_MundoPendingChampion();
     sArcade->count = CONTINUE_SECONDS;
     ResetBgsAndClearDma3BusyFlags(0);
     InitBgsFromTemplates(0, sArcadeBgTemplates, ARRAY_COUNT(sArcadeBgTemplates));
@@ -1093,6 +1244,12 @@ void CB2_InitHoLArcade(void)
     case SCREEN_SEAL:
         LoadWorldBackground();
         CreateSealSprites();
+        Draw();
+        ShowBg(1);
+        break;
+    case SCREEN_SURPRISE:
+        LoadWorldBackground();
+        CreateSurpriseSprites();
         Draw();
         ShowBg(1);
         break;

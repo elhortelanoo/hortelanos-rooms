@@ -13,7 +13,7 @@ from pathlib import Path
 
 from hooks import common
 from pantallas import FACE_H, FACE_W, pack, portraits, read_png, rgb555, tile
-from personajes import CHAMPIONS
+from personajes import ALL, CHAMPIONS
 
 REGION_CROP = (942, 150, 573, 686)      # del mapa de 2048 x 1281: el recorte de las cuatro regiones
 REGION_SIZE = (240, 288)
@@ -106,7 +106,7 @@ def scenes(src: Path, out: Path) -> str:
     """Los fondos del VS, uno por campeón (vs.py): 240 x 112 y 96 colores cada uno, para que quepan dos a la vez."""
     head = ""
     pixels, palettes = b"", []
-    for key in CHAMPIONS:
+    for key in ALL:
         px, palette = map_image(src / f"vs_{key.lower()}.png", VS_SIZE, 96)
         pixels += bytes(px)
         palettes += [rgb555(c) for c in palette]
@@ -128,7 +128,7 @@ def disc(px: list, width: int, cx: float, cy: float, radius: float, color: int) 
 def sprites(game: Path, out: Path) -> str:
     cara = (game / "graphics/campeones/caras.4bpp").read_bytes()
     faces = []   # 24 x 32, con los índices de la paleta de su pareja
-    for i in range(len(CHAMPIONS)):
+    for i in range(len(ALL)):
         px = canvas(FACE_W, FACE_H)
         for t in range(FACE_W // 8 * FACE_H // 8):
             data = cara[(i * 12 + t) * 32:(i * 12 + t + 1) * 32]
@@ -160,6 +160,15 @@ def sprites(game: Path, out: Path) -> str:
         big += tiles4(image, 64, 64)
         pals += [rgb555(c) for c in (colors + [(0, 0, 0)] * 16)[:16]]
 
+    # Con más de 16 campeones las casillas del mapa miden 19 x 24 en vez de 24 x 24: cara de 17 x 22
+    narrow = b""
+    for face in faces:
+        cell = canvas(32, 32)
+        for y in range(22):
+            for x in range(17):
+                cell[(y + 1) * 32 + x + 1] = face[(y + 3) * FACE_W + x + 3]
+        narrow += tiles4(cell, 32, 32)
+
     ring = canvas(32, 32)
     disc(ring, 32, 16, 16, 12.5, DARK)
     disc(ring, 32, 16, 16, 11.5, GOLD)
@@ -178,6 +187,21 @@ def sprites(game: Path, out: Path) -> str:
                 if x < 2 or x >= 22 or y < 2 or y >= 22:
                     frame[y * 32 + x] = color
         frames += tiles4(frame, 32, 32)
+
+    narrow_cross = canvas(32, 32)
+    for y in range(3, 21):
+        for d in range(-2, 2):
+            for x in (3 + (y - 3) * 13 // 17 + d, 16 - (y - 3) * 13 // 17 + d):
+                if 0 <= x < 19:
+                    narrow_cross[y * 32 + x] = RED
+    narrow_frames = b""
+    for color in (GOLD, WHITE):
+        frame = canvas(32, 32)
+        for y in range(24):
+            for x in range(19):
+                if x < 2 or x >= 17 or y < 2 or y >= 22:
+                    frame[y * 32 + x] = color
+        narrow_frames += tiles4(frame, 32, 32)
 
     digits = b""
     for rows in DIGITS:
@@ -216,7 +240,8 @@ def sprites(game: Path, out: Path) -> str:
     grey = [0] + [rgb555((v, v, v)) for v in (32 + i * 13 for i in range(15))]
     blobs = {"celdas.4bpp": cells, "cabezas.4bpp": heads, "retratos.4bpp": big, "retratos.pal": pack(pals),
              "anillo.4bpp": tiles4(ring, 32, 32), "aspa.4bpp": tiles4(cross, 32, 32), "marcos.4bpp": frames,
-             "cifras.4bpp": digits, "sello.4bpp": quarters, "ui.pal": pack(ui), "plata.pal": pack(silver), "gris.pal": pack(grey)}
+             "cifras.4bpp": digits, "celdas2.4bpp": narrow, "aspa2.4bpp": tiles4(narrow_cross, 32, 32),
+             "marcos2.4bpp": narrow_frames, "sello.4bpp": quarters, "ui.pal": pack(ui), "plata.pal": pack(silver), "gris.pal": pack(grey)}
     head = ""
     for name, data in blobs.items():
         (out / name).write_bytes(data)
@@ -224,8 +249,8 @@ def sprites(game: Path, out: Path) -> str:
         symbol = "sArt" + stem.capitalize() + ("Pal" if ext == "pal" else "")
         head += f'static const u16 {symbol}[] = INCBIN_U16("graphics/campeones/arcade/{name}");\n'
     menu = (game / "src/data/campeones.h").read_text(encoding="utf-8")
-    slots = re.search(r"sFacePalettes\[HOL_CHAR_COUNT\] = \{([^}]*)\}", menu).group(1)
-    head += f"static const u8 sArtFacePalette[HOL_CHAR_COUNT] = {{{slots}}};\n"
+    slots = re.search(r"sFacePalettes\[HOL_CHAR_TOTAL\] = \{([^}]*)\}", menu).group(1)
+    head += f"static const u8 sArtFacePalette[HOL_CHAR_TOTAL] = {{{slots}}};\n"
     head += 'static const u16 sArtFacePals[] = INCBIN_U16("graphics/campeones/caras.pal");\n'
     return head
 

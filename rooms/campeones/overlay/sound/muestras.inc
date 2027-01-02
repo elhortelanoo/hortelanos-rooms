@@ -209,6 +209,18 @@ DirectSoundWaveData_hns_dp_orchhitminor60::
 	.incbin "sound/campeones/dp_orchhitminor60.pcm"
 
 	.align 2
+DirectSoundWaveData_hns_dp_org1_c2_16::
+	.incbin "sound/campeones/dp_org1_c2_16.pcm"
+
+	.align 2
+DirectSoundWaveData_hns_dp_org1_c3_16::
+	.incbin "sound/campeones/dp_org1_c3_16.pcm"
+
+	.align 2
+DirectSoundWaveData_hns_dp_org1_c4_16::
+	.incbin "sound/campeones/dp_org1_c4_16.pcm"
+
+	.align 2
 DirectSoundWaveData_hns_dp_org4_c3_16::
 	.incbin "sound/campeones/dp_org4_c3_16.pcm"
 
@@ -239,6 +251,10 @@ DirectSoundWaveData_hns_dp_ridecap::
 	.align 2
 DirectSoundWaveData_hns_dp_ridecynbal::
 	.incbin "sound/campeones/dp_ridecynbal.pcm"
+
+	.align 2
+DirectSoundWaveData_hns_dp_rim1_roop::
+	.incbin "sound/campeones/dp_rim1_roop.pcm"
 
 	.align 2
 DirectSoundWaveData_hns_dp_sawtoothlead60::
@@ -339,6 +355,10 @@ DirectSoundWaveData_hns_dp_synbass2_c1_16::
 	.align 2
 DirectSoundWaveData_hns_dp_synbass_c1_16::
 	.incbin "sound/campeones/dp_synbass_c1_16.pcm"
+
+	.align 2
+DirectSoundWaveData_hns_dp_synthkick::
+	.incbin "sound/campeones/dp_synthkick.pcm"
 
 	.align 2
 DirectSoundWaveData_hns_dp_synthsnare::
@@ -521,6 +541,10 @@ DirectSoundWaveData_hns_hg_042ampega3::
 	.incbin "sound/campeones/hg_042ampega3.pcm"
 
 	.align 2
+DirectSoundWaveData_hns_hg_044rhodc5::
+	.incbin "sound/campeones/hg_044rhodc5.pcm"
+
+	.align 2
 DirectSoundWaveData_hns_hg_046fhnsb4::
 	.incbin "sound/campeones/hg_046fhnsb4.pcm"
 
@@ -541,6 +565,14 @@ DirectSoundWaveData_hns_hg_050glocknc5::
 	.incbin "sound/campeones/hg_050glocknc5.pcm"
 
 	.align 2
+DirectSoundWaveData_hns_hg_051pnoc2::
+	.incbin "sound/campeones/hg_051pnoc2.pcm"
+
+	.align 2
+DirectSoundWaveData_hns_hg_052pnoc3::
+	.incbin "sound/campeones/hg_052pnoc3.pcm"
+
+	.align 2
 DirectSoundWaveData_hns_hg_053pnoc4::
 	.incbin "sound/campeones/hg_053pnoc4.pcm"
 
@@ -551,6 +583,10 @@ DirectSoundWaveData_hns_hg_054pnoc5::
 	.align 2
 DirectSoundWaveData_hns_hg_055pnoc6::
 	.incbin "sound/campeones/hg_055pnoc6.pcm"
+
+	.align 2
+DirectSoundWaveData_hns_hg_058harpc3::
+	.incbin "sound/campeones/hg_058harpc3.pcm"
 
 	.align 2
 DirectSoundWaveData_hns_hg_059harpc4::

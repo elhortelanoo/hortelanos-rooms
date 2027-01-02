@@ -78,5 +78,21 @@
  "MAX_ELIXIR": {
   "name": "ELIXIR MÁX.",
   "description": "Restaura los PP\nde todos los\nataques."
+ },
+ "ADAMANT_ORB": {
+  "name": "DIAMANSFERA",
+  "description": "Potencia a Dialga:\nDragón y Acero."
+ },
+ "MAGNET": {
+  "name": "IMÁN",
+  "description": "Potencia los\nataques de tipo\nEléctrico."
+ },
+ "SOFT_SAND": {
+  "name": "ARENA FINA",
+  "description": "Potencia los\nataques de tipo\nTierra."
+ },
+ "SOUL_DEW": {
+  "name": "ROCÍO BONDAD",
+  "description": "Sube At. Esp. y\nDef. Esp. de\nLatios y Latias."
  }
 }

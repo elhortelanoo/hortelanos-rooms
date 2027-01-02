@@ -9,7 +9,10 @@
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pokemon.h"
 #include "pokemon_icon.h"
+#include "item.h"
+#include "move.h"
 #include "random.h"
 #include "scanline_effect.h"
 #include "sound.h"
@@ -44,6 +47,9 @@ enum
     STAGE_OPPONENT_2,
     STAGE_CONFIRM,
     STAGE_START,
+    STAGE_TEAM_CHAMPION,
+    STAGE_TEAM_MON,
+    STAGE_TEAM_SUMMARY,
 };
 
 // What has to be loaded for each stage
@@ -54,6 +60,7 @@ enum
     SCREEN_CREDITS,
     SCREEN_FORMAT,
     SCREEN_SELECT,
+    SCREEN_TEAM,    // the 20 builds its team
 };
 
 // Portrait slots, also the order of sSelect->picks
@@ -66,8 +73,10 @@ enum
     SLOT_COUNT,
 };
 
-#define CELL_RANDOM     HOL_CHAR_COUNT
-#define CELL_COUNT      (HOL_CHAR_COUNT + 1)
+// A cell value is a champion number, or CELL_RANDOM
+#define PAGE_CHAMPIONS  16      // the ones on the first page of the grid, with RANDOM after them
+#define CELL_RANDOM     0xFC
+#define CELL_COUNT      (PAGE_CHAMPIONS + 1)    // cells of the first page
 #define CELL_LEAGUE     0xFE    // never in the grid: the League's side in the confirm stage
 #define CELL_ARCADE     0xFD    // the same, for the Arcade's rivals
 #define CELL_NONE       0xFF
@@ -132,6 +141,8 @@ enum
     UITILE_HEADER_EDGE,
     UITILE_RED,
     UITILE_GREEN,
+    UITILE_PAGE,        // two tiles: the dot of the other page of the grid and that of the one you see
+    UITILE_PAGE_ON,
     UITILE_FRAMES,
     UITILE_LOW_FRAMES = UITILE_FRAMES + FRAME_COUNT * 9, // FRAME_BOX and FRAME_SELECTED, four pixels lower
     UITILE_COUNT = UITILE_LOW_FRAMES + 2 * 6,
@@ -174,6 +185,7 @@ struct HoLSelect
     u8 portraitPal[PORTRAIT_PAL_COUNT];   // palette slots (TAG_PORTRAIT_PAL + i)
     u8 portraitPalTurn[SLOT_COUNT];       // which of the portrait's two palettes the next pic uses
     u32 blackedFaces;                     // grid faces shown as silhouettes (bit per character)
+    u8 gridPage;                          // the page of the grid that is drawn
     u16 picSpriteIds[SLOT_COUNT];
     u8 iconSpriteIds[PARTY_SIZE];
     u8 iconsFor;
@@ -181,6 +193,7 @@ struct HoLSelect
     u8 rouletteChar;
     u8 timer;
     u8 creditsPage;
+    u8 teamCursor;      // one of the six, or a button (the 20's team)
 };
 
 static EWRAM_DATA struct HoLSelect *sSelect = NULL;
@@ -192,10 +205,32 @@ static EWRAM_DATA u8 sLastPicks[SLOT_COUNT] = {0};
 static EWRAM_DATA bool8 sOptionsSet = FALSE;
 
 static void Task_HoLSelect(u8 taskId);
+
+// The 20's team screen (hall_of_legends_team.h)
+#define TEAM_COLS       10              // champions per row
+#define ICON_PALETTES   6
+#define TAG_TEAM_GREY   0x4C60          // + icon palette: a species you already have
+static EWRAM_DATA u8 sTeamChampion = 0; // cursor of the champions
+static void DestroyTeamIcons(void);
+static void DestroyTeamScreenIcons(void);
+
+// Next time, the cursor starts on this champion when you choose yours
+void HoL_SelectRemember(u32 champion)
+{
+    if (!sHasLast)
+    {
+        memset(sLastPicks, CELL_NONE, sizeof(sLastPicks));
+        sHasLast = TRUE;
+    }
+    sLastPicks[SLOT_PLAYER_1] = champion;
+}
 static void Task_ChangeScreen(u8 taskId);
 static void Task_HoLSelect_FadeOut(u8 taskId);
 static void Refresh(void);
 static void PrintCentered(u32 windowId, const u8 *str, u32 y, const u8 *color);
+// Not static: the tests call them in the ROM
+u32 HoL_PickRandomCharacter(const u8 *exclude, u32 numExclude);
+void HoL_DrawLeague(u32 player1, u32 player2, u8 (*eliteFour)[2]);
 
 // BG0 text, BG1 faces, BG2 picture, BG3 boxes and panels (blended with the picture)
 static const struct BgTemplate sBgTemplates[] =
@@ -239,6 +274,17 @@ static const struct WindowTemplate sSelectWindows[] =
     [WIN_RANDOM] =     { .bg = 0, .tilemapLeft = 24, .tilemapTop = 16, .width = 3,  .height = 4, .paletteNum = PAL_TEXT, .baseBlock = 197 },
     DUMMY_WIN_TEMPLATE,
 };
+
+static const struct WindowTemplate sTeamWindows[] =
+{
+    [WIN_HEADER] = HEADER_WINDOW,
+    [WIN_BODY] = { .bg = 0, .tilemapLeft = 3, .tilemapTop = 2, .width = 26, .height = 17, .paletteNum = PAL_TEXT, .baseBlock = 61 },
+    DUMMY_WIN_TEMPLATE,
+};
+
+// Where the ten face palettes go while the 20 builds its team
+static const u8 sTeamFacePals[10] = {PAL_FACES, PAL_FACES + 1, PAL_FACES + 2, PAL_FACES + 3, PAL_FACES + 4,
+                                     PAL_FACES + 5, PAL_FACES + 6, PAL_FACES + 7, 12, 14};
 
 static const u16 sUiPalette[16] =
 {
@@ -364,7 +410,18 @@ static bool32 IsOpponentStage(void)
 
 static bool32 IsCharacterCell(u32 cell)
 {
-    return cell < HOL_CHAR_COUNT;
+    return cell < HOL_CHAR_TOTAL;
+}
+
+// The 20 is only there to choose your own champion in the Arcade, once the other twenty have their golden seal
+static bool32 HasExtra(void)
+{
+    return IsArcade() && HoL_MundoUnlocked(HOL_CHAR_HORTE);
+}
+
+static u32 GridTotal(void)
+{
+    return HoL_UnlockedChampions() + HasExtra();
 }
 
 // Can the cell be picked for the current stage? (the second trainer of a side can't be the first one again)
@@ -386,30 +443,56 @@ static u32 GetScreen(u32 stage)
     {
     case STAGE_MENU:    return SCREEN_MENU;
     case STAGE_CREDITS: return SCREEN_CREDITS;
+    case STAGE_TEAM_CHAMPION:
+    case STAGE_TEAM_MON:
+    case STAGE_TEAM_SUMMARY: return SCREEN_TEAM;
     case STAGE_FORMAT:  return SCREEN_FORMAT;
     default:            return SCREEN_SELECT;
     }
 }
 
+// The grid has a second page once more champions than the first one holds are open
+static u32 GetPage(u32 cell)
+{
+    return cell != CELL_RANDOM && cell >= PAGE_CHAMPIONS;
+}
+
+// Where a cell is in the first page, counting by rows, and back
+static u32 GetCellPosition(u32 cell)
+{
+    return cell == CELL_RANDOM ? PAGE_CHAMPIONS : cell;
+}
+
+static u32 GetCellAt(u32 position)
+{
+    return position == PAGE_CHAMPIONS ? CELL_RANDOM : position;
+}
+
 static u32 GetCellX(u32 cell)
 {
-    u32 rowCount = cell < GRID_COLS ? GRID_COLS : CELL_COUNT - GRID_COLS;
+    u32 position = GetCellPosition(cell);
+    u32 rowCount = position < GRID_COLS ? GRID_COLS : CELL_COUNT - GRID_COLS;
+
+    if (GetPage(cell)) // one row, centered
+        return (DISPLAY_TILE_WIDTH - (GridTotal() - PAGE_CHAMPIONS) * CELL_WIDTH) / 2 + (cell - PAGE_CHAMPIONS) * CELL_WIDTH;
     // The second row is centered to the tile
-    return (DISPLAY_TILE_WIDTH - rowCount * CELL_WIDTH) / 2 + (cell % GRID_COLS) * CELL_WIDTH;
+    return (DISPLAY_TILE_WIDTH - rowCount * CELL_WIDTH) / 2 + (position % GRID_COLS) * CELL_WIDTH;
 }
 
 static u32 GetCellY(u32 cell)
 {
-    return GRID_TOP + (cell / GRID_COLS) * CELL_HEIGHT;
+    if (GetPage(cell))
+        return GRID_TOP + CELL_HEIGHT / 2;
+    return GRID_TOP + (GetCellPosition(cell) / GRID_COLS) * CELL_HEIGHT;
 }
 
-// A random enabled character that isn't in the exclude list.
-static u32 PickRandomCharacter(const u8 *exclude, u32 numExclude)
+// A random enabled and unlocked character that isn't in the exclude list.
+u32 HoL_PickRandomCharacter(const u8 *exclude, u32 numExclude)
 {
     u8 candidates[HOL_CHAR_COUNT];
-    u32 count = 0, i, j;
+    u32 count = 0, i, j, total = HoL_UnlockedChampions();
 
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
     {
         if (!gHoLCharacters[i].enabled)
             continue;
@@ -455,6 +538,18 @@ static void LoadUiTiles(void)
         WriteTilePixel(&tiles[UITILE_HEADER_EDGE * TILE_SIZE_4BPP], i, 7, COLOR_YELLOW);
     FillTile(&tiles[UITILE_RED * TILE_SIZE_4BPP], COLOR_KANTO);
     FillTile(&tiles[UITILE_GREEN * TILE_SIZE_4BPP], COLOR_HOENN);
+    for (frame = 0; frame < 2; frame++)
+    {
+        u8 *tile = &tiles[(UITILE_PAGE + frame) * TILE_SIZE_4BPP];
+        u32 x, y;
+
+        FillTile(tile, COLOR_NAVY);
+        for (y = 2; y < 6; y++)
+        {
+            for (x = 2; x < 6; x++)
+                WriteTilePixel(tile, x, y, frame ? COLOR_YELLOW : COLOR_BOX_EDGE);
+        }
+    }
     for (frame = 0; frame < FRAME_COUNT; frame++)
     {
         for (piece = 0; piece < 9; piece++)
@@ -568,22 +663,51 @@ static void LoadFace(u32 character, bool32 black)
     CpuCopy16(face, (void *)(BG_CHAR_ADDR(1) + (FACE_BASE_TILE + character * FACE_TILES) * TILE_SIZE_4BPP), sizeof(face));
 }
 
+static void DrawGridCell(u32 cell)
+{
+    u32 x = GetCellX(cell), y = GetCellY(cell);
+
+    // The 20 has no region: the frame of RANDOM
+    DrawFrame(cell == CELL_RANDOM || cell == HOL_CHAR_HORTE ? FRAME_RANDOM : FRAME_KANTO + gHoLRegions[cell], x, y, CELL_WIDTH, CELL_HEIGHT);
+    if (IsCharacterCell(cell))
+    {
+        LoadFace(cell, FALSE);
+        // Eight palettes: each page's faces are paired among themselves
+        WriteSequenceToBgTilemapBuffer(1, FACE_BASE_TILE + cell * FACE_TILES, x, y, CELL_WIDTH, CELL_HEIGHT, PAL_FACES + sFacePalettes[cell] % (PAGE_CHAMPIONS / 2), 1);
+    }
+}
+
+// The first page is the sixteen of always and RANDOM; the second, whoever has been opened since
 static void DrawGrid(void)
 {
-    u32 cell;
+    u32 page = GetPage(sSelect->cursor), total = GridTotal(), i;
 
-    for (cell = 0; cell < CELL_COUNT; cell++)
+    sSelect->gridPage = page;
+    FillBgTilemapBufferRect(3, UITILE_BLANK, 0, GRID_TOP, DISPLAY_TILE_WIDTH, 2 * CELL_HEIGHT, 0);
+    FillBgTilemapBufferRect(1, UITILE_BLANK, 0, GRID_TOP, DISPLAY_TILE_WIDTH, 2 * CELL_HEIGHT, 0);
+    LoadPalette(&sFacePals[page * PAGE_CHAMPIONS / 2 * 16], BG_PLTT_ID(PAL_FACES),
+                (page ? sizeof(sFacePals) / PLTT_SIZE_4BPP - PAGE_CHAMPIONS / 2 : PAGE_CHAMPIONS / 2) * PLTT_SIZE_4BPP);
+    if (page)
     {
-        u32 x = GetCellX(cell), y = GetCellY(cell);
-
-        // Four trainers per region, in order
-        DrawFrame(cell == CELL_RANDOM ? FRAME_RANDOM : FRAME_KANTO + cell / 4, x, y, CELL_WIDTH, CELL_HEIGHT);
-        if (IsCharacterCell(cell))
-        {
-            LoadFace(cell, FALSE);
-            WriteSequenceToBgTilemapBuffer(1, FACE_BASE_TILE + cell * FACE_TILES, x, y, CELL_WIDTH, CELL_HEIGHT, PAL_FACES + sFacePalettes[cell], 1);
-        }
+        for (i = PAGE_CHAMPIONS; i < total; i++)
+            DrawGridCell(i);
     }
+    else
+    {
+        for (i = 0; i < CELL_COUNT; i++)
+            DrawGridCell(GetCellAt(i));
+    }
+    if (total > PAGE_CHAMPIONS)
+    {
+        FillBgTilemapBufferRect(3, page ? UITILE_PAGE : UITILE_PAGE_ON, 14, 10, 1, 1, PAL_UI);
+        FillBgTilemapBufferRect(3, page ? UITILE_PAGE_ON : UITILE_PAGE, 15, 10, 1, 1, PAL_UI);
+    }
+    FillWindowPixelBuffer(WIN_RANDOM, PIXEL_FILL(0));
+    if (!page)
+        PrintCentered(WIN_RANDOM, sText_RandomCell, 8, sColor_White);
+    CopyWindowToVram(WIN_RANDOM, COPYWIN_FULL);
+    ScheduleBgCopyTilemapToVram(1);
+    ScheduleBgCopyTilemapToVram(3);
     sSelect->blackedFaces = 0;
 }
 
@@ -606,8 +730,31 @@ static void LoadPicture(const u16 *tiles, u32 tilesSize, const u16 *map, const u
 // The screen is black while this runs
 static void LoadScreen(u32 screen)
 {
+    u32 i;
+
     if (sSelect->screen != SCREEN_NONE)
         FreeAllWindowBuffers();
+    // The 20's team needs the palettes of the portraits for its icons
+    if (screen == SCREEN_TEAM)
+    {
+        for (i = 0; i < SLOT_COUNT; i++)
+        {
+            if (sSelect->shown[i] != CELL_NONE)
+                FreeAndDestroyTrainerPicSprite(sSelect->picSpriteIds[i]);
+            sSelect->shown[i] = CELL_NONE;
+        }
+        DestroyTeamIcons();
+        for (i = 0; i < PORTRAIT_PAL_COUNT; i++)
+            FreeSpritePaletteByTag(TAG_PORTRAIT_PAL + i);
+    }
+    else if (sSelect->screen == SCREEN_TEAM)
+    {
+        DestroyTeamScreenIcons();
+        for (i = 0; i < ICON_PALETTES; i++)
+            FreeSpritePaletteByTag(TAG_TEAM_GREY + i);
+        for (i = 0; i < PORTRAIT_PAL_COUNT; i++)
+            sSelect->portraitPal[i] = AllocSpritePalette(TAG_PORTRAIT_PAL + i);
+    }
     sSelect->screen = screen;
     CpuFill16(0, sSelect->bg0Tilemap, sizeof(sSelect->bg0Tilemap));
     CpuFill16(0, sSelect->bg1Tilemap, sizeof(sSelect->bg1Tilemap));
@@ -621,7 +768,7 @@ static void LoadScreen(u32 screen)
     LoadPalette(sUiPalette, BG_PLTT_ID(PAL_UI), PLTT_SIZE_4BPP);
     LoadPalette(sTextPalette, BG_PLTT_ID(PAL_TEXT), PLTT_SIZE_4BPP);
 
-    InitWindows(screen == SCREEN_SELECT ? sSelectWindows : sListWindows);
+    InitWindows(screen == SCREEN_SELECT ? sSelectWindows : screen == SCREEN_TEAM ? sTeamWindows : sListWindows);
     DeactivateAllTextPrinters();
     PutWindowTilemap(WIN_HEADER);
     switch (screen)
@@ -643,15 +790,18 @@ static void LoadScreen(u32 screen)
     case SCREEN_SELECT:
         DrawHeaderBand();
         DrawSelectPanels();
-        LoadPalette(sFacePals, BG_PLTT_ID(PAL_FACES), sizeof(sFacePals));
-        DrawGrid();
         PutWindowTilemap(WIN_NAME_LEFT);
         PutWindowTilemap(WIN_NAME_RIGHT);
         PutWindowTilemap(WIN_CENTER);
         PutWindowTilemap(WIN_RANDOM);
-        FillWindowPixelBuffer(WIN_RANDOM, PIXEL_FILL(0));
-        PrintCentered(WIN_RANDOM, sText_RandomCell, 8, sColor_White);
-        CopyWindowToVram(WIN_RANDOM, COPYWIN_FULL);
+        DrawGrid();
+        break;
+    case SCREEN_TEAM:
+        DrawHeaderBand();
+        PutWindowTilemap(WIN_BODY);
+        LoadPalette(sFacePals, BG_PLTT_ID(PAL_FACES), 8 * PLTT_SIZE_4BPP);
+        LoadPalette(&sFacePals[8 * 16], BG_PLTT_ID(12), PLTT_SIZE_4BPP);
+        LoadPalette(&sFacePals[9 * 16], BG_PLTT_ID(14), PLTT_SIZE_4BPP);
         break;
     }
     CopyBgTilemapBufferToVram(1);
@@ -691,14 +841,23 @@ static void UpdateCursor(void)
 {
     struct Sprite *cursor = &gSprites[sSelect->cursorSpriteId];
 
-    if (GetActiveSlot() == SLOT_COUNT)
+    if (sSelect->stage == STAGE_TEAM_CHAMPION)
+    {
+        cursor->invisible = FALSE;
+        cursor->x = sTeamChampion % TEAM_COLS * CELL_WIDTH * 8 + 16;
+        cursor->y = (2 + sTeamChampion / TEAM_COLS * CELL_HEIGHT) * 8 + 16;
+    }
+    else if (GetActiveSlot() == SLOT_COUNT)
     {
         cursor->invisible = TRUE;
         return;
     }
-    cursor->invisible = (sSelect->timer & 0x10) && !IsCellSelectable(sSelect->cursor);
-    cursor->x = GetCellX(sSelect->cursor) * 8 + 16;
-    cursor->y = GetCellY(sSelect->cursor) * 8 + 16;
+    else
+    {
+        cursor->invisible = (sSelect->timer & 0x10) && !IsCellSelectable(sSelect->cursor);
+        cursor->x = GetCellX(sSelect->cursor) * 8 + 16;
+        cursor->y = GetCellY(sSelect->cursor) * 8 + 16;
+    }
     // Pulses in yellow
     {
         u32 shade = (sSelect->timer & 0x1F) < 16 ? (sSelect->timer & 0xF) : 31 - (sSelect->timer & 0x1F);
@@ -768,7 +927,7 @@ static void SetPortrait(u32 slot, u32 display)
         u32 character = sSelect->rouletteChar;
 
         if (slot == SLOT_OPPONENT_2) // never the same one twice
-            character = (character + HOL_CHAR_COUNT / 2) % HOL_CHAR_COUNT;
+            character = (character + HoL_UnlockedChampions() / 2) % HoL_UnlockedChampions();
         pic = gHoLCharacters[character].frontPic;
         silhouette = TRUE;
     }
@@ -803,11 +962,11 @@ static void UpdatePortraits(void)
 
 static void AdvanceRoulette(void)
 {
-    u32 i;
+    u32 i, total = HoL_UnlockedChampions();
 
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = 0; i < total; i++)
     {
-        sSelect->rouletteChar = (sSelect->rouletteChar + 1) % HOL_CHAR_COUNT;
+        sSelect->rouletteChar = (sSelect->rouletteChar + 1) % total;
         if (gHoLCharacters[sSelect->rouletteChar].enabled)
             return;
     }
@@ -846,6 +1005,11 @@ static void UpdateTeamIcons(void)
     DestroyTeamIcons();
     if (character == CELL_NONE)
         return;
+    if (character == HOL_CHAR_HORTE) // its team is the one you choose
+    {
+        sSelect->iconsFor = character;
+        return;
+    }
 
     trainer = GetTrainerStructFromId(gHoLCharacters[character].trainerId);
     if (IsTag())
@@ -1011,9 +1175,10 @@ static void PrintCenter(void)
 
 static void UpdateBlackedFaces(void)
 {
-    u32 i;
+    u32 i, first = sSelect->gridPage * PAGE_CHAMPIONS;
+    u32 end = sSelect->gridPage ? GridTotal() : PAGE_CHAMPIONS;
 
-    for (i = 0; i < HOL_CHAR_COUNT; i++)
+    for (i = first; i < end; i++)
     {
         bool32 black = !IsCellSelectable(i);
 
@@ -1023,6 +1188,13 @@ static void UpdateBlackedFaces(void)
         sSelect->blackedFaces ^= 1 << i;
     }
 }
+
+static void SetStage(u32 stage);
+static void GoToStage(u8 taskId, u32 stage);
+static void StartRun(u8 taskId);
+static void ResolvePicks(void);
+
+#include "hall_of_legends_team.h"
 
 static void Refresh(void)
 {
@@ -1042,11 +1214,16 @@ static void Refresh(void)
         CopyWindowToVram(WIN_BODY, COPYWIN_FULL);
         break;
     case SCREEN_SELECT:
+        if (sSelect->gridPage != GetPage(sSelect->cursor))
+            DrawGrid();
         UpdateBlackedFaces();
         PrintSelectHeader();
         PrintSideNames(WIN_NAME_LEFT, SLOT_PLAYER_1, SLOT_PLAYER_2, IsTag() ? 56 : 40, sColor_Red);
         PrintSideNames(WIN_NAME_RIGHT, SLOT_OPPONENT_1, SLOT_OPPONENT_2, IsTag() ? 56 : 72, sColor_Green);
         PrintCenter();
+        break;
+    case SCREEN_TEAM:
+        RefreshTeam();
         break;
     }
     UpdatePortraits();
@@ -1068,6 +1245,9 @@ static void SetStage(u32 stage)
         // Start on the last pick for this slot, or stay where you just picked
         if (sSelect->remembered[slot] != CELL_NONE)
             sSelect->cursor = sSelect->remembered[slot];
+        // The last pick may not be in this grid: the 20 is only in the Arcade's
+        if (sSelect->cursor == HOL_CHAR_HORTE && !HasExtra())
+            sSelect->cursor = HOL_CHAR_RED;
         sSelect->picks[slot] = CELL_NONE;
     }
     Refresh();
@@ -1115,10 +1295,32 @@ static void Task_ChangeScreen(u8 taskId)
     gTasks[taskId].func = Task_HoLSelect;
 }
 
+// The League's rooms, one champion each, or two if you bring a partner; never you and never one twice.
+void HoL_DrawLeague(u32 player1, u32 player2, u8 (*eliteFour)[2])
+{
+    u8 exclude[SLOT_COUNT + HOL_E4_ROOM_COUNT * 2];
+    u32 numExclude = 0, i, j;
+
+    exclude[numExclude++] = player1;
+    if (player2 != HOL_CHAR_NONE)
+        exclude[numExclude++] = player2;
+    for (i = 0; i < HOL_E4_ROOM_COUNT; i++)
+    {
+        for (j = 0; j < 2; j++)
+        {
+            eliteFour[i][j] = HOL_CHAR_NONE;
+            if (j == 1 && player2 == HOL_CHAR_NONE)
+                break;
+            eliteFour[i][j] = HoL_PickRandomCharacter(exclude, numExclude);
+            exclude[numExclude++] = eliteFour[i][j];
+        }
+    }
+}
+
 static void ResolvePicks(void)
 {
     u8 taken[SLOT_COUNT];
-    u32 numTaken = 0, slot, i;
+    u32 numTaken = 0, slot;
 
     // Random never lands on a trainer that's already in the matchup
     for (slot = 0; slot < SLOT_COUNT; slot++)
@@ -1134,7 +1336,7 @@ static void ResolvePicks(void)
             sSelect->resolved[slot] = CELL_NONE;
         else if (pick == CELL_RANDOM)
         {
-            sSelect->resolved[slot] = PickRandomCharacter(taken, numTaken);
+            sSelect->resolved[slot] = HoL_PickRandomCharacter(taken, numTaken);
             taken[numTaken++] = sSelect->resolved[slot];
         }
         else
@@ -1142,25 +1344,7 @@ static void ResolvePicks(void)
     }
 
     if (IsLeague())
-    {
-        u8 exclude[SLOT_COUNT + HOL_E4_ROOM_COUNT * 2];
-        u32 numExclude = 0, j;
-
-        exclude[numExclude++] = sSelect->resolved[SLOT_PLAYER_1];
-        if (IsTag())
-            exclude[numExclude++] = sSelect->resolved[SLOT_PLAYER_2];
-        for (i = 0; i < HOL_E4_ROOM_COUNT; i++)
-        {
-            for (j = 0; j < 2; j++)
-            {
-                sSelect->eliteFour[i][j] = HOL_CHAR_NONE;
-                if (j == 1 && !IsTag())
-                    break;
-                sSelect->eliteFour[i][j] = PickRandomCharacter(exclude, numExclude);
-                exclude[numExclude++] = sSelect->eliteFour[i][j];
-            }
-        }
-    }
+        HoL_DrawLeague(sSelect->resolved[SLOT_PLAYER_1], IsTag() ? sSelect->resolved[SLOT_PLAYER_2] : HOL_CHAR_NONE, sSelect->eliteFour);
 }
 
 static void StartRun(u8 taskId)
@@ -1205,11 +1389,34 @@ static void StartRun(u8 taskId)
     gTasks[taskId].func = Task_HoLSelect_FadeOut;
 }
 
+static void SetCursor(u32 cell)
+{
+    sSelect->cursor = cell;
+    PlaySE(SE_SELECT);
+    Refresh();
+}
+
 static void MoveCursor(s32 dx, s32 dy)
 {
-    s32 row = sSelect->cursor / GRID_COLS, col = sSelect->cursor % GRID_COLS;
+    s32 position = GetCellPosition(sSelect->cursor);
+    s32 row = position / GRID_COLS, col = position % GRID_COLS;
     s32 rowCount = row == 0 ? GRID_COLS : CELL_COUNT - GRID_COLS;
+    s32 total = GridTotal();
 
+    if (GetPage(sSelect->cursor))
+    {
+        // One row: past either end is the first page again
+        s32 next = sSelect->cursor + dx;
+
+        if (dx != 0)
+            SetCursor(next < PAGE_CHAMPIONS ? GRID_COLS - 1 : next >= total ? 0 : next);
+        return;
+    }
+    if (dx != 0 && total > PAGE_CHAMPIONS && (col + dx < 0 || col + dx >= rowCount))
+    {
+        SetCursor(dx > 0 ? PAGE_CHAMPIONS : total - 1);
+        return;
+    }
     if (dy != 0)
     {
         // Go to the closest cell in the other row (the rows can differ in length)
@@ -1219,7 +1426,7 @@ static void MoveCursor(s32 dx, s32 dy)
         rowCount = row == 0 ? GRID_COLS : CELL_COUNT - GRID_COLS;
         for (i = 0; i < rowCount; i++)
         {
-            s32 dist = abs((s32)GetCellX(row * GRID_COLS + i) - x);
+            s32 dist = abs((s32)GetCellX(GetCellAt(row * GRID_COLS + i)) - x);
             if (dist < bestDist)
             {
                 bestDist = dist;
@@ -1232,9 +1439,7 @@ static void MoveCursor(s32 dx, s32 dy)
     {
         col = (col + dx + rowCount) % rowCount;
     }
-    sSelect->cursor = row * GRID_COLS + col;
-    PlaySE(SE_SELECT);
-    Refresh();
+    SetCursor(GetCellAt(row * GRID_COLS + col));
 }
 
 static void ConfirmPicks(void)
@@ -1254,6 +1459,8 @@ static void HandleGridInput(u8 taskId)
         MoveCursor(1, 0);
     else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
         MoveCursor(0, 1);
+    else if (JOY_NEW(L_BUTTON | R_BUTTON) && !JOY_NEW(A_BUTTON) && HoL_UnlockedChampions() > PAGE_CHAMPIONS)
+        SetCursor(GetPage(cell) ? 0 : PAGE_CHAMPIONS);
     else if (JOY_NEW(A_BUTTON))
     {
         if (!IsCellSelectable(cell))
@@ -1263,6 +1470,12 @@ static void HandleGridInput(u8 taskId)
         }
         sSelect->picks[slot] = sSelect->remembered[slot] = cell;
         PlaySE(SE_SUCCESS);
+        if (cell == HOL_CHAR_HORTE) // first its team
+        {
+            GoToStage(taskId, FirstTeamStage());
+            sSelect->teamCursor = 0;
+            return;
+        }
         if (IsCharacterCell(cell))
             PlayCry_Normal(GetTrainerStructFromId(gHoLCharacters[cell].trainerId)->party[0].species, 0);
         switch (sSelect->stage)
@@ -1358,7 +1571,9 @@ static void Task_HoLSelect(u8 taskId)
             HandleListInput(&sSelect->menuCursor, ARRAY_COUNT(sMenuItems));
         break;
     case STAGE_CREDITS:
-        if (JOY_NEW(A_BUTTON | SELECT_BUTTON) && sSelect->creditsPage < ARRAY_COUNT(sCreditPages) - 1)
+        // The last page is about what comes with the champions that open later: only once there is one
+        if (JOY_NEW(A_BUTTON | SELECT_BUTTON)
+         && sSelect->creditsPage < ARRAY_COUNT(sCreditPages) - (HoL_UnlockedChampions() > PAGE_CHAMPIONS ? 1 : 2))
         {
             PlaySE(SE_SELECT);
             sSelect->creditsPage++;
@@ -1389,6 +1604,15 @@ static void Task_HoLSelect(u8 taskId)
     case STAGE_OPPONENT_1:
     case STAGE_OPPONENT_2:
         HandleGridInput(taskId);
+        break;
+    case STAGE_TEAM_CHAMPION:
+        HandleTeamChampionInput(taskId);
+        break;
+    case STAGE_TEAM_MON:
+        HandleTeamMonInput();
+        break;
+    case STAGE_TEAM_SUMMARY:
+        HandleTeamSummaryInput(taskId);
         break;
     case STAGE_CONFIRM:
         if (JOY_NEW(A_BUTTON | START_BUTTON))
@@ -1474,6 +1698,11 @@ void CB2_InitHallOfLegendsSelect(void)
         ResetAllPicSprites();
         gHoLRun.active = FALSE;
         HoL_MundoMenu();
+        if (HoL_MundoPendingChampion() != HOL_CHAR_NONE)
+        {
+            HoL_ShowSurprise(); // it comes back here when there is nobody left to tell about
+            return;
+        }
         gMain.state++;
         break;
     case 1:

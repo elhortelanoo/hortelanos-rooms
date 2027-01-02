@@ -9,7 +9,9 @@ from pathlib import Path
 
 from hooks import common
 from hooks.common import replace_once
-from personajes import CHAMPIONS
+from personajes import ALL, CHAMPIONS
+
+FIRST_PAGE = 16     # las caras de la primera página: sus paletas no dependen de las que vengan detrás
 
 FACE_W, FACE_H, EYE_ROW = 24, 32, 12   # la cara de la casilla: 3 x 4 cuadros, con los ojos siempre en la misma fila
 REGION = ("KANTO", "JOHTO", "HOENN", "SINNOH")
@@ -104,7 +106,7 @@ def portraits(game: Path) -> list:
     chars = (game / "src/data/hall_of_legends.h").read_text(encoding="utf-8")
     pics = (game / "src/data/graphics/trainers.h").read_text(encoding="utf-8")
     out = []
-    for key in CHAMPIONS:
+    for key in ALL:
         entry = chars[chars.index(f"[HOL_CHAR_{key}] ="):]
         pic, x, y = (re.search(rf"\.{f} = (\w+)", entry).group(1) for f in ("frontPic", "faceX", "faceY"))
         names = re.search(rf"\[{pic}\] =\s*\{{\s*\.frontPic = TRAINER_FRONT_PIC\((\w+), (\w+)", pics).groups()
@@ -116,8 +118,29 @@ def portraits(game: Path) -> list:
     return out
 
 
+def pairing(group: list, merged: dict) -> tuple:
+    """El reparto en parejas que menos colores cambia: (error, parejas). Si son impares, una cara va sola."""
+    n = len(group)
+    best = {0: (0, ())}
+    for mask in range(1 << n):
+        if mask in best and mask != (1 << n) - 1:
+            i = next(k for k in range(n) if not mask >> k & 1)
+            left = n - bin(mask).count("1")
+            options = [(mask | 1 << i | 1 << j, (group[i], group[j])) for j in range(i + 1, n) if not mask >> j & 1]
+            if left % 2:
+                # sola: cualquiera de las que quedan, no solo la primera
+                options += [(mask | 1 << k, (group[k],)) for k in range(i, n) if not mask >> k & 1]
+            for new, pair in options:
+                cand = (best[mask][0] + (merged[pair][0] if len(pair) == 2 else 0), best[mask][1] + (pair,))
+                best[new] = min(best.get(new, cand), cand)
+    return best[(1 << n) - 1]
+
+
 def faces(game: Path, out: Path) -> list:
-    """Las 16 caras recortadas de los retratos, con una paleta de 15 colores para cada dos. Devuelve la de cada una."""
+    """Las caras recortadas de los retratos, con una paleta de 15 colores para cada dos. Devuelve la de cada una.
+
+    Cada página de la selección se empareja por su lado: las dos caben en las mismas ocho paletas.
+    """
     crops = []
     for px, colors, x, y in portraits(game):
         x0 = min(max(x - FACE_W // 2, 0), 64 - FACE_W)
@@ -127,17 +150,17 @@ def faces(game: Path, out: Path) -> list:
     counts = [{c: crop.count(c) for c in set(crop) - {None}} for crop in crops]
     n = len(crops)
     merged = {(i, j): merge(counts[i], counts[j]) for i in range(n) for j in range(i + 1, n)}
-    best = {0: (0, ())}   # el reparto en parejas que menos colores cambia
-    for mask in range(1 << n):
-        if mask in best and mask != (1 << n) - 1:
-            i = next(k for k in range(n) if not mask >> k & 1)
-            for j in range(i + 1, n):
-                if not mask >> j & 1:
-                    new, cand = mask | 1 << i | 1 << j, (best[mask][0] + merged[i, j][0], best[mask][1] + ((i, j),))
-                    best[new] = min(best.get(new, cand), cand)
+    pairs, error = [], 0
+    # El 20 va aparte, con paleta propia: así no cambia el reparto de los demás
+    for group in (range(min(n, FIRST_PAGE)), range(FIRST_PAGE, len(CHAMPIONS)), range(len(CHAMPIONS), n)):
+        if not len(group):
+            continue
+        cost, found = pairing(list(group), merged)
+        pairs += found
+        error += cost
     slot, palettes, tiles = [0] * n, [], [b""] * n
-    for p, pair in enumerate(best[(1 << n) - 1][1]):
-        final = merged[pair][1]
+    for p, pair in enumerate(pairs):
+        final = (merged[pair] if len(pair) == 2 else merge(counts[pair[0]], {}))[1]
         # El color 1 es el más oscuro: con él se dibuja la silueta de quien ya está elegido.
         colors = sorted(set(final.values()), key=lambda c: (sum((c >> s) & 31 for s in (0, 5, 10)), c))
         palettes += [0, *colors, *[0] * (15 - len(colors))]
@@ -148,7 +171,7 @@ def faces(game: Path, out: Path) -> list:
                                 for ty in range(FACE_H // 8) for tx in range(FACE_W // 8))
     (out / "caras.4bpp").write_bytes(b"".join(tiles))
     (out / "caras.pal").write_bytes(pack(palettes))
-    print(f"  patched caras: parejas {best[(1 << n) - 1][1]}, error {best[(1 << n) - 1][0]}")
+    print(f"  patched caras: parejas {tuple(pairs)}, error {error}")
     return slot
 
 
@@ -159,12 +182,12 @@ def c_string(value: str) -> str:
 def texts(ctx: common.Ctx, slots: list, sizes: dict) -> None:
     """src/data/campeones.h: los textos de overlay/data/menus.json en el idioma de la ROM y la paleta de cada cara."""
     table = json.loads((ctx.root / "overlay/data/menus.json").read_text(encoding="utf-8"))
-    credits = table.pop("credits")
+    credits = table.pop("credits") + [table.pop("credits_unlocked")]
     head = "// Lo genera rooms/campeones/scripts/pantallas.py. No se edita a mano.\n\n"
     head += "".join(f"static const u8 sText_{key}[] = _({c_string(value[ctx.lang])});\n" for key, value in table.items() if key[0] != "_")
     pages = ["\n".join(line[ctx.lang] if isinstance(line, dict) else line for line in page) for page in credits]
     head += "\nstatic const u8 *const sCreditPages[] =\n{\n" + "".join(f"    COMPOUND_STRING({c_string(p)}),\n" for p in pages) + "};\n"
-    head += f"\nstatic const u8 sFacePalettes[HOL_CHAR_COUNT] = {{{', '.join(map(str, slots))}}};\n"
+    head += f"\nstatic const u8 sFacePalettes[HOL_CHAR_TOTAL] = {{{', '.join(map(str, slots))}}};\n"
     for name in sizes:
         head += "".join(f'static const u16 s{name.capitalize()}{part}[] = INCBIN_U16("graphics/campeones/{name}.{ext}");\n'
                         for part, ext in (("Tiles", "4bpp"), ("Map", "map"), ("Pal", "pal")))
@@ -182,8 +205,8 @@ def outside_menus(ctx: common.Ctx) -> None:
         if original != text:
             replace_once(ctx.game / path if path else hol, original, text, f"texto {key}")
     if ctx.lang == "es":
-        # «Has vencido a CAMPEONA CINTIA»: la clase es la misma para los 16 y solo tiene la forma masculina.
-        women = " || ".join(f"trainerId == TRAINER_HOL_{key}" for key in ("WHITNEY", "CLAIR", "MAY", "CYNTHIA", "DAWN"))
+        # «Has vencido a CAMPEONA CINTIA»: la clase es la misma para todos y solo tiene la forma masculina.
+        women = " || ".join(f"trainerId == TRAINER_HOL_{key}" for key in ("WHITNEY", "CLAIR", "MAY", "CYNTHIA", "DAWN", "LEAF", "KRIS"))
         message = ctx.game / "src/battle_message.c"
         replace_once(message, "    else\n        toCpy = gTrainerClasses[GetTrainerClassFromId(trainerId)].name;\n\n    return toCpy;",
                      f'    else if ({women})\n        toCpy = COMPOUND_STRING("CAMPEONA");\n'
@@ -227,7 +250,8 @@ def apply(ctx: common.Ctx) -> None:
     out.mkdir(parents=True, exist_ok=True)
     sizes = {name: background(src / f"{name}.png", out, name) for name in ("menu", "campamento")}
     texts(ctx, faces(ctx.game, out), sizes)
-    (ctx.game / "src/hall_of_legends_select.c").write_bytes((ctx.root / "overlay/src/hall_of_legends_select.c").read_bytes().replace(b"\r\n", b"\n"))
+    for name in ("hall_of_legends_select.c", "hall_of_legends_team.h"):
+        (ctx.game / "src" / name).write_bytes((ctx.root / "overlay/src" / name).read_bytes().replace(b"\r\n", b"\n"))
     outside_menus(ctx)
     # Con el número regional, los de 4.ª generación salían como «N.º 000» en el Hall de la Fama.
     replace_once(ctx.game / "src/hall_of_fame_frlg.c", "dexNumber = SpeciesToPokedexNum(currMon->species);",

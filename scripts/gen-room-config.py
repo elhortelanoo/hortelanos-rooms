@@ -28,8 +28,8 @@ rival.variants; una variante reservada lleva hideOnCard y achievement, siempre l
 ruta del retrato dentro del pack; por defecto, assets/maximo.png). Con rooms/<id>/locale/en/, el manifiesto lleva además
 "locales" con la ROM inglesa.
 
-Un juego libre ("kind": "free" en room.json) solo lleva id y name en "pack": su manifiesto (docs/pack-v2-free.schema.json) no
-tiene modos, protocolo, semilla, claves de estadísticas ni historial.
+Un juego libre ("kind": "free" en room.json) solo lleva id y name en "pack" (y "symbols": "mundo-v1" si tiene puente con el
+launcher): su manifiesto (docs/pack-v2-free.schema.json) no tiene modos, protocolo, semilla, claves de estadísticas ni historial.
 """
 from __future__ import annotations
 
@@ -220,6 +220,8 @@ def free_manifest(room: str, data: dict, version: str, rooms_commit: str | None)
     if env.get("KIND") != "free":
         fail(f"{room}: room.json dice «free» y room.env no")
     base = key_values(ROOT / "engine/base.lock")["EXPANSION_COMMIT"]
+    # Con puente con el launcher (pack.symbols), package.sh mete las direcciones de cada ROM.
+    symbols = data["pack"].get("symbols")
     return {
         "manifestVersion": 2,
         "kind": "free",
@@ -229,7 +231,8 @@ def free_manifest(room: str, data: dict, version: str, rooms_commit: str | None)
         "rom": {"path": f"rom/{pid}.gba.gz"},
         "engine": {"family": "hol-expansion", "gen": int(env["GEN"]), "base": base[:8],
                    **({"rooms": rooms_commit} if rooms_commit else {})},
-        "locales": {"en": {"rom": f"rom/{pid}-en.gba.gz"}},
+        **({"symbols": "symbols/mundo.json"} if symbols else {}),
+        "locales": {"en": {"rom": f"rom/{pid}-en.gba.gz", **({"symbols": "symbols/mundo-en.json"} if symbols else {})}},
     }
 
 

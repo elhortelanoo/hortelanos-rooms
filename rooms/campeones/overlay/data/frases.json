@@ -402,5 +402,77 @@
    "fuente": "https://github.com/abcboy101/poke-corpus/blob/454bdc303e0b10f24035c36fe6b489b53b1f8513/corpus/Platinum/es_msg.txt#L7672",
    "juego": "Platino"
   }
+ },
+ "LEAF": {
+  "intro": {
+   "es": "¡Hola! ¡Soy Hoja, de Pueblo Paleta! Mis Pokémon y yo hemos recorrido todo Kanto. ¿Luchamos?",
+   "en": "Hi! I'm Leaf, from Pallet Town! My Pokémon and I have been all over Kanto. Shall we battle?"
+  },
+  "defeat": {
+   "es": "¡Anda! ¡Pues sí que eres fuerte!",
+   "en": "Oh, wow! You really are strong!"
+  },
+  "victory": {
+   "es": "¡Bien! ¡Abrazo de grupo, equipo!",
+   "en": "Yay! Group hug, everyone!"
+  },
+  "post": {
+   "es": "¡Qué divertido ha sido! ¡Hay que repetirlo! Pero la próxima vez gano yo, ¿eh?",
+   "en": "That was so much fun! Let's do it again! But next time, I win, OK?"
+  }
+ },
+ "KRIS": {
+  "intro": {
+   "es": "¡Soy Kris! Perseguí a una leyenda por todo Johto y no me rendí. ¡Contigo tampoco lo haré!",
+   "en": "I'm Kris! I chased a legend all over Johto and never gave up. I won't give up against you, either!"
+  },
+  "defeat": {
+   "es": "¡Uf! ¡Esta vez me has dejado atrás!",
+   "en": "Phew! You left me behind this time!"
+  },
+  "victory": {
+   "es": "¡Sí! ¡Entrenar cada día merece la pena!",
+   "en": "Yes! Training every day really pays off!"
+  },
+  "post": {
+   "es": "Has ido un paso por delante todo el rato. ¡Mañana empiezo a entrenar una hora antes!",
+   "en": "You were one step ahead the whole time. Tomorrow, I'll start training an hour earlier!"
+  }
+ },
+ "BRENDAN": {
+  "intro": {
+   "es": "¡Soy Bruno! Mi padre es profesor Pokémon, pero yo seré aún mejor que él. ¡Y tú vas a ayudarme a demostrarlo!",
+   "en": "I'm Brendan! My dad's a Pokémon Professor, but I'll be even better than him. And you're going to help me prove it!"
+  },
+  "defeat": {
+   "es": "¡No puede ser! ¡Mis cálculos eran perfectos!",
+   "en": "No way! My calculations were perfect!"
+  },
+  "victory": {
+   "es": "Je, je. ¡Justo lo que decían mis notas!",
+   "en": "Heh heh. Just like my notes said!"
+  },
+  "post": {
+   "es": "Vale, toca revisar los apuntes. Pero gracias a ti ahora sé mucho más. ¡Volveré!",
+   "en": "OK, time to go over my notes. But thanks to you, I know a lot more now. I'll be back!"
+  }
+ },
+ "LUCAS": {
+  "intro": {
+   "es": "Hola, soy León. Ayudo al profesor Serbal con la Pokédex. Hoy tengo la tarde libre, así que podemos luchar sin prisas.",
+   "en": "Hi, I'm Lucas. I help Professor Rowan with the Pokédex. I have the afternoon off today, so let's take our time and battle."
+  },
+  "defeat": {
+   "es": "Madre mía. Esto no estaba en el plan.",
+   "en": "Oh, wow. This wasn't part of the plan."
+  },
+  "victory": {
+   "es": "Ha salido tal como lo ensayamos.",
+   "en": "It went just the way we practiced."
+  },
+  "post": {
+   "es": "Has luchado muy bien. Se lo contaré al Profe. Seguro que quiere que le ayudes con la Pokédex.",
+   "en": "You battled very well. I'll tell the professor. I'm sure he'll want your help with the Pokédex."
+  }
  }
 }

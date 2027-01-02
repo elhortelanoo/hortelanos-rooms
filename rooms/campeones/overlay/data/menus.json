@@ -55,6 +55,50 @@
   "es": "Dos entrenadores por bando, 3 y 3",
   "en": "Two TRAINERS per side, 3 and 3"
  },
+ "TeamPick": {
+  "es": "Tu Pokémon ",
+  "en": "Your Pokémon "
+ },
+ "TeamOfSix": {
+  "es": " de 6",
+  "en": " of 6"
+ },
+ "TeamReady": {
+  "es": "Tu equipo",
+  "en": "Your team"
+ },
+ "TeamYours": {
+  "es": "Tu equipo",
+  "en": "Your team"
+ },
+ "TeamUndo": {
+  "es": "B: deshacer",
+  "en": "B: undo"
+ },
+ "TeamBack": {
+  "es": "B: volver",
+  "en": "B: back"
+ },
+ "TeamTaken": {
+  "es": "Ya la llevas",
+  "en": "Already taken"
+ },
+ "TeamItem": {
+  "es": "Objeto",
+  "en": "Item"
+ },
+ "TeamAbility": {
+  "es": "Habilidad",
+  "en": "Ability"
+ },
+ "TeamStart": {
+  "es": "EMPEZAR",
+  "en": "START"
+ },
+ "TeamChange": {
+  "es": "CAMBIAR",
+  "en": "CHANGE"
+ },
  "ChooseTrainer": {
   "es": "Elige a tu campeón",
   "en": "Choose your CHAMPION"
@@ -148,6 +192,10 @@
    "es": "¿Dejar el Arcade?\nPerderás esta partida.",
    "en": "Quit ARCADE?\nThis run will be lost."
   },
+  "Joins": {
+   "es": "¡{STR_VAR_1} se une a MUNDO DE CAMPEONES!",
+   "en": "{STR_VAR_1} joins MUNDO DE CAMPEONES!"
+  },
   "Yes": {
    "es": "SÍ",
    "en": "YES"
@@ -205,6 +253,33 @@
    "en": ".string \"Leave this run and go back to the\\n\"\n\t.string \"MUNDO DE CAMPEONES menu?$\""
   }
  },
+ "credits_unlocked": [
+  {
+   "es": "Más sprites:",
+   "en": "More sprites:"
+  },
+  {
+   "es": "Pokémon Heart & Soul, de Lil Dill",
+   "en": "Pokémon Heart & Soul, by Lil Dill"
+  },
+  {
+   "es": "y su equipo, y LiderMorti00",
+   "en": "and team, and LiderMorti00"
+  },
+  {
+   "es": "y Jaizu.",
+   "en": "and Jaizu."
+  },
+  "",
+  {
+   "es": "Más músicas:",
+   "en": "More music:"
+  },
+  {
+   "es": "Pokémon Heart & Soul.",
+   "en": "Pokémon Heart & Soul."
+  }
+ ],
  "credits": [
   [
    "Mundo de Campeones",

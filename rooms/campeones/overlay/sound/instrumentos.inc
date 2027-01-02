@@ -19,7 +19,7 @@ voicegroup_hns_dp::
 	voice_keysplit voicegroup_hns_203, keysplit_hns_14
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_keysplit_all voicegroup_hns_194
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_keysplit voicegroup_hns_205, keysplit_hns_16
 	voice_keysplit voicegroup_hns_206, keysplit_hns_17
 	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_org5_c3_16, 255, 175, 235, 171
 	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_sawtoothlead60, 255, 200, 255, 171
@@ -89,7 +89,7 @@ voicegroup_hns_hg::
 	voice_keysplit voicegroup_hns_233, keysplit_hns_35
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_keysplit voicegroup_hns_236, keysplit_hns_9
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_keysplit voicegroup_hns_238, keysplit_hns_36
 	voice_keysplit voicegroup_hns_239, keysplit_hns_38
@@ -202,21 +202,21 @@ voicegroup_hns_192::
 	voice_directsound 60, 64, DirectSoundWaveData_hns_dp_808snare_16, 255, 220, 0, 64
 	voice_directsound 60, 64, DirectSoundWaveData_hns_dp_bassdr2_16, 255, 0, 255, 0
 	voice_directsound 60, 64, DirectSoundWaveData_hns_dp_bassdr1_16, 255, 0, 255, 171
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 61, 58, DirectSoundWaveData_hns_dp_rim1_roop, 255, 220, 0, 16
 	voice_directsound 60, 64, DirectSoundWaveData_hns_dp_oct_snare_16, 255, 0, 255, 0
 	voice_directsound 60, 70, DirectSoundWaveData_hns_dp_053clap, 255, 0, 227, 32
 	voice_directsound 60, 64, DirectSoundWaveData_hns_dp_093snare, 255, 226, 127, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 29, 30, DirectSoundWaveData_hns_dp_tom1_16, 255, 0, 255, 32
 	voice_directsound 60, 80, DirectSoundWaveData_hns_dp_closed_hihat_16, 255, 0, 227, 32
 	voice_directsound 34, 40, DirectSoundWaveData_hns_dp_tom1_16, 255, 0, 255, 32
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 80, DirectSoundWaveData_hns_dp_pedalhight, 255, 0, 235, 16
 	voice_directsound 41, 50, DirectSoundWaveData_hns_dp_tom1_16, 255, 0, 255, 32
 	voice_directsound 60, 80, DirectSoundWaveData_hns_dp_open_hihat_16, 255, 241, 0, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 53, 107, DirectSoundWaveData_hns_dp_tom1_16, 255, 0, 255, 32
 	voice_directsound 57, 64, DirectSoundWaveData_hns_dp_cymbal1_16, 255, 246, 0, 214
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 58, 30, DirectSoundWaveData_hns_dp_ridecynbal, 255, 250, 0, 216
 	voice_directsound 59, 20, DirectSoundWaveData_hns_dp_china_cynbal, 255, 250, 0, 226
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -224,7 +224,7 @@ voicegroup_hns_192::
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 36, DirectSoundWaveData_hns_dp_cymbal1_16, 255, 250, 0, 216
 	voice_directsound 61, 102, DirectSoundWaveData_hns_dp_cymbal1_16, 255, 250, 0, 216
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 86, DirectSoundWaveData_hns_dp_ridecynbal, 255, 250, 0, 216
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 57, 90, DirectSoundWaveData_hns_dp_016bongo, 255, 0, 255, 176
 	voice_directsound 60, 20, DirectSoundWaveData_hns_dp_mute_conga_16, 255, 0, 255, 176
@@ -390,6 +390,11 @@ voicegroup_hns_203::
 	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_tub_bell_c5_16, 255, 249, 0, 226
 	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_tub_bell_c6_16, 255, 249, 0, 226
 	.align 2
+voicegroup_hns_205::
+	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_org1_c2_16, 255, 0, 255, 208
+	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_org1_c3_16, 255, 200, 227, 208
+	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_org1_c4_16, 255, 0, 255, 208
+	.align 2
 voicegroup_hns_206::
 	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_org4_c3_16, 255, 0, 255, 208
 	voice_directsound 60, 0, DirectSoundWaveData_hns_dp_org4_c4_16, 255, 0, 255, 208
@@ -539,6 +544,9 @@ voicegroup_hns_230::
 	voice_directsound 60, 20, DirectSoundWaveData_hns_dp_sheiker, 255, 242, 127, 171
 	voice_directsound 61, 20, DirectSoundWaveData_hns_dp_sheiker, 255, 242, 127, 171
 	voice_directsound 60, 105, DirectSoundWaveData_hns_dp_sheiker, 255, 242, 127, 171
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 44, DirectSoundWaveData_hns_dp_triangle_16, 255, 197, 0, 32
+	voice_directsound 60, 44, DirectSoundWaveData_hns_dp_triangle_16, 255, 248, 0, 192
 	.align 2
 voicegroup_hns_231::
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -652,16 +660,20 @@ voicegroup_hns_232::
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 64, DirectSoundWaveData_hns_dp_synthkick, 255, 0, 255, 171
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 64, DirectSoundWaveData_hns_dp_synthsnare, 255, 0, 255, 171
 	.align 2
 voicegroup_hns_233::
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_051pnoc2, 255, 249, 0, 224
+	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_052pnoc3, 255, 249, 0, 224
 	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_053pnoc4, 255, 249, 0, 205
 	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_054pnoc5, 255, 248, 0, 205
 	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_055pnoc6, 255, 247, 0, 205
+	.align 2
+voicegroup_hns_236::
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_044rhodc5, 255, 250, 0, 210
 	.align 2
 voicegroup_hns_238::
 	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_148vibrc4, 255, 246, 0, 192
@@ -738,7 +750,7 @@ voicegroup_hns_258::
 	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_101pizzf5, 255, 239, 25, 205
 	.align 2
 voicegroup_hns_259::
-	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_058harpc3, 255, 248, 0, 205
 	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_059harpc4, 255, 246, 0, 205
 	voice_directsound 60, 0, DirectSoundWaveData_hns_hg_060harpc5, 255, 242, 0, 205
 	.align 2
