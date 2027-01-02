@@ -168,9 +168,11 @@ struct HoLArcade
     u16 beaten;                         // bit per battle won
     bool8 continued;                    // the one continue has been used
     u16 partyOrder[PARTY_SIZE];         // species, as you left your team after the last battle
+    u8 team[PARTY_SIZE][2];             // only for the 20: champion and slot of each of your Pokemon
 };
 
 extern struct HoLArcade gHoLArcade;
+extern u8 gHoLExtraTeam[PARTY_SIZE][2]; // the 20's team, as chosen (hall_of_legends_select.c)
 extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];
 """, "arcade struct")
     replace_once(game / "include/hall_of_legends.h", "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n",
@@ -179,6 +181,23 @@ extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];
                  "void HoL_ArcadeSortParty(void);\n", "arcade functions")
 
     source = game / "src/hall_of_legends.c"
+    # El equipo del 20: cada Pokémon sale del entrenador de su campeón, como cuando juega él; solo cambia el original
+    replace_once(source, "static void BuildPlayerParty(void)\n{",
+                 "// Not static: the tests call it in the ROM\n"
+                 "void HoL_CreateExtraMon(struct Pokemon *mon, u32 champion, u32 slot)\n{\n"
+                 "    u8 teamSlot = slot, gender = gHoLCharacters[HOL_CHAR_HORTE].gender;\n"
+                 "    u8 name[PLAYER_NAME_LENGTH + 1] = {0};\n\n"
+                 "    CreateCharacterMons(mon, champion, &teamSlot, 1, TRUE);\n"
+                 "    StringCopyN(name, gHoLCharacters[HOL_CHAR_HORTE].name, PLAYER_NAME_LENGTH + 1);\n"
+                 "    SetMonData(mon, MON_DATA_OT_NAME, name);\n"
+                 "    SetMonData(mon, MON_DATA_OT_GENDER, &gender);\n}\n\n"
+                 "static void BuildPlayerParty(void)\n{", "extra mon")
+    replace_once(source, "        CreateFullTeam(gParties[B_TRAINER_PLAYER], gHoLRun.players[0], TRUE);\n",
+                 "        if (gHoLRun.players[0] == HOL_CHAR_HORTE)\n        {\n            u32 i;\n\n"
+                 "            for (i = 0; i < PARTY_SIZE; i++)\n"
+                 "                HoL_CreateExtraMon(&gParties[B_TRAINER_PLAYER][i], gHoLArcade.team[i][0], gHoLArcade.team[i][1]);\n"
+                 "        }\n        else\n        {\n"
+                 "            CreateFullTeam(gParties[B_TRAINER_PLAYER], gHoLRun.players[0], TRUE);\n        }\n", "extra party")
     replace_once(source, "    BuildPlayerParty();\n\n",
                  "    BuildPlayerParty();\n    if (gHoLRun.runType == HOL_RUN_ARCADE)\n        HoL_ArcadeSortParty();\n\n", "arcade party order")
     replace_once(source, "&sRoomLayouts[gHoLRun.runType == HOL_RUN_ELITE_FOUR ? 0 : HoL_PickVersusRoom()];",

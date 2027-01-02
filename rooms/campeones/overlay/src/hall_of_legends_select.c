@@ -9,7 +9,10 @@
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
+#include "pokemon.h"
 #include "pokemon_icon.h"
+#include "item.h"
+#include "move.h"
 #include "random.h"
 #include "scanline_effect.h"
 #include "sound.h"
@@ -44,6 +47,9 @@ enum
     STAGE_OPPONENT_2,
     STAGE_CONFIRM,
     STAGE_START,
+    STAGE_TEAM_CHAMPION,
+    STAGE_TEAM_MON,
+    STAGE_TEAM_SUMMARY,
 };
 
 // What has to be loaded for each stage
@@ -54,6 +60,7 @@ enum
     SCREEN_CREDITS,
     SCREEN_FORMAT,
     SCREEN_SELECT,
+    SCREEN_TEAM,    // the 20 builds its team
 };
 
 // Portrait slots, also the order of sSelect->picks
@@ -186,6 +193,7 @@ struct HoLSelect
     u8 rouletteChar;
     u8 timer;
     u8 creditsPage;
+    u8 teamCursor;      // one of the six, or a button (the 20's team)
 };
 
 static EWRAM_DATA struct HoLSelect *sSelect = NULL;
@@ -197,6 +205,14 @@ static EWRAM_DATA u8 sLastPicks[SLOT_COUNT] = {0};
 static EWRAM_DATA bool8 sOptionsSet = FALSE;
 
 static void Task_HoLSelect(u8 taskId);
+
+// The 20's team screen (hall_of_legends_team.h)
+#define TEAM_COLS       10              // champions per row
+#define ICON_PALETTES   6
+#define TAG_TEAM_GREY   0x4C60          // + icon palette: a species you already have
+static EWRAM_DATA u8 sTeamChampion = 0; // cursor of the champions
+static void DestroyTeamIcons(void);
+static void DestroyTeamScreenIcons(void);
 
 // Next time, the cursor starts on this champion when you choose yours
 void HoL_SelectRemember(u32 champion)
@@ -258,6 +274,17 @@ static const struct WindowTemplate sSelectWindows[] =
     [WIN_RANDOM] =     { .bg = 0, .tilemapLeft = 24, .tilemapTop = 16, .width = 3,  .height = 4, .paletteNum = PAL_TEXT, .baseBlock = 197 },
     DUMMY_WIN_TEMPLATE,
 };
+
+static const struct WindowTemplate sTeamWindows[] =
+{
+    [WIN_HEADER] = HEADER_WINDOW,
+    [WIN_BODY] = { .bg = 0, .tilemapLeft = 3, .tilemapTop = 2, .width = 26, .height = 17, .paletteNum = PAL_TEXT, .baseBlock = 61 },
+    DUMMY_WIN_TEMPLATE,
+};
+
+// Where the ten face palettes go while the 20 builds its team
+static const u8 sTeamFacePals[10] = {PAL_FACES, PAL_FACES + 1, PAL_FACES + 2, PAL_FACES + 3, PAL_FACES + 4,
+                                     PAL_FACES + 5, PAL_FACES + 6, PAL_FACES + 7, 12, 14};
 
 static const u16 sUiPalette[16] =
 {
@@ -416,6 +443,9 @@ static u32 GetScreen(u32 stage)
     {
     case STAGE_MENU:    return SCREEN_MENU;
     case STAGE_CREDITS: return SCREEN_CREDITS;
+    case STAGE_TEAM_CHAMPION:
+    case STAGE_TEAM_MON:
+    case STAGE_TEAM_SUMMARY: return SCREEN_TEAM;
     case STAGE_FORMAT:  return SCREEN_FORMAT;
     default:            return SCREEN_SELECT;
     }
@@ -700,8 +730,31 @@ static void LoadPicture(const u16 *tiles, u32 tilesSize, const u16 *map, const u
 // The screen is black while this runs
 static void LoadScreen(u32 screen)
 {
+    u32 i;
+
     if (sSelect->screen != SCREEN_NONE)
         FreeAllWindowBuffers();
+    // The 20's team needs the palettes of the portraits for its icons
+    if (screen == SCREEN_TEAM)
+    {
+        for (i = 0; i < SLOT_COUNT; i++)
+        {
+            if (sSelect->shown[i] != CELL_NONE)
+                FreeAndDestroyTrainerPicSprite(sSelect->picSpriteIds[i]);
+            sSelect->shown[i] = CELL_NONE;
+        }
+        DestroyTeamIcons();
+        for (i = 0; i < PORTRAIT_PAL_COUNT; i++)
+            FreeSpritePaletteByTag(TAG_PORTRAIT_PAL + i);
+    }
+    else if (sSelect->screen == SCREEN_TEAM)
+    {
+        DestroyTeamScreenIcons();
+        for (i = 0; i < ICON_PALETTES; i++)
+            FreeSpritePaletteByTag(TAG_TEAM_GREY + i);
+        for (i = 0; i < PORTRAIT_PAL_COUNT; i++)
+            sSelect->portraitPal[i] = AllocSpritePalette(TAG_PORTRAIT_PAL + i);
+    }
     sSelect->screen = screen;
     CpuFill16(0, sSelect->bg0Tilemap, sizeof(sSelect->bg0Tilemap));
     CpuFill16(0, sSelect->bg1Tilemap, sizeof(sSelect->bg1Tilemap));
@@ -715,7 +768,7 @@ static void LoadScreen(u32 screen)
     LoadPalette(sUiPalette, BG_PLTT_ID(PAL_UI), PLTT_SIZE_4BPP);
     LoadPalette(sTextPalette, BG_PLTT_ID(PAL_TEXT), PLTT_SIZE_4BPP);
 
-    InitWindows(screen == SCREEN_SELECT ? sSelectWindows : sListWindows);
+    InitWindows(screen == SCREEN_SELECT ? sSelectWindows : screen == SCREEN_TEAM ? sTeamWindows : sListWindows);
     DeactivateAllTextPrinters();
     PutWindowTilemap(WIN_HEADER);
     switch (screen)
@@ -742,6 +795,13 @@ static void LoadScreen(u32 screen)
         PutWindowTilemap(WIN_CENTER);
         PutWindowTilemap(WIN_RANDOM);
         DrawGrid();
+        break;
+    case SCREEN_TEAM:
+        DrawHeaderBand();
+        PutWindowTilemap(WIN_BODY);
+        LoadPalette(sFacePals, BG_PLTT_ID(PAL_FACES), 8 * PLTT_SIZE_4BPP);
+        LoadPalette(&sFacePals[8 * 16], BG_PLTT_ID(12), PLTT_SIZE_4BPP);
+        LoadPalette(&sFacePals[9 * 16], BG_PLTT_ID(14), PLTT_SIZE_4BPP);
         break;
     }
     CopyBgTilemapBufferToVram(1);
@@ -781,14 +841,23 @@ static void UpdateCursor(void)
 {
     struct Sprite *cursor = &gSprites[sSelect->cursorSpriteId];
 
-    if (GetActiveSlot() == SLOT_COUNT)
+    if (sSelect->stage == STAGE_TEAM_CHAMPION)
+    {
+        cursor->invisible = FALSE;
+        cursor->x = sTeamChampion % TEAM_COLS * CELL_WIDTH * 8 + 16;
+        cursor->y = (2 + sTeamChampion / TEAM_COLS * CELL_HEIGHT) * 8 + 16;
+    }
+    else if (GetActiveSlot() == SLOT_COUNT)
     {
         cursor->invisible = TRUE;
         return;
     }
-    cursor->invisible = (sSelect->timer & 0x10) && !IsCellSelectable(sSelect->cursor);
-    cursor->x = GetCellX(sSelect->cursor) * 8 + 16;
-    cursor->y = GetCellY(sSelect->cursor) * 8 + 16;
+    else
+    {
+        cursor->invisible = (sSelect->timer & 0x10) && !IsCellSelectable(sSelect->cursor);
+        cursor->x = GetCellX(sSelect->cursor) * 8 + 16;
+        cursor->y = GetCellY(sSelect->cursor) * 8 + 16;
+    }
     // Pulses in yellow
     {
         u32 shade = (sSelect->timer & 0x1F) < 16 ? (sSelect->timer & 0xF) : 31 - (sSelect->timer & 0x1F);
@@ -1120,6 +1189,13 @@ static void UpdateBlackedFaces(void)
     }
 }
 
+static void SetStage(u32 stage);
+static void GoToStage(u8 taskId, u32 stage);
+static void StartRun(u8 taskId);
+static void ResolvePicks(void);
+
+#include "hall_of_legends_team.h"
+
 static void Refresh(void)
 {
     switch (sSelect->screen)
@@ -1145,6 +1221,9 @@ static void Refresh(void)
         PrintSideNames(WIN_NAME_LEFT, SLOT_PLAYER_1, SLOT_PLAYER_2, IsTag() ? 56 : 40, sColor_Red);
         PrintSideNames(WIN_NAME_RIGHT, SLOT_OPPONENT_1, SLOT_OPPONENT_2, IsTag() ? 56 : 72, sColor_Green);
         PrintCenter();
+        break;
+    case SCREEN_TEAM:
+        RefreshTeam();
         break;
     }
     UpdatePortraits();
@@ -1391,7 +1470,13 @@ static void HandleGridInput(u8 taskId)
         }
         sSelect->picks[slot] = sSelect->remembered[slot] = cell;
         PlaySE(SE_SUCCESS);
-        if (cell < HOL_CHAR_COUNT) // the 20 has no team of its own
+        if (cell == HOL_CHAR_HORTE) // first its team
+        {
+            GoToStage(taskId, FirstTeamStage());
+            sSelect->teamCursor = 0;
+            return;
+        }
+        if (IsCharacterCell(cell))
             PlayCry_Normal(GetTrainerStructFromId(gHoLCharacters[cell].trainerId)->party[0].species, 0);
         switch (sSelect->stage)
         {
@@ -1519,6 +1604,15 @@ static void Task_HoLSelect(u8 taskId)
     case STAGE_OPPONENT_1:
     case STAGE_OPPONENT_2:
         HandleGridInput(taskId);
+        break;
+    case STAGE_TEAM_CHAMPION:
+        HandleTeamChampionInput(taskId);
+        break;
+    case STAGE_TEAM_MON:
+        HandleTeamMonInput();
+        break;
+    case STAGE_TEAM_SUMMARY:
+        HandleTeamSummaryInput(taskId);
         break;
     case STAGE_CONFIRM:
         if (JOY_NEW(A_BUTTON | START_BUTTON))

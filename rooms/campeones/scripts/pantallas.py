@@ -250,7 +250,8 @@ def apply(ctx: common.Ctx) -> None:
     out.mkdir(parents=True, exist_ok=True)
     sizes = {name: background(src / f"{name}.png", out, name) for name in ("menu", "campamento")}
     texts(ctx, faces(ctx.game, out), sizes)
-    (ctx.game / "src/hall_of_legends_select.c").write_bytes((ctx.root / "overlay/src/hall_of_legends_select.c").read_bytes().replace(b"\r\n", b"\n"))
+    for name in ("hall_of_legends_select.c", "hall_of_legends_team.h"):
+        (ctx.game / "src" / name).write_bytes((ctx.root / "overlay/src" / name).read_bytes().replace(b"\r\n", b"\n"))
     outside_menus(ctx)
     # Con el número regional, los de 4.ª generación salían como «N.º 000» en el Hall de la Fama.
     replace_once(ctx.game / "src/hall_of_fame_frlg.c", "dexNumber = SpeciesToPokedexNum(currMon->species);",

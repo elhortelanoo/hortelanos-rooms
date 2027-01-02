@@ -140,6 +140,8 @@ void HoL_ArcadeStart(u32 champion)
 
     memset(&gHoLArcade, 0, sizeof(gHoLArcade));
     gHoLArcade.champion = champion;
+    if (champion == HOL_CHAR_HORTE)
+        memcpy(gHoLArcade.team, gHoLExtraTeam, sizeof(gHoLArcade.team));
     for (region = 0; region < HOL_ARCADE_FIGHTS / 2; region++)
     {
         count = 0;

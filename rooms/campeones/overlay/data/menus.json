@@ -55,6 +55,50 @@
   "es": "Dos entrenadores por bando, 3 y 3",
   "en": "Two TRAINERS per side, 3 and 3"
  },
+ "TeamPick": {
+  "es": "Tu Pokémon ",
+  "en": "Your Pokémon "
+ },
+ "TeamOfSix": {
+  "es": " de 6",
+  "en": " of 6"
+ },
+ "TeamReady": {
+  "es": "Tu equipo",
+  "en": "Your team"
+ },
+ "TeamYours": {
+  "es": "Tu equipo",
+  "en": "Your team"
+ },
+ "TeamUndo": {
+  "es": "B: deshacer",
+  "en": "B: undo"
+ },
+ "TeamBack": {
+  "es": "B: volver",
+  "en": "B: back"
+ },
+ "TeamTaken": {
+  "es": "Ya la llevas",
+  "en": "Already taken"
+ },
+ "TeamItem": {
+  "es": "Objeto",
+  "en": "Item"
+ },
+ "TeamAbility": {
+  "es": "Habilidad",
+  "en": "Ability"
+ },
+ "TeamStart": {
+  "es": "EMPEZAR",
+  "en": "START"
+ },
+ "TeamChange": {
+  "es": "CAMBIAR",
+  "en": "CHANGE"
+ },
  "ChooseTrainer": {
   "es": "Elige a tu campeón",
   "en": "Choose your CHAMPION"
