@@ -1,4 +1,4 @@
-"""Las músicas: las 17 de Johto y Sinnoh que vienen de Pokémon Heart & Soul y cuál suena en cada combate.
+"""Las músicas: las de Johto y Sinnoh que vienen de Pokémon Heart & Soul y cuál suena en cada combate.
 
 Qué suena dónde: en los combates, overlay/src/hall_of_legends_musica.c; en los menús, al principio de
 hall_of_legends_select.c; en cada sala, la tabla de salas.py. overlay/sound lo deja importa_musicas.py.
@@ -21,6 +21,9 @@ SONGS = {
     "mus_dp_vs_champion": ("hns_dp", 58), "mus_dp_vs_trainer": ("hns_dp", 66), "mus_dp_vs_rival": ("hns_dp", 79),
     "mus_dp_vs_galactic_boss": ("hns_dp", 61), "mus_dp_eterna_day": ("hns_dp", 91), "mus_dp_lake": ("hns_dp", 64),
     "mus_dp_twinleaf_day": ("hns_dp", 81), "mus_dp_spear_pillar": ("hns_dp", 102),
+    # Las de las salas y combates que vinieron después, al final: las de antes conservan su número
+    "mus_hg_new_bark": ("hns_hg", 110), "mus_hg_vs_suicune": ("hns_hg", 64),
+    "mus_dp_sandgem_day": ("hns_dp", 75), "mus_dp_vs_dialga_palkia": ("hns_dp", 55),
 }
 
 
