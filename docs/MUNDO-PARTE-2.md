@@ -123,3 +123,29 @@ Arnés de libmgba sin ventanas, fuera del repositorio. Los desbloqueos se ponen 
 
 - Libre: ROM 12.629.224 bytes (es) y 12.660.248 (en); EWRAM 33.248; IWRAM 4.920.
 - `verify-pack.sh`, `verify-free-pack.mjs`, `test_mundo_pack.mjs`, `test_pack_manifest.mjs` y `check-campeones.py` (20 equipos) pasan.
+
+## Lado del juego de la parte C (hecho)
+
+El número 20: solo como jugador, solo en el Arcade, con los dorados 0–19. Sin cambios en `engine/`.
+
+- Aparece en la segunda página al elegir tu campeón para el Arcade. Con 19 dorados o menos no hay nada suyo a la vista. No sale en «?», ni como rival o compañero, ni en Combate ni en la Liga.
+- Su pantalla de quien se une sale al ganar el dorado del 19, y también a quien llega con los 20 ganados.
+- Forma su equipo antes de empezar: campeón y uno de sus seis Pokémon, seis veces, con objeto, habilidad y ataques a la vista. No se repite especie (cuenta la especie base), sí objetos y legendarios. B deshace el último. El equipo se recuerda hasta cerrar el juego.
+- No tiene sitio en el mapa ni escenario propio: su primer viaje empieza en el primer rival y su mitad del VS es un recorte del campamento.
+
+### Lo que tiene que saber la web
+
+- Estado: «tu campeón» puede ser 20; byte 26 puede ser 20; dorado en el bit 20. No hay medalla de Liga para él.
+- Caras del 16 al 20 (24 × 32, del propio juego) y sus nombres en los dos idiomas: `build/caras/` del worktree, fuera de git.
+
+### Pulsaciones
+
+Desde su casilla: 1 para entrar, 12 para seis Pokémon del mismo campeón y 1 en EMPEZAR (14 en total), más las de mover el cursor. Con el equipo recordado, 2.
+
+### Cómo se ha probado
+
+- Los 120 Pokémon creados por la función de la ROM, dato a dato contra `equipos.party` (especie, objeto, habilidad, naturaleza, sexo marcado, variocolor, nivel, amistad, ataques, EV, IV y dueño).
+- Partida entera en la ROM: equipo, cambio de orden en la sala, estado a mitad de combate y en el mapa cargado en otro proceso, perder y continuar (sello plateado) y otra sin perder (dorado, bit 20). Los combates se ganan dejando a los rivales con 1 PS.
+- Seis legendarios, seis con el mismo objeto, especie repetida rechazada y deshacer.
+- Las pruebas se hacen solo con botones: el mando táctil de la web no se ha probado.
+- Ningún equipo tiene dos formas de una misma especie: esa regla está solo leída.
