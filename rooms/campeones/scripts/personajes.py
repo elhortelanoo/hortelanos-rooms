@@ -20,6 +20,10 @@ CHAMPIONS = {
     # Los que se abren con sellos dorados: detrás, para que los 16 de siempre conserven su número
     "LEAF": ("LEAF", "HOJA"), "KRIS": ("KRIS", "KRIS"), "BRENDAN": ("BRENDAN", "BRUNO"), "LUCAS": ("LUCAS", "LEÓN"),
 }
+# El 20 no es un campeón más: solo se juega con él (en el Arcade) y nunca sale de rival ni en un sorteo. Va detrás de
+# todos, fuera de HOL_CHAR_COUNT; solo crecen las tablas de quien juega (ficha, caras, retratos y fondo del VS).
+EXTRA = {"HORTE": ("HORTE", "HORTE")}
+ALL = {**CHAMPIONS, **EXTRA}
 MOMENTS = ("intro", "defeat", "victory", "post")   # el orden de HOL_TEXT
 REGIONS = ("KANTO", "JOHTO", "HOENN", "SINNOH")
 # Los 16 primeros van de cuatro en cuatro por región; los que vengan detrás la dicen en REGION_EXTRA.
@@ -49,8 +53,9 @@ def text(ctx: common.Ctx, phrase: dict) -> str:
 def constants(game) -> None:
     ids = game / "include/constants/hall_of_legends.h"
     src = ids.read_text(encoding="utf-8")
-    table = "".join(f"#define HOL_CHAR_{key:<12}{i:>3}\n" for i, key in enumerate(CHAMPIONS))
-    src, n = re.subn(r"(?:#define HOL_CHAR_\w+ +\d+\n)+", table + f"#define HOL_CHAR_COUNT       {len(CHAMPIONS):>3}\n", src, count=1)
+    table = "".join(f"#define HOL_CHAR_{key:<12}{i:>3}\n" for i, key in enumerate(ALL))
+    src, n = re.subn(r"(?:#define HOL_CHAR_\w+ +\d+\n)+", table + f"#define HOL_CHAR_COUNT       {len(CHAMPIONS):>3}\n"
+                     f"#define HOL_CHAR_TOTAL       {len(ALL):>3}\n", src, count=1)
     if n != 1:
         raise SystemExit("patch failed: HOL_CHAR_*")
     src = src.replace("#define HOL_RUN_ELITE_FOUR  1", "#define HOL_RUN_ARCADE      2   // not in the menu yet\n#define HOL_RUN_ELITE_FOUR  1", 1)
@@ -107,6 +112,23 @@ def graphics(game) -> None:
     replace_once(events, tag, tag + "".join(f"#define OBJ_EVENT_PAL_TAG_HOL_{k:<20}0x{0x1139 + i:X}\n" for i, k in enumerate(DRAWN)), "new palette tags")
 
 
+def extra_pics(game) -> None:
+    """El retrato del 20 es el de Spenser, del motor, con la espalda de los dailies. RED se queda como está."""
+    replace_once(game / "include/constants/trainers.h", "    TRAINER_PIC_HOL_BARRY,\n",
+                 "    TRAINER_PIC_HOL_BARRY,\n    TRAINER_PIC_HOL_HORTE,\n", "extra pic id")
+    gfx = game / "src/data/graphics/trainers.h"
+    replace_once(gfx, "    [TRAINER_PIC_HOL_BLANK] =\n",
+                 "    [TRAINER_PIC_HOL_HORTE] =\n    {\n"
+                 "        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PalaceMavenSpenser, gTrainerPalette_PalaceMavenSpenser),\n"
+                 "        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_HolHorte, gTrainerBackPicPalette_HolHorte, sBackAnims_Kanto),\n"
+                 "    },\n    [TRAINER_PIC_HOL_BLANK] =\n", "extra pic")
+    barry_back = 'const u8 gTrainerBackPic_HolBarry[] = INCGFX_U8("graphics/trainers/back_pics/hol_barry.png", ".4bpp");\n'
+    replace_once(gfx, barry_back, barry_back
+                 + 'const u8 gTrainerBackPic_HolHorte[] = INCGFX_U8("graphics/trainers/back_pics/horte.png", ".4bpp");\n'
+                 + 'const u16 gTrainerBackPicPalette_HolHorte[] = INCGFX_U16("graphics/trainers/back_pics/horte.png", ".gbapal");\n',
+                 "extra back pic")
+
+
 def trainers(ctx: common.Ctx) -> None:
     """Nombres en el idioma de la ROM y la ficha de los nuevos. El equipo lo pone teams() desde equipos.party."""
     party = ctx.game / "src/data/trainers_frlg.party"
@@ -137,23 +159,34 @@ def table(ctx: common.Ctx) -> None:
         fields[key] = (f"        .trainerId = TRAINER_HOL_{key},\n        .objGfx = OBJ_EVENT_GFX_{gfx},\n        .frontPic = TRAINER_PIC_{pic},\n"
                        f"        .backPic = {back},\n        .gender = {gender.upper()},\n        .iconic = {{0, 1, 2}},\n"
                        f"        .faceX = {x},\n        .faceY = {y},\n        .enabled = TRUE,\n")
+    # Su equipo lo elige quien juega: no tiene entrenador. Nunca es rival, así que tampoco frases.
+    fields["HORTE"] = ("        .trainerId = TRAINER_NONE,\n        .objGfx = OBJ_EVENT_GFX_SPENSER,\n"
+                       "        .frontPic = TRAINER_PIC_HOL_HORTE,\n        .backPic = TRAINER_PIC_HOL_HORTE,\n"
+                       "        .gender = MALE,\n        .iconic = {0, 1, 2},\n        .faceX = 31,\n        .faceY = 13,\n"
+                       "        .enabled = TRUE,\n")
     entries = ""
-    for key, names in CHAMPIONS.items():
-        quotes = ",\n                 ".join(f'"{text(ctx, phrases[key][m])}"' for m in MOMENTS)
+    for key, names in ALL.items():
+        quotes = ",\n                 ".join(f'"{text(ctx, phrases[key][m])}"' if key in CHAMPIONS else '""' for m in MOMENTS)
         entries += (f"    [HOL_CHAR_{key}] =\n    {{\n        .name = COMPOUND_STRING(\"{names[ctx.lang == 'es']}\"),\n"
                     f"        HOL_TEXT({quotes}),\n{fields[key]}    }},\n")
     head, tail = src[:src.index("    [HOL_CHAR_RED] =\n")], "};\n\n#undef HOL_TEXT\n"
     tail += ("\n// Each champion's region: Kanto, Johto, Hoenn, Sinnoh\nconst u8 gHoLRegions[HOL_CHAR_COUNT] = {"
              + ", ".join(str(region(key)) for key in CHAMPIONS) + "};\n")
+    head, n = re.subn(r"(gHoLCharacters\[)HOL_CHAR_COUNT\]", r"\1HOL_CHAR_TOTAL]", head)
+    if n != 1:
+        raise SystemExit("patch failed: tamaño de gHoLCharacters")
     path.write_text(head + entries + tail, encoding="utf-8")
     header = ctx.game / "include/hall_of_legends.h"
-    line = "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];\n"
+    replace_once(header, "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];\n",
+                 "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];\n", "all characters")
+    line = "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];\n"
     replace_once(header, line, line + "extern const u8 gHoLRegions[HOL_CHAR_COUNT];\n", "regions")
 
 
 def apply(ctx: common.Ctx) -> None:
     constants(ctx.game)
     graphics(ctx.game)
+    extra_pics(ctx.game)
     trainers(ctx)
     table(ctx)
     print(f"  patched {len(CHAMPIONS)} campeones")

@@ -90,6 +90,16 @@ def load(data: dict, font: Font, lang: str) -> dict:
             lines.append((line["habla"], box(line, f"secretos.{key}[{n}]")))
         out["scene"][key] = lines
         out["general"][key] = box(data["generales"][key], f"generales.{key}")
+    # El último combate del 20: las claves son los rivales entre los que se sortea. Añadir otro es añadir una clave.
+    out["extra"] = {}
+    for rival, scene in data["horte"].items():
+        champion(rival, "horte")
+        lines = []
+        for n, line in enumerate(scene):
+            if line["habla"] not in ("HORTE", rival):
+                raise SystemExit(f"arcade: horte.{rival}: en la escena habla «{line['habla']}», que no está")
+            lines.append((line["habla"], box(line, f"horte.{rival}[{n}]")))
+        out["extra"][rival] = lines
     for key in CHAMPIONS:
         cross = data["cruces"][key]
         for other in cross:
@@ -121,11 +131,18 @@ def header(ctx: common.Ctx) -> None:
     text += "static const u8 *const sArcadeCross[HOL_CHAR_COUNT][HOL_CHAR_COUNT][2] =\n{\n" + "".join(
         f"    [{ch(a)}][{ch(b)}] = {{COMPOUND_STRING({c_string(v[0])}), COMPOUND_STRING({c_string(v[1])})}},\n"
         for (a, b), v in out["cross"].items()) + "};\n"
-    count = max(map(len, out["scene"].values())) + 1
+    count = max(map(len, [*out["scene"].values(), *out["extra"].values()])) + 1
     text += "\nstruct HoLArcadeLine\n{\n    u8 speaker;\n    const u8 *text;\n};\n"
     text += f"\n// The ninth battle, by your champion; a NULL text ends it\nstatic const struct HoLArcadeLine sArcadeScene[HOL_CHAR_COUNT][{count}] =\n{{\n"
     for key, lines in out["scene"].items():
         text += f"    [{ch(key)}] =\n    {{\n" + "".join(
+            f"        {{{ch(who)}, COMPOUND_STRING({c_string(line)})}},\n" for who, line in lines) + "    },\n"
+    text += "};\n"
+    text += f"\n// The 20's ninth battle: who it can be against, and what is said with each\n"
+    text += f"static const u8 sArcadeExtraRivals[] = {{{', '.join(map(ch, out['extra']))}}};\n"
+    text += f"static const struct HoLArcadeLine sArcadeExtraScene[{len(out['extra'])}][{count}] =\n{{\n"
+    for lines in out["extra"].values():
+        text += "    {\n" + "".join(
             f"        {{{ch(who)}, COMPOUND_STRING({c_string(line)})}},\n" for who, line in lines) + "    },\n"
     text += "};\n"
     maps = [room.map for room in salas.ROOMS]
@@ -141,7 +158,7 @@ def patch(ctx: common.Ctx) -> None:
     replace_once(constants, "// Overworld objects every league room uses",
                  "#define HOL_ROOM_TYPE_ARCADE      3\n\n#define HOL_ARCADE_FIGHTS   8   // plus the secret one\n\n"
                  "// Overworld objects every league room uses", "arcade constants")
-    replace_once(game / "include/hall_of_legends.h", "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];\n",
+    replace_once(game / "include/hall_of_legends.h", "extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];\n",
                  """// Everything about the current Arcade run. It's all here: a later part tells the launcher from it.
 struct HoLArcade
 {
@@ -154,7 +171,7 @@ struct HoLArcade
 };
 
 extern struct HoLArcade gHoLArcade;
-extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_COUNT];
+extern const struct HoLCharacter gHoLCharacters[HOL_CHAR_TOTAL];
 """, "arcade struct")
     replace_once(game / "include/hall_of_legends.h", "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n",
                  "#define HOL_ENVIRONMENT_FROM_MAP 0xFF\n\n// Arcade (hall_of_legends_arcade.c)\n"

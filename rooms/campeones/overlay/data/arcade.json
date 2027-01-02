@@ -693,6 +693,101 @@
    ]
   }
  },
+ "horte": {
+  "RED": [
+   {
+    "habla": "RED",
+    "es": "………………",
+    "en": "………………"
+   },
+   {
+    "habla": "HORTE",
+    "es": "Pensaba que nunca tendría que volver aquí y ver tu maldita cara.",
+    "en": "I thought I'd never have to come back and see your damn face."
+   },
+   {
+    "habla": "HORTE",
+    "es": "No hay nada que odie más en este mundo que a tu Snorlax.",
+    "en": "There's nothing in this world I hate more than your Snorlax."
+   },
+   {
+    "habla": "RED",
+    "es": "…!",
+    "en": "…!"
+   }
+  ],
+  "ETHAN": [
+   {
+    "habla": "ETHAN",
+    "es": "¿Otra vez tú? ¡Eres el único al que no quería volver a ver!",
+    "en": "You again? You're the one Trainer I never wanted to face again!"
+   },
+   {
+    "habla": "ETHAN",
+    "es": "Aún no he superado aquella derrota…",
+    "en": "I still haven't gotten over that loss…"
+   },
+   {
+    "habla": "HORTE",
+    "es": "¡Pues prepárate, chaval!",
+    "en": "Then get ready, kid!"
+   },
+   {
+    "habla": "HORTE",
+    "es": "Porque después de hoy no vas a querer combatir en tu vida.",
+    "en": "Because after today, you'll never want to battle again!"
+   }
+  ],
+  "STEVEN": [
+   {
+    "habla": "STEVEN",
+    "es": "Aquella vez me ganaste tan fácil porque éramos dos, HORTE.",
+    "en": "You beat me so easily that time because there were two of us."
+   },
+   {
+    "habla": "STEVEN",
+    "es": "Hoy estoy solo, sin nadie que me moleste.",
+    "en": "Today I'm alone, HORTE, with no one to get in my way."
+   },
+   {
+    "habla": "STEVEN",
+    "es": "He visto muchas piedras raras. Ninguna tan dura como tú.",
+    "en": "I've seen many rare stones. None of them as tough as you."
+   },
+   {
+    "habla": "HORTE",
+    "es": "¿Eso va por mi cabeza? ¡Pues brilla más que tu Metagross!",
+    "en": "Is that about my head? Well, it shines brighter than Metagross!"
+   },
+   {
+    "habla": "HORTE",
+    "es": "Y sin compañía no tendrás a quién echarle la culpa. ¡Vamos!",
+    "en": "And with no partner, you'll have no one to blame. Let's go!"
+   }
+  ],
+  "CYNTHIA": [
+   {
+    "habla": "CYNTHIA",
+    "es": "Has caído ante mí muchas veces. Y aquí estás, un día más.",
+    "en": "You've fallen to me many times. Yet here you are again."
+   },
+   {
+    "habla": "CYNTHIA",
+    "es": "Así nacen las leyendas, HORTE: con alguien que no se rinde.",
+    "en": "That's how legends begin, HORTE: with someone who won't quit."
+   },
+   {
+    "habla": "HORTE",
+    "es": "He perdido tanto contigo que Garchomp ya hasta me saluda.",
+    "en": "I've lost to you so often that Garchomp even says hi to me."
+   },
+   {
+    "habla": "HORTE",
+    "es": "Pero hoy traigo lo mejor de cada campeón. ¡Hoy caes tú!",
+    "en": "But today I bring the best of every champion. You're going down!"
+   }
+  ]
+ },
  "cruces": {
   "RED": {
    "GIOVANNI": {

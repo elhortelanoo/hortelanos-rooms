@@ -9,7 +9,7 @@ from pathlib import Path
 
 from hooks import common
 from hooks.common import replace_once
-from personajes import CHAMPIONS
+from personajes import ALL, CHAMPIONS
 
 FIRST_PAGE = 16     # las caras de la primera página: sus paletas no dependen de las que vengan detrás
 
@@ -106,7 +106,7 @@ def portraits(game: Path) -> list:
     chars = (game / "src/data/hall_of_legends.h").read_text(encoding="utf-8")
     pics = (game / "src/data/graphics/trainers.h").read_text(encoding="utf-8")
     out = []
-    for key in CHAMPIONS:
+    for key in ALL:
         entry = chars[chars.index(f"[HOL_CHAR_{key}] ="):]
         pic, x, y = (re.search(rf"\.{f} = (\w+)", entry).group(1) for f in ("frontPic", "faceX", "faceY"))
         names = re.search(rf"\[{pic}\] =\s*\{{\s*\.frontPic = TRAINER_FRONT_PIC\((\w+), (\w+)", pics).groups()
@@ -151,7 +151,10 @@ def faces(game: Path, out: Path) -> list:
     n = len(crops)
     merged = {(i, j): merge(counts[i], counts[j]) for i in range(n) for j in range(i + 1, n)}
     pairs, error = [], 0
-    for group in (range(min(n, FIRST_PAGE)), range(FIRST_PAGE, n)):
+    # El 20 va aparte, con paleta propia: así no cambia el reparto de los demás
+    for group in (range(min(n, FIRST_PAGE)), range(FIRST_PAGE, len(CHAMPIONS)), range(len(CHAMPIONS), n)):
+        if not len(group):
+            continue
         cost, found = pairing(list(group), merged)
         pairs += found
         error += cost
@@ -184,7 +187,7 @@ def texts(ctx: common.Ctx, slots: list, sizes: dict) -> None:
     head += "".join(f"static const u8 sText_{key}[] = _({c_string(value[ctx.lang])});\n" for key, value in table.items() if key[0] != "_")
     pages = ["\n".join(line[ctx.lang] if isinstance(line, dict) else line for line in page) for page in credits]
     head += "\nstatic const u8 *const sCreditPages[] =\n{\n" + "".join(f"    COMPOUND_STRING({c_string(p)}),\n" for p in pages) + "};\n"
-    head += f"\nstatic const u8 sFacePalettes[HOL_CHAR_COUNT] = {{{', '.join(map(str, slots))}}};\n"
+    head += f"\nstatic const u8 sFacePalettes[HOL_CHAR_TOTAL] = {{{', '.join(map(str, slots))}}};\n"
     for name in sizes:
         head += "".join(f'static const u16 s{name.capitalize()}{part}[] = INCBIN_U16("graphics/campeones/{name}.{ext}");\n'
                         for part, ext in (("Tiles", "4bpp"), ("Map", "map"), ("Pal", "pal")))

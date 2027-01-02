@@ -13,7 +13,7 @@ from pathlib import Path
 
 from hooks import common
 from pantallas import FACE_H, FACE_W, pack, portraits, read_png, rgb555, tile
-from personajes import CHAMPIONS
+from personajes import ALL, CHAMPIONS
 
 REGION_CROP = (942, 150, 573, 686)      # del mapa de 2048 x 1281: el recorte de las cuatro regiones
 REGION_SIZE = (240, 288)
@@ -106,7 +106,7 @@ def scenes(src: Path, out: Path) -> str:
     """Los fondos del VS, uno por campeón (vs.py): 240 x 112 y 96 colores cada uno, para que quepan dos a la vez."""
     head = ""
     pixels, palettes = b"", []
-    for key in CHAMPIONS:
+    for key in ALL:
         px, palette = map_image(src / f"vs_{key.lower()}.png", VS_SIZE, 96)
         pixels += bytes(px)
         palettes += [rgb555(c) for c in palette]
@@ -128,7 +128,7 @@ def disc(px: list, width: int, cx: float, cy: float, radius: float, color: int) 
 def sprites(game: Path, out: Path) -> str:
     cara = (game / "graphics/campeones/caras.4bpp").read_bytes()
     faces = []   # 24 x 32, con los índices de la paleta de su pareja
-    for i in range(len(CHAMPIONS)):
+    for i in range(len(ALL)):
         px = canvas(FACE_W, FACE_H)
         for t in range(FACE_W // 8 * FACE_H // 8):
             data = cara[(i * 12 + t) * 32:(i * 12 + t + 1) * 32]
@@ -249,8 +249,8 @@ def sprites(game: Path, out: Path) -> str:
         symbol = "sArt" + stem.capitalize() + ("Pal" if ext == "pal" else "")
         head += f'static const u16 {symbol}[] = INCBIN_U16("graphics/campeones/arcade/{name}");\n'
     menu = (game / "src/data/campeones.h").read_text(encoding="utf-8")
-    slots = re.search(r"sFacePalettes\[HOL_CHAR_COUNT\] = \{([^}]*)\}", menu).group(1)
-    head += f"static const u8 sArtFacePalette[HOL_CHAR_COUNT] = {{{slots}}};\n"
+    slots = re.search(r"sFacePalettes\[HOL_CHAR_TOTAL\] = \{([^}]*)\}", menu).group(1)
+    head += f"static const u8 sArtFacePalette[HOL_CHAR_TOTAL] = {{{slots}}};\n"
     head += 'static const u16 sArtFacePals[] = INCBIN_U16("graphics/campeones/caras.pal");\n'
     return head
 
