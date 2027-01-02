@@ -36,6 +36,7 @@ STATIC_ASSERT(sizeof(struct HoLMundo) == 44, HoLMundoSize);
 STATIC_ASSERT(HOL_FORMAT_SINGLES == 0 && HOL_FORMAT_DOUBLES == 1 && HOL_FORMAT_TAG == 2, HoLMundoFormats);
 STATIC_ASSERT(HOL_CHAR_RED == 0 && HOL_CHAR_CYRUS == 15, HoLMundoChampions);
 STATIC_ASSERT(HOL_CHAR_LEAF == 16 && HOL_CHAR_LUCAS == 19, HoLMundoUnlockableChampions);
+STATIC_ASSERT(HOL_CHAR_HORTE == 20, HoLMundoExtraChampion);
 
 EWRAM_DATA __attribute__((used, aligned(4))) volatile struct HoLMundo gHoLMundo = {0};
 
@@ -128,7 +129,7 @@ u32 HoL_MundoPendingChampion(void)
 {
     u32 champion;
 
-    for (champion = FIRST_LOCKED; champion < HOL_CHAR_COUNT; champion++)
+    for (champion = FIRST_LOCKED; champion < HOL_CHAR_TOTAL; champion++)
     {
         if (HoL_MundoUnlocked(champion) && !HoL_MundoAnnounced(champion))
             return champion;

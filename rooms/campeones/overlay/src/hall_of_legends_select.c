@@ -383,7 +383,18 @@ static bool32 IsOpponentStage(void)
 
 static bool32 IsCharacterCell(u32 cell)
 {
-    return cell < HOL_CHAR_COUNT;
+    return cell < HOL_CHAR_TOTAL;
+}
+
+// The 20 is only there to choose your own champion in the Arcade, once the other twenty have their golden seal
+static bool32 HasExtra(void)
+{
+    return IsArcade() && HoL_MundoUnlocked(HOL_CHAR_HORTE);
+}
+
+static u32 GridTotal(void)
+{
+    return HoL_UnlockedChampions() + HasExtra();
 }
 
 // Can the cell be picked for the current stage? (the second trainer of a side can't be the first one again)
@@ -433,7 +444,7 @@ static u32 GetCellX(u32 cell)
     u32 rowCount = position < GRID_COLS ? GRID_COLS : CELL_COUNT - GRID_COLS;
 
     if (GetPage(cell)) // one row, centered
-        return (DISPLAY_TILE_WIDTH - (HoL_UnlockedChampions() - PAGE_CHAMPIONS) * CELL_WIDTH) / 2 + (cell - PAGE_CHAMPIONS) * CELL_WIDTH;
+        return (DISPLAY_TILE_WIDTH - (GridTotal() - PAGE_CHAMPIONS) * CELL_WIDTH) / 2 + (cell - PAGE_CHAMPIONS) * CELL_WIDTH;
     // The second row is centered to the tile
     return (DISPLAY_TILE_WIDTH - rowCount * CELL_WIDTH) / 2 + (position % GRID_COLS) * CELL_WIDTH;
 }
@@ -626,7 +637,8 @@ static void DrawGridCell(u32 cell)
 {
     u32 x = GetCellX(cell), y = GetCellY(cell);
 
-    DrawFrame(cell == CELL_RANDOM ? FRAME_RANDOM : FRAME_KANTO + gHoLRegions[cell], x, y, CELL_WIDTH, CELL_HEIGHT);
+    // The 20 has no region: the frame of RANDOM
+    DrawFrame(cell == CELL_RANDOM || cell == HOL_CHAR_HORTE ? FRAME_RANDOM : FRAME_KANTO + gHoLRegions[cell], x, y, CELL_WIDTH, CELL_HEIGHT);
     if (IsCharacterCell(cell))
     {
         LoadFace(cell, FALSE);
@@ -638,7 +650,7 @@ static void DrawGridCell(u32 cell)
 // The first page is the sixteen of always and RANDOM; the second, whoever has been opened since
 static void DrawGrid(void)
 {
-    u32 page = GetPage(sSelect->cursor), total = HoL_UnlockedChampions(), i;
+    u32 page = GetPage(sSelect->cursor), total = GridTotal(), i;
 
     sSelect->gridPage = page;
     FillBgTilemapBufferRect(3, UITILE_BLANK, 0, GRID_TOP, DISPLAY_TILE_WIDTH, 2 * CELL_HEIGHT, 0);
@@ -924,6 +936,11 @@ static void UpdateTeamIcons(void)
     DestroyTeamIcons();
     if (character == CELL_NONE)
         return;
+    if (character == HOL_CHAR_HORTE) // its team is the one you choose
+    {
+        sSelect->iconsFor = character;
+        return;
+    }
 
     trainer = GetTrainerStructFromId(gHoLCharacters[character].trainerId);
     if (IsTag())
@@ -1090,7 +1107,7 @@ static void PrintCenter(void)
 static void UpdateBlackedFaces(void)
 {
     u32 i, first = sSelect->gridPage * PAGE_CHAMPIONS;
-    u32 end = sSelect->gridPage ? HoL_UnlockedChampions() : PAGE_CHAMPIONS;
+    u32 end = sSelect->gridPage ? GridTotal() : PAGE_CHAMPIONS;
 
     for (i = first; i < end; i++)
     {
@@ -1149,6 +1166,9 @@ static void SetStage(u32 stage)
         // Start on the last pick for this slot, or stay where you just picked
         if (sSelect->remembered[slot] != CELL_NONE)
             sSelect->cursor = sSelect->remembered[slot];
+        // The last pick may not be in this grid: the 20 is only in the Arcade's
+        if (sSelect->cursor == HOL_CHAR_HORTE && !HasExtra())
+            sSelect->cursor = HOL_CHAR_RED;
         sSelect->picks[slot] = CELL_NONE;
     }
     Refresh();
@@ -1302,7 +1322,7 @@ static void MoveCursor(s32 dx, s32 dy)
     s32 position = GetCellPosition(sSelect->cursor);
     s32 row = position / GRID_COLS, col = position % GRID_COLS;
     s32 rowCount = row == 0 ? GRID_COLS : CELL_COUNT - GRID_COLS;
-    s32 total = HoL_UnlockedChampions();
+    s32 total = GridTotal();
 
     if (GetPage(sSelect->cursor))
     {
@@ -1371,7 +1391,7 @@ static void HandleGridInput(u8 taskId)
         }
         sSelect->picks[slot] = sSelect->remembered[slot] = cell;
         PlaySE(SE_SUCCESS);
-        if (IsCharacterCell(cell))
+        if (cell < HOL_CHAR_COUNT) // the 20 has no team of its own
             PlayCry_Normal(GetTrainerStructFromId(gHoLCharacters[cell].trainerId)->party[0].species, 0);
         switch (sSelect->stage)
         {
