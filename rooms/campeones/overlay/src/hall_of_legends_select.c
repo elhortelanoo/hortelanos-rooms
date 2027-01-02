@@ -134,6 +134,8 @@ enum
     UITILE_HEADER_EDGE,
     UITILE_RED,
     UITILE_GREEN,
+    UITILE_PAGE,        // two tiles: the dot of the other page of the grid and that of the one you see
+    UITILE_PAGE_ON,
     UITILE_FRAMES,
     UITILE_LOW_FRAMES = UITILE_FRAMES + FRAME_COUNT * 9, // FRAME_BOX and FRAME_SELECTED, four pixels lower
     UITILE_COUNT = UITILE_LOW_FRAMES + 2 * 6,
@@ -176,6 +178,7 @@ struct HoLSelect
     u8 portraitPal[PORTRAIT_PAL_COUNT];   // palette slots (TAG_PORTRAIT_PAL + i)
     u8 portraitPalTurn[SLOT_COUNT];       // which of the portrait's two palettes the next pic uses
     u32 blackedFaces;                     // grid faces shown as silhouettes (bit per character)
+    u8 gridPage;                          // the page of the grid that is drawn
     u16 picSpriteIds[SLOT_COUNT];
     u8 iconSpriteIds[PARTY_SIZE];
     u8 iconsFor;
@@ -396,7 +399,13 @@ static u32 GetScreen(u32 stage)
     }
 }
 
-// Where a cell is in the grid, counting by rows, and back
+// The grid has a second page once more champions than the first one holds are open
+static u32 GetPage(u32 cell)
+{
+    return cell != CELL_RANDOM && cell >= PAGE_CHAMPIONS;
+}
+
+// Where a cell is in the first page, counting by rows, and back
 static u32 GetCellPosition(u32 cell)
 {
     return cell == CELL_RANDOM ? PAGE_CHAMPIONS : cell;
@@ -411,12 +420,17 @@ static u32 GetCellX(u32 cell)
 {
     u32 position = GetCellPosition(cell);
     u32 rowCount = position < GRID_COLS ? GRID_COLS : CELL_COUNT - GRID_COLS;
+
+    if (GetPage(cell)) // one row, centered
+        return (DISPLAY_TILE_WIDTH - (HoL_UnlockedChampions() - PAGE_CHAMPIONS) * CELL_WIDTH) / 2 + (cell - PAGE_CHAMPIONS) * CELL_WIDTH;
     // The second row is centered to the tile
     return (DISPLAY_TILE_WIDTH - rowCount * CELL_WIDTH) / 2 + (position % GRID_COLS) * CELL_WIDTH;
 }
 
 static u32 GetCellY(u32 cell)
 {
+    if (GetPage(cell))
+        return GRID_TOP + CELL_HEIGHT / 2;
     return GRID_TOP + (GetCellPosition(cell) / GRID_COLS) * CELL_HEIGHT;
 }
 
@@ -472,6 +486,18 @@ static void LoadUiTiles(void)
         WriteTilePixel(&tiles[UITILE_HEADER_EDGE * TILE_SIZE_4BPP], i, 7, COLOR_YELLOW);
     FillTile(&tiles[UITILE_RED * TILE_SIZE_4BPP], COLOR_KANTO);
     FillTile(&tiles[UITILE_GREEN * TILE_SIZE_4BPP], COLOR_HOENN);
+    for (frame = 0; frame < 2; frame++)
+    {
+        u8 *tile = &tiles[(UITILE_PAGE + frame) * TILE_SIZE_4BPP];
+        u32 x, y;
+
+        FillTile(tile, COLOR_NAVY);
+        for (y = 2; y < 6; y++)
+        {
+            for (x = 2; x < 6; x++)
+                WriteTilePixel(tile, x, y, frame ? COLOR_YELLOW : COLOR_BOX_EDGE);
+        }
+    }
     for (frame = 0; frame < FRAME_COUNT; frame++)
     {
         for (piece = 0; piece < 9; piece++)
@@ -585,22 +611,50 @@ static void LoadFace(u32 character, bool32 black)
     CpuCopy16(face, (void *)(BG_CHAR_ADDR(1) + (FACE_BASE_TILE + character * FACE_TILES) * TILE_SIZE_4BPP), sizeof(face));
 }
 
+static void DrawGridCell(u32 cell)
+{
+    u32 x = GetCellX(cell), y = GetCellY(cell);
+
+    DrawFrame(cell == CELL_RANDOM ? FRAME_RANDOM : FRAME_KANTO + gHoLRegions[cell], x, y, CELL_WIDTH, CELL_HEIGHT);
+    if (IsCharacterCell(cell))
+    {
+        LoadFace(cell, FALSE);
+        // Eight palettes: each page's faces are paired among themselves
+        WriteSequenceToBgTilemapBuffer(1, FACE_BASE_TILE + cell * FACE_TILES, x, y, CELL_WIDTH, CELL_HEIGHT, PAL_FACES + sFacePalettes[cell] % (PAGE_CHAMPIONS / 2), 1);
+    }
+}
+
+// The first page is the sixteen of always and RANDOM; the second, whoever has been opened since
 static void DrawGrid(void)
 {
-    u32 position;
+    u32 page = GetPage(sSelect->cursor), total = HoL_UnlockedChampions(), i;
 
-    for (position = 0; position < CELL_COUNT; position++)
+    sSelect->gridPage = page;
+    FillBgTilemapBufferRect(3, UITILE_BLANK, 0, GRID_TOP, DISPLAY_TILE_WIDTH, 2 * CELL_HEIGHT, 0);
+    FillBgTilemapBufferRect(1, UITILE_BLANK, 0, GRID_TOP, DISPLAY_TILE_WIDTH, 2 * CELL_HEIGHT, 0);
+    LoadPalette(&sFacePals[page * PAGE_CHAMPIONS / 2 * 16], BG_PLTT_ID(PAL_FACES),
+                (page ? sizeof(sFacePals) / PLTT_SIZE_4BPP - PAGE_CHAMPIONS / 2 : PAGE_CHAMPIONS / 2) * PLTT_SIZE_4BPP);
+    if (page)
     {
-        u32 cell = GetCellAt(position), x = GetCellX(cell), y = GetCellY(cell);
-
-        // Four trainers per region, in order
-        DrawFrame(cell == CELL_RANDOM ? FRAME_RANDOM : FRAME_KANTO + gHoLRegions[cell], x, y, CELL_WIDTH, CELL_HEIGHT);
-        if (IsCharacterCell(cell))
-        {
-            LoadFace(cell, FALSE);
-            WriteSequenceToBgTilemapBuffer(1, FACE_BASE_TILE + cell * FACE_TILES, x, y, CELL_WIDTH, CELL_HEIGHT, PAL_FACES + sFacePalettes[cell], 1);
-        }
+        for (i = PAGE_CHAMPIONS; i < total; i++)
+            DrawGridCell(i);
     }
+    else
+    {
+        for (i = 0; i < CELL_COUNT; i++)
+            DrawGridCell(GetCellAt(i));
+    }
+    if (total > PAGE_CHAMPIONS)
+    {
+        FillBgTilemapBufferRect(3, page ? UITILE_PAGE : UITILE_PAGE_ON, 14, 10, 1, 1, PAL_UI);
+        FillBgTilemapBufferRect(3, page ? UITILE_PAGE_ON : UITILE_PAGE, 15, 10, 1, 1, PAL_UI);
+    }
+    FillWindowPixelBuffer(WIN_RANDOM, PIXEL_FILL(0));
+    if (!page)
+        PrintCentered(WIN_RANDOM, sText_RandomCell, 8, sColor_White);
+    CopyWindowToVram(WIN_RANDOM, COPYWIN_FULL);
+    ScheduleBgCopyTilemapToVram(1);
+    ScheduleBgCopyTilemapToVram(3);
     sSelect->blackedFaces = 0;
 }
 
@@ -660,15 +714,11 @@ static void LoadScreen(u32 screen)
     case SCREEN_SELECT:
         DrawHeaderBand();
         DrawSelectPanels();
-        LoadPalette(sFacePals, BG_PLTT_ID(PAL_FACES), PAGE_CHAMPIONS / 2 * PLTT_SIZE_4BPP);
-        DrawGrid();
         PutWindowTilemap(WIN_NAME_LEFT);
         PutWindowTilemap(WIN_NAME_RIGHT);
         PutWindowTilemap(WIN_CENTER);
         PutWindowTilemap(WIN_RANDOM);
-        FillWindowPixelBuffer(WIN_RANDOM, PIXEL_FILL(0));
-        PrintCentered(WIN_RANDOM, sText_RandomCell, 8, sColor_White);
-        CopyWindowToVram(WIN_RANDOM, COPYWIN_FULL);
+        DrawGrid();
         break;
     }
     CopyBgTilemapBufferToVram(1);
@@ -1028,9 +1078,10 @@ static void PrintCenter(void)
 
 static void UpdateBlackedFaces(void)
 {
-    u32 i;
+    u32 i, first = sSelect->gridPage * PAGE_CHAMPIONS;
+    u32 end = sSelect->gridPage ? HoL_UnlockedChampions() : PAGE_CHAMPIONS;
 
-    for (i = 0; i < PAGE_CHAMPIONS; i++)
+    for (i = first; i < end; i++)
     {
         bool32 black = !IsCellSelectable(i);
 
@@ -1059,6 +1110,8 @@ static void Refresh(void)
         CopyWindowToVram(WIN_BODY, COPYWIN_FULL);
         break;
     case SCREEN_SELECT:
+        if (sSelect->gridPage != GetPage(sSelect->cursor))
+            DrawGrid();
         UpdateBlackedFaces();
         PrintSelectHeader();
         PrintSideNames(WIN_NAME_LEFT, SLOT_PLAYER_1, SLOT_PLAYER_2, IsTag() ? 56 : 40, sColor_Red);
@@ -1226,12 +1279,34 @@ static void StartRun(u8 taskId)
     gTasks[taskId].func = Task_HoLSelect_FadeOut;
 }
 
+static void SetCursor(u32 cell)
+{
+    sSelect->cursor = cell;
+    PlaySE(SE_SELECT);
+    Refresh();
+}
+
 static void MoveCursor(s32 dx, s32 dy)
 {
     s32 position = GetCellPosition(sSelect->cursor);
     s32 row = position / GRID_COLS, col = position % GRID_COLS;
     s32 rowCount = row == 0 ? GRID_COLS : CELL_COUNT - GRID_COLS;
+    s32 total = HoL_UnlockedChampions();
 
+    if (GetPage(sSelect->cursor))
+    {
+        // One row: past either end is the first page again
+        s32 next = sSelect->cursor + dx;
+
+        if (dx != 0)
+            SetCursor(next < PAGE_CHAMPIONS ? GRID_COLS - 1 : next >= total ? 0 : next);
+        return;
+    }
+    if (dx != 0 && total > PAGE_CHAMPIONS && (col + dx < 0 || col + dx >= rowCount))
+    {
+        SetCursor(dx > 0 ? PAGE_CHAMPIONS : total - 1);
+        return;
+    }
     if (dy != 0)
     {
         // Go to the closest cell in the other row (the rows can differ in length)
@@ -1254,9 +1329,7 @@ static void MoveCursor(s32 dx, s32 dy)
     {
         col = (col + dx + rowCount) % rowCount;
     }
-    sSelect->cursor = GetCellAt(row * GRID_COLS + col);
-    PlaySE(SE_SELECT);
-    Refresh();
+    SetCursor(GetCellAt(row * GRID_COLS + col));
 }
 
 static void ConfirmPicks(void)
@@ -1276,6 +1349,8 @@ static void HandleGridInput(u8 taskId)
         MoveCursor(1, 0);
     else if (JOY_REPEAT(DPAD_UP | DPAD_DOWN))
         MoveCursor(0, 1);
+    else if (JOY_NEW(L_BUTTON | R_BUTTON) && !JOY_NEW(A_BUTTON) && HoL_UnlockedChampions() > PAGE_CHAMPIONS)
+        SetCursor(GetPage(cell) ? 0 : PAGE_CHAMPIONS);
     else if (JOY_NEW(A_BUTTON))
     {
         if (!IsCellSelectable(cell))
