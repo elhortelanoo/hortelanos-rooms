@@ -45,7 +45,7 @@ def kanto(room: str, entry: int, y: int) -> Room:
 # Los escenarios del Arcade (scripts/escenarios.py): overlay/data/salas/escenarios/<nombre>/ es su tileset.
 ESCENARIOS = Path(__file__).resolve().parent.parent / "overlay/data/salas/escenarios"
 SCENARIOS = ("johto", "hoenn", "sinnoh", "blue", "giovanni", "silver", "whitney", "clair", "wallace", "may", "wally",
-             "cynthia", "dawn", "barry")
+             "cynthia", "dawn", "barry", "pallet", "newbark", "littleroot", "sandgem")
 
 
 def scenario(name: str, entry: tuple, rivals: tuple, mons: list, environment: str, music: str, map_type: str) -> Room:
@@ -100,6 +100,15 @@ ROOMS = [
              "BATTLE_ENVIRONMENT_POND", "MUS_DP_LAKE", OUTDOOR),
     scenario("barry", (10, 13), ((10, 11), (11, 11)), [(8, 10), (9, 9), (8, 12), (13, 10), (12, 9), (13, 12)],
              "BATTLE_ENVIRONMENT_GRASS", "MUS_DP_TWINLEAF_DAY", OUTDOOR),
+    # Los cuatro pueblos, siempre al final: el Combate no sortea los de los campeones por abrir
+    scenario("pallet", (7, 13), ((7, 11), (8, 11)), [(5, 10), (6, 9), (5, 12), (10, 10), (9, 9), (10, 12)],
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_RG_PALLET", OUTDOOR),
+    scenario("newbark", (15, 16), ((15, 14), (16, 14)), [(13, 13), (14, 12), (13, 15), (18, 13), (17, 12), (18, 15)],
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_HG_NEW_BARK", OUTDOOR),
+    scenario("littleroot", (12, 14), ((12, 12), (13, 12)), [(10, 11), (11, 10), (10, 13), (15, 11), (14, 10), (15, 13)],
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_LITTLEROOT", OUTDOOR),
+    scenario("sandgem", (13, 14), ((13, 12), (14, 12)), [(11, 11), (12, 10), (11, 13), (16, 11), (15, 10), (16, 13)],
+             "BATTLE_ENVIRONMENT_PLAIN", "MUS_DP_SANDGEM_DAY", OUTDOOR),
 ]
 
 
