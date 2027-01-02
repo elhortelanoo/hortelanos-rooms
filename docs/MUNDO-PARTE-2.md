@@ -149,3 +149,16 @@ Desde su casilla: 1 para entrar, 12 para seis Pokémon del mismo campeón y 1 en
 - Seis legendarios, seis con el mismo objeto, especie repetida rechazada y deshacer.
 - Las pruebas se hacen solo con botones: el mando táctil de la web no se ha probado.
 - Ningún equipo tiene dos formas de una misma especie: esa regla está solo leída.
+
+### Pack de la parte C
+
+0.2.0, solo en local, desde `31248e7` con compilación limpia. Los cuatro dailies, en los dos idiomas, salen idénticos a los de `main`.
+
+| Archivo | SHA-256 |
+|---|---|
+| `build/campeones/rom.gba` | `106fb443738819bbbe56a4e77cfa8a07b0f2db3757effdcbf59ea474bb7130c6` |
+| `build/campeones/rom-en.gba` | `cb5304fc47d906867676ac05144c8245f5d01d8330cd4a30a0e86629d126ae2c` |
+| `dist/mundodecampeones/mundodecampeones-content.zip` | `7e8f8403b7f52ad9375874e807e85edd5962b6372ec2e4bee5a79a2bb9463e2f` |
+
+- Libre: ROM 12.581.968 bytes (es) y 12.612.976 (en); EWRAM 33.204; IWRAM 4.920.
+- `verify-pack.sh`, `verify-free-pack.mjs`, `test_mundo_pack.mjs`, `test_pack_manifest.mjs` y `check-campeones.py` pasan.
