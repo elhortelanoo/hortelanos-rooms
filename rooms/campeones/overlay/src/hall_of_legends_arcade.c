@@ -132,9 +132,12 @@ void HoL_ShowSurprise(void)
 // The run
 
 // Two rivals from each region, never you nor your secret rival, in random order; the secret one goes last.
+// The 20's last rival isn't fixed: it's drawn here among the ones it has a scene with (arcade.json, "horte").
 void HoL_ArcadeStart(u32 champion)
 {
-    u32 region, i, j, count, total = HoL_UnlockedChampions(), secret = sArcadeSecrets[champion];
+    u32 region, i, j, count, total = HoL_UnlockedChampions();
+    u32 secret = champion == HOL_CHAR_HORTE ? sArcadeExtraRivals[Random() % ARRAY_COUNT(sArcadeExtraRivals)]
+                                            : sArcadeSecrets[champion];
     u8 candidates[HOL_CHAR_COUNT];
     u8 swap;
 
@@ -209,7 +212,29 @@ void HoL_ArcadeBufferLine(void)
     u32 rival = gHoLArcade.rivals[min(gHoLArcade.fight, HOL_ARCADE_FIGHTS)];
     const u8 *line = NULL;
 
-    if (gHoLArcade.fight < HOL_ARCADE_FIGHTS)
+    if (you == HOL_CHAR_HORTE) // nobody has words for it: the rival's general line, and its own scene at the end
+    {
+        if (gHoLArcade.fight < HOL_ARCADE_FIGHTS)
+        {
+            speaker = rival;
+            if (n == 0)
+                line = sArcadeGeneral[rival];
+        }
+        else
+        {
+            u32 i;
+
+            for (i = 0; i < ARRAY_COUNT(sArcadeExtraRivals); i++)
+            {
+                if (sArcadeExtraRivals[i] == rival && n < ARRAY_COUNT(sArcadeExtraScene[i]))
+                {
+                    speaker = sArcadeExtraScene[i][n].speaker;
+                    line = sArcadeExtraScene[i][n].text;
+                }
+            }
+        }
+    }
+    else if (gHoLArcade.fight < HOL_ARCADE_FIGHTS)
     {
         if (n == 0)
         {
@@ -411,7 +436,8 @@ static void DrawPanel(void)
 
     Fill(COLOR_BACKGROUND, 0, PANEL_TOP, 240, 160 - PANEL_TOP);
     Fill(COLOR_TEXT_GOLD, 0, PANEL_TOP, 240, 1);
-    Frame(COLOR_REGION + gHoLRegions[you], COLOR_TEXT_GOLD, 1, PANEL_TOP + 2, 46, 53);
+    // The 20 has no region
+    Frame(you == HOL_CHAR_HORTE ? COLOR_TEXT_SHADOW : COLOR_REGION + gHoLRegions[you], COLOR_TEXT_GOLD, 1, PANEL_TOP + 2, 46, 53);
     Fill(COLOR_BACKGROUND, 2, 148, 44, 10);
     PrintAt(GetStringWidth(FONT_SMALL, ChampionName(you), 0) <= 44 ? FONT_SMALL : FONT_SMALL_NARROW, ChampionName(you), 24, 146, sGold);
     for (i = 0; i < HoL_UnlockedChampions(); i++)
@@ -757,7 +783,9 @@ static void LoadMapScreen(void)
 {
     u32 fight = gHoLArcade.fight;
 
-    sArcade->from = fight == 0 ? gHoLArcade.champion : gHoLArcade.rivals[fight - 1];
+    // The 20 has no site of its own: its journey starts where the first rival is
+    sArcade->from = fight != 0 ? gHoLArcade.rivals[fight - 1]
+                  : gHoLArcade.champion == HOL_CHAR_HORTE ? gHoLArcade.rivals[0] : gHoLArcade.champion;
     // Before the announcement the ninth rival isn't marked anywhere
     sArcade->to = fight == HOL_ARCADE_FIGHTS ? HOL_CHAR_NONE : gHoLArcade.rivals[fight];
     LoadPalette(sMapPal, 0, sizeof(sMapPal));
